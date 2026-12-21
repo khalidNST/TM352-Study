@@ -93,7 +93,7 @@ for (const f of files) {
   const m = src.match(/^---\n([\s\S]*?)\n---\n/);
   const fm = {}; m[1].split("\n").forEach((l) => { const [k, ...v] = l.split(":"); fm[k.trim()] = v.join(":").trim(); });
   const ch = { num: +fm.num, old: +fm.old, slug: fm.slug, topic: fm.topic, label: fm.label, en: inline(fm.en), enText: fm.en.replace(/\*/g, ""),
-    ar: fm.ar, block: fm.block, block1: fm.block1 === "true", practical: fm.practical === "true", sections: [], essays: [], file: f };
+    ar: fm.ar, block: fm.block, block1: fm.block1 === "true", practical: fm.practical === "true", exams: fm.exams === "true", sections: [], essays: [], file: f };
   let cur = null;
   for (const l of src.slice(m[0].length).split("\n")) {
     const h = l.match(/^(#{2,3}) (.+?)\s*\{#([\w-]+)([^}]*)\}\s*$/);
@@ -255,6 +255,20 @@ function container(type, rest, buf, ctx, id) {
       ctx.essays.push({ src: mm[1].replace(/^Review/, "مراجعة"), at: mm[2], q: mm[3], a, ar: arx });
       return "";
     }
+    case "allchoices": return allChoicesHtml(ctx);
+    case "exam": {
+      const mm = rest.match(/^(.*?)\s+@([\w-]+)\s*\|\s*(.*)$/);
+      if (!mm) { problems.push(`${ctx.sec}: exam needs "<src> @<section> | <question>"`); return ""; }
+      const bullets = buf.filter((l) => l.startsWith("- ")).map((l) => l.slice(2));
+      const tip = buf.filter((l) => l.trim() && !l.startsWith("- ")).join(" ");
+      const eid = `xq-${++ctx.xq}`;
+      ctx.blocks.push({ id: eid, type: "exam", text: `${mm[3]} ${bullets.join(" ")}` });
+      return `<article class="qcard essay xq" id="${eid}"><h3 dir="rtl">سؤال ${ctx.xq}</h3>
+        <p class="qtext" dir="ltr" lang="en">${esc(mm[3])}</p><div class="tags"><span class="tag" dir="ltr">${esc(mm[1])}</span></div>
+        <div class="reveal"><button type="button" class="reveal-btn" aria-expanded="false" aria-controls="${eid}-a">أظهر الإجابة</button>
+        <div class="reveal-body" id="${eid}-a" hidden><ul class="short" dir="ltr" lang="en">${bullets.map((b) => `<li>${inline(b)}</li>`).join("")}</ul>
+        ${tip ? `<p dir="rtl" class="tip">${ar(tip)}</p>` : ""}${chip(mm[2], secInfo[ctx.sec].idx, `exam ${eid}`)}</div></div></article>`;
+    }
     case "reveal": {
       const rid = `${ctx.sec}-r${++ctx.r}`;
       return `<div class="reveal"><button class="reveal-btn" type="button" aria-expanded="false" aria-controls="${rid}">${ar(rest)}</button><div class="reveal-body" id="${rid}" hidden>${renderBlocks(buf, ctx)}</div></div>`;
@@ -263,9 +277,58 @@ function container(type, rest, buf, ctx, id) {
   }
 }
 
+// One choice card (used by each file's «قسم الخيارات» and by the final bank)
+function choiceCard({ cid, num, q, options, answer, tags, k, fromIdx, others = [], keyWas = null }) {
+  return `<article class="qcard choice" id="${cid}" data-key="${k.key}" data-answer="${esc(answer)}">
+    <h3 dir="rtl">سؤال ${num}</h3>
+    <p class="qtext" dir="ltr" lang="en">${esc(q)}</p>
+    <div class="tags">${tags.map((t) => `<span class="tag" dir="ltr">${esc(t)}</span>`).join("")}</div>
+    <fieldset class="opts" dir="ltr"><legend class="sr">Choose an answer</legend>
+      ${options.map((o) => `<label class="opt"><input type="radio" name="${cid}" value="${esc(o)}"><span>${esc(o)}</span></label>`).join("")}</fieldset>
+    <button type="button" class="submit" disabled>Submit</button>
+    <div class="feedback" hidden><div class="verdict" dir="rtl"></div>
+      <p class="na" dir="ltr" lang="en">${esc(k.master)}</p><p dir="rtl">${ar(k.reason ?? "")}</p>
+      ${keyWas ? `<p class="fixline" dir="rtl"><span class="note-label fixl">تصحيح</span> ${ar(`مفتاح إجابة هذا الاختبار قال ${keyWas}، والصحيح ${answer}.`)}</p>` : ""}
+      ${k.fix && !keyWas ? `<p class="fixline" dir="rtl"><span class="note-label fixl">تصحيح</span> ${ar(k.fix)}</p>` : ""}
+      ${chip(k.explainedAt, fromIdx, `choice ${k.key}`)}
+      ${others.length ? `<details class="variants"><summary>جا بصيغ ثانية (${others.length})</summary><ul dir="ltr">${others.map((v) => `<li>${esc(examName(v.exam))}: “${esc(v.q)}” → <b>${v.a === true ? "True" : v.a === false ? "False" : esc(String(v.a))}</b>${v.note ? " ⚠ key says so" : ""}</li>`).join("")}</ul></details>` : ""}
+    </div></article>`;
+}
+// Final bank: every choice question, grouped by exam paper (identical papers merged)
+const EXAM_ORDER = ["F21S", "F21Su", "F21SuO", "M2425", "M2526", "F22F", "M24D", "O1", "O2", "FQA"];
+function allChoicesHtml(ctx) {
+  const fromIdx = secInfo[ctx.sec].idx;
+  const groups = [];
+  for (const ex of EXAM_ORDER) {
+    const items = [];
+    for (const k of bank.keys) for (const v of k.variants) if (v.exam === ex && isChoice(k, v)) items.push({ k, v });
+    if (!items.length) continue;
+    const sig = items.map((x) => `${x.k.key}:${x.v.a}`).sort().join("|"); // same questions with same answers = same paper
+    const same = groups.find((g) => g.sig === sig);
+    if (same) { same.also.push(ex); continue; }
+    groups.push({ ex, sig, items, also: [] });
+  }
+  let total = 0;
+  const html = groups.map((g) => {
+    const cards = g.items.map(({ k, v }, i) => {
+      const type = v.type ?? k.type;
+      const correct = v.note ? (type === "mcq" ? k.answer : k.answer ? "True" : "False") : (type === "mcq" ? v.a : v.a ? "True" : "False");
+      const keyWas = v.note ? (type === "mcq" ? v.a : v.a ? "True" : "False") : null;
+      total++;
+      return choiceCard({ cid: `xb-${g.ex}-${i + 1}`, num: i + 1, q: v.q, options: type === "mcq" ? v.options : ["True", "False"], answer: correct,
+        tags: [examName(v.exam)], k, fromIdx, keyWas });
+    }).join("");
+    const also = g.also.length ? `<p dir="rtl" class="also">نفس الأسئلة بالضبط جت في: ${g.also.map((e) => `<bdi class="en" dir="ltr">${esc(examName(e))}</bdi>`).join(" و ")}</p>` : "";
+    ctx.blocks.push({ id: `xb-${g.ex}`, type: "h", text: examName(g.ex) });
+    return `<section class="exam-paper" id="xb-${g.ex}"><h3 class="sec-t" dir="ltr">${esc(examName(g.ex))} <span class="paper-n">· ${g.items.length} questions</span></h3>${also}${cards}</section>`;
+  }).join("");
+  ctx.choiceTotal = total;
+  return `<p dir="rtl">${groups.length} اختبار، ${total} سؤال. الاختبارات المتطابقة تنعرض مرة وحدة.</p>${html}`;
+}
+
 for (const ch of chapters) {
   let html = "";
-  const ctx = { essays: ch.essays };
+  const ctx = { essays: ch.essays, xq: 0 };
   for (const s of ch.sections) {
     Object.assign(ctx, { sec: s.id, n: 0, r: 0, blocks: [] });
     const body = renderBlocks(s.lines, ctx);
@@ -327,7 +390,7 @@ for (const ch of chapters) {
   if (cards.length) {
     html += `<section class="sec lv2 endsec" id="${ch.slug}-choices"><h2 class="sec-t" dir="rtl">قسم الخيارات</h2>
       <p dir="rtl">كل أسئلة الصح/خطأ والاختيار من متعدد عن هذا الملف من الاختبارات السابقة. ما تدخل في عدّ التكرار.</p>${cards.join("")}</section>`;
-  } else if (!ch.practical) problems.push(`${ch.slug}: no choice questions`);
+  } else if (!ch.practical && !ch.exams) problems.push(`${ch.slug}: no choice questions`);
   ch.html = html;
   ch.freq = freqOf(bank.keys.filter((k) => k.topic === ch.topic).map((k) => k.key));
   ch.hasEssays = ch.essays.length > 0; ch.hasChoices = cards.length > 0;
@@ -346,9 +409,9 @@ for (const k of bank.keys) {
   }
   if (k.key.startsWith("scenario-") && !chapters.some((c) => c.sections.some((s) => s.freq.n && rd(`02-content/chapters/${files.find((f) => f.includes(c.slug))}`).includes(k.key)))) problems.push(`AUDIT: ${k.key} not referenced`);
 }
-const theory = chapters.filter((c) => !c.practical);
+const theory = chapters.filter((c) => !c.practical && !c.exams);
 for (let i = 1; i < theory.length; i++) if (theory[i].freq.n > theory[i - 1].freq.n) problems.push(`ORDER: ${theory[i].slug} (${theory[i].freq.n}) should come before ${theory[i - 1].slug} (${theory[i - 1].freq.n})`);
-if (!chapters.at(-1).practical) problems.push("ORDER: practical chapter is not last");
+if (!(chapters.at(-1).exams && chapters.at(-2).practical)) problems.push("ORDER: the practical file must be followed only by the final bank");
 const all = JSON.stringify(chapters);
 for (const bad of [/khalid/i, /22511493/, /Ahmed\s*Waleed/i, /do not publish/i]) if (bad.test(all)) problems.push(`WATERMARK: ${bad}`);
 

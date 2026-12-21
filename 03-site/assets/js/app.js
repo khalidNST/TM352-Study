@@ -38,7 +38,7 @@
   }
 
   const badge = (fq) => fq && fq.n ? `<button type="button" class="badge" aria-expanded="false" data-exams="${escH(JSON.stringify(fq.exams))}">تكرر ×${fq.n}</button>` : "";
-  const tabInner = (c, withBadge) => `<div class="tab-row"><span class="tab-label" dir="ltr">( ${String(c.num).padStart(2, "0")} · ${escH(c.label)} )</span>${withBadge ? badge(c.freq) : ""}${c.practical ? '<span class="practical-mark">العملي</span>' : ""}</div>
+  const tabInner = (c, withBadge) => `<div class="tab-row"><span class="tab-label" dir="ltr">( ${String(c.num).padStart(2, "0")} · ${escH(c.label)} )</span>${withBadge ? badge(c.freq) : ""}${c.practical ? '<span class="practical-mark">العملي</span>' : ""}${c.exams ? '<span class="practical-mark">تدريب</span>' : ""}</div>
     <div class="tab-row"><span class="tab-ar">${escH(c.ar)}</span><span class="tab-en" dir="ltr">${c.en}</span></div>`;
 
   // ---------- HOME ----------
@@ -51,7 +51,7 @@
       <p class="cover-sub">مراجعة النهائي: كل المادة في سبعة ملفات</p>
       <p class="cover-note">الملفات مرتبة حسب تكرار الأسئلة المقالية والعملية في الاختبارات السابقة (أسئلة الخيارات ما تنحسب)، والعملي دايماً آخر ملف. كل مفهوم: مصطلحات بالإنجليزي أول، بعدها شرح بالعربي.</p>
       <p class="legend">الرقم على كل ملف = كم مرة جا موضوعه سؤال مقالي أو عملي. اضغط عليه تشوف الاختبارات.</p>
-      <ol class="folders">${DATA.chapters.map((c, i) => `<li class="folder ${color(c.num)}${c.practical ? " practical" : ""}" style="--f:${offs[i % offs.length]};--off-m:${(i % 3) * 14}px">
+      <ol class="folders">${DATA.chapters.map((c, i) => `<li class="folder ${color(c.num)}${c.practical ? " practical" : ""}${c.exams ? " exams" : ""}" style="--f:${offs[i % offs.length]};--off-m:${(i % 3) * 14}px">
           <div class="tab">${tabInner(c, true)}</div><div class="body"></div>
           <a class="stretch" href="#/f/${c.slug}" aria-label="افتح الملف ${c.num}: ${escH(c.ar)}"></a></li>`).join("")}</ol>
       <p class="cover-foot">ملخص بكلماتنا لمواد TM352 (Web, Mobile and Cloud Technologies). الملفات الأصلية ما تنشرت هنا.</p></div>`;
@@ -77,10 +77,7 @@
 
   function setChapter(num, fromScroll) {
     if (cur && cur.num === num) return;
-    const prev = cur; cur = byNum(num);
-    if (fromScroll && prev && Date.now() > quietUntil) {
-      toast(num > prev.num ? `📂 وصلت الملف ${arNum(num)}: ${cur.ar}` : `📂 رجعت للملف ${arNum(num)}: ${cur.ar}`);
-    }
+    cur = byNum(num); // no toast when the file changes (removed on request)
     if (view === "reader" && fromScroll) history.replaceState(null, "", `#/f/${cur.slug}`);
     document.title = `${cur.enText} · ${cur.ar} · TM352`;
     chrome(); buildRail();

@@ -55,7 +55,7 @@ Dark only. Bilingual: **English first** (terms, answers, questions), then **Arab
 
 1. **Home = folder index.** Cover (asterisk, caps block, "TM352 *Review*") and stacked, staggered folder tabs (linen / sage), each with a «تكرر ×N» badge (non-choice count). The practical tab is last, dashed and marked «العملي».
 2. **Header.** A **«الملفات»** button (folder icon, sage) back to the folders index on desktop and iPad. Also «بحث في الصفحة» (reader only), «بحث», «المصطلحات». On phone, «الملفات» and «بحث» move to the floating button.
-3. **Continuous reader.** All files are rendered as **one document** in order. Each file starts with its folder-tab header. An IntersectionObserver on the middle band of the viewport picks the current file. When it changes in either direction: toast «📂 وصلت الملف N: …» (down) or «📂 رجعت للملف N: …» (up), `history.replaceState` to `#/f/<slug>`, rail rebuild, progress save. Nothing is prepended, so the page never jumps (tested).
+3. **Continuous reader.** All files are rendered as **one document** in order. Each file starts with its folder-tab header. An IntersectionObserver on the middle band of the viewport picks the current file. When it changes in either direction: `history.replaceState` to `#/f/<slug>`, rail rebuild, progress save. **No toast** (the «وصلت/رجعت للملف» messages were removed on request). Nothing is prepended, so the page never jumps (tested).
 4. **Rail (desktop + iPad, the only navigation there).** Thin lines on the inline-end edge: the previous file, the current file, its sections, and the next file. Hover (or tap on iPad, or focus) expands a panel with «الملف السابق: …», sections, «الملف التالي: …». Keyboard: Tab to the rail, ↑/↓ move, Enter opens, Esc closes. **No edge arrows.**
 5. **Floating button (phone + iPad).** A 58px sage circle with the 6-petal asterisk (50px on phone). It opens a bottom sheet on phone or a popover on iPad: الملفات · السابق · التالي · بحث + «الفهرس» (all files + the current file's sections). It replaces the revision-1 bottom bar.
 6. **Concept format, no boxes.** A **Terms** list (English, LTR, thin sage rule on its left, each term with an anchor `t-*`), then Arabic-only paragraphs.
@@ -75,3 +75,9 @@ Dark only. Bilingual: **English first** (terms, answers, questions), then **Arab
 
 - No watermark or source-author text anywhere (the build fails otherwise).
 - Code and English blocks are always LTR. Motion ≤ 200ms except the 2s reference pulse. `prefers-reduced-motion` turns animations into static highlights.
+
+## 7. Final bank (file 8, after the practical)
+
+- Tab marked «تدريب» (dotted outline). It holds every past **True/False and MCQ** question, grouped **by exam paper** (8 papers, 80 questions; papers with identical questions are shown once with «نفس الأسئلة بالضبط جت في …»). Same choice cards as «قسم الخيارات». When a paper's own answer key is wrong, the card shows the corrected answer with a «تصحيح» line.
+- Then **key theory questions** in exam form (10 from past exams, 18 from the review). The reveal shows a **short English bullet answer** (easy to write for full marks), an optional Arabic tip and the «انشرح في» chip.
+- Bank choice cards are not indexed for search (they duplicate «قسم الخيارات»); the theory questions are.

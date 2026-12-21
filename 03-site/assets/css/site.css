@@ -183,6 +183,16 @@ figure.code code{background:none;padding:0;font-size:inherit}
 .verdict{font-weight:600}
 .feedback.ok .verdict{color:var(--ok)}.feedback.no .verdict{color:var(--bad)}
 
+/* ---------- final bank ---------- */
+.folder.exams .tab{outline:2px dotted var(--violet);outline-offset:-8px}
+.exam-paper{margin:56px 0 0;padding-top:8px;border-top:1px solid var(--line)}
+.exam-paper>h3.sec-t{font:600 21px var(--sans);text-align:left;margin:20px 0 4px}
+.paper-n{font-weight:400;color:var(--muted);font-size:.75em}
+.also{color:var(--sage);font-size:15px}
+ul.short{margin:4px 0 10px;padding-left:1.3em;font:400 16px/1.65 var(--sans);color:#F3EEE6}
+ul.short li{margin:3px 0}
+.tip{color:var(--muted);font-size:15px}
+
 /* ---------- glossary ---------- */
 .gloss{max-width:var(--read);margin:0 auto;padding:28px clamp(16px,4vw,24px) 120px}
 .gloss h1{font:300 clamp(44px,9vw,80px)/1 var(--sans);letter-spacing:-.03em;color:#D7E0C8;margin:10px 0}

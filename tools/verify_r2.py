@@ -113,6 +113,22 @@ with sync_playwright() as p:
         check(f"{size}: essay reveal shows English answer then Arabic + chip", "A." in ess.inner_text() and "انشرح في" in ess.inner_text())
         shot(page, size, "08-essay-revealed")
 
+        # final bank: all choice questions by exam + short theory answers
+        go(page, "#/f/exams/x-choices"); clear_toasts(page)
+        n_cards = page.locator("#x-choices .qcard.choice").count()
+        check(f"{size}: final bank has all 80 choice questions (8 papers)", n_cards == 80 and page.locator("#x-choices .exam-paper").count() == 8, str(n_cards))
+        bc = page.locator("#x-choices .qcard.choice").first
+        bc.locator(".opt").nth(0).click(); bc.locator(".submit").click(); page.wait_for_timeout(200)
+        bc.evaluate("c=>{c.scrollIntoView({block:'start'});window.scrollBy(0,-110)}"); page.wait_for_timeout(200)
+        check(f"{size}: final bank choice gives feedback", bc.locator(".feedback").is_visible())
+        shot(page, size, "11-bank-choice")
+        go(page, "#/f/exams/x-theory-exams"); clear_toasts(page)
+        tq = page.locator("#x-theory-exams .qcard.xq").nth(1)
+        tq.locator(".reveal-btn").click(); page.wait_for_timeout(200)
+        tq.evaluate("c=>{c.scrollIntoView({block:'start'});window.scrollBy(0,-70)}"); page.wait_for_timeout(200)
+        check(f"{size}: final bank theory shows short English answer + chip", tq.locator("ul.short li").count() >= 3 and "انشرح في" in tq.inner_text())
+        shot(page, size, "12-bank-theory")
+
         # scroll test (phone + desktop): down into the next file, then back up
         if size in ("390", "1440"):
             go(page, "#/f/models"); clear_toasts(page); page.wait_for_timeout(1600)
@@ -126,8 +142,8 @@ with sync_playwright() as p:
             page.mouse.wheel(0, -int(cfg["height"] * 1.6)); page.wait_for_timeout(900)
             t_up = page.evaluate("document.querySelector('.toast')?.textContent||''"); h_up = page.evaluate("location.hash")
             shot(page, size, "10-scroll-up-toast")
-            check(f"{size}: scroll down → toast 'وصلت الملف ٥' + hash #/f/mobweb", "وصلت الملف ٥" in t_down and h_down == "#/f/mobweb", f"{t_down} {h_down}")
-            check(f"{size}: scroll up → toast 'رجعت للملف ٤' + hash #/f/models", "رجعت للملف ٤" in t_up and h_up == "#/f/models", f"{t_up} {h_up}")
+            check(f"{size}: scroll down → hash #/f/mobweb, no file toast", t_down == "" and h_down == "#/f/mobweb", f"[{t_down}] {h_down}")
+            check(f"{size}: scroll up → hash #/f/models, no file toast", t_up == "" and h_up == "#/f/models", f"[{t_up}] {h_up}")
             check(f"{size}: page does not jump after chapter change", abs(y_after - y_before) < 2, f"{y_before}->{y_after}")
 
         # bidi lines (desktop + phone): element screenshots + logical text check
