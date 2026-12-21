@@ -67,7 +67,7 @@ with sync_playwright() as p:
 
         # 3. floating button menu (phone + iPad)
         fab_visible = page.locator("#fab").is_visible()
-        check(f"{size}: floating button {'visible' if size != '1440' else 'hidden on desktop'}", fab_visible == (size != "1440"))
+        check(f"{size}: floating button visible", fab_visible)
         if fab_visible:
             page.locator("#fab").click(); page.wait_for_timeout(300)
             menu = page.locator(".fab-panel").inner_text()

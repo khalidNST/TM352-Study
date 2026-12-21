@@ -57,7 +57,7 @@ Dark only. Bilingual: **English first** (terms, answers, questions), then **Arab
 2. **Header.** A **«الملفات»** button (folder icon, sage) back to the folders index on desktop and iPad. Also «بحث في الصفحة» (reader only), «بحث», «المصطلحات». On phone, «الملفات» and «بحث» move to the floating button.
 3. **Continuous reader.** All files are rendered as **one document** in order. Each file starts with its folder-tab header. An IntersectionObserver on the middle band of the viewport picks the current file. When it changes in either direction: `history.replaceState` to `#/f/<slug>`, rail rebuild, progress save. **No toast** (the «وصلت/رجعت للملف» messages were removed on request). Nothing is prepended, so the page never jumps (tested).
 4. **Rail (desktop + iPad, the only navigation there).** Thin lines on the inline-end edge: the previous file, the current file, its sections, and the next file. Hover (or tap on iPad, or focus) expands a panel with «الملف السابق: …», sections, «الملف التالي: …». Keyboard: Tab to the rail, ↑/↓ move, Enter opens, Esc closes. **No edge arrows.**
-5. **Floating button (phone + iPad).** A 58px sage circle with the 6-petal asterisk (50px on phone). It opens a bottom sheet on phone or a popover on iPad: الملفات · السابق · التالي · بحث + «الفهرس» (all files + the current file's sections). It replaces the revision-1 bottom bar.
+5. **Floating button (every screen size).** A 58px sage circle with the 6-petal asterisk (50px on phone). It opens a bottom sheet on phone or a popover on iPad: الملفات · السابق · التالي · بحث + «الفهرس» (all files + the current file's sections). It replaces the revision-1 bottom bar.
 6. **Concept format, no boxes.** A **Terms** list (English, LTR, thin sage rule on its left, each term with an anchor `t-*`), then Arabic-only paragraphs.
 7. **Arabic→English reference chip** (`[[t-id|label]]`): surface-2 background with a dashed sage underline. Click: scroll the English term into view if needed and pulse it 2 s. Hover: light highlight, no scroll.
 8. **Notes, inline (no cards).** A thin rule on the inline-start side plus a small label: «تريك» (rose), «تصحيح» (gold), «سؤال متكرر ×N» (sage). Inside: **Q.** question (English) → **A.** answer (English) → Arabic explanation. Frequent questions also have «جا بصيغ ثانية» (details) and an «انشرح في» chip when explained elsewhere.
@@ -67,7 +67,7 @@ Dark only. Bilingual: **English first** (terms, answers, questions), then **Arab
 
 ## 5. Responsive
 
-- **≥1024px:** rail + 760px reading column. No floating button.
+- **≥1024px:** rail + 760px reading column + floating button (popover menu).
 - **768–1023px (iPad):** rail (tap to expand) **and** floating button (popover).
 - **<768px (phone):** floating button with bottom sheet, no rail, no bottom bar. English section subtitles on their own line. Tap targets ≥44px. No horizontal page scroll.
 
