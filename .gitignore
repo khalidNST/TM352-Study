@@ -1,0 +1,14 @@
+# Course materials: never commit or publish (the source PDFs ask not to be redistributed)
+sources/
+*.pdf
+*.docx
+*.zip
+
+# Design reference video
+refs/*.mp4
+
+# Local tools
+.claude/
+node_modules/
+.DS_Store
+Thumbs.db

@@ -1,0 +1,45 @@
+# TM352 Final Review
+
+A dark, bilingual (Arabic + English) study site for TM352 (Web, Mobile and Cloud Technologies). Topics are ordered by how often they appear in past finals; the practical chapter is always last.
+
+| Folder | What it is |
+|---|---|
+| `01-design/DESIGN.md` | Design tokens, components, contrast ratios |
+| `02-content/` | `exam-bank.json` (every past question → canonical key → master answer), `chapters/*.md`, `glossary.json`, `METHOD.md`; generated `CONTENT.md` and `FREQUENCY.md` |
+| `03-site/` | The deployable static site (vanilla HTML/CSS/JS, self-hosted fonts) |
+| `tools/` | `build.mjs` (content → `03-site/data/*.json`), `frequency.mjs` (→ `FREQUENCY.md`) |
+| `verify/screenshots/` | Checks at 390×844, 820×1180, 1440×900 |
+| `sources/` | Course PDFs (**gitignored, never committed**) |
+
+## Rebuild
+
+No npm install needed: the scripts have zero dependencies.
+
+```powershell
+node tools/frequency.mjs
+node tools/build.mjs
+```
+
+(Deno also works: `deno run --allow-read --allow-write tools/build.mjs`.) The build exits with an error if any past exam question is missing from the site, if the chapter order no longer matches the frequency counts, or if watermark text leaks into the output.
+
+## Edit content
+
+- Text: edit `02-content/chapters/NN-slug.md`. Headings look like `## 1.2 عنوان · English {#s1-2 src="file:page" keys="key1,key2"}`. `keys` drive the "تكرر ×N" badge.
+- Blocks: `::: def` (English exam answer), `::: ex` (example lines), `::: trap`, `::: fix`, `::: essay <source> | <question>`, `:::: reveal <button text>`.
+- Quiz questions come from `02-content/exam-bank.json`. Add a variant there and rebuild.
+
+## Preview locally
+
+```powershell
+python -m http.server 8352 -d 03-site
+```
+
+Then open http://127.0.0.1:8352. (It must be served over http, because the page loads its data with `fetch`.)
+
+## Deploy (GitHub Pages)
+
+1. Create a repository and push this folder (`sources/` stays out because of `.gitignore`).
+2. In the repository: Settings → Pages → Source = **GitHub Actions**.
+3. Every push to `main` runs `.github/workflows/pages.yml`, which rebuilds and publishes `03-site/`.
+
+Only our own summaries go online. The original course files are never published.

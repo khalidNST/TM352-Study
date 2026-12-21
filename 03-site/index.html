@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>TM352 Review · مراجعة النهائي</title>
+<meta name="description" content="مراجعة TM352 للنهائي: ملخص بالعربي مرتب حسب تكرار الأسئلة، مع اختبارات وحلول العملي.">
+<meta name="theme-color" content="#1A0F23">
+<link rel="icon" href="assets/icons/asterisk.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/ibm-plex-sans-arabic-arabic-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">تخطَّ إلى المحتوى</a>
+
+<header class="topbar">
+  <a class="brand" href="#/" aria-label="الصفحة الرئيسية: فهرس الملفات">
+    <svg class="asterisk" viewBox="0 0 100 100" aria-hidden="true"><use href="assets/icons/asterisk.svg#a"/></svg>
+    <span dir="ltr">TM352</span>
+  </a>
+  <nav class="top-actions" aria-label="أدوات">
+    <button type="button" class="tbtn" id="btn-find" title="بحث في الصفحة (Ctrl+F)" hidden>بحث في الملف</button>
+    <button type="button" class="tbtn" id="btn-search" title="بحث في كل المادة (/ أو Ctrl+K)">بحث <kbd dir="ltr">/</kbd></button>
+    <a class="tbtn" href="#/glossary">المصطلحات</a>
+  </nav>
+</header>
+
+<div class="findbar" id="findbar" role="search" hidden>
+  <input type="search" id="find-input" placeholder="ابحث في هذا الملف…" aria-label="ابحث في هذا الملف" autocomplete="off">
+  <span class="find-count" id="find-count" aria-live="polite">0 / 0</span>
+  <button type="button" id="find-prev" aria-label="النتيجة السابقة">▲</button>
+  <button type="button" id="find-next" aria-label="النتيجة التالية">▼</button>
+  <button type="button" id="find-close" aria-label="إغلاق البحث">✕</button>
+</div>
+
+<main id="main" tabindex="-1"></main>
+
+<nav class="rail" id="rail" aria-label="خريطة الملفات والأقسام"></nav>
+<button type="button" class="sheet-btn" id="sheet-btn" aria-expanded="false" aria-controls="sheet">الملفات</button>
+<div class="sheet" id="sheet" hidden><div class="sheet-panel" role="dialog" aria-label="الملفات"><button type="button" class="sheet-close" id="sheet-close" aria-label="إغلاق">✕</button><div id="sheet-list"></div></div></div>
+
+<button type="button" class="edge edge-prev" id="edge-prev" aria-label="الملف السابق" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+<button type="button" class="edge edge-next" id="edge-next" aria-label="الملف التالي" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+
+<nav class="bottombar" aria-label="تنقل">
+  <button type="button" id="bb-prev">السابق</button>
+  <button type="button" id="bb-folders">الملفات</button>
+  <button type="button" id="bb-search">بحث</button>
+  <button type="button" id="bb-next">التالي</button>
+</nav>
+
+<div class="search" id="search" hidden>
+  <div class="search-panel" role="dialog" aria-modal="true" aria-label="بحث في كل المادة">
+    <div class="search-head">
+      <input type="search" id="search-input" placeholder="ابحث: Glance، ديفي، readObject، هايبرد…" aria-label="بحث في كل المادة" autocomplete="off">
+      <button type="button" id="search-close" aria-label="إغلاق">✕</button>
+    </div>
+    <div class="search-results" id="search-results" aria-live="polite"></div>
+  </div>
+</div>
+
+<div class="toasts" id="toasts" aria-live="polite"></div>
+<noscript><p style="padding:2rem">الموقع يحتاج JavaScript.</p></noscript>
+<script src="assets/js/app.js" defer></script>
+</body>
+</html>
