@@ -31,7 +31,7 @@ function inline(s) {
   s = s.replace(/`([^`]+)`/g, (_, c) => hold(`<code dir="ltr">${esc(c)}</code>`));
   s = s.replace(/\[\[([\w-]+)\|([^\]]+)\]\]/g, (_, id, label) => {
     refsUsed.push(id);
-    return hold(`<a class="ref" href="#${id}" data-ref="${id}">${esc(label)}</a>`);
+    return hold(`<a class="ref" href="#${id}" data-ref="${id}"${hasArabic(label) ? "" : ' dir="ltr"'}>${esc(label)}</a>`);
   });
   s = esc(s)
     .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
@@ -335,7 +335,7 @@ for (const ch of chapters) {
     s.freq = freqOf(s.keys);
     const tag = s.level === 2 ? "h2" : "h3";
     html += `<section class="sec lv${s.level}" id="${s.id}" data-src="${esc(s.src)}" aria-labelledby="${s.id}-t">
-      <${tag} class="sec-t" id="${s.id}-t" dir="rtl"><span class="sec-num" dir="ltr">${s.num}</span> ${esc(s.ar)}${s.en ? ` <bdi class="sec-en" dir="ltr">${esc(s.en)}</bdi>` : ""}</${tag}>
+      <${tag} class="sec-t" id="${s.id}-t" dir="rtl"><span class="sec-num" dir="ltr">${s.num}</span> ${ar(s.ar)}${s.en ? ` <bdi class="sec-en" dir="ltr">${esc(s.en)}</bdi>` : ""}</${tag}>
       ${s.freq.n ? `<div class="sec-tools">${badge(s.freq)}</div>` : ""}${body}</section>`;
     index.push({ id: s.id, ch: ch.num, sec: s.id, type: "h", text: s.title });
     for (const b of ctx.blocks) index.push({ id: b.id, ch: ch.num, sec: s.id, type: b.type, text: b.text });

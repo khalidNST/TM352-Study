@@ -98,6 +98,7 @@ Ties are broken by the number of Theory-Review essay questions on the topic.
 | إكمال رسالة SOAP · SOAP completion | 1 |
 | أخطاء شائعة (من حلّك) · Common mistakes | 0 |
 | ورقة المراجعة السريعة · Cheat sheet | 0 |
+| شرح الكود المتكرر · Repeated code explained | 0 |
 
 ## 3. Canonical non-choice questions → variants → master answer
 

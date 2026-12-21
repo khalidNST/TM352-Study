@@ -715,3 +715,130 @@ Horizon لوحة التحكم، Glance الصور، Nova الحوسبة، Neutro
 S3 تخزين، Route 53 للـ DNS، CloudFront كاش، EC2 حوسبة.
 Responsive: fluid و صور مرنة و media queries. المنفذ 80 للـ HTTP و 53 للـ DNS. SOAP يعني XML و REST يعني URI.
 :::
+
+## شرح الكود المتكرر · Repeated code explained {#p-code src="All Part III solutions"}
+
+هذا القسم يجمع **كل سطر يتكرر** في حلول العملي، ويشرح وش يسوي وليش نكتبه. لو فهمته، تقدر تكتب أي سيناريو جديد بنفس القطع.
+
+### الـ annotations: رأس الخدمة · Service annotations {#p-code-ann}
+
+::: terms
+- {#t-c-post} **@POST**: the method runs when the client sends an HTTP POST request (a form submit).
+- {#t-c-path} **@Path("/convert")**: the address of the service. The form's action must point to the same name.
+- {#t-c-consumes} **@Consumes(MediaType.APPLICATION_FORM_URLENCODED)**: the service accepts data sent by an HTML form.
+- {#t-c-produces} **@Produces(MediaType.TEXT_HTML)**: the service sends back HTML text.
+- {#t-c-method} **public String convert(...)**: the Java method itself. It is public and returns a String, which is the HTML answer.
+- {#t-c-formparam} **@FormParam("type") String type**: takes the form field whose name is "type" and puts its value in the variable type. The value always arrives as a String.
+- {#t-c-throws} **throws FileNotFoundException / IOException**: tells Java the method may fail when it opens or writes a file.
+:::
+
+- [[t-c-post|@POST]]: يقول إن الخدمة تشتغل لما الفورم ينرسل بطريقة POST، وهو نفسه جواب Task 3.
+- [[t-c-path|@Path]]: عنوان الخدمة. لازم يطابق الـ action حق الفورم بالضبط، ولو نسيته تنقص درجة.
+- [[t-c-consumes|@Consumes]]: يحدد نوع البيانات الجاية. البيانات جاية من فورم، فنكتب APPLICATION_FORM_URLENCODED (انتبه للتهجئة).
+- [[t-c-produces|@Produces]]: يحدد نوع الرد. السؤال دايماً يطلب الناتج كـ HTML، فنكتب TEXT_HTML.
+- [[t-c-method|public String]]: الدالة لازم تكون public بحرف صغير، وترجع String لأن الرد نص HTML.
+- [[t-c-formparam|@FormParam]]: كل حقل في الفورم له سطر واحد. الاسم بين القوسين لازم يطابق الـ name في الـ input. والقيمة توصل نص دايماً، حتى لو كانت رقم.
+- [[t-c-throws|throws]]: نكتبها لأننا نفتح ملف. استخدم FileNotFoundException للقراءة، وأضف IOException لو بتكتب في الملف.
+
+### قراءة ملف JSON · Reading the JSON file {#p-code-read}
+
+::: terms
+- {#t-c-reader} **JsonReader reader = Json.createReader(new FileReader("file.json"))**: opens the JSON file for reading.
+- {#t-c-readobject} **JsonObject file = reader.readObject()**: reads the whole file as one object. Use it when the file starts with { "Name": [ ... ] }.
+- {#t-c-readarray} **JsonArray arr = reader.readArray()**: reads the whole file as an array. Use it only when the file is [ ... ] with no name.
+- {#t-c-close} **reader.close()**: closes the file after reading.
+- {#t-c-getjsonarray} **file.getJsonArray("Name")**: takes the named array out of the object.
+:::
+
+- [[t-c-reader|Json.createReader]]: يفتح الملف. اسم الملف بين علامتي التنصيص لازم يكون نفس الاسم في السؤال.
+- [[t-c-readobject|readObject()]]: نستخدمه لما الملف يبدأ باسم وبعده مصفوفة. وهذي حالة أغلب السيناريوهات.
+- [[t-c-readarray|readArray()]]: نستخدمه بس لما الملف مصفوفة عارية بدون اسم.
+- [[t-c-close|close()]]: يقفل الملف. عادةً تنحط بعد القراءة مباشرة.
+- [[t-c-getjsonarray|getJsonArray]]: بعد ما قرأت الملف كـ object، هذا السطر يطلع المصفوفة. الاسم بين القوسين هو الاسم اللي قبل المصفوفة في القالب.
+
+### اللف والمقارنة · Looping and comparing {#p-code-loop}
+
+::: terms
+- {#t-c-for} **for (int i = 0; i < arr.size(); i++)**: repeats once for every element of the array.
+- {#t-c-getjsonobject} **JsonObject item = arr.getJsonObject(i)**: takes element number i as an object.
+- {#t-c-getstring} **item.getString("rate")**: reads the text value of the field "rate".
+- {#t-c-equals} **a.equals(b)**: compares two Strings by their text. == compares something else and gives wrong results.
+- {#t-c-break} **break**: stops the loop as soon as the match is found.
+- {#t-c-getnumber} **item.getJsonNumber("gradePoints").doubleValue()**: reads a field whose value is a number, not text.
+:::
+
+- [[t-c-for|for]]: يلف على كل عناصر المصفوفة. والـ size() يعطيك عددها.
+- [[t-c-getjsonobject|getJsonObject(i)]]: يجيب العنصر رقم i، وكل عنصر فيه حقول.
+- [[t-c-getstring|getString]]: يقرأ قيمة حقل نصي. أغلب القيم في الامتحان نصوص مثل "0.50"، فهذا السطر هو الأكثر تكرار.
+- [[t-c-equals|equals]]: للمقارنة بين نصين، مثل مقارنة نوع العملة باختيار المستخدم. لا تستخدم == مع النصوص.
+- [[t-c-break|break]]: يوقف اللف لما تلاقي العنصر المطلوب، فما يكمّل على الباقي.
+- [[t-c-getnumber|getJsonNumber]]: لما القيمة رقم بدون علامتي تنصيص، مثل gradePoints في سيناريو المعدل.
+
+### تحويل القيم والحساب · Converting values {#p-code-convert}
+
+::: terms
+- {#t-c-parsedouble} **Double.parseDouble("0.50")**: turns text into a decimal number so you can calculate with it.
+- {#t-c-parseint} **Integer.parseInt("3")**: turns text into a whole number (e.g. a quantity).
+- {#t-c-trim} **s.trim()**: removes spaces at the start and end of a String.
+- {#t-c-split} **s.split("-")**: cuts a String into parts at every "-" (e.g. "3-1" becomes "3" and "1").
+- {#t-c-tokenizer} **StringTokenizer st = new StringTokenizer(courses, ",")**: cuts a String into pieces at every comma; hasMoreTokens() asks if a piece is left, nextToken() gives the next piece.
+:::
+
+- [[t-c-parsedouble|Double.parseDouble]]: الـ @FormParam والـ getString يعطونك نصوص، وما تقدر تضرب نص. فتحوّله لرقم قبل المعادلة.
+- [[t-c-parseint|Integer.parseInt]]: نفس الشي للأرقام الصحيحة، مثل الكمية أو عدد الأهداف.
+- [[t-c-trim|trim()]]: يشيل المسافات الزايدة، مثل "Manchester City " في سيناريو الدوري.
+- [[t-c-split|split]]: يقسم النتيجة "3-1" لرقمين عشان تقارن بينهم.
+- [[t-c-tokenizer|StringTokenizer]]: يقسم قائمة المواد المفصولة بفواصل في سيناريو المعدل، وهو موجود في الورقة نفسها.
+
+### الرد · Returning the answer {#p-code-return}
+
+::: terms
+- {#t-c-return} **return "<p>Total: " + result + "</p>"**: sends the result back to the browser as a small piece of HTML.
+:::
+
+[[t-c-return|return]] هو آخر سطر في الدالة. نرجّع الناتج داخل HTML لأن الـ @Produces يقول TEXT_HTML. ولو كتبت "" + result بس، الجواب برضو ينقبل.
+
+### كتابة ملف JSON (النمط B) · Writing to the JSON file {#p-code-write}
+
+::: terms
+- {#t-c-arraybuilder} **JsonArrayBuilder builder = Json.createArrayBuilder()**: makes an empty, editable array.
+- {#t-c-builderadd} **builder.add(old.getJsonObject(i))**: copies one old element into the new array.
+- {#t-c-objectbuilder} **Json.createObjectBuilder().add("type", type).add("result", "" + result).build()**: builds one new JSON object field by field; build() finishes it.
+- {#t-c-writer} **JsonWriter writer = Json.createWriter(new FileWriter("transactions.json"))**: opens the file for writing.
+- {#t-c-writearray} **writer.writeArray(builder.build())**: writes the finished array into the file; then writer.close() saves and closes it.
+:::
+
+ليش كل هالخطوات؟ لأن الـ JsonArray **ما ينعدّل**، فالإضافة على الملف تصير كذا:
+
+- [[t-c-arraybuilder|createArrayBuilder]]: نسوي مصفوفة جديدة فاضية تقبل الإضافة.
+- [[t-c-builderadd|builder.add]]: نلف على المصفوفة القديمة وننسخ كل عنصر فيها.
+- [[t-c-objectbuilder|createObjectBuilder]]: نبني العملية الجديدة حقل حقل، وفي الأخير build().
+- [[t-c-writer|createWriter]]: نفتح نفس الملف للكتابة.
+- [[t-c-writearray|writeArray]]: نكتب المصفوفة الكاملة، وبعدها close() عشان ينحفظ.
+
+### فورم HTML · The HTML form {#p-code-html}
+
+::: terms
+- {#t-c-form} **<form action="./convert" method="post">**: the form sends its fields to the service at ./convert using POST.
+- {#t-c-label} **<label>Amount:</label>**: the text the user sees next to a field.
+- {#t-c-input} **<input type="number" step="any" name="sourceAmount" id="sourceAmount" />**: a box for a number; step="any" allows decimals; name must match @FormParam.
+- {#t-c-select} **<select name="type"><option value="USD">USD</option></select>**: a drop-down list for fixed choices; the chosen value is sent under the select's name.
+- {#t-c-submit} **<input type="submit" value="Convert" />**: the button that sends the form.
+:::
+
+- [[t-c-form|form]]: الـ action لازم يطابق الـ @Path، والـ method لازم يكون post.
+- [[t-c-label|label]]: النص اللي يشوفه المستخدم. انتبه للتهجئة: label مو lable.
+- [[t-c-input|input]]: للأرقام نكتب type="number" step="any". والـ name هو اللي يربط الحقل بالـ @FormParam.
+- [[t-c-select|select]]: نستخدمه لما الخيارات ثابتة، مثل العملات أو أنواع التحويل أو الأكل. المصحح يحب يشوفه بدل حقل نص حر.
+- [[t-c-submit|submit]]: زر الإرسال.
+
+### الصورة الكاملة: من الفورم إلى الناتج · The whole flow {#p-code-flow}
+
+::: ex
+1) المستخدم يعبّي الفورم ويضغط submit.
+2) المتصفح يرسل الحقول بطريقة POST إلى العنوان اللي في action.
+3) الخدمة اللي الـ @Path حقها يطابق العنوان تستقبل الطلب.
+4) كل @FormParam ياخذ قيمة الحقل اللي اسمه نفس الاسم.
+5) الكود يفتح ملف JSON، ويلف، ويلاقي العنصر، ويقرأ القيمة، ويحوّلها لرقم، ويحسب.
+6) الـ return يرجّع الناتج كـ HTML، والمتصفح يعرضه.
+:::

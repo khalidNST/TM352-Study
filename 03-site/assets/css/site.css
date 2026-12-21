@@ -105,6 +105,7 @@ code{font:.86em var(--mono);background:var(--surface-2);border-radius:5px;paddin
 /* Terms: English first, flowing, no box */
 .terms{margin:12px 0 22px;padding-left:16px;border-left:2px solid var(--sage);font:400 16px/1.7 var(--sans)}
 .terms-label{display:block;font:600 12px var(--sans);letter-spacing:.12em;color:var(--sage);margin-bottom:4px}
+.term,.nq,.na,.qtext,ul.short{overflow-wrap:anywhere}
 .term{margin:0 0 8px;padding:2px 6px;margin-left:-6px;border-radius:6px;transition:background .3s}
 .term dfn{font-style:normal;font-weight:600;color:#F3EEE6}
 .term.hl{background:var(--hl)}
