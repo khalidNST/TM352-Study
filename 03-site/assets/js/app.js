@@ -352,7 +352,7 @@
   }
 
   // ---------- boot ----------
-  Promise.all([fetch("data/content.json").then((r) => r.json()), fetch("data/search-index.json").then((r) => r.json())]).then(([d, idx]) => {
+  Promise.all([fetch("data/content.json", { cache: "no-cache" }).then((r) => r.json()), fetch("data/search-index.json", { cache: "no-cache" }).then((r) => r.json())]).then(([d, idx]) => {
     DATA = d; INDEX = idx;
     window.addEventListener("hashchange", route);
     const fresh = !location.hash || location.hash === "#/" || location.hash === "#";
