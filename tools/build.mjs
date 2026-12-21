@@ -1,7 +1,13 @@
-// tools/build.mjs — converts 02-content/chapters/*.md (+ exam-bank.json, glossary.json)
-// into 03-site/data/content.json and 03-site/data/search-index.json, and regenerates
-// 02-content/CONTENT.md. Zero dependencies: runs with `node tools/build.mjs`
-// or `deno run --allow-read --allow-write tools/build.mjs`.
+// tools/build.mjs — revision 2.
+// 02-content/chapters/*.md + exam-bank.json + glossary.json  →  03-site/data/content.json, search-index.json
+// and 02-content/CONTENT.md. Zero dependencies: `node tools/build.mjs` (or deno run -A tools/build.mjs).
+//
+// The build FAILS when:
+//  - a [[ref]] points to a missing anchor, or a term anchor is defined twice
+//  - a question has no explainedAt, its section doesn't exist, or it comes after the question
+//  - an exam question is not placed exactly once (choices in «قسم الخيارات», essays as ::: q blocks)
+//  - the theory chapter order doesn't follow the non-choice counts (practical must be last)
+//  - watermark text leaks into the output
 import { readFileSync, writeFileSync, readdirSync, mkdirSync } from "node:fs";
 
 const root = new URL("..", import.meta.url);
@@ -10,243 +16,363 @@ const bank = JSON.parse(rd("02-content/exam-bank.json"));
 const glossary = JSON.parse(rd("02-content/glossary.json"));
 const keyMap = Object.fromEntries(bank.keys.map((k) => [k.key, k]));
 const examName = (id) => bank.exams[id]?.name ?? id;
+const isChoice = (k, v) => ["tf", "mcq"].includes(v.type ?? k.type);
+const nonChoice = (k) => k.variants.filter((v) => !isChoice(k, v));
 const problems = [];
 
-// ---------- inline markdown ----------
+// ---------------------------------------------------------------- inline + bidi
 const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+const hasArabic = (s) => /[\u0600-\u06FF]/.test(s);
+const refsUsed = [];
+
 function inline(s) {
-  const codes = [];
-  s = s.replace(/`([^`]+)`/g, (_, c) => `\u0000${codes.push(c) - 1}\u0000`);
+  const keep = [];
+  const hold = (html) => `\u0000${keep.push(html) - 1}\u0000`;
+  s = s.replace(/`([^`]+)`/g, (_, c) => hold(`<code dir="ltr">${esc(c)}</code>`));
+  s = s.replace(/\[\[([\w-]+)\|([^\]]+)\]\]/g, (_, id, label) => {
+    refsUsed.push(id);
+    return hold(`<a class="ref" href="#${id}" data-ref="${id}">${esc(label)}</a>`);
+  });
   s = esc(s)
     .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
     .replace(/(^|[^*\w])\*([^*\s][^*]*?)\*(?!\*)/g, "$1<em>$2</em>");
-  s = s.replace(/«([^»]*[A-Za-z][^»]*)»/g, "«<bdi>$1</bdi>»");
-  return s.replace(/\u0000(\d+)\u0000/g, (_, i) => `<code dir="ltr">${esc(codes[i])}</code>`);
+  return s.replace(/\u0000(\d+)\u0000/g, (_, i) => keep[i]);
 }
-const stripTags = (h) => h.replace(/<[^>]+>/g, "").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&amp;/g, "&");
-const hasArabic = (s) => /[\u0600-\u06FF]/.test(s);
 
-// ---------- block markdown ----------
-// Returns {html, blocks:[{id,type,text}]}; ids are stable: <sectionId>-<n>
+// Wrap every Latin run in Arabic text with <bdi class="en" dir="ltr">, outside code/ref/bdi.
+const ENT = { "&amp;": "\uE001", "&lt;": "\uE002", "&gt;": "\uE003", "&quot;": "\uE004" };
+const UNENT = Object.fromEntries(Object.entries(ENT).map(([a, b]) => [b, a]));
+const S = "A-Za-z0-9@\uE001-\uE004";
+const B = "A-Za-z0-9@._()\\[\\]{}\\-\\/'\":+#=*×→<>,%°²−!?\uE001-\uE004";
+const RUN = new RegExp(`[(\\[]?[${S}][${B}]*(?:\\s+(?:[\\/\\-+×=→−]+\\s+)?[(\\[]?[${S}][${B}]*)*`, "g");
+function trimRun(r) {
+  let lead = "", tail = "";
+  const count = (s, c) => s.split(c).length - 1;
+  for (;;) {
+    if (/[.,:;!?]$/.test(r) && r.length > 1 && !/\.\.\.$/.test(r)) { tail = r.slice(-1) + tail; r = r.slice(0, -1); continue; }
+    if (r.endsWith(")") && count(r, "(") < count(r, ")")) { tail = ")" + tail; r = r.slice(0, -1); continue; }
+    if (r.startsWith("(") && count(r, "(") > count(r, ")")) { lead += "("; r = r.slice(1); continue; }
+    break;
+  }
+  return [lead, r, tail];
+}
+function bidi(html) {
+  html = html.replace(/&(amp|lt|gt|quot);/g, (m) => ENT[m]);
+  const parts = html.split(/(<[^>]+>)/);
+  let skip = 0;
+  for (let i = 0; i < parts.length; i++) {
+    const p = parts[i];
+    if (p.startsWith("<")) {
+      if (/^<(code|bdi|a)\b/.test(p)) skip++;
+      else if (/^<\/(code|bdi|a)>/.test(p)) skip--;
+      continue;
+    }
+    if (skip || !p) continue;
+    parts[i] = p.replace(RUN, (m) => {
+      const [lead, core, tail] = trimRun(m);
+      if (!core) return m;
+      return `${lead}<bdi class="en" dir="ltr">${core}</bdi>${tail}`;
+    });
+  }
+  return parts.join("")
+    .replace(/(ال|لل|بال|وال|فال|كال)ـ\s+(?=<(bdi|a class="ref"))/g, "$1ـ")
+    .replace(/[\uE001-\uE004]/g, (c) => UNENT[c]);
+}
+// Render one line/paragraph with explicit direction
+const ar = (s) => bidi(inline(s));
+const dirAttr = (s) => (hasArabic(s) ? 'dir="rtl"' : 'dir="ltr" lang="en"');
+const line = (s) => (hasArabic(s) ? ar(s) : inline(s));
+const plain = (html) => html.replace(/<[^>]+>/g, "").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&amp;/g, "&");
+
+// ---------------------------------------------------------------- parse chapters
+const files = readdirSync(new URL("02-content/chapters/", root)).filter((f) => f.endsWith(".md")).sort();
+const anchors = new Map(); // id -> {ch, sec}
+const chapters = [];
+for (const f of files) {
+  const src = rd(`02-content/chapters/${f}`);
+  const m = src.match(/^---\n([\s\S]*?)\n---\n/);
+  const fm = {}; m[1].split("\n").forEach((l) => { const [k, ...v] = l.split(":"); fm[k.trim()] = v.join(":").trim(); });
+  const ch = { num: +fm.num, old: +fm.old, slug: fm.slug, topic: fm.topic, label: fm.label, en: inline(fm.en), enText: fm.en.replace(/\*/g, ""),
+    ar: fm.ar, block: fm.block, block1: fm.block1 === "true", practical: fm.practical === "true", sections: [], essays: [], file: f };
+  let cur = null;
+  for (const l of src.slice(m[0].length).split("\n")) {
+    const h = l.match(/^(#{2,3}) (.+?)\s*\{#([\w-]+)([^}]*)\}\s*$/);
+    if (h) {
+      const attrs = Object.fromEntries([...h[4].matchAll(/(\w+)="([^"]*)"/g)].map((a) => [a[1], a[2]]));
+      cur = { id: h[3], level: h[1].length, title: h[2], src: attrs.src ?? "", keys: (attrs.keys ?? "").split(",").map((s) => s.trim()).filter(Boolean),
+        old: (attrs.old ?? "").split(",").map((s) => s.trim()).filter(Boolean), lines: [] };
+      ch.sections.push(cur);
+    } else if (cur) cur.lines.push(l);
+    else if (l.trim()) problems.push(`${f}: text before the first heading`);
+  }
+  chapters.push(ch);
+}
+chapters.sort((a, b) => a.num - b.num);
+
+// reading order + numbering
+const order = []; // section ids in reading order (chapter end blocks get pseudo ids)
+const secInfo = {};
+for (const ch of chapters) {
+  let m2 = 0, m3 = 0;
+  for (const s of ch.sections) {
+    if (s.level === 2) { m2++; m3 = 0; s.num = `${ch.num}.${m2}`; } else { m3++; s.num = `${ch.num}.${m2}.${m3}`; }
+    const [arT, enT] = s.title.split(" · ");
+    s.ar = arT; s.en = enT ?? "";
+    if (secInfo[s.id]) problems.push(`duplicate section id ${s.id}`);
+    secInfo[s.id] = { ch: ch.num, slug: ch.slug, num: s.num, en: s.en, ar: s.ar, idx: order.length };
+    order.push(s.id);
+    anchors.set(s.id, { ch: ch.num, sec: s.id });
+  }
+  for (const end of ["essays", "choices"]) { secInfo[`${ch.slug}-${end}`] = { ch: ch.num, slug: ch.slug, idx: order.length }; order.push(`${ch.slug}-${end}`); }
+}
+// collect term anchors first (refs may point forward or to other chapters)
+for (const ch of chapters) for (const s of ch.sections) for (const l of s.lines) {
+  const t = l.match(/^- \{#([\w-]+)\}/);
+  if (t) { if (anchors.has(t[1])) problems.push(`duplicate anchor ${t[1]}`); anchors.set(t[1], { ch: ch.num, sec: s.id }); }
+}
+
+// ---------------------------------------------------------------- render
+const placedEssay = new Map(); // key -> count of ::: q
+const index = [];
+const freqOf = (keys) => {
+  const counts = new Map(); let n = 0;
+  for (const k of keys) {
+    const kk = keyMap[k]; if (!kk) { problems.push(`unknown key ${k}`); continue; }
+    for (const v of nonChoice(kk)) { n++; counts.set(v.exam, (counts.get(v.exam) ?? 0) + 1); }
+  }
+  return { n, exams: [...counts].map(([e, c]) => `${examName(e)}${c > 1 ? ` ×${c}` : ""}`) };
+};
+const badge = (fq, label = "تكرر") => fq.n ? `<button type="button" class="badge" aria-expanded="false" data-exams="${esc(JSON.stringify(fq.exams))}">${label} ×${fq.n}</button>` : "";
+function chip(secId, fromIdx, who) {
+  const s = secInfo[secId];
+  if (!s || !s.num) { problems.push(`${who}: explainedAt "${secId}" is not a section`); return ""; }
+  if (fromIdx !== undefined && s.idx > fromIdx) problems.push(`${who}: explainedAt ${secId} comes AFTER the question`);
+  return `<a class="where" href="#/f/${s.slug}/${secId}" data-where="${secId}">انشرح في: <bdi class="en" dir="ltr">${s.num} ${esc(s.en || s.ar)}</bdi> ←</a>`;
+}
+// English Q/A + Arabic explanation (trick / fix / essay)
+function qaBlock(lines) {
+  let q = "", a = ""; const arL = [];
+  for (const l of lines) {
+    if (/^Q:\s*/.test(l)) q = l.replace(/^Q:\s*/, "");
+    else if (/^A:\s*/.test(l)) a = l.replace(/^A:\s*/, "");
+    else if (l.trim()) arL.push(l.trim());
+  }
+  return { q, a, ar: arL.join(" ") };
+}
+
 function renderBlocks(lines, ctx) {
-  let html = "";
-  let i = 0;
-  const id = (type, text) => {
-    const bid = `${ctx.sec}-${++ctx.n}`;
-    ctx.blocks.push({ id: bid, type, text });
-    return bid;
-  };
+  let html = "", i = 0;
+  const id = (type, text) => { const bid = `${ctx.sec}-${++ctx.n}`; ctx.blocks.push({ id: bid, type, text }); return bid; };
   while (i < lines.length) {
-    const line = lines[i];
-    if (!line.trim()) { i++; continue; }
-    // fenced code
-    let m = line.match(/^```(\w*)/);
+    const l = lines[i];
+    if (!l.trim()) { i++; continue; }
+    let m = l.match(/^```(\w*)/);
     if (m) {
-      const lang = m[1] || "text"; const buf = [];
-      i++;
+      const buf = []; i++;
       while (i < lines.length && !lines[i].startsWith("```")) buf.push(lines[i++]);
       i++;
       const code = buf.join("\n");
-      const bid = id("code", code);
-      html += `<figure class="code" id="${bid}" data-lang="${lang}"><button class="copy" type="button" aria-label="نسخ الكود">نسخ</button><pre dir="ltr"><code>${esc(code)}</code></pre></figure>`;
+      html += `<figure class="code" id="${id("code", code)}" data-lang="${m[1] || "text"}"><button class="copy" type="button" aria-label="نسخ الكود">نسخ</button><pre dir="ltr"><code>${esc(code)}</code></pre></figure>`;
       continue;
     }
-    // containers ::: / ::::
-    m = line.match(/^(:{3,})\s*(\w+)\s*(.*)$/);
+    m = l.match(/^(:{3,})\s*(\w+)\s*(.*)$/);
     if (m) {
-      const fence = m[1], type = m[2], rest = m[3].trim(); const buf = [];
-      i++;
+      const fence = m[1], buf = []; i++;
       while (i < lines.length && lines[i].trim() !== fence) buf.push(lines[i++]);
       i++;
-      html += container(type, rest, buf, ctx, id);
+      html += container(m[2], m[3].trim(), buf, ctx, id);
       continue;
     }
-    // table
-    if (line.startsWith("|")) {
-      const rows = [];
-      while (i < lines.length && lines[i].startsWith("|")) rows.push(lines[i++]);
+    if (l.startsWith("|")) {
+      const rows = []; while (i < lines.length && lines[i].startsWith("|")) rows.push(lines[i++]);
       const cells = (r) => r.replace(/^\||\|$/g, "").split("|").map((c) => c.trim());
-      const head = cells(rows[0]); const body = rows.slice(2).map(cells);
-      const bid = id("table", [head, ...body].map((r) => r.map((c) => stripTags(inline(c))).join(" | ")).join(" \n"));
-      html += `<div class="table-wrap" id="${bid}"><table><thead><tr>${head.map((c) => `<th>${inline(c)}</th>`).join("")}</tr></thead><tbody>${body.map((r) => `<tr>${r.map((c) => `<td>${inline(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+      const head = cells(rows[0]), body = rows.slice(2).map(cells);
+      const td = (c, t) => `<${t} ${dirAttr(c)}>${line(c)}</${t}>`;
+      html += `<div class="table-wrap" id="${id("table", [head, ...body].map((r) => r.map((c) => plain(inline(c))).join(" | ")).join(" \n"))}"><table dir="rtl"><thead><tr>${head.map((c) => td(c, "th")).join("")}</tr></thead><tbody>${body.map((r) => `<tr>${r.map((c) => td(c, "td")).join("")}</tr>`).join("")}</tbody></table></div>`;
       continue;
     }
-    // lists
-    if (/^(- |\d+\. )/.test(line)) {
-      const ordered = /^\d+\. /.test(line); const items = [];
+    if (/^(- |\d+\. )/.test(l)) {
+      const ordered = /^\d+\. /.test(l), items = [];
       while (i < lines.length && /^(- |\d+\. )/.test(lines[i])) items.push(lines[i++].replace(/^(- |\d+\. )/, ""));
       const tag = ordered ? "ol" : "ul";
-      html += `<${tag}>${items.map((t) => `<li id="${id("li", stripTags(inline(t)))}">${inline(t)}</li>`).join("")}</${tag}>`;
+      html += `<${tag} dir="rtl">${items.map((t) => `<li id="${id("li", plain(inline(t)))}" ${dirAttr(t)}>${line(t)}</li>`).join("")}</${tag}>`;
       continue;
     }
-    // paragraph
     const buf = [];
-    while (i < lines.length && lines[i].trim() && !/^(```|:{3,}|\||- |\d+\. |#{2,3} )/.test(lines[i])) buf.push(lines[i++]);
+    while (i < lines.length && lines[i].trim() && !/^(```|:{3,}|\||- |\d+\. )/.test(lines[i])) buf.push(lines[i++]);
     const text = buf.join(" ");
-    const bid = id("p", stripTags(inline(text)));
-    html += `<p id="${bid}"${hasArabic(text) ? "" : ' dir="ltr"'}>${inline(text)}</p>`;
+    html += `<p id="${id("p", plain(inline(text)))}" ${dirAttr(text)}>${line(text)}</p>`;
   }
   return html;
 }
 
 function container(type, rest, buf, ctx, id) {
-  const body = buf.join("\n");
   switch (type) {
+    case "terms": {
+      const items = buf.filter((l) => l.startsWith("- ")).map((l) => {
+        const m = l.match(/^- \{#([\w-]+)\}\s*(.*)$/);
+        if (!m) { problems.push(`${ctx.sec}: term without {#id}: ${l}`); return ""; }
+        const body = m[2].replace(/^\*\*([^*]+)\*\*:?\s*/, (_, t) => `<dfn>${esc(t)}</dfn>: `);
+        ctx.blocks.push({ id: m[1], type: "term", text: plain(inline(m[2])) });
+        return `<p class="term" id="${m[1]}">${body.includes("<dfn>") ? body.replace(/^(<dfn>.*?<\/dfn>: )(.*)$/, (_, a, b) => a + inline(b)) : inline(body)}</p>`;
+      });
+      return `<div class="terms" dir="ltr" lang="en"><span class="terms-label">Terms</span>${items.join("")}</div>`;
+    }
     case "ex": {
       const ls = buf.filter((l) => l.trim());
-      const bid = id("ex", ls.join(" \n"));
-      return `<div class="ex" id="${bid}">${ls.map((l) => `<div class="ex-line"${hasArabic(l) ? "" : ' dir="ltr"'}>${inline(l)}</div>`).join("")}</div>`;
+      return `<div class="ex" id="${id("ex", ls.join(" \n"))}">${ls.map((l) => `<div class="ex-line" ${dirAttr(l)}>${line(l)}</div>`).join("")}</div>`;
     }
-    case "def": {
-      const bid = id("def", stripTags(inline(body)));
-      return `<aside class="def" id="${bid}" dir="ltr" lang="en"><span class="def-label">Exam answer</span><p>${inline(buf.join(" "))}</p></aside>`;
+    case "trick": case "fix": {
+      const { q, a, ar: arx } = qaBlock(buf);
+      if (!q || !a || !arx) problems.push(`${ctx.sec}: ${type} needs Q:, A: and an Arabic explanation`);
+      const bid = id(type, `${q} ${a} ${arx}`);
+      return `<div class="note ${type}" id="${bid}"><span class="note-label">${type === "trick" ? "تريك" : "تصحيح"}</span>
+        <p class="nq" dir="ltr" lang="en"><b>Q.</b> ${inline(q)}</p><p class="na" dir="ltr" lang="en"><b>A.</b> ${inline(a)}</p><p dir="rtl">${ar(arx)}</p></div>`;
     }
-    case "trap": case "fix": {
-      const bid = id(type, stripTags(inline(body)));
-      const label = type === "trap" ? "⚠ فخ" : "⚠ تصحيح";
-      return `<aside class="callout ${type}" id="${bid}"><span class="callout-label">${label}</span><p>${inline(buf.join(" "))}</p></aside>`;
+    case "q": {
+      const k = keyMap[rest];
+      if (!k) { problems.push(`${ctx.sec}: ::: q unknown key ${rest}`); return ""; }
+      placedEssay.set(rest, (placedEssay.get(rest) ?? 0) + 1);
+      const vs = nonChoice(k);
+      const fq = freqOf([rest]);
+      const here = secInfo[ctx.sec].idx;
+      const at = k.explainedAt === ctx.sec ? "" : chip(k.explainedAt, here, `q ${rest}`);
+      if (k.explainedAt === ctx.sec) chip(k.explainedAt, here, `q ${rest}`);
+      const arx = buf.filter((l) => l.trim()).join(" ");
+      const bid = `fq-${rest}`;
+      ctx.blocks.push({ id: bid, type: "q", text: `${vs[0].q} ${k.master} ${arx}` });
+      const variants = vs.slice(1).filter((v) => v.q !== vs[0].q);
+      return `<div class="note freq" id="${bid}"><span class="note-label">سؤال متكرر</span>${badge(fq, "×").replace("× ×", "×")}
+        <p class="nq" dir="ltr" lang="en"><b>Q.</b> ${esc(vs[0].q)}</p>
+        <p class="na" dir="ltr" lang="en"><b>A.</b> ${esc(k.master)}</p>
+        <p dir="rtl">${ar(arx)}</p>${at}
+        ${variants.length ? `<details class="variants"><summary>جا بصيغ ثانية (${variants.length})</summary><ul dir="ltr">${variants.map((v) => `<li>${esc(examName(v.exam))}: “${esc(v.q)}”</li>`).join("")}</ul></details>` : ""}</div>`;
+    }
+    case "essay": {
+      const mm = rest.match(/^(.*?)\s+@([\w-]+)\s*\|\s*(.*)$/);
+      if (!mm) { problems.push(`${ctx.sec}: essay needs "<src> @<section> | <question>"`); return ""; }
+      const { a, ar: arx } = qaBlock(buf);
+      ctx.essays.push({ src: mm[1].replace(/^Review/, "مراجعة"), at: mm[2], q: mm[3], a, ar: arx });
+      return "";
     }
     case "reveal": {
       const rid = `${ctx.sec}-r${++ctx.r}`;
-      const inner = renderBlocks(buf, ctx);
-      return `<div class="reveal"><button class="reveal-btn" type="button" aria-expanded="false" aria-controls="${rid}">${inline(rest)}</button><div class="reveal-body" id="${rid}" hidden>${inner}</div></div>`;
+      return `<div class="reveal"><button class="reveal-btn" type="button" aria-expanded="false" aria-controls="${rid}">${ar(rest)}</button><div class="reveal-body" id="${rid}" hidden>${renderBlocks(buf, ctx)}</div></div>`;
     }
-    case "essay": {
-      const [src, q] = rest.split("|").map((s) => s.trim());
-      ctx.essays.push({ src: src.replace(/^Review/, "مراجعة"), q, a: inline(buf.join(" ")), sec: ctx.sec });
-      return "";
-    }
-    default:
-      problems.push(`unknown container ${type} in ${ctx.sec}`);
-      return "";
+    default: problems.push(`${ctx.sec}: unknown container ${type}`); return "";
   }
 }
 
-// ---------- frequency helpers ----------
-function freqOf(keys) {
-  const counts = new Map(); let n = 0;
-  for (const k of keys) {
-    const kk = keyMap[k];
-    if (!kk) { problems.push(`unknown key ${k}`); continue; }
-    for (const v of kk.variants) { n++; counts.set(v.exam, (counts.get(v.exam) ?? 0) + 1); }
-  }
-  return { n, exams: [...counts].map(([e, c]) => `${examName(e)}${c > 1 ? ` ×${c}` : ""}`) };
-}
-
-// ---------- chapters ----------
-const files = readdirSync(new URL("02-content/chapters/", root)).filter((f) => f.endsWith(".md")).sort();
-const chapters = [];
-const index = [];
-const usedKeys = new Map();
-
-for (const f of files) {
-  const src = rd(`02-content/chapters/${f}`);
-  const fm = {}; const fmMatch = src.match(/^---\n([\s\S]*?)\n---\n/);
-  fmMatch[1].split("\n").forEach((l) => { const [k, ...v] = l.split(":"); fm[k.trim()] = v.join(":").trim(); });
-  const body = src.slice(fmMatch[0].length).split("\n");
-  const ch = {
-    num: +fm.num, slug: fm.slug, topic: fm.topic, label: fm.label, en: inline(fm.en), enText: fm.en.replace(/\*/g, ""),
-    ar: fm.ar, block: fm.block, block1: fm.block1 === "true", practical: fm.practical === "true",
-    sections: [], quiz: [], essays: [],
-  };
-  // split into sections by ## / ###
-  let cur = null;
-  const flush = () => { if (cur) ch.sections.push(cur); };
-  for (const line of body) {
-    const h = line.match(/^(#{2,3}) (.+?)\s*\{#([\w-]+)([^}]*)\}\s*$/);
-    if (h) {
-      flush();
-      const attrs = Object.fromEntries([...h[4].matchAll(/(\w+)="([^"]*)"/g)].map((a) => [a[1], a[2]]));
-      const keys = (attrs.keys ?? "").split(",").map((s) => s.trim()).filter(Boolean);
-      cur = { id: h[3], level: h[1].length, title: h[2], src: attrs.src ?? "", keys, lines: [] };
-      keys.forEach((k) => usedKeys.set(k, [...(usedKeys.get(k) ?? []), `${f}#${h[3]}`]));
-    } else if (cur) cur.lines.push(line);
-    else if (line.trim()) problems.push(`text before first heading in ${f}`);
-  }
-  flush();
-  const ctx = { sec: "", n: 0, r: 0, blocks: [], essays: ch.essays };
+for (const ch of chapters) {
+  let html = "";
+  const ctx = { essays: ch.essays };
   for (const s of ch.sections) {
-    ctx.sec = s.id; ctx.n = 0; ctx.r = 0; ctx.blocks = [];
-    s.html = renderBlocks(s.lines, ctx);
-    s.titleHtml = inline(s.title);
+    Object.assign(ctx, { sec: s.id, n: 0, r: 0, blocks: [] });
+    const body = renderBlocks(s.lines, ctx);
     s.freq = freqOf(s.keys);
-    delete s.lines;
+    const tag = s.level === 2 ? "h2" : "h3";
+    html += `<section class="sec lv${s.level}" id="${s.id}" data-src="${esc(s.src)}" aria-labelledby="${s.id}-t">
+      <${tag} class="sec-t" id="${s.id}-t" dir="rtl"><span class="sec-num" dir="ltr">${s.num}</span> ${esc(s.ar)}${s.en ? ` <bdi class="sec-en" dir="ltr">${esc(s.en)}</bdi>` : ""}</${tag}>
+      ${s.freq.n ? `<div class="sec-tools">${badge(s.freq)}</div>` : ""}${body}</section>`;
     index.push({ id: s.id, ch: ch.num, sec: s.id, type: "h", text: s.title });
     for (const b of ctx.blocks) index.push({ id: b.id, ch: ch.num, sec: s.id, type: b.type, text: b.text });
+    delete s.lines;
   }
-  // quiz from the bank
-  if (!ch.practical) {
-    const topicKeys = bank.keys.filter((k) => k.topic === ch.topic && !k.practical);
-    for (const k of topicKeys) {
-      if (k.type === "essay") {
-        ch.quiz.push({ kind: "essay", key: k.key, q: k.variants[0].q, a: esc(k.master), fix: k.fix ?? null,
-          exams: k.variants.map((v) => examName(v.exam)), variants: k.variants.slice(1).map((v) => ({ exam: examName(v.exam), q: v.q })) });
-        continue;
-      }
-      const groups = {};
-      for (const v of k.variants) (groups[v.type ?? k.type] ??= []).push(v);
-      for (const [type, vs] of Object.entries(groups)) {
-        const first = vs.find((v) => !v.note) ?? vs[0];
-        const answer = type === "mcq" ? first.a : first.a ? "True" : "False";
-        ch.quiz.push({
-          kind: type, key: k.key, q: first.q,
-          options: type === "mcq" ? first.options : ["True", "False"], answer,
-          reason: k.reason ?? "", master: k.master, fix: k.fix ?? null,
-          exams: vs.map((v) => examName(v.exam)),
-          variants: k.variants.filter((v) => v !== first).map((v) => ({ exam: examName(v.exam), q: v.q, a: v.a === true ? "True" : v.a === false ? "False" : v.a ?? null, note: v.note ?? null })),
-        });
-      }
+  // ---- self-test: essays (review)
+  const essIdx = secInfo[`${ch.slug}-essays`].idx;
+  if (ch.essays.length) {
+    html += `<section class="sec lv2 endsec" id="${ch.slug}-essays"><h2 class="sec-t" dir="rtl">اختبر نفسك: أسئلة مقالية</h2>
+      <p dir="rtl">أسئلة من المراجعة. حاول تجاوب قبل ما تفتح الإجابة.</p>
+      ${ch.essays.map((e, i) => {
+        const eid = `e-${ch.slug}-${i + 1}`;
+        index.push({ id: eid, ch: ch.num, sec: `${ch.slug}-essays`, type: "essay", text: e.q });
+        return `<article class="qcard essay" id="${eid}"><h3 dir="rtl">سؤال ${i + 1}</h3>
+        <p class="qtext" dir="ltr" lang="en">${esc(e.q)}</p><div class="tags"><span class="tag">${esc(e.src)}</span></div>
+        <div class="reveal"><button type="button" class="reveal-btn" aria-expanded="false" aria-controls="${eid}-a">أظهر الإجابة</button>
+        <div class="reveal-body" id="${eid}-a" hidden><p class="na" dir="ltr" lang="en"><b>A.</b> ${inline(e.a)}</p><p dir="rtl">${ar(e.ar)}</p>${chip(e.at, essIdx, `essay ${eid}`)}</div></div></article>`;
+      }).join("")}</section>`;
+  }
+  // ---- choice section from the bank
+  const choiceIdx = secInfo[`${ch.slug}-choices`].idx;
+  const secOrder = Object.fromEntries(ch.sections.map((s, i) => [s.id, i]));
+  const keys = bank.keys.filter((k) => k.topic === ch.topic && k.variants.some((v) => isChoice(k, v)))
+    .sort((a, b) => (secOrder[a.explainedAt] ?? 99) - (secOrder[b.explainedAt] ?? 99));
+  const cards = [];
+  for (const k of keys) {
+    if (!k.explainedAt) problems.push(`key ${k.key}: missing explainedAt`);
+    const groups = {};
+    for (const v of k.variants.filter((v) => isChoice(k, v))) (groups[v.type ?? k.type] ??= []).push(v);
+    for (const [type, vs] of Object.entries(groups)) {
+      const first = vs.find((v) => !v.note) ?? vs[0];
+      const answer = type === "mcq" ? first.a : first.a ? "True" : "False";
+      const options = type === "mcq" ? first.options : ["True", "False"];
+      const others = k.variants.filter((v) => v !== first && isChoice(k, v));
+      const cid = `c-${ch.slug}-${cards.length + 1}`;
+      index.push({ id: cid, ch: ch.num, sec: `${ch.slug}-choices`, type: "choice", text: first.q });
+      cards.push(`<article class="qcard choice" id="${cid}" data-key="${k.key}" data-answer="${esc(answer)}">
+        <h3 dir="rtl">سؤال ${cards.length + 1}</h3>
+        <p class="qtext" dir="ltr" lang="en">${esc(first.q)}</p>
+        <div class="tags">${vs.map((v) => `<span class="tag">${esc(examName(v.exam))}</span>`).join("")}</div>
+        <fieldset class="opts" dir="ltr"><legend class="sr">Choose an answer</legend>
+          ${options.map((o) => `<label class="opt"><input type="radio" name="${cid}" value="${esc(o)}"><span>${esc(o)}</span></label>`).join("")}</fieldset>
+        <button type="button" class="submit" disabled>Submit</button>
+        <div class="feedback" hidden><div class="verdict" dir="rtl"></div>
+          <p class="na" dir="ltr" lang="en">${esc(k.master)}</p><p dir="rtl">${ar(k.reason ?? "")}</p>
+          ${k.fix ? `<p class="fixline" dir="rtl"><span class="note-label fixl">تصحيح</span> ${ar(k.fix)}</p>` : ""}
+          ${chip(k.explainedAt, choiceIdx, `choice ${k.key}`)}
+          ${others.length ? `<details class="variants"><summary>جا بصيغ ثانية (${others.length})</summary><ul dir="ltr">${others.map((v) => `<li>${esc(examName(v.exam))}: “${esc(v.q)}” → <b>${v.a === true ? "True" : v.a === false ? "False" : esc(String(v.a))}</b>${v.note ? " ⚠ key says so" : ""}</li>`).join("")}</ul></details>` : ""}
+        </div></article>`);
     }
-    ch.quiz.forEach((q, i) => {
-      q.id = `q-${ch.num}-${i + 1}`;
-      index.push({ id: q.id, ch: ch.num, sec: "quiz", type: "quiz", text: `${q.q} ${stripTags(q.master ?? q.a)}` });
-    });
-    ch.essays.forEach((e, i) => {
-      e.id = `e-${ch.num}-${i + 1}`;
-      index.push({ id: e.id, ch: ch.num, sec: "quiz", type: "essay", text: `${e.q} ${stripTags(e.a)}` });
-    });
   }
-  const s = freqOf(bank.keys.filter((k) => k.topic === ch.topic).map((k) => k.key));
-  ch.freq = s;
-  chapters.push(ch);
+  if (cards.length) {
+    html += `<section class="sec lv2 endsec" id="${ch.slug}-choices"><h2 class="sec-t" dir="rtl">قسم الخيارات</h2>
+      <p dir="rtl">كل أسئلة الصح/خطأ والاختيار من متعدد عن هذا الملف من الاختبارات السابقة. ما تدخل في عدّ التكرار.</p>${cards.join("")}</section>`;
+  } else if (!ch.practical) problems.push(`${ch.slug}: no choice questions`);
+  ch.html = html;
+  ch.freq = freqOf(bank.keys.filter((k) => k.topic === ch.topic).map((k) => k.key));
+  ch.hasEssays = ch.essays.length > 0; ch.hasChoices = cards.length > 0;
+  ch.sections = ch.sections.map((s) => ({ id: s.id, num: s.num, level: s.level, ar: s.ar, en: s.en, freq: s.freq }));
+  delete ch.essays; delete ch.file;
 }
 
-// ---------- audits ----------
-// 1) every bank key is used: in its chapter quiz (theory) or referenced by a practical section
+// ---------------------------------------------------------------- audits
+for (const id of refsUsed) if (!anchors.has(id)) problems.push(`REF: [[${id}]] points to a missing anchor`);
 for (const k of bank.keys) {
-  const inQuiz = chapters.some((c) => c.quiz.some((q) => q.key === k.key));
-  const inPractical = (usedKeys.get(k.key) ?? []).some((u) => u.startsWith("07-"));
-  if (!inQuiz && !inPractical) problems.push(`AUDIT: key ${k.key} not shown in any quiz or practical section`);
-  if (inQuiz && chapters.filter((c) => c.quiz.some((q) => q.key === k.key)).length > 1) problems.push(`AUDIT: key ${k.key} in more than one chapter quiz`);
+  const nc = nonChoice(k);
+  if (!k.explainedAt) problems.push(`AUDIT: ${k.key} has no explainedAt`);
+  if (nc.length && !k.key.startsWith("scenario-")) {
+    const n = placedEssay.get(k.key) ?? 0;
+    if (n !== 1) problems.push(`AUDIT: non-choice key ${k.key} placed ${n} times (needs exactly one ::: q)`);
+  }
+  if (k.key.startsWith("scenario-") && !chapters.some((c) => c.sections.some((s) => s.freq.n && rd(`02-content/chapters/${files.find((f) => f.includes(c.slug))}`).includes(k.key)))) problems.push(`AUDIT: ${k.key} not referenced`);
 }
-// 2) chapter order matches the frequency ranking (practical last)
 const theory = chapters.filter((c) => !c.practical);
-for (let i = 1; i < theory.length; i++) if (theory[i].freq.n > theory[i - 1].freq.n) problems.push(`ORDER: ${theory[i].slug} has more appearances than ${theory[i - 1].slug}`);
+for (let i = 1; i < theory.length; i++) if (theory[i].freq.n > theory[i - 1].freq.n) problems.push(`ORDER: ${theory[i].slug} (${theory[i].freq.n}) should come before ${theory[i - 1].slug} (${theory[i - 1].freq.n})`);
 if (!chapters.at(-1).practical) problems.push("ORDER: practical chapter is not last");
-// 3) no watermark text
 const all = JSON.stringify(chapters);
-for (const bad of [/khalid/i, /22511493/, /Ahmed\s*Waleed/i, /do not publish/i]) if (bad.test(all)) problems.push(`WATERMARK: ${bad} found in output`);
+for (const bad of [/khalid/i, /22511493/, /Ahmed\s*Waleed/i, /do not publish/i]) if (bad.test(all)) problems.push(`WATERMARK: ${bad}`);
 
-// ---------- glossary locations ----------
-const norm = (s) => s.toLowerCase().normalize("NFKD").replace(/[\u064B-\u065F\u0670\u0640]/g, "").replace(/[أإآ]/g, "ا").replace(/ة/g, "ه").replace(/ى/g, "ي");
+// ---------------------------------------------------------------- glossary, redirects, write
+const norm = (s) => s.toLowerCase().replace(/[\u064B-\u065F\u0670\u0640]/g, "").replace(/[أإآ]/g, "ا").replace(/ة/g, "ه").replace(/ى/g, "ي");
 for (const g of glossary.terms) {
   const needles = [g.term, ...(g.aliases ?? [])].map(norm);
-  const hits = index.filter((e) => e.type !== "h" && needles.some((n) => norm(e.text).includes(n)));
+  const hits = index.filter((e) => e.type !== "h" && needles.some((n) => norm(e.text).includes(n)))
+    .sort((a, b) => (b.type === "term") - (a.type === "term"));
   const seen = new Set();
-  g.places = hits.filter((h) => !seen.has(h.sec) && seen.add(h.sec)).slice(0, 12).map((h) => ({ ch: h.ch, sec: h.sec, id: h.id }));
+  g.places = hits.filter((h) => !seen.has(h.sec) && seen.add(h.sec)).slice(0, 10).map((h) => ({ slug: chapters.find((c) => c.num === h.ch).slug, sec: h.sec, id: h.id }));
 }
+const redirects = { chapters: {}, sections: {} };
+for (const c of chapters) redirects.chapters[c.old] = c.slug;
+for (const f of files) for (const m of rd(`02-content/chapters/${f}`).matchAll(/\{#([\w-]+)[^}]*old="([^"]*)"/g)) for (const o of m[2].split(",")) redirects.sections[o.trim()] = m[1];
 
-// ---------- write ----------
 mkdirSync(new URL("03-site/data/", root), { recursive: true });
-const sectionTitles = {};
-chapters.forEach((c) => c.sections.forEach((s) => (sectionTitles[s.id] = s.title)));
-writeFileSync(new URL("03-site/data/content.json", root), JSON.stringify({ built: new Date().toISOString().slice(0, 10), chapters, glossary: glossary.terms }));
-writeFileSync(new URL("03-site/data/search-index.json", root), JSON.stringify({ aliases: glossary.aliases, entries: index.map((e) => ({ ...e, title: e.sec === "quiz" ? "اختبر نفسك" : sectionTitles[e.sec] })) }));
+const titleOf = (sec) => { const s = secInfo[sec]; return s?.num ? `${s.num} ${s.ar}` : sec.endsWith("choices") ? "قسم الخيارات" : "أسئلة مقالية"; };
+writeFileSync(new URL("03-site/data/content.json", root), JSON.stringify({ built: new Date().toISOString().slice(0, 10), chapters, glossary: glossary.terms, redirects }));
+writeFileSync(new URL("03-site/data/search-index.json", root), JSON.stringify({ aliases: glossary.aliases,
+  entries: index.map((e) => ({ ...e, slug: chapters.find((c) => c.num === e.ch).slug, title: titleOf(e.sec) })) }));
+writeFileSync(new URL("02-content/CONTENT.md", root), [rd("02-content/METHOD.md"), ...files.map((f) => rd(`02-content/chapters/${f}`))].join("\n\n---\n\n"));
 
-// CONTENT.md = method + every chapter (single readable source)
-const content = [rd("02-content/METHOD.md"), ...files.map((f) => rd(`02-content/chapters/${f}`))].join("\n\n---\n\n");
-writeFileSync(new URL("02-content/CONTENT.md", root), content);
-
-console.log(`chapters: ${chapters.length}, sections: ${chapters.reduce((a, c) => a + c.sections.length, 0)}, quiz items: ${chapters.reduce((a, c) => a + c.quiz.length, 0)}, essays: ${chapters.reduce((a, c) => a + c.essays.length, 0)}, index entries: ${index.length}`);
-chapters.forEach((c) => console.log(`  ${c.num}. ${c.slug} — ${c.freq.n} appearances`));
-if (problems.length) { console.log("\nPROBLEMS:\n" + problems.join("\n")); process.exitCode = 1; } else console.log("audit: OK (all exam questions placed, order OK, no watermark)");
+console.log(`chapters ${chapters.length}, sections ${chapters.reduce((a, c) => a + c.sections.length, 0)}, anchors ${anchors.size}, refs ${refsUsed.length}, index ${index.length}`);
+chapters.forEach((c) => console.log(`  ${c.num}. ${c.slug} — ${c.freq.n} non-choice`));
+if (problems.length) { console.log(`\nBUILD FAILED (${problems.length}):\n` + problems.join("\n")); process.exitCode = 1; }
+else console.log("build OK: refs, explainedAt, placement, order, watermark all checked");

@@ -1,24 +1,24 @@
-# DESIGN.md — TM352 Final Review
+# DESIGN.md — TM352 Final Review (revision 2)
 
-Dark only. Bilingual (Arabic RTL body, English definitions and code). References: `refs/portfolio-tabs.png` (folder tabs, asterisk, Port*folio* title), `refs/palette.png`, `refs/netacad-*.jpg` (reading + quiz layout).
+Dark only. Bilingual: **English first** (terms, answers, questions), then **Arabic** explanation (RTL). References: `refs/portfolio-tabs.png` (folder tabs, asterisk, Port*folio* title), `refs/palette.png`, `refs/netacad-*.jpg`.
 
 ## 1. Tokens
 
 | Token | Value | Use |
 |---|---|---|
-| `--bg` | `#1A0F23` | page background (deeper Midnight Violet) |
-| `--violet` | `#261732` | main surface, tab label text |
-| `--surface-2` | `#33223F` | cards, quiz options, code blocks |
-| `--line` | `#4A3858` | 1px borders |
-| `--linen` | `#E7E0D6` | main text, linen folder tabs |
+| `--bg` | `#1A0F23` | page background |
+| `--violet` | `#261732` | surfaces, text on sage/linen |
+| `--surface-2` | `#33223F` | panels, reference chips, quiz options |
+| `--line` | `#4A3858` | 1px rules and borders |
+| `--linen` | `#E7E0D6` | main text, linen tabs, English terms inside Arabic |
 | `--muted` | `#B4AAB8` | secondary text |
-| `--sage` | `#AEA989` | accent: links, example lines, active rail line, sage tabs, badges |
-| `--ok` | `#A9C79A` | correct answer (sage-green) |
-| `--bad` | `#E0A3A6` | wrong answer (dusty rose) |
-| `--radius` | `14px` (tabs `18px 18px 0 0`) | |
-| `--read` | `760px` | reading column max width |
+| `--sage` | `#AEA989` | accent: links, rail current line, terms rule, labels, floating button |
+| `--ok` / `--bad` | `#A9C79A` / `#E0A3A6` | quiz correct / wrong; `--bad` also the «تريك» label + rule |
+| `--gold` | `#E3CD86` | «تصحيح» label + rule, current find match |
+| `--pulse` | `#58504E` | Arabic→English reference highlight (2 s) |
+| `--hl` | `#382E37` | light hover highlight, find matches, jump flash |
 
-### WCAG contrast (computed with the WCAG 2.x formula, `tools`-free script)
+### WCAG contrast (WCAG 2.x formula)
 
 | Text \ Background | `--bg` | `--violet` | `--surface-2` |
 |---|---|---|---|
@@ -26,40 +26,52 @@ Dark only. Bilingual (Arabic RTL body, English definitions and code). References
 | `--sage` | 7.77 | 7.06 | 6.13 |
 | `--muted` | 8.26 | 7.50 | 6.51 |
 | `--ok` | 9.96 | 9.05 | 7.86 |
-| `--bad` | 8.76 | 7.96 | 6.91 |
-| `--violet` on linen tab | 12.81 | | |
-| `--violet` on sage tab | 7.06 | | |
+| `--bad` («تريك») | 8.76 | 7.96 | 6.91 |
+| `--gold` («تصحيح») | 11.74 | | |
 
-All pairs pass **AA** (≥ 4.5) and most pass AAA (≥ 7).
+| New pairs (revision 2) | Ratio |
+|---|---|
+| `--linen` on `--pulse` (reference highlight) | 6.00 |
+| `--linen` on `--hl` (hover highlight) | 9.93 |
+| `--violet` on `--sage` (floating button, «الملفات» button) | 7.06 |
+| `--violet` on `--gold` (current find match) | 10.67 |
+
+`--sage` text on `--pulse` would be only 3.31, so a pulsing term switches all its text to linen. All used pairs pass **AA**.
 
 ## 2. Typography
 
-- Arabic body: **IBM Plex Sans Arabic** 400/600 (self-hosted woff2), 17px / 1.85.
-- English + UI: **Inter** 300/400/600 with true italic (self-hosted).
-- Code: **JetBrains Mono** 400.
-- Chapter title: Inter Light ~clamp(44px, 9vw, 104px), English keyword half in italic (`Web *Security*`), Arabic title under it in Plex 600.
-- Folder labels: 12px, uppercase, letter-spacing .14em, in parentheses: `( 03 · CLOUD )`.
+- Arabic: **IBM Plex Sans Arabic** 400/600, 17px, **line-height 1.9**.
+- English/UI: **Inter** 300/400/**500**/600 + italic. **English inside Arabic** (`bdi.en`): Inter 500, full linen, 0.94em, `unicode-bidi: isolate`, `dir="ltr"`.
+- Code: **JetBrains Mono**.
+- Chapter titles: Inter Light with the English keyword half in italic (`Web *Security*`), Arabic title under it.
 
-## 3. Components
+## 3. Bidi rules (enforced by `tools/build.mjs`)
 
-1. **Cover / folder index** — asterisk logo (6 petals, SVG), right-aligned caps block "TM352 · FINAL REVIEW · 2026", big title "TM352 *Review*". Below: chapters as **stacked, staggered folder tabs**, alternating linen / sage, each overlapping the one above by ~22px; tab top has rounded corners and a "lip" offset (inline-start stagger 0/18/36%…). Tab shows `( NN · LABEL )`, Arabic title, frequency badge. Hover/focus lifts −6px. Practical tab is last and carries "العملي".
-2. **Chapter header** — the same tab shape, then the big title.
-3. **Side rail** (inline-end edge, desktop) — vertical stack of short horizontal lines: chapter = 28px line, section = 14px; current = sage, 3px. Hover/focus expands a panel listing titles; click jumps. Keyboard: Tab into rail, Enter to open.
-4. **Continuous reading** — after a chapter's quiz the next chapter's tab peeks; clicking it, or scrolling into it (IntersectionObserver), loads the next chapter and shows a toast "📂 وصلت الملف N: …". Edge arrows (sage outline) for prev/next.
-5. **Progress** — last chapter + section saved in `localStorage` (try/catch). On return: toast "تم استرجاع تقدمك" + "كمّل".
-6. **Blocks** — definition box (LTR, English, sage left/inline-start border, label "Exam answer"), example lines (indented, sage text), trap (⚠ فخ) and correction (⚠ تصحيح) callouts, frequency badge (`تكرر ×4`, exam list in a tooltip/popover on hover or tap), code block (LTR, mono, copy button, horizontal scroll), reveal button ("أظهر الحل"/"أظهر الإجابة").
-7. **Quiz (NetAcad style)** — "سؤال N", statement, option cards with radio, full-width Submit disabled until chosen. After submit: card turns ok/bad, shows correct answer, Arabic reason, corrected English statement, source tag(s), and "جا بصيغ ثانية" list.
-8. **Search** — overlay (full-screen on phone), results grouped by chapter → section with highlighted snippet. **Find bar** (PDF style): highlights all matches in the current chapter, "3 / 17", prev/next, Enter / Shift+Enter, Esc clears.
+1. Every block gets an explicit direction: Arabic → `dir="rtl"`, English → `dir="ltr" lang="en"`. `dir="auto"` is never used.
+2. Inside Arabic blocks, every Latin run (letters, digits, `@FormParam`, `readObject()`, `SaaS / PaaS / IaaS`, `Port 53`, `3-1`…) is wrapped in `<bdi class="en" dir="ltr">`. Text nodes only: never inside `code`, reference chips or existing `bdi`. Unbalanced brackets and final punctuation are left outside the isolate.
+3. «الـ» + English term render joined: `الـ<bdi>Hypervisor</bdi>`.
 
-## 4. Responsive
+## 4. Components
 
-- **≥1024px**: rail + centered 760px column, edge arrows.
-- **768–1023px**: rail → floating button opening a side sheet with the folder list; edge arrows kept.
-- **<768px**: full-width tabs with small stagger; bottom bar (prev / folders / search / next); search full screen; tap targets ≥44px; no horizontal page scroll (only code blocks scroll).
-- Logical properties everywhere (`margin-inline-start`, `inset-inline-end`, `border-inline-start`) so RTL just works.
+1. **Home = folder index.** Cover (asterisk, caps block, "TM352 *Review*") and stacked, staggered folder tabs (linen / sage), each with a «تكرر ×N» badge (non-choice count). The practical tab is last, dashed and marked «العملي».
+2. **Header.** A **«الملفات»** button (folder icon, sage) back to the folders index on desktop and iPad. Also «بحث في الصفحة» (reader only), «بحث», «المصطلحات». On phone, «الملفات» and «بحث» move to the floating button.
+3. **Continuous reader.** All files are rendered as **one document** in order. Each file starts with its folder-tab header. An IntersectionObserver on the middle band of the viewport picks the current file. When it changes in either direction: toast «📂 وصلت الملف N: …» (down) or «📂 رجعت للملف N: …» (up), `history.replaceState` to `#/f/<slug>`, rail rebuild, progress save. Nothing is prepended, so the page never jumps (tested).
+4. **Rail (desktop + iPad, the only navigation there).** Thin lines on the inline-end edge: the previous file, the current file, its sections, and the next file. Hover (or tap on iPad, or focus) expands a panel with «الملف السابق: …», sections, «الملف التالي: …». Keyboard: Tab to the rail, ↑/↓ move, Enter opens, Esc closes. **No edge arrows.**
+5. **Floating button (phone + iPad).** A 58px sage circle with the 6-petal asterisk (50px on phone). It opens a bottom sheet on phone or a popover on iPad: الملفات · السابق · التالي · بحث + «الفهرس» (all files + the current file's sections). It replaces the revision-1 bottom bar.
+6. **Concept format, no boxes.** A **Terms** list (English, LTR, thin sage rule on its left, each term with an anchor `t-*`), then Arabic-only paragraphs.
+7. **Arabic→English reference chip** (`[[t-id|label]]`): surface-2 background with a dashed sage underline. Click: scroll the English term into view if needed and pulse it 2 s. Hover: light highlight, no scroll.
+8. **Notes, inline (no cards).** A thin rule on the inline-start side plus a small label: «تريك» (rose), «تصحيح» (gold), «سؤال متكرر ×N» (sage). Inside: **Q.** question (English) → **A.** answer (English) → Arabic explanation. Frequent questions also have «جا بصيغ ثانية» (details) and an «انشرح في» chip when explained elsewhere.
+9. **End of every file.** «اختبر نفسك: أسئلة مقالية» (reveal: English answer → Arabic → chip), then **«قسم الخيارات»** (T/F + MCQ only, grouped in section order). Option rows keep their outline. After Submit: correct/wrong, answer, English master, Arabic reason, «انشرح في: N.M English title ←».
+10. **«انشرح في» chip → «ارجع للسؤال».** The chip scrolls to the explaining section and flashes it. A floating «ارجع للسؤال» pill brings you back.
+11. Search overlay, find bar, glossary, toasts: as in revision 1. Search results now show a small type tag (مصطلح / سؤال متكرر / خيارات / مقالي / تريك / تصحيح).
 
-## 5. Rules
+## 5. Responsive
 
-- Never show watermark text or the source author header.
-- Code and English definitions are always `dir="ltr"`.
-- Motion ≤ 200ms; respect `prefers-reduced-motion`.
+- **≥1024px:** rail + 760px reading column. No floating button.
+- **768–1023px (iPad):** rail (tap to expand) **and** floating button (popover).
+- **<768px (phone):** floating button with bottom sheet, no rail, no bottom bar. English section subtitles on their own line. Tap targets ≥44px. No horizontal page scroll.
+
+## 6. Rules
+
+- No watermark or source-author text anywhere (the build fails otherwise).
+- Code and English blocks are always LTR. Motion ≤ 200ms except the 2s reference pulse. `prefers-reduced-motion` turns animations into static highlights.

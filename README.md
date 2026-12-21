@@ -24,9 +24,10 @@ node tools/build.mjs
 
 ## Edit content
 
-- Text: edit `02-content/chapters/NN-slug.md`. Headings look like `## 1.2 عنوان · English {#s1-2 src="file:page" keys="key1,key2"}`. `keys` drive the "تكرر ×N" badge.
-- Blocks: `::: def` (English exam answer), `::: ex` (example lines), `::: trap`, `::: fix`, `::: essay <source> | <question>`, `:::: reveal <button text>`.
-- Quiz questions come from `02-content/exam-bank.json`. Add a variant there and rebuild.
+- Text: edit `02-content/chapters/NN-slug.md`. Headings look like `## عنوان · English {#d-aws old="s4-3" src="file:page" keys="key1,key2"}`. Numbers are added by the build. `keys` drive the «تكرر ×N» badge (non-choice questions only), and `old` keeps revision-1 links working.
+- Blocks: `::: terms` (English, `- {#t-id} **Term**: definition`), Arabic paragraphs with `[[t-id|label]]` references, `::: ex`, `::: trick` / `::: fix` (`Q:` and `A:` lines, then Arabic), `::: q <bank-key>` (frequent question), `::: essay <source> @<section> | <question>`, `:::: reveal <button text>`.
+- Questions live in `02-content/exam-bank.json`. Each key needs `explainedAt`. Choice questions show up automatically in «قسم الخيارات».
+- Checks: `python tools/verify_r2.py` (Playwright with the local Chrome; needs the site served on 127.0.0.1:8352) writes screenshots to `verify/r2/`.
 
 ## Preview locally
 

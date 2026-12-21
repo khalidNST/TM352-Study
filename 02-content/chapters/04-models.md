@@ -1,0 +1,132 @@
+---
+num: 4
+old: 5
+slug: models
+topic: models
+label: CLOUD
+en: Cloud *Models*
+ar: نماذج السحابة والافتراضية
+block: Block 2 · Part 1
+---
+
+## نماذج الخدمة · SaaS / PaaS / IaaS {#c-service old="s5-2,s5-2-1" keys="essay-service-models" src="B2P1:p10-p14; Review:q29-32,q36-38,q44; Mock25-26-Solved:p3"}
+
+::: terms
+- {#t-saas} **SaaS (Software as a Service)**: you use a ready application from the provider in your browser, e.g. Gmail. You control no servers, OS or storage, and you don't deploy apps.
+- {#t-paas} **PaaS (Platform as a Service)**: you deploy your own application, built with the provider's languages and tools, e.g. Google App Engine. The provider manages the infrastructure and the OS.
+- {#t-iaas} **IaaS (Infrastructure as a Service)**: you get processing, storage and networks and can run any software, even the OS, e.g. Amazon EC2. You control the OS, storage and deployed apps, but not the physical hardware.
+- {#t-layers} **NIST layers**: a physical layer (server, storage, network) under an abstraction layer where IaaS, PaaS and SaaS sit on top of each other.
+:::
+
+السؤال الأساسي في نماذج الخدمة (SaaS / PaaS / IaaS) هو: **من يتحكّم بإيش؟** في [[t-saas|SaaS]] أنت بس تستخدم تطبيق جاهز. في [[t-paas|PaaS]] تنشر تطبيقك بأدوات المزوّد. في [[t-iaas|IaaS]] تتحكم حتى بنظام التشغيل والتخزين.
+
+والخدمات [[t-layers|مبنية فوق بعض]]: شركة تقدّم SaaS ممكن تستأجر PaaS، والـ PaaS نفسه مبني على IaaS.
+
+::: ex
+رسم SaaS من فوق لتحت: المستأجرين، ثم تطبيق واحد مشترك، ثم بيانات لكل مستأجر، ثم middleware، ثم نظام التشغيل، ثم الهاردوير.
+رسم IaaS: المستأجرين، ثم لكل واحد تطبيقه وبياناته و middleware، ثم نظام التشغيل، ثم الهاردوير.
+:::
+
+::: q essay-service-models
+قارن الثلاثة بنفس الترتيب لكل واحد: وش يقدّم، ومين يدير وش، ومثال. الأمثلة من الحل: Gmail للـ [[t-saas|SaaS]]، و Google App Engine للـ [[t-paas|PaaS]]، و Amazon EC2 للـ [[t-iaas|IaaS]].
+:::
+
+::: fix
+Q: In SaaS, the tenant does not manage the underlying cloud infrastructure but has control over operating systems, storage, and deployed applications.
+A: False, because this sentence is the NIST definition of IaaS. A SaaS user controls none of these and does not deploy applications.
+
+الإجابة خطأ صحيحة، بس السبب في ملف الصح والخطأ («يتحكم بالتطبيقات اللي ينشرها») غلط. الجملة هذي تعريف [[t-iaas|IaaS]] حرفياً، ونشر التطبيقات شغل [[t-paas|PaaS]].
+:::
+
+::: fix
+Q: In SaaS, the tenant can deploy applications created using programming languages, libraries, services and tools supported by the provider.
+A: False. Deploying your own app with the provider's tools is PaaS.
+
+مفتاح 2022/2023 Fall حطها صح، ومفتاح Other exams 1 حطها خطأ. الصحيح خطأ، لأن هذا تعريف [[t-paas|PaaS]] في الكتاب.
+:::
+
+## تعريف السحابة · NIST definition {#c-nist old="s5-1,s5-1-1" src="B2P1:p3-p9; Review:q27-28"}
+
+::: terms
+- {#t-cloud} **Cloud computing (NIST)**: on-demand network access to a shared pool of configurable resources (networks, servers, storage, apps) that can be provisioned and released quickly with little management effort.
+- {#t-ondemand} **On-demand self-service**: you get resources yourself, automatically, without talking to a person at the provider.
+- {#t-broad} **Broad network access**: available over the network from any device.
+- {#t-pooling} **Resource pooling**: the provider shares its resources between many customers (multi-tenant); you don't know their exact location.
+- {#t-elastic} **Rapid elasticity**: resources grow and shrink quickly with demand and seem unlimited.
+- {#t-measured} **Measured service**: usage is measured, monitored and reported.
+:::
+
+[[t-cloud|تعريف NIST]] فيه خمس خصائص وثلاث نماذج خدمة وأربع نماذج نشر. الخصائص الخمس: [[t-ondemand|خدمة ذاتية]]، و[[t-broad|وصول من أي جهاز]]، و[[t-pooling|موارد مشتركة]]، و[[t-elastic|مرونة سريعة]]، و[[t-measured|استهلاك مقاس]].
+
+## نماذج النشر · Deployment models {#c-deploy old="s5-3" src="Review:q11,q33; B2P1:p15"}
+
+::: terms
+- {#t-private} **Private cloud**: used by one organisation only.
+- {#t-community} **Community cloud**: shared by organisations with a common concern, such as security.
+- {#t-public} **Public cloud**: open to the public, run by a third party on its premises.
+- {#t-hybridcloud} **Hybrid cloud**: a mix of two or more of the others.
+:::
+
+أربع نماذج: [[t-private|خاصة]] لمنظمة وحدة، و[[t-community|مجتمعية]] لمنظمات عندها اهتمام مشترك، و[[t-public|عامة]] للكل، و[[t-hybridcloud|هجينة]] تجمعهم.
+
+## الافتراضية · Virtualization {#c-virt old="s5-4,s5-4-1" src="B2P1:p24-p29; Review:q6,q34-35"}
+
+::: terms
+- {#t-vm} **Virtual machine (VM)**: shares one physical host's CPUs, memory and I/O between several guests. Each guest looks like an independent computer with its own OS.
+- {#t-hypervisor} **Hypervisor**: the virtualization software. It creates each VM, protects each VM's memory from the others, schedules the processors, and cleans up when a VM is deleted.
+- {#t-guestos} **Guest OS**: the operating system inside a VM; its drivers are virtual drivers.
+:::
+
+الافتراضية هي التقنية الأساسية للسحابة. كل [[t-vm|VM]] تبان كأنها جهاز مستقل. والـ [[t-hypervisor|Hypervisor]] يعزل كل VM عن الثانية، ويجدول المعالج، وينظّف بعد الحذف. وداخل كل VM فيه [[t-guestos|guest OS]].
+
+## الحاويات · Containers {#c-containers old="s5-5" src="B2P1:p30-p32; Review:q9,q18"}
+
+::: terms
+- {#t-container} **Application container**: a file with an application and its libraries, but no separate OS. It is megabytes instead of gigabytes.
+- {#t-overhead} **VM overhead**: every VM must load a full guest OS, which uses memory and takes time to boot.
+- {#t-sharelibs} **Shared libraries**: containers running the same app can share common Bin/Libs; VMs cannot.
+:::
+
+مشكلة الـ VM هي [[t-overhead|الـ overhead]]، والحل [[t-container|الحاوية]]: ما فيها نظام تشغيل منفصل، فحجمها أصغر بكثير. والحاويات اللي تشغّل نفس التطبيق [[t-sharelibs|تتشارك المكتبات]]، أما الـ VMs فلا.
+
+| | VM | Container |
+|---|---|---|
+| نظام التشغيل | لكل VM نظامها | يشارك نظام المضيف |
+| الحجم | غيغابايت | ميغابايت |
+| المكتبات | ما تتشارك | تتشارك |
+
+::: trick
+Q: In the virtualization model, if two VMs run the same application, they can share any common functionalities or libraries.
+A: False. Each VM needs its own guest OS; sharing libraries is a feature of containers.
+
+ثلاث مرات جت. كلمة VMs هي الفخ: [[t-sharelibs|المشاركة]] حق الحاويات. وفيه فخ ثاني: «الحاوية تكلّم الهاردوير مباشرة» خطأ، لأنها فوق نظام التشغيل.
+:::
+
+## التوسّع · Scaling & flavors {#c-scaling old="s5-6" src="B2P1:p33-p39; Review:q2,q19"}
+
+::: terms
+- {#t-roundrobin} **Round robin**: the first load-balancing method: request 1 to server 1, request 2 to server 2, and so on in a circle.
+- {#t-scaleout} **Scaling out**: adding more server instances (e.g. from two load-balanced web servers to three).
+- {#t-scaleup} **Scaling up**: adding more resources (CPU, memory) to one machine.
+- {#t-flavor} **Flavor**: one of a limited set of guest configurations (processors, memory, disk) that providers offer so guests pack into a host efficiently.
+:::
+
+موزّع الأحمال الأول استخدم [[t-roundrobin|round robin]]. و[[t-scaleout|Scaling out]] يزيد عدد السيرفرات، وهو اللي يحقق المرونة. و[[t-scaleup|Scaling up]] يكبّر جهاز واحد، ونادر إلا مع الافتراضية. و[[t-flavor|الـ flavors]] عددها محدود عشان يتعبّى الجهاز المضيف بكفاءة.
+
+::: essay Review q9 @c-containers | Compare using virtual machines and containers in applying virtualization.
+A: VMs: each runs a full guest OS; heavier but fully isolated. Containers: share the host OS, are much smaller (megabytes vs gigabytes) and faster to start, but less isolated; containers running the same app can share libraries.
+
+قارن في ثلاث نقاط: نظام التشغيل، والحجم، والمشاركة.
+:::
+
+::: essay Review q28 @c-nist | The NIST cloud model is composed of five essential characteristics. List them.
+A: On-demand self-service, broad network access, resource pooling, rapid elasticity, measured service.
+
+احفظ الخمسة بالترتيب.
+:::
+
+::: essay Review q11 @c-deploy | Compare the cloud deployment models according to NIST.
+A: Private: exclusive to one organisation. Community: shared by organisations with common concerns. Public: open to the public, run by a third party on its premises. Hybrid: a combination of two or more of these.
+
+جملة لكل نموذج: لمين، ومين يديره.
+:::

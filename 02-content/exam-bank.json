@@ -1,379 +1,1633 @@
 {
-  "exams": {
-    "F21S":  {"name": "Final 2021/2022 Spring", "file": "True & False compilation p.1"},
-    "F21Su": {"name": "Final 2021/2022 Summer", "file": "True & False compilation p.2"},
-    "F21SuO":{"name": "Final 2021/2022 Summer (other branches)", "file": "True & False compilation p.3-4"},
-    "F22F":  {"name": "Final 2022/2023 Fall", "file": "True & False compilation p.5"},
-    "M24D":  {"name": "Mock 2024 First Semester", "file": "TM352-Mock_Exam.docx + T/F compilation p.6-7"},
-    "O1":    {"name": "Other exams 1", "file": "True & False compilation p.8-9"},
-    "O2":    {"name": "Other exams 2", "file": "True & False compilation p.10-11"},
-    "M2425": {"name": "Mock 24-25 Spring", "file": "TM352-MOCK-24-25 (+Solved)"},
-    "M2526": {"name": "Mock 25-26 Fall", "file": "TM352-MOCK-25-26 (+Solved)"},
-    "FQA":   {"name": "Final (Questions/Answers set)", "file": "TM352_-_Final_-_Questions/Answers"},
-    "P1":    {"name": "Final 2021/2022 Summer KSA (Uber)", "file": "Fianl_-_TM352_-_1"},
-    "P2":    {"name": "Final 2021/2022 Summer KSA (Metric)", "file": "Fianl_-_TM352_-_2"},
-    "P3":    {"name": "Final paper 3 (Restaurant)", "file": "Fianl_-_TM352_-_3"},
-    "P4":    {"name": "Final paper 4 (Calories)", "file": "Fianl_-_TM352_-_4"},
-    "P5":    {"name": "Final paper 5 (Premier League)", "file": "Fianl_-_TM352_-_5"}
+ "exams": {
+  "F21S": {
+   "name": "Final 2021/2022 Spring",
+   "file": "True & False compilation p.1"
   },
-  "topics": {
-    "security": {"block": "B1P5", "en": "Web security & encryption"},
-    "web":      {"block": "B1P1-P4", "en": "Web foundations & services"},
-    "mobile":   {"block": "B3P2", "en": "Mobile apps: native / web / hybrid"},
-    "design":   {"block": "B2P2", "en": "Designing a cloud: OpenStack & AWS"},
-    "models":   {"block": "B2P1", "en": "Cloud models & virtualization"},
-    "mobweb":   {"block": "B3P1", "en": "Mobile web & responsive design"},
-    "practical":{"block": "Part III", "en": "Practical: RESTful scenarios, JSON→XML, SOAP"}
+  "F21Su": {
+   "name": "Final 2021/2022 Summer",
+   "file": "True & False compilation p.2"
   },
-  "keys": [
-    {"key":"caesar-substitution","topic":"security","type":"tf","answer":true,
-     "master":"Caesar cipher is a substitution cipher: each letter is replaced by another letter a fixed number of places away.",
-     "reason":"Caesar يبدّل كل حرف بحرف ثاني، يعني هو Substitution cipher.",
-     "variants":[
-      {"exam":"F21S","part":"I","q":"The Caesar cipher is a substitution cipher.","a":true},
-      {"exam":"F22F","part":"I","q":"Caesar cipher is an example of Substitution cipher.","a":true},
-      {"exam":"M24D","part":"I","q":"Caesar cipher is an example of a Substitution cipher.","a":true},
-      {"exam":"O1","part":"I","q":"The Caesar cipher is a substitution cipher.","a":true}]},
-    {"key":"substitution-def","topic":"security","type":"tf","answer":true,
-     "master":"In substitution ciphers, letters of the plaintext are replaced with other letters during encryption.",
-     "reason":"هذا تعريف الـ Substitution cipher بالضبط.",
-     "variants":[{"exam":"F21Su","part":"I","q":"In Substitution ciphers, letters of the plaintext messages are replaced with other letters during the encryption.","a":true}]},
-    {"key":"block-vs-caesar","topic":"security","type":"tf","answer":true,
-     "master":"A block cipher hides the language's statistical properties better than the Caesar cipher.",
-     "reason":"Caesar يبدّل حرف بحرف فتبقى تكرارات الحروف ظاهرة؛ الـ Block cipher يخفيها أفضل.",
-     "variants":[
-      {"exam":"F21SuO","part":"I","q":"Block cipher is better than Caesar cipher in hiding the language statistical properties in the ciphertext.","a":true},
-      {"exam":"M2425","part":"I","q":"Block cipher is better than Caesar cipher in hiding the language statistical properties in the ciphertext.","a":true},
-      {"exam":"M2526","part":"I","q":"Block cipher is better than Caesar cipher in hiding the language statistical properties in the ciphertext.","a":true}]},
-    {"key":"dh-key-exchange","topic":"security","type":"tf","answer":false,
-     "master":"Diffie–Hellman is used for key exchange, not for encrypting the message itself.",
-     "reason":"Diffie–Hellman وظيفته تبادل المفتاح (key exchange) مو التشفير نفسه.",
-     "fix":"مفتاح «Other exams 1» حط الإجابة True. الأغلبية والسبب المكتوب في مفتاح 2021/2022 Spring: هو لتبادل المفاتيح، فالإجابة المعتمدة هنا False.",
-     "variants":[
-      {"exam":"F21S","part":"I","q":"Diffie–Hellman algorithm is used for Asymmetric key encryption.","a":false},
-      {"exam":"O1","part":"I","q":"Diffie-Hellman algorithm is used for Asymmetric key encryption.","a":true,"note":"answer key says True"}]},
-    {"key":"interception-vs-dos","topic":"security","type":"tf","answer":false,
-     "master":"Preventing users from accessing their resources (e.g. by bulk-mailers) is a denial-of-service (DoS) attack, not interception. Interception is unauthorized access / eavesdropping.",
-     "reason":"منع المستخدم من الوصول = DoS. الـ Interception = تجسس/اطلاع بدون إذن.",
-     "variants":[
-      {"exam":"F21S","part":"I","q":"In interception attack, the bulk-mailers could prevent users from accessing their resources.","a":false},
-      {"exam":"O1","part":"I","q":"In interception attack, the bulk-mailers could prevent users from accessing their resources.","a":false}]},
-    {"key":"modification-vs-dos","topic":"security","type":"tf","answer":false,
-     "master":"A client who cannot reach the shop because of a flood of fake requests is a victim of denial-of-service (DoS), not modification.",
-     "reason":"طلبات وهمية كثيرة تمنع الوصول = DoS، مو Modification.",
-     "variants":[
-      {"exam":"F21SuO","part":"I","q":"Modification is the security class threat that happens when a client cannot access the online shop of a vendor's company due to an intensive number of fake shopping requests.","a":false},
-      {"exam":"M2425","part":"I","q":"Modification is the security class threat that happens when a client cannot access the online shop of a vendor's company due to an intensive number of fake shopping requests.","a":false},
-      {"exam":"M2526","part":"I","q":"Modification is the security class threat that happens when a client cannot access the online shop of a vendor's company due to an intensive number of fake shopping requests.","a":false}]},
-    {"key":"fabrication","topic":"security","type":"tf","answer":true,
-     "master":"Fabrication: a message appears to come from someone (e.g. the tutor) who never sent it.",
-     "reason":"رسالة مزوّرة باسم شخص ما أرسلها = Fabrication.",
-     "variants":[{"exam":"F21Su","part":"I","q":"Fabrication is the security class threat that happens when a student receives an email appearing to be from his tutor, but his tutor did not send the email.","a":true}]},
-    {"key":"auth-are","topic":"security","type":"tf","answer":true,
-     "master":"Fingerprint authentication is 'something you are' authentication.",
-     "reason":"البصمة جزء من جسمك = something you are.",
-     "variants":[{"exam":"F21S","part":"I","q":"Fingerprint authentication is an example of \"something you are\" authentication.","a":true}]},
-    {"key":"auth-know","topic":"security","type":"tf","answer":false,
-     "master":"Username and password authentication is 'what you know', not 'what you are'.",
-     "reason":"كلمة المرور شي تعرفه = what you know.",
-     "variants":[{"exam":"F21Su","part":"I","q":"Username and password authentication is an example of What you are authentication.","a":false}]},
-    {"key":"integrity","topic":"security","type":"tf","answer":false,
-     "master":"Integrity ensures data has not been modified on the way to its destination. Authenticity verifies the identity of the sender/source.",
-     "reason":"عدم تعديل البيانات = Integrity. الـ Authenticity = التأكد من هوية المرسل.",
-     "variants":[
-      {"exam":"F21SuO","part":"I","q":"Authenticity is one of the key security concepts that is meant to ensure data has not been modified on the way to its destination.","a":false},
-      {"exam":"M2425","part":"I","q":"Authenticity is one of the key security concept that is meant to ensure data has not been modified on the way to its destination.","a":false},
-      {"exam":"M2526","part":"I","q":"Authenticity is one of the key security concept that is meant to ensure data has not been modified on the way to its destination.","a":false},
-      {"exam":"FQA","part":"I","type":"mcq","q":"When data is protected so that it is infeasible for its contents to be changed in transit without any such changes being instantly obvious to the recipient, this ensures:","options":["Privacy","Authenticity","Integrity","Authorization"],"a":"Integrity"}]},
-    {"key":"asym-confidentiality","topic":"security","type":"tf","answer":true,
-     "master":"For confidentiality with asymmetric keys: encrypt with the receiver's public key, decrypt with the receiver's private key.",
-     "reason":"السرية: نشفّر بالمفتاح العام حق المستقبل، وهو وحده يفك بمفتاحه الخاص.",
-     "variants":[
-      {"exam":"F21SuO","part":"I","q":"To ensure data confidentiality in asymmetric key encryption, we use the receiver's public key for encryption and receiver's private key for decryption.","a":true},
-      {"exam":"M2425","part":"I","q":"To ensure data confidentiality in asymmetric key encryption, we use the receiver's public key for encryption and receiver's private key for decryption.","a":true},
-      {"exam":"M2526","part":"I","q":"To ensure data confidentiality in asymmetric key encryption, we use the receiver's public key for encryption and receiver's private key for decryption.","a":true}]},
-    {"key":"asym-def","topic":"security","type":"mcq","answer":"Asymmetric key methods",
-     "master":"Asymmetric key methods use two related keys produced in pairs: one encrypts, the other decrypts.",
-     "reason":"مفتاحين مرتبطين (عام وخاص) = Asymmetric.",
-     "variants":[{"exam":"FQA","part":"I","type":"mcq","q":"Which encryption method involves using two related keys, produced in pairs, where one key is used to encrypt a message and the other key is used to decrypt it?","options":["Symmetric key methods","Asymmetric key methods","Diffie-Hellman methods","Hash functions"],"a":"Asymmetric key methods"}]},
-    {"key":"ds-keys","topic":"security","type":"tf","answer":false,
-     "master":"A digital signature uses asymmetric keys: the sender's private key signs (encrypts the hash) and the sender's public key verifies it.",
-     "reason":"التوقيع: المرسل يوقّع بمفتاحه الخاص، وأي أحد يتحقق بمفتاح المرسل العام.",
-     "variants":[
-      {"exam":"F21Su","part":"I","q":"To verify a digital signature we need the receiver's private key.","a":false},
-      {"exam":"M24D","part":"I","q":"Symmetric key cryptography is used to achieve digital signature.","a":false},
-      {"exam":"O2","part":"I","q":"Digital signature is achieved by using public key encryption method, where public key is used for encryption and private key is used for decryption.","a":false}]},
-    {"key":"hashing","topic":"security","type":"tf","answer":true,
-     "master":"A hash function is chosen so that any minor change to the message gives a different hash value.",
-     "reason":"أي تغيير بسيط في الرسالة يطلع hash مختلف، وهذا اللي يكشف التلاعب.",
-     "variants":[{"exam":"M24D","part":"I","q":"In Message Hashing technique, the hash function is chosen so that any minor change to the original message will result in a different hash value.","a":true}]},
-    {"key":"digest-md5","topic":"security","type":"mcq","answer":"Digest authentication",
-     "master":"Digest authentication uses the MD5 hash function with a server nonce, so the password never travels in clear.",
-     "reason":"الـ MD5 + nonce = Digest. الـ Basic يرسل Base64 بس.",
-     "variants":[{"exam":"FQA","part":"I","type":"mcq","q":"Which of the following authentication methods relies on using the MD5 hash function to securely handle user credentials?","options":["Basic authentication","Digest authentication","Client certificates","Secure Sockets Layer (SSL)"],"a":"Digest authentication"}]},
-    {"key":"hybrid-encryption","topic":"security","type":"mcq","answer":"Symmetric key method",
-     "master":"In hybrid encryption, a symmetric key method encrypts the message efficiently, then a public key system protects the key.",
-     "reason":"الرسالة تتشفر بالمتماثل لأنه أسرع، ثم المفتاح نفسه يتحمى بالمفتاح العام.",
-     "variants":[{"exam":"FQA","part":"I","type":"mcq","q":"In a hybrid encryption system, which method is typically used first for efficient message encryption before being paired with a public key system?","options":["Symmetric key method","Digest authentication","Basic authentication","SSL"],"a":"Symmetric key method"}]},
-    {"key":"essay-basic-digest","topic":"security","type":"essay",
-     "master":"Basic: the client sends username:password encoded in Base64 in the Authorization header; Base64 is easily decoded, so it is effectively plain text. Digest: the server sends a random nonce; the client replies with an MD5 hash of username, password, nonce and URI; the server compares it with its own hash. Digest uses MD5 and is more secure because the password never travels across the network and the nonce stops replay of a captured response.",
-     "variants":[{"exam":"FQA","part":"II","q":"Discuss Basic authentication and Digest authentication. Identify which method uses the MD5 hash function and briefly explain why it is more secure than the other. [10]"}]},
-    {"key":"essay-basic-steps","topic":"security","type":"essay",
-     "master":"1) Client requests the restricted URI. 2) Server responds 401 Unauthorized. 3) User enters username/password. 4) Client re-sends the request with 'Authorization: Basic' + Base64 credentials. 5) Server verifies and returns 200 OK, or 401 again.",
-     "variants":[{"exam":"M2425","part":"II","q":"Demonstrate the steps of basic authentication applied when user attempts to access a restricted URI. [5]"}]},
-    {"key":"essay-ca-steps","topic":"security","type":"essay",
-     "master":"1) Generate a key pair (private + public key). 2) Create a Certificate Signing Request (CSR) with the public key and company/domain details. 3) Submit the CSR to a Certificate Authority (CA). 4) Prove identity / domain ownership; the CA verifies it. 5) The CA signs and issues the certificate. 6) Install the certificate on the server and enable HTTPS.",
-     "variants":[
-      {"exam":"M2425","part":"II","q":"Demonstrate the steps required to obtain a certificate for a web server signed by a Certificate Authority (CA)."},
-      {"exam":"M2526","part":"II","q":"Demonstrate the steps required to obtain a certificate for a web server signed by a Certificate Authority (CA). [10]"}]},
-    {"key":"essay-caesar-dh","topic":"security","type":"essay",
-     "master":"Sender and receiver first agree a shared key K with Diffie–Hellman (sender secret = 3, receiver secret = 5, shared public value = 2). Each side computes its public value from its secret, exchanges it, then both compute the same K. Encryption at the sender: c = (p + K) mod 144697 for every Unicode character p. Decryption at the receiver: p = (c − K) mod 144697. The modulus is 144697 because the alphabet is all Unicode characters, not 26 letters.",
-     "fix":"الحل المنشور يستخدم mod 26، لكن السؤال يقول عدد حروف Unicode = 144697، فلازم mod 144697. والحل ما حسب الأرقام أصلاً. معادلة Diffie–Hellman الحسابية مو موجودة في أي ملف من المصادر، فما نقدر نحسب K هنا بدون اختراع.",
-     "variants":[{"exam":"M2526","part":"II","q":"Show the equations and steps applied by both sender and receivers for encrypting messages written in Unicode characters using Caesar encryption. The encryption should use a key generated by Diffie–Hellman algorithm with sender's secret key 3, shared plaintext 2, receiver's secret key 5. Hint: the number of Unicode characters is 144697. [10]"}]},
-
-    {"key":"soap-xml","topic":"web","type":"tf","answer":false,
-     "master":"SOAP messages are XML documents; a SOAP request is carried as XML (not JSON, not in the URI).",
-     "reason":"الـ SOAP = XML دايماً. الـ URI هذا شغل الـ REST.",
-     "variants":[
-      {"exam":"F21S","part":"I","q":"SOAP is a W3C recommendation that uses JSON as its message format.","a":false},
-      {"exam":"F22F","part":"I","q":"SOAP messages contain XML document.","a":true},
-      {"exam":"M24D","part":"I","q":"In a SOAP web service the request is transported as URI.","a":false},
-      {"exam":"O1","part":"I","q":"In a SOAP web service, the request is transported as URI.","a":false}]},
-    {"key":"rest-transport","topic":"web","type":"tf","answer":true,
-     "master":"In a RESTful web service the request is transported as a URI (resources are addressed by URL); data is commonly exchanged as JSON.",
-     "reason":"الـ REST يعتمد على الـ URI، والبيانات غالباً JSON. المفتاحين حطوا الاثنين True.",
-     "variants":[
-      {"exam":"F22F","part":"I","q":"In a RESTful web service, the request is transported as JSON.","a":true},
-      {"exam":"O2","part":"I","q":"In a RESTful web service, the request is transported as URI.","a":true}]},
-    {"key":"mvc","topic":"web","type":"tf","answer":true,
-     "master":"MVC: Model = data and logic; View = displays content to the user; Controller = handles user input and controls the interaction between Model and View.",
-     "reason":"العرض شغل الـ View؛ الـ Controller ينظّم التفاعل بين الـ Model والـ View.",
-     "variants":[
-      {"exam":"F21Su","part":"I","q":"Controller in MVC is a software code that controls the interactions between the Model and View.","a":true},
-      {"exam":"F21S","part":"I","q":"The web design controller module of MVC pattern is responsible for viewing content to the user.","a":false}]},
-    {"key":"head-method","topic":"web","type":"tf","answer":false,
-     "master":"HEAD requests only the headers of a resource, without the body. It does not modify files.",
-     "reason":"الـ HEAD يجيب الـ headers بس، ما يعدّل شي.",
-     "variants":[
-      {"exam":"F21Su","part":"I","q":"HEAD is an HTTP method used for modifying files on the server.","a":false},
-      {"exam":"F22F","part":"I","q":"HEAD HTTP method used for modifying files on the server.","a":false}]},
-    {"key":"json-valid","topic":"web","type":"tf","answer":true,
-     "master":"A name/value pair with a quoted name is valid JSON, e.g. {\"key\":\"123\"} or \"Name\":null.",
-     "reason":"الاسم بين علامتي تنصيص والقيمة نص أو null = صالح.",
-     "variants":[
-      {"exam":"F22F","part":"I","q":"\"Name\":null is a valid JavaScript Object.","a":true},
-      {"exam":"M24D","part":"I","q":"{\"key\":\"123\"} is a valid JavaScript Object.","a":true}]},
-    {"key":"tcp-port","topic":"web","type":"tf","answer":true,
-     "master":"TCP port numbers distinguish between different applications running on one computer in a network.",
-     "reason":"الـ IP يحدد الجهاز، والـ port يحدد التطبيق.",
-     "variants":[
-      {"exam":"F22F","part":"I","q":"TCP Port number distinguishes between different applications running on any one computer in a network.","a":true},
-      {"exam":"O1","part":"I","q":"TCP Port numbers distinguish between different applications running on any one computer in a network.","a":true}]},
-    {"key":"port-53","topic":"web","type":"tf","answer":false,
-     "master":"Port 53 is used for DNS; HTTP uses port 80.",
-     "reason":"53 = DNS، و 80 = HTTP.",
-     "variants":[
-      {"exam":"F21SuO","part":"I","q":"Port 53 is the port used for Hypertext Transfer Protocol (HTTP).","a":false},
-      {"exam":"M2425","part":"I","q":"Port 53 is the port used for Hypertext Transfer Protocol (HTTP).","a":false},
-      {"exam":"M2526","part":"I","q":"Port 53 is the port used for Hypertext Transfer Protocol (HTTP).","a":false}]},
-    {"key":"post-vs-get","topic":"web","type":"tf","answer":true,
-     "master":"POST is more secure than GET because the form data is not exposed in the URL.",
-     "reason":"الـ GET يحط البيانات في الرابط، الـ POST يحطها في جسم الطلب.",
-     "variants":[
-      {"exam":"O1","part":"I","q":"The POST method of HTML form element is considered as most secure than GET method.","a":true},
-      {"exam":"O2","part":"I","q":"The POST method of HTML form element is considered as most insecure than GET method.","a":false}]},
-    {"key":"ietf","topic":"web","type":"mcq","answer":"IETF",
-     "master":"The IETF is an open standards body that publishes Requests for Comments (RFCs) without formal membership requirements.",
-     "reason":"الـ RFCs + بدون عضوية رسمية = IETF.",
-     "variants":[{"exam":"FQA","part":"I","type":"mcq","q":"Which organization is an open standards body that publishes Requests for Comments (RFCs) for internet standards without formal membership requirements?","options":["W3C","NIST","IETF","OSI"],"a":"IETF"}]},
-    {"key":"open-standards","topic":"web","type":"mcq","answer":"Open standards",
-     "master":"Web services use open standards to provide a standard means of interoperating between different applications across platforms.",
-     "reason":"التوافق بين المنصات يجي من المعايير المفتوحة.",
-     "variants":[{"exam":"FQA","part":"I","type":"mcq","q":"What do web services use to provide a standard means of interoperating between different software applications across a variety of platforms?","options":["Private networks","Open standards","Asymmetric keys","Single-page architectures"],"a":"Open standards"}]},
-
-    {"key":"cordova-objc","topic":"mobile","type":"tf","answer":false,
-     "master":"Cordova lets developers access native mobile APIs using JavaScript (through plug-ins), not Objective-C.",
-     "reason":"في Cordova تكتب JavaScript، والـ plug-in هو اللي يترجم للـ native (Java أو Objective-C).",
-     "variants":[
-      {"exam":"F21Su","part":"I","q":"Cordova enables developers to access native mobile APIs using Objective-C.","a":false},
-      {"exam":"F21SuO","part":"I","q":"Cordova enables developers to access native mobile APIs using Objective-C.","a":false},
-      {"exam":"M2425","part":"I","q":"Cordova enable developers to access native mobile APIs using Objective-C.","a":false},
-      {"exam":"M2526","part":"I","q":"Cordova enable developers to access native mobile APIs using Objective-C.","a":false},
-      {"exam":"O2","part":"I","q":"Cordova enables developers to access native mobile APIs using Objective-C.","a":false}]},
-    {"key":"native-hardware","topic":"mobile","type":"mcq","answer":"Native applications",
-     "master":"Native apps can make full use of the device's hardware (GPS, microphones, accelerometers) and are written in languages like Objective-C, Swift or Java.",
-     "reason":"استغلال كامل للهاردوير = Native.",
-     "variants":[{"exam":"FQA","part":"I","type":"mcq","q":"In mobile application development, which type of app is capable of making full use of the device's hardware capabilities (such as GPS, microphones, and accelerometers) using languages like Objective-C, Swift, or Java?","options":["Web applications","Native applications","Hybrid applications","Single-page applications"],"a":"Native applications"}]},
-    {"key":"nodejs","topic":"mobile","type":"tf","answer":true,
-     "master":"Node.js is a server-side JavaScript engine: it runs JavaScript outside the web browser.",
-     "reason":"Node.js يشغّل JavaScript برّا المتصفح (على السيرفر).",
-     "variants":[
-      {"exam":"O1","part":"I","q":"Node.js allows the execution of JavaScript without the need of a web browser.","a":true},
-      {"exam":"O2","part":"I","q":"Node.js allows JavaScript to execute in the web browser.","a":false}]},
-    {"key":"essay-native-web","topic":"mobile","type":"essay",
-     "master":"Native app: built for and deployed to one platform/OS; downloaded from app stores and runs only on a compatible platform; quality control through user ratings; works more efficiently and makes full use of the hardware (GPS, microphone, accelerometer); time-consuming to develop and port, needs a specialised skillset. Web app: runs inside a browser, built with HTML5, CSS3 and JavaScript; cross-platform; needs less skill; slower and less responsive with limited hardware access; security issue: reveals its source code.",
-     "variants":[{"exam":"FQA","part":"II","q":"A company is considering a native mobile application or a web application. a) Explain the characteristics of a Native Application. [5] b) Explain the characteristics of a Web Application. [5]"}]},
-    {"key":"task4","topic":"mobile","type":"essay","practical":true,
-     "master":"See the Task 4 answer bank in the practical chapter.",
-     "variants":[
-      {"exam":"M24D","part":"III","q":"Task 4 (Money2Home): compare web/native/hybrid regarding use of mobile hardware; suggest hardware."},
-      {"exam":"FQA","part":"III","q":"Task 4 (TravelFare): compare web/native/hybrid regarding use of mobile hardware; suggest hardware."},
-      {"exam":"P1","part":"III","q":"Task 4 (Uber): compare web/native/hybrid regarding the development skills required."},
-      {"exam":"P2","part":"III","q":"Task 4 (Metric): advantages and disadvantages of developing as a native application."},
-      {"exam":"P3","part":"III","q":"Task 4 (Restaurant): compare web/native/hybrid regarding use of mobile hardware; suggest hardware."},
-      {"exam":"P4","part":"III","q":"Task 4 (Calories): compare web/native/hybrid regarding development skills and use of hardware resources."},
-      {"exam":"P5","part":"III","q":"Task 4 (Premier League): compare web/native/hybrid regarding development skills and use of hardware resources."},
-      {"exam":"M2425","part":"III","q":"Task 4 (Weight converter): compare web/native/hybrid regarding use of mobile hardware; suggest hardware."},
-      {"exam":"M2526","part":"III","q":"Task 4 (GPA): compare web/native/hybrid regarding responsiveness and use of hardware resources."}]},
-
-    {"key":"static-content-aws","topic":"design","type":"tf","answer":false,
-     "master":"In AWS, static content is stored in Amazon S3. EC2 is the compute service; Cinder is OpenStack block storage, not AWS.",
-     "reason":"التخزين الثابت في AWS = S3. الـ EC2 = حوسبة، والـ Cinder تبع OpenStack.",
-     "variants":[
-      {"exam":"F21Su","part":"I","q":"EC2 service is used for storing static content in AWS for VPC.","a":false},
-      {"exam":"F22F","part":"I","q":"Cinder service is used for storing static content in AWS for VPC.","a":false},
-      {"exam":"O1","part":"I","q":"EC2 service is used for storing static content in AWS for VPC.","a":false},
-      {"exam":"O2","part":"I","q":"EC2 service is used for storing static content in AWS for VPC.","a":false}]},
-    {"key":"horizon","topic":"design","type":"tf","answer":true,
-     "master":"Horizon is the web-based dashboard for managing OpenStack compute, storage and networking.",
-     "reason":"Horizon = لوحة التحكم (dashboard) بالويب.",
-     "variants":[
-      {"exam":"F21Su","part":"I","q":"Horizon component serves as a dashboard for users to manage OpenStack compute, storage, and networking services.","a":true},
-      {"exam":"FQA","part":"I","type":"mcq","q":"In the OpenStack cloud architecture, what is the web-page-based dashboard interface called?","options":["Neutron","Compute","Horizon","Identity"],"a":"Horizon"}]},
-    {"key":"cloudfront","topic":"design","type":"tf","answer":true,
-     "master":"AWS CloudFront provides edge caching: content is delivered from the edge of the AWS network.",
-     "reason":"CloudFront = كاش على أطراف الشبكة (edge).",
-     "variants":[
-      {"exam":"F21SuO","part":"I","q":"In AWS network, content caching is provided using CloudFront service from the network edge.","a":true},
-      {"exam":"M2425","part":"I","q":"In AWS network, content caching is provided using Cloud Front service from the network edge.","a":true},
-      {"exam":"M2526","part":"I","q":"In AWS network, content caching is provided using Cloud Front service from the network edge.","a":true}]},
-    {"key":"glance","topic":"design","type":"tf","answer":true,
-     "master":"Glance is the OpenStack image service: it stores and manages VM and disk images.",
-     "reason":"Glance = خدمة الصور (images) حق الـ VMs.",
-     "variants":[
-      {"exam":"F21SuO","part":"I","q":"Glance service is an OpenStack service for storing VM images.","a":true},
-      {"exam":"M2425","part":"I","q":"Glance service is an OpenStack service for storing VM images.","a":true},
-      {"exam":"M2526","part":"I","q":"Glance service is an OpenStack service for storing VM images.","a":true}]},
-    {"key":"images-block","topic":"design","type":"tf","answer":false,
-     "master":"The images block is the disk storage for VM images and it IS managed by one of the services running on the controller node.",
-     "reason":"الجملة قالت «not managed» والصح إنها managed بخدمة على الـ controller node.",
-     "variants":[{"exam":"M24D","part":"I","q":"In OpenStack cloud architecture the images block represents the disk storage used for VM images and it is not managed by one of the services running on the controller node.","a":false}]},
-    {"key":"openstack-access","topic":"design","type":"tf","answer":false,
-     "master":"Each OpenStack service supports four access approaches: web dashboard (Horizon), command line (CLI), API, and declarative scripting (YAML).",
-     "reason":"فيه أربع طرق، مو ثنتين.",
-     "variants":[{"exam":"F22F","part":"I","q":"There are only two approaches to access each service in OpenStack.","a":false}]},
-    {"key":"aws-platform","topic":"design","type":"tf","answer":true,
-     "master":"AWS (Amazon Web Services) is Amazon's cloud platform.",
-     "reason":"AWS منصة السحابة حق Amazon.",
-     "variants":[{"exam":"F22F","part":"I","q":"AWS is Cloud Platform by Amazon.","a":true}]},
-    {"key":"s3-route53","topic":"design","type":"tf","answer":false,
-     "master":"Amazon S3 is a storage service. Amazon Route 53 is the DNS service.",
-     "reason":"S3 = تخزين، Route 53 = DNS.",
-     "variants":[{"exam":"M24D","part":"I","q":"AWS architecture, 'Amazon S3' is a DNS service by Amazon.","a":false}]},
-    {"key":"essay-openstack-nodes","topic":"design","type":"essay",
-     "master":"Compute node: the host computer for the guest VMs. When a VM is launched, the controller node posts a message to the chosen compute node, which loads the image from image storage. It also runs a network service that configures the interfaces and bridges the VM uses, and gives each VM ephemeral storage. Network node: manages the network elements VMs use to reach the internet: assigning IP addresses to VMs and routing traffic among VMs and between VMs and the internet.",
-     "variants":[{"exam":"FQA","part":"II","q":"Draw a well-labeled OpenStack cloud architecture diagram showing the major components and nodes. Explain the role of the Compute Node and the Network Node. [10]"}]},
-    {"key":"essay-dmz","topic":"design","type":"essay",
-     "master":"A DMZ is a network region between two firewalls: an exterior firewall protecting the whole network and an interior firewall protecting the intranet. Externally accessible services (e.g. web servers) are placed in the DMZ.",
-     "variants":[{"exam":"M2425","part":"II","q":"Explain Demilitarized Zone (DMZ) in network security, securing the cloud architecture. [5]"}]},
-
-    {"key":"scaling-out","topic":"models","type":"tf","answer":true,
-     "master":"Scaling out = adding more server instances (e.g. from two load-balanced web servers to three). Scaling up = adding resources to one computer.",
-     "reason":"زيادة عدد السيرفرات = Scaling out.",
-     "variants":[{"exam":"F21S","part":"I","q":"Scaling out occurs when going from two load-balanced web server instances to three instances.","a":true}]},
-    {"key":"container-hardware","topic":"models","type":"tf","answer":false,
-     "master":"A container has no separate OS; it runs on top of the host operating system and does not communicate directly with the hardware.",
-     "reason":"الـ container فوق نظام التشغيل، ما يكلّم الهاردوير مباشرة.",
-     "variants":[{"exam":"F21S","part":"I","q":"When using a container, the contained application communicates directly with hardware.","a":false}]},
-    {"key":"vm-share","topic":"models","type":"tf","answer":false,
-     "master":"In the VM model each VM needs its own guest OS, even when two VMs run the same app. Sharing common libraries (Bin/Libs) is a feature of containers, not VMs.",
-     "reason":"المشاركة في المكتبات ميزة الـ containers مو الـ VMs.",
-     "variants":[
-      {"exam":"F21SuO","part":"I","q":"In the Virtualization model, if two VMs run the same application, they can share any common functionalities or libraries.","a":false},
-      {"exam":"M2425","part":"I","q":"In the Virtualization model, if two VMs run the same application they can share any common functionalities or libraries.","a":false},
-      {"exam":"M2526","part":"I","q":"In the Virtualization model, if two VMs run the same application they can share any common functionalities or libraries.","a":false}]},
-    {"key":"vm-guest","topic":"models","type":"tf","answer":true,
-     "master":"In virtualization each guest appears to be an independent, self-contained computer with its own processor, memory and peripherals, running a standard OS.",
-     "reason":"هذا تعريف الـ VM من الكتاب حرفياً تقريباً.",
-     "variants":[
-      {"exam":"O1","part":"I","q":"In virtualization, each guest appears to be an independent, self-contained computer with its own processor, memory, and peripherals, running a standard operating system.","a":true},
-      {"exam":"O2","part":"I","q":"In virtualization each guest appears to be an independent, self-contained computer with its own processor, memory, and peripherals, running a standard operating system.","a":true}]},
-    {"key":"iaas","topic":"models","type":"tf","answer":true,
-     "master":"IaaS: the consumer provisions processing, storage, networks and runs arbitrary software (including the OS); does not manage the underlying infrastructure but controls the OS, storage and deployed apps.",
-     "reason":"التحكم بنظام التشغيل والتخزين وتشغيل أي برنامج = IaaS.",
-     "variants":[
-      {"exam":"F21Su","part":"I","q":"In IaaS, the tenant can provision any computing resources where the consumer is able to deploy and run arbitrary software.","a":true},
-      {"exam":"O2","part":"I","q":"In IaaS cloud service model, the tenant does not manage or control the underlying cloud infrastructure but has control over operating systems, storage, and deployed applications and possibly limited control of select networking components.","a":true},
-      {"exam":"FQA","part":"I","type":"mcq","q":"Which cloud service model allows the consumer to provision processing, storage, networks, and run arbitrary software, but the consumer does not manage the underlying physical infrastructure?","options":["Software as a Service (SaaS)","Platform as a Service (PaaS)","Infrastructure as a Service (IaaS)","Identity as a Service (IDaaS)"],"a":"Infrastructure as a Service (IaaS)"}]},
-    {"key":"saas-deploy","topic":"models","type":"tf","answer":false,
-     "master":"Deploying your own applications built with the provider's languages, libraries and tools describes PaaS, not SaaS. SaaS users only use ready applications.",
-     "reason":"نشر تطبيقاتك بأدوات المزوّد = PaaS.",
-     "fix":"مفتاح 2022/2023 Fall حط True. هذا وصف الـ PaaS حسب تعريف NIST في الكتاب، والمفتاح الثاني (Other exams 1) حطها False. الإجابة الصحيحة False.",
-     "variants":[
-      {"exam":"O1","part":"I","q":"In SaaS, the tenant can deploy applications onto the cloud infrastructure that are created using programming languages, libraries, services, and tools supported by the provider.","a":false},
-      {"exam":"F22F","part":"I","q":"In SaaS, the tenant can deploy applications onto the cloud infrastructure that are created using programming languages, libraries, services, and tools supported by the provider.","a":true,"note":"answer key says True"}]},
-    {"key":"saas-control","topic":"models","type":"tf","answer":false,
-     "master":"Control over the OS, storage and deployed applications describes IaaS. In SaaS the tenant controls none of these; it only uses the provider's application.",
-     "reason":"الوصف هذا حق الـ IaaS. مستخدم الـ SaaS ما يتحكم بنظام ولا تخزين ولا ينشر تطبيقات.",
-     "fix":"الإجابة False صحيحة، لكن السبب في ملف الـ T/F («يتحكم فقط بالتطبيقات اللي ينشرها») غلط: مستخدم الـ SaaS ما ينشر تطبيقات (هذا PaaS)، والجملة كلها تعريف الـ IaaS.",
-     "variants":[{"exam":"M24D","part":"I","q":"In SaaS, the tenant does not manage or control the underlying cloud infrastructure but has control over operating systems, storage, and deployed applications and possibly limited control of select networking components.","a":false}]},
-    {"key":"flavors","topic":"models","type":"tf","answer":true,
-     "master":"To maximise use of a single host, most cloud providers offer a limited number of guest configurations called flavors (number of processors, memory, local disk).",
-     "reason":"الـ flavors عددها محدود عشان تتعبّى السيرفرات بكفاءة.",
-     "variants":[{"exam":"M24D","part":"I","q":"By Flavors, most cloud providers limit the number of guest configurations to maximize the use of a single host.","a":true}]},
-    {"key":"essay-service-models","topic":"models","type":"essay",
-     "master":"SaaS: ready applications used over the internet (e.g. Gmail); the user manages no servers or systems. PaaS: a platform to develop and run applications (e.g. Google App Engine); the provider manages the infrastructure, the user manages the application. IaaS: provides servers, storage and networks (e.g. Amazon EC2); the user installs and manages the OS and applications.",
-     "variants":[{"exam":"M2526","part":"II","q":"Compare between cloud service models. [10]"}]},
-
-    {"key":"fluid-design","topic":"mobweb","type":"tf","answer":false,
-     "master":"Fluid design is the opposite of fixed-width design: it uses percentages so the page flows to fit any viewport. It is not specifically for sites built for mobile first.",
-     "reason":"الـ Fluid يتكيّف مع كل الشاشات، مو خاص بمواقع الجوال.",
-     "variants":[{"exam":"F21S","part":"I","q":"Fluid design technique is used for solving screen size issues that face websites that are initially and basically developed for mobile users.","a":false}]},
-    {"key":"user-agent","topic":"mobweb","type":"tf","answer":true,
-     "master":"Browser sniffing reads the user agent string sent with each page request to detect the browser/platform and redirect mobile users.",
-     "reason":"الـ user agent string هو اللي يخلّي الـ browser sniffing ممكن.",
-     "variants":[{"exam":"F21S","part":"I","q":"User agent string is sent in page requests for performing browser sniffing.","a":true}]},
-    {"key":"rwd-principles","topic":"mobweb","type":"tf","answer":false,
-     "master":"Responsive web design relies on three techniques: fluid design, flexible images and CSS media queries. Fixed-width design and a separate mobile site are NOT among them.",
-     "reason":"الثلاثة: Fluid + Flexible images + Media queries. الـ fixed-width عكس الـ responsive.",
-     "variants":[
-      {"exam":"F21SuO","part":"I","q":"Fixed-width design is one of the main techniques used in responsive web design.","a":false},
-      {"exam":"M2425","part":"I","q":"fixed-width design is one of the main techniques used in responsive web design.","a":false},
-      {"exam":"M2526","part":"I","q":"fixed-width design is one of the main techniques used in responsive web design.","a":false},
-      {"exam":"FQA","part":"I","type":"mcq","q":"Which of the following is NOT one of the three principles of responsive web design?","options":["Fluid design","Flexible images","CSS media queries","Separate mobile site architecture"],"a":"Separate mobile site architecture"}]},
-    {"key":"breakpoints","topic":"mobweb","type":"tf","answer":true,
-     "master":"Breakpoints are the widths at which a responsive site's display changes as you narrow the browser window.",
-     "reason":"هذا تعريف الـ breakpoints.",
-     "variants":[{"exam":"M24D","part":"I","q":"In a responsive website when narrowing your browser window, you'll notice that there are certain widths at which the display contents change, these widths are called breakpoints.","a":true}]},
-    {"key":"ajax","topic":"mobweb","type":"tf","answer":true,
-     "master":"AJAX solved some web-app weaknesses by sending and receiving data between client and server without page reloads.",
-     "reason":"AJAX = تبادل بيانات في الخلفية بدون إعادة تحميل.",
-     "variants":[{"exam":"O2","part":"I","q":"Some of the weaknesses of web apps were solved with the introduction of Asynchronous JavaScript and XML (AJAX), which allows sending and receiving of data from client to server without the need for page reloads.","a":true}]},
-    {"key":"spa","topic":"mobweb","type":"tf","answer":true,
-     "master":"In a single-page application, JavaScript fetches data behind the scenes and manipulates the DOM to show a new view without reloading the page.",
-     "reason":"هذا تعريف الـ SPA.",
-     "variants":[{"exam":"O2","part":"I","q":"In a single page application (SPA), the JavaScript fetches the data behind the scenes and then manipulates the Document Object Model (DOM) to present the user with a different view without requiring a page reload.","a":true}]},
-
-    {"key":"scenario","topic":"practical","type":"scenario",
-     "master":"Part III RESTful scenario (Tasks 1–3).",
-     "variants":[
-      {"exam":"M24D","part":"III","q":"Money2Home (SAR2Any.json)","pattern":"A"},
-      {"exam":"FQA","part":"III","q":"TravelFare (FareRates.json)","pattern":"A"},
-      {"exam":"P1","part":"III","q":"Uber (riders.json)","pattern":"A"},
-      {"exam":"P3","part":"III","q":"Restaurant (food.json)","pattern":"A"},
-      {"exam":"P4","part":"III","q":"Calories (Calories.json)","pattern":"A"},
-      {"exam":"P2","part":"III","q":"Metric converter + transactions.json","pattern":"B"},
-      {"exam":"P5","part":"III","q":"Premier League points (results.json)","pattern":"C"},
-      {"exam":"M2526","part":"III","q":"GPA calculator (course files)","pattern":"C"},
-      {"exam":"M2425","part":"III","q":"Weight converter (no file)","pattern":"none"}]},
-    {"key":"json-to-xml","topic":"practical","type":"essay",
-     "master":"Add one root element, one child element per array item, and one element per field; element names cannot contain spaces.",
-     "variants":[
-      {"exam":"FQA","part":"III","q":"Provide the XML representation of the Premier League JSON. [8]"},
-      {"exam":"M2425","part":"II","q":"Provide the XML representation of the employees JSON. [10]"},
-      {"exam":"M2526","part":"II","q":"Provide the XML representation of the employees JSON. [10]"}]},
-    {"key":"soap-complete","topic":"practical","type":"essay",
-     "master":"Response element is <ns2:opNameResponse> containing <return>; fix mismatched open/close tags.",
-     "variants":[{"exam":"M24D","part":"II","q":"Complete the missing XML elements in the SOAP request and response (areaOfCircle). [6]"}]}
-  ]
+  "F21SuO": {
+   "name": "Final 2021/2022 Summer (other branches)",
+   "file": "True & False compilation p.3-4"
+  },
+  "F22F": {
+   "name": "Final 2022/2023 Fall",
+   "file": "True & False compilation p.5"
+  },
+  "M24D": {
+   "name": "Mock 2024 First Semester",
+   "file": "TM352-Mock_Exam.docx + T/F compilation p.6-7"
+  },
+  "O1": {
+   "name": "Other exams 1",
+   "file": "True & False compilation p.8-9"
+  },
+  "O2": {
+   "name": "Other exams 2",
+   "file": "True & False compilation p.10-11"
+  },
+  "M2425": {
+   "name": "Mock 24-25 Spring",
+   "file": "TM352-MOCK-24-25 (+Solved)"
+  },
+  "M2526": {
+   "name": "Mock 25-26 Fall",
+   "file": "TM352-MOCK-25-26 (+Solved)"
+  },
+  "FQA": {
+   "name": "Final (Questions/Answers set)",
+   "file": "TM352_-_Final_-_Questions/Answers"
+  },
+  "P1": {
+   "name": "Final 2021/2022 Summer KSA (Uber)",
+   "file": "Fianl_-_TM352_-_1"
+  },
+  "P2": {
+   "name": "Final 2021/2022 Summer KSA (Metric)",
+   "file": "Fianl_-_TM352_-_2"
+  },
+  "P3": {
+   "name": "Final paper 3 (Restaurant)",
+   "file": "Fianl_-_TM352_-_3"
+  },
+  "P4": {
+   "name": "Final paper 4 (Calories)",
+   "file": "Fianl_-_TM352_-_4"
+  },
+  "P5": {
+   "name": "Final paper 5 (Premier League)",
+   "file": "Fianl_-_TM352_-_5"
+  }
+ },
+ "topics": {
+  "security": {
+   "block": "B1P5",
+   "en": "Web security & encryption"
+  },
+  "web": {
+   "block": "B1P1-P4",
+   "en": "Web foundations & services"
+  },
+  "mobile": {
+   "block": "B3P2",
+   "en": "Mobile apps: native / web / hybrid"
+  },
+  "design": {
+   "block": "B2P2",
+   "en": "Designing a cloud: OpenStack & AWS"
+  },
+  "models": {
+   "block": "B2P1",
+   "en": "Cloud models & virtualization"
+  },
+  "mobweb": {
+   "block": "B3P1",
+   "en": "Mobile web & responsive design"
+  },
+  "practical": {
+   "block": "Part III",
+   "en": "Practical: RESTful scenarios, JSON→XML, SOAP"
+  }
+ },
+ "keys": [
+  {
+   "key": "caesar-substitution",
+   "topic": "security",
+   "type": "tf",
+   "answer": true,
+   "master": "Caesar cipher is a substitution cipher: each letter is replaced by another letter a fixed number of places away.",
+   "reason": "Caesar يبدّل كل حرف بحرف ثاني، يعني هو Substitution cipher.",
+   "variants": [
+    {
+     "exam": "F21S",
+     "part": "I",
+     "q": "The Caesar cipher is a substitution cipher.",
+     "a": true
+    },
+    {
+     "exam": "F22F",
+     "part": "I",
+     "q": "Caesar cipher is an example of Substitution cipher.",
+     "a": true
+    },
+    {
+     "exam": "M24D",
+     "part": "I",
+     "q": "Caesar cipher is an example of a Substitution cipher.",
+     "a": true
+    },
+    {
+     "exam": "O1",
+     "part": "I",
+     "q": "The Caesar cipher is a substitution cipher.",
+     "a": true
+    }
+   ],
+   "explainedAt": "s-classic"
+  },
+  {
+   "key": "substitution-def",
+   "topic": "security",
+   "type": "tf",
+   "answer": true,
+   "master": "In substitution ciphers, letters of the plaintext are replaced with other letters during encryption.",
+   "reason": "هذا تعريف الـ Substitution cipher بالضبط.",
+   "variants": [
+    {
+     "exam": "F21Su",
+     "part": "I",
+     "q": "In Substitution ciphers, letters of the plaintext messages are replaced with other letters during the encryption.",
+     "a": true
+    }
+   ],
+   "explainedAt": "s-classic"
+  },
+  {
+   "key": "block-vs-caesar",
+   "topic": "security",
+   "type": "tf",
+   "answer": true,
+   "master": "A block cipher hides the language's statistical properties better than the Caesar cipher.",
+   "reason": "Caesar يبدّل حرف بحرف فتبقى تكرارات الحروف ظاهرة؛ الـ Block cipher يخفيها أفضل.",
+   "variants": [
+    {
+     "exam": "F21SuO",
+     "part": "I",
+     "q": "Block cipher is better than Caesar cipher in hiding the language statistical properties in the ciphertext.",
+     "a": true
+    },
+    {
+     "exam": "M2425",
+     "part": "I",
+     "q": "Block cipher is better than Caesar cipher in hiding the language statistical properties in the ciphertext.",
+     "a": true
+    },
+    {
+     "exam": "M2526",
+     "part": "I",
+     "q": "Block cipher is better than Caesar cipher in hiding the language statistical properties in the ciphertext.",
+     "a": true
+    }
+   ],
+   "explainedAt": "s-classic"
+  },
+  {
+   "key": "dh-key-exchange",
+   "topic": "security",
+   "type": "tf",
+   "answer": false,
+   "master": "Diffie–Hellman is used for key exchange, not for encrypting the message itself.",
+   "reason": "Diffie–Hellman وظيفته تبادل المفتاح (key exchange) مو التشفير نفسه.",
+   "fix": "مفتاح «Other exams 1» حط الإجابة True. الأغلبية والسبب المكتوب في مفتاح 2021/2022 Spring: هو لتبادل المفاتيح، فالإجابة المعتمدة هنا False.",
+   "variants": [
+    {
+     "exam": "F21S",
+     "part": "I",
+     "q": "Diffie–Hellman algorithm is used for Asymmetric key encryption.",
+     "a": false
+    },
+    {
+     "exam": "O1",
+     "part": "I",
+     "q": "Diffie-Hellman algorithm is used for Asymmetric key encryption.",
+     "a": true,
+     "note": "answer key says True"
+    }
+   ],
+   "explainedAt": "s-dh"
+  },
+  {
+   "key": "interception-vs-dos",
+   "topic": "security",
+   "type": "tf",
+   "answer": false,
+   "master": "Preventing users from accessing their resources (e.g. by bulk-mailers) is a denial-of-service (DoS) attack, not interception. Interception is unauthorized access / eavesdropping.",
+   "reason": "منع المستخدم من الوصول = DoS. الـ Interception = تجسس/اطلاع بدون إذن.",
+   "variants": [
+    {
+     "exam": "F21S",
+     "part": "I",
+     "q": "In interception attack, the bulk-mailers could prevent users from accessing their resources.",
+     "a": false
+    },
+    {
+     "exam": "O1",
+     "part": "I",
+     "q": "In interception attack, the bulk-mailers could prevent users from accessing their resources.",
+     "a": false
+    }
+   ],
+   "explainedAt": "s-threats"
+  },
+  {
+   "key": "modification-vs-dos",
+   "topic": "security",
+   "type": "tf",
+   "answer": false,
+   "master": "A client who cannot reach the shop because of a flood of fake requests is a victim of denial-of-service (DoS), not modification.",
+   "reason": "طلبات وهمية كثيرة تمنع الوصول = DoS، مو Modification.",
+   "variants": [
+    {
+     "exam": "F21SuO",
+     "part": "I",
+     "q": "Modification is the security class threat that happens when a client cannot access the online shop of a vendor's company due to an intensive number of fake shopping requests.",
+     "a": false
+    },
+    {
+     "exam": "M2425",
+     "part": "I",
+     "q": "Modification is the security class threat that happens when a client cannot access the online shop of a vendor's company due to an intensive number of fake shopping requests.",
+     "a": false
+    },
+    {
+     "exam": "M2526",
+     "part": "I",
+     "q": "Modification is the security class threat that happens when a client cannot access the online shop of a vendor's company due to an intensive number of fake shopping requests.",
+     "a": false
+    }
+   ],
+   "explainedAt": "s-threats"
+  },
+  {
+   "key": "fabrication",
+   "topic": "security",
+   "type": "tf",
+   "answer": true,
+   "master": "Fabrication: a message appears to come from someone (e.g. the tutor) who never sent it.",
+   "reason": "رسالة مزوّرة باسم شخص ما أرسلها = Fabrication.",
+   "variants": [
+    {
+     "exam": "F21Su",
+     "part": "I",
+     "q": "Fabrication is the security class threat that happens when a student receives an email appearing to be from his tutor, but his tutor did not send the email.",
+     "a": true
+    }
+   ],
+   "explainedAt": "s-threats"
+  },
+  {
+   "key": "auth-are",
+   "topic": "security",
+   "type": "tf",
+   "answer": true,
+   "master": "Fingerprint authentication is 'something you are' authentication.",
+   "reason": "البصمة جزء من جسمك = something you are.",
+   "variants": [
+    {
+     "exam": "F21S",
+     "part": "I",
+     "q": "Fingerprint authentication is an example of \"something you are\" authentication.",
+     "a": true
+    }
+   ],
+   "explainedAt": "s-auth"
+  },
+  {
+   "key": "auth-know",
+   "topic": "security",
+   "type": "tf",
+   "answer": false,
+   "master": "Username and password authentication is 'what you know', not 'what you are'.",
+   "reason": "كلمة المرور شي تعرفه = what you know.",
+   "variants": [
+    {
+     "exam": "F21Su",
+     "part": "I",
+     "q": "Username and password authentication is an example of What you are authentication.",
+     "a": false
+    }
+   ],
+   "explainedAt": "s-auth"
+  },
+  {
+   "key": "integrity",
+   "topic": "security",
+   "type": "tf",
+   "answer": false,
+   "master": "Integrity ensures data has not been modified on the way to its destination. Authenticity verifies the identity of the sender/source.",
+   "reason": "عدم تعديل البيانات = Integrity. الـ Authenticity = التأكد من هوية المرسل.",
+   "variants": [
+    {
+     "exam": "F21SuO",
+     "part": "I",
+     "q": "Authenticity is one of the key security concepts that is meant to ensure data has not been modified on the way to its destination.",
+     "a": false
+    },
+    {
+     "exam": "M2425",
+     "part": "I",
+     "q": "Authenticity is one of the key security concept that is meant to ensure data has not been modified on the way to its destination.",
+     "a": false
+    },
+    {
+     "exam": "M2526",
+     "part": "I",
+     "q": "Authenticity is one of the key security concept that is meant to ensure data has not been modified on the way to its destination.",
+     "a": false
+    },
+    {
+     "exam": "FQA",
+     "part": "I",
+     "type": "mcq",
+     "q": "When data is protected so that it is infeasible for its contents to be changed in transit without any such changes being instantly obvious to the recipient, this ensures:",
+     "options": [
+      "Privacy",
+      "Authenticity",
+      "Integrity",
+      "Authorization"
+     ],
+     "a": "Integrity"
+    }
+   ],
+   "explainedAt": "s-cia"
+  },
+  {
+   "key": "asym-confidentiality",
+   "topic": "security",
+   "type": "tf",
+   "answer": true,
+   "master": "For confidentiality with asymmetric keys: encrypt with the receiver's public key, decrypt with the receiver's private key.",
+   "reason": "السرية: نشفّر بالمفتاح العام حق المستقبل، وهو وحده يفك بمفتاحه الخاص.",
+   "variants": [
+    {
+     "exam": "F21SuO",
+     "part": "I",
+     "q": "To ensure data confidentiality in asymmetric key encryption, we use the receiver's public key for encryption and receiver's private key for decryption.",
+     "a": true
+    },
+    {
+     "exam": "M2425",
+     "part": "I",
+     "q": "To ensure data confidentiality in asymmetric key encryption, we use the receiver's public key for encryption and receiver's private key for decryption.",
+     "a": true
+    },
+    {
+     "exam": "M2526",
+     "part": "I",
+     "q": "To ensure data confidentiality in asymmetric key encryption, we use the receiver's public key for encryption and receiver's private key for decryption.",
+     "a": true
+    }
+   ],
+   "explainedAt": "s-keys"
+  },
+  {
+   "key": "asym-def",
+   "topic": "security",
+   "type": "mcq",
+   "answer": "Asymmetric key methods",
+   "master": "Asymmetric key methods use two related keys produced in pairs: one encrypts, the other decrypts.",
+   "reason": "مفتاحين مرتبطين (عام وخاص) = Asymmetric.",
+   "variants": [
+    {
+     "exam": "FQA",
+     "part": "I",
+     "type": "mcq",
+     "q": "Which encryption method involves using two related keys, produced in pairs, where one key is used to encrypt a message and the other key is used to decrypt it?",
+     "options": [
+      "Symmetric key methods",
+      "Asymmetric key methods",
+      "Diffie-Hellman methods",
+      "Hash functions"
+     ],
+     "a": "Asymmetric key methods"
+    }
+   ],
+   "explainedAt": "s-keys"
+  },
+  {
+   "key": "ds-keys",
+   "topic": "security",
+   "type": "tf",
+   "answer": false,
+   "master": "A digital signature uses asymmetric keys: the sender's private key signs (encrypts the hash) and the sender's public key verifies it.",
+   "reason": "التوقيع: المرسل يوقّع بمفتاحه الخاص، وأي أحد يتحقق بمفتاح المرسل العام.",
+   "variants": [
+    {
+     "exam": "F21Su",
+     "part": "I",
+     "q": "To verify a digital signature we need the receiver's private key.",
+     "a": false
+    },
+    {
+     "exam": "M24D",
+     "part": "I",
+     "q": "Symmetric key cryptography is used to achieve digital signature.",
+     "a": false
+    },
+    {
+     "exam": "O2",
+     "part": "I",
+     "q": "Digital signature is achieved by using public key encryption method, where public key is used for encryption and private key is used for decryption.",
+     "a": false
+    }
+   ],
+   "explainedAt": "s-hash"
+  },
+  {
+   "key": "hashing",
+   "topic": "security",
+   "type": "tf",
+   "answer": true,
+   "master": "A hash function is chosen so that any minor change to the message gives a different hash value.",
+   "reason": "أي تغيير بسيط في الرسالة يطلع hash مختلف، وهذا اللي يكشف التلاعب.",
+   "variants": [
+    {
+     "exam": "M24D",
+     "part": "I",
+     "q": "In Message Hashing technique, the hash function is chosen so that any minor change to the original message will result in a different hash value.",
+     "a": true
+    }
+   ],
+   "explainedAt": "s-hash"
+  },
+  {
+   "key": "digest-md5",
+   "topic": "security",
+   "type": "mcq",
+   "answer": "Digest authentication",
+   "master": "Digest authentication uses the MD5 hash function with a server nonce, so the password never travels in clear.",
+   "reason": "الـ MD5 + nonce = Digest. الـ Basic يرسل Base64 بس.",
+   "variants": [
+    {
+     "exam": "FQA",
+     "part": "I",
+     "type": "mcq",
+     "q": "Which of the following authentication methods relies on using the MD5 hash function to securely handle user credentials?",
+     "options": [
+      "Basic authentication",
+      "Digest authentication",
+      "Client certificates",
+      "Secure Sockets Layer (SSL)"
+     ],
+     "a": "Digest authentication"
+    }
+   ],
+   "explainedAt": "s-auth"
+  },
+  {
+   "key": "hybrid-encryption",
+   "topic": "security",
+   "type": "mcq",
+   "answer": "Symmetric key method",
+   "master": "In hybrid encryption, a symmetric key method encrypts the message efficiently, then a public key system protects the key.",
+   "reason": "الرسالة تتشفر بالمتماثل لأنه أسرع، ثم المفتاح نفسه يتحمى بالمفتاح العام.",
+   "variants": [
+    {
+     "exam": "FQA",
+     "part": "I",
+     "type": "mcq",
+     "q": "In a hybrid encryption system, which method is typically used first for efficient message encryption before being paired with a public key system?",
+     "options": [
+      "Symmetric key method",
+      "Digest authentication",
+      "Basic authentication",
+      "SSL"
+     ],
+     "a": "Symmetric key method"
+    }
+   ],
+   "explainedAt": "s-keys"
+  },
+  {
+   "key": "essay-basic-digest",
+   "topic": "security",
+   "type": "essay",
+   "master": "Basic: the client sends username:password encoded in Base64 in the Authorization header; Base64 is easily decoded, so it is effectively plain text. Digest: the server sends a random nonce; the client replies with an MD5 hash of username, password, nonce and URI; the server compares it with its own hash. Digest uses MD5 and is more secure because the password never travels across the network and the nonce stops replay of a captured response.",
+   "variants": [
+    {
+     "exam": "FQA",
+     "part": "II",
+     "q": "Discuss Basic authentication and Digest authentication. Identify which method uses the MD5 hash function and briefly explain why it is more secure than the other. [10]"
+    }
+   ],
+   "explainedAt": "s-auth"
+  },
+  {
+   "key": "essay-basic-steps",
+   "topic": "security",
+   "type": "essay",
+   "master": "1) Client requests the restricted URI. 2) Server responds 401 Unauthorized. 3) User enters username/password. 4) Client re-sends the request with 'Authorization: Basic' + Base64 credentials. 5) Server verifies and returns 200 OK, or 401 again.",
+   "variants": [
+    {
+     "exam": "M2425",
+     "part": "II",
+     "q": "Demonstrate the steps of basic authentication applied when user attempts to access a restricted URI. [5]"
+    }
+   ],
+   "explainedAt": "s-auth"
+  },
+  {
+   "key": "essay-ca-steps",
+   "topic": "security",
+   "type": "essay",
+   "master": "1) Generate a key pair (private + public key). 2) Create a Certificate Signing Request (CSR) with the public key and company/domain details. 3) Submit the CSR to a Certificate Authority (CA). 4) Prove identity / domain ownership; the CA verifies it. 5) The CA signs and issues the certificate. 6) Install the certificate on the server and enable HTTPS.",
+   "variants": [
+    {
+     "exam": "M2425",
+     "part": "II",
+     "q": "Demonstrate the steps required to obtain a certificate for a web server signed by a Certificate Authority (CA)."
+    },
+    {
+     "exam": "M2526",
+     "part": "II",
+     "q": "Demonstrate the steps required to obtain a certificate for a web server signed by a Certificate Authority (CA). [10]"
+    }
+   ],
+   "explainedAt": "s-ca"
+  },
+  {
+   "key": "essay-caesar-dh",
+   "topic": "security",
+   "type": "essay",
+   "master": "Sender and receiver first agree a shared key K with Diffie–Hellman (sender secret = 3, receiver secret = 5, shared public value = 2). Each side computes its public value from its secret, exchanges it, then both compute the same K. Encryption at the sender: c = (p + K) mod 144697 for every Unicode character p. Decryption at the receiver: p = (c − K) mod 144697. The modulus is 144697 because the alphabet is all Unicode characters, not 26 letters.",
+   "fix": "الحل المنشور يستخدم mod 26، لكن السؤال يقول عدد حروف Unicode = 144697، فلازم mod 144697. والحل ما حسب الأرقام أصلاً. معادلة Diffie–Hellman الحسابية مو موجودة في أي ملف من المصادر، فما نقدر نحسب K هنا بدون اختراع.",
+   "variants": [
+    {
+     "exam": "M2526",
+     "part": "II",
+     "q": "Show the equations and steps applied by both sender and receivers for encrypting messages written in Unicode characters using Caesar encryption. The encryption should use a key generated by Diffie–Hellman algorithm with sender's secret key 3, shared plaintext 2, receiver's secret key 5. Hint: the number of Unicode characters is 144697. [10]"
+    }
+   ],
+   "explainedAt": "s-dh"
+  },
+  {
+   "key": "soap-xml",
+   "topic": "web",
+   "type": "tf",
+   "answer": false,
+   "master": "SOAP messages are XML documents; a SOAP request is carried as XML (not JSON, not in the URI).",
+   "reason": "الـ SOAP = XML دايماً. الـ URI هذا شغل الـ REST.",
+   "variants": [
+    {
+     "exam": "F21S",
+     "part": "I",
+     "q": "SOAP is a W3C recommendation that uses JSON as its message format.",
+     "a": false
+    },
+    {
+     "exam": "F22F",
+     "part": "I",
+     "q": "SOAP messages contain XML document.",
+     "a": true
+    },
+    {
+     "exam": "M24D",
+     "part": "I",
+     "q": "In a SOAP web service the request is transported as URI.",
+     "a": false
+    },
+    {
+     "exam": "O1",
+     "part": "I",
+     "q": "In a SOAP web service, the request is transported as URI.",
+     "a": false
+    }
+   ],
+   "explainedAt": "wb-soap"
+  },
+  {
+   "key": "rest-transport",
+   "topic": "web",
+   "type": "tf",
+   "answer": true,
+   "master": "In a RESTful web service the request is transported as a URI (resources are addressed by URL); data is commonly exchanged as JSON.",
+   "reason": "الـ REST يعتمد على الـ URI، والبيانات غالباً JSON. المفتاحين حطوا الاثنين True.",
+   "variants": [
+    {
+     "exam": "F22F",
+     "part": "I",
+     "q": "In a RESTful web service, the request is transported as JSON.",
+     "a": true
+    },
+    {
+     "exam": "O2",
+     "part": "I",
+     "q": "In a RESTful web service, the request is transported as URI.",
+     "a": true
+    }
+   ],
+   "explainedAt": "wb-soap"
+  },
+  {
+   "key": "mvc",
+   "topic": "web",
+   "type": "tf",
+   "answer": true,
+   "master": "MVC: Model = data and logic; View = displays content to the user; Controller = handles user input and controls the interaction between Model and View.",
+   "reason": "العرض شغل الـ View؛ الـ Controller ينظّم التفاعل بين الـ Model والـ View.",
+   "variants": [
+    {
+     "exam": "F21Su",
+     "part": "I",
+     "q": "Controller in MVC is a software code that controls the interactions between the Model and View.",
+     "a": true
+    },
+    {
+     "exam": "F21S",
+     "part": "I",
+     "q": "The web design controller module of MVC pattern is responsible for viewing content to the user.",
+     "a": false
+    }
+   ],
+   "explainedAt": "wb-mvc"
+  },
+  {
+   "key": "head-method",
+   "topic": "web",
+   "type": "tf",
+   "answer": false,
+   "master": "HEAD requests only the headers of a resource, without the body. It does not modify files.",
+   "reason": "الـ HEAD يجيب الـ headers بس، ما يعدّل شي.",
+   "variants": [
+    {
+     "exam": "F21Su",
+     "part": "I",
+     "q": "HEAD is an HTTP method used for modifying files on the server.",
+     "a": false
+    },
+    {
+     "exam": "F22F",
+     "part": "I",
+     "q": "HEAD HTTP method used for modifying files on the server.",
+     "a": false
+    }
+   ],
+   "explainedAt": "wb-http"
+  },
+  {
+   "key": "json-valid",
+   "topic": "web",
+   "type": "tf",
+   "answer": true,
+   "master": "A name/value pair with a quoted name is valid JSON, e.g. {\"key\":\"123\"} or \"Name\":null.",
+   "reason": "الاسم بين علامتي تنصيص والقيمة نص أو null = صالح.",
+   "variants": [
+    {
+     "exam": "F22F",
+     "part": "I",
+     "q": "\"Name\":null is a valid JavaScript Object.",
+     "a": true
+    },
+    {
+     "exam": "M24D",
+     "part": "I",
+     "q": "{\"key\":\"123\"} is a valid JavaScript Object.",
+     "a": true
+    }
+   ],
+   "explainedAt": "wb-json"
+  },
+  {
+   "key": "tcp-port",
+   "topic": "web",
+   "type": "tf",
+   "answer": true,
+   "master": "TCP port numbers distinguish between different applications running on one computer in a network.",
+   "reason": "الـ IP يحدد الجهاز، والـ port يحدد التطبيق.",
+   "variants": [
+    {
+     "exam": "F22F",
+     "part": "I",
+     "q": "TCP Port number distinguishes between different applications running on any one computer in a network.",
+     "a": true
+    },
+    {
+     "exam": "O1",
+     "part": "I",
+     "q": "TCP Port numbers distinguish between different applications running on any one computer in a network.",
+     "a": true
+    }
+   ],
+   "explainedAt": "wb-http"
+  },
+  {
+   "key": "port-53",
+   "topic": "web",
+   "type": "tf",
+   "answer": false,
+   "master": "Port 53 is used for DNS; HTTP uses port 80.",
+   "reason": "53 = DNS، و 80 = HTTP.",
+   "variants": [
+    {
+     "exam": "F21SuO",
+     "part": "I",
+     "q": "Port 53 is the port used for Hypertext Transfer Protocol (HTTP).",
+     "a": false
+    },
+    {
+     "exam": "M2425",
+     "part": "I",
+     "q": "Port 53 is the port used for Hypertext Transfer Protocol (HTTP).",
+     "a": false
+    },
+    {
+     "exam": "M2526",
+     "part": "I",
+     "q": "Port 53 is the port used for Hypertext Transfer Protocol (HTTP).",
+     "a": false
+    }
+   ],
+   "explainedAt": "wb-http"
+  },
+  {
+   "key": "post-vs-get",
+   "topic": "web",
+   "type": "tf",
+   "answer": true,
+   "master": "POST is more secure than GET because the form data is not exposed in the URL.",
+   "reason": "الـ GET يحط البيانات في الرابط، الـ POST يحطها في جسم الطلب.",
+   "variants": [
+    {
+     "exam": "O1",
+     "part": "I",
+     "q": "The POST method of HTML form element is considered as most secure than GET method.",
+     "a": true
+    },
+    {
+     "exam": "O2",
+     "part": "I",
+     "q": "The POST method of HTML form element is considered as most insecure than GET method.",
+     "a": false
+    }
+   ],
+   "explainedAt": "wb-http"
+  },
+  {
+   "key": "ietf",
+   "topic": "web",
+   "type": "mcq",
+   "answer": "IETF",
+   "master": "The IETF is an open standards body that publishes Requests for Comments (RFCs) without formal membership requirements.",
+   "reason": "الـ RFCs + بدون عضوية رسمية = IETF.",
+   "variants": [
+    {
+     "exam": "FQA",
+     "part": "I",
+     "type": "mcq",
+     "q": "Which organization is an open standards body that publishes Requests for Comments (RFCs) for internet standards without formal membership requirements?",
+     "options": [
+      "W3C",
+      "NIST",
+      "IETF",
+      "OSI"
+     ],
+     "a": "IETF"
+    }
+   ],
+   "explainedAt": "wb-standards"
+  },
+  {
+   "key": "open-standards",
+   "topic": "web",
+   "type": "mcq",
+   "answer": "Open standards",
+   "master": "Web services use open standards to provide a standard means of interoperating between different applications across platforms.",
+   "reason": "التوافق بين المنصات يجي من المعايير المفتوحة.",
+   "variants": [
+    {
+     "exam": "FQA",
+     "part": "I",
+     "type": "mcq",
+     "q": "What do web services use to provide a standard means of interoperating between different software applications across a variety of platforms?",
+     "options": [
+      "Private networks",
+      "Open standards",
+      "Asymmetric keys",
+      "Single-page architectures"
+     ],
+     "a": "Open standards"
+    }
+   ],
+   "explainedAt": "wb-standards"
+  },
+  {
+   "key": "cordova-objc",
+   "topic": "mobile",
+   "type": "tf",
+   "answer": false,
+   "master": "Cordova lets developers access native mobile APIs using JavaScript (through plug-ins), not Objective-C.",
+   "reason": "في Cordova تكتب JavaScript، والـ plug-in هو اللي يترجم للـ native (Java أو Objective-C).",
+   "variants": [
+    {
+     "exam": "F21Su",
+     "part": "I",
+     "q": "Cordova enables developers to access native mobile APIs using Objective-C.",
+     "a": false
+    },
+    {
+     "exam": "F21SuO",
+     "part": "I",
+     "q": "Cordova enables developers to access native mobile APIs using Objective-C.",
+     "a": false
+    },
+    {
+     "exam": "M2425",
+     "part": "I",
+     "q": "Cordova enable developers to access native mobile APIs using Objective-C.",
+     "a": false
+    },
+    {
+     "exam": "M2526",
+     "part": "I",
+     "q": "Cordova enable developers to access native mobile APIs using Objective-C.",
+     "a": false
+    },
+    {
+     "exam": "O2",
+     "part": "I",
+     "q": "Cordova enables developers to access native mobile APIs using Objective-C.",
+     "a": false
+    }
+   ],
+   "explainedAt": "m-cordova"
+  },
+  {
+   "key": "native-hardware",
+   "topic": "mobile",
+   "type": "mcq",
+   "answer": "Native applications",
+   "master": "Native apps can make full use of the device's hardware (GPS, microphones, accelerometers) and are written in languages like Objective-C, Swift or Java.",
+   "reason": "استغلال كامل للهاردوير = Native.",
+   "variants": [
+    {
+     "exam": "FQA",
+     "part": "I",
+     "type": "mcq",
+     "q": "In mobile application development, which type of app is capable of making full use of the device's hardware capabilities (such as GPS, microphones, and accelerometers) using languages like Objective-C, Swift, or Java?",
+     "options": [
+      "Web applications",
+      "Native applications",
+      "Hybrid applications",
+      "Single-page applications"
+     ],
+     "a": "Native applications"
+    }
+   ],
+   "explainedAt": "m-native"
+  },
+  {
+   "key": "nodejs",
+   "topic": "mobile",
+   "type": "tf",
+   "answer": true,
+   "master": "Node.js is a server-side JavaScript engine: it runs JavaScript outside the web browser.",
+   "reason": "Node.js يشغّل JavaScript برّا المتصفح (على السيرفر).",
+   "variants": [
+    {
+     "exam": "O1",
+     "part": "I",
+     "q": "Node.js allows the execution of JavaScript without the need of a web browser.",
+     "a": true
+    },
+    {
+     "exam": "O2",
+     "part": "I",
+     "q": "Node.js allows JavaScript to execute in the web browser.",
+     "a": false
+    }
+   ],
+   "explainedAt": "m-node"
+  },
+  {
+   "key": "essay-native-web",
+   "topic": "mobile",
+   "type": "essay",
+   "master": "Native app: built for and deployed to one platform/OS; downloaded from app stores and runs only on a compatible platform; quality control through user ratings; works more efficiently and makes full use of the hardware (GPS, microphone, accelerometer); time-consuming to develop and port, needs a specialised skillset. Web app: runs inside a browser, built with HTML5, CSS3 and JavaScript; cross-platform; needs less skill; slower and less responsive with limited hardware access; security issue: reveals its source code.",
+   "variants": [
+    {
+     "exam": "FQA",
+     "part": "II",
+     "q": "A company is considering a native mobile application or a web application. a) Explain the characteristics of a Native Application. [5] b) Explain the characteristics of a Web Application. [5]"
+    }
+   ],
+   "explainedAt": "m-native"
+  },
+  {
+   "key": "task4",
+   "topic": "mobile",
+   "type": "essay",
+   "practical": true,
+   "master": "See the Task 4 answer bank in the practical chapter.",
+   "variants": [
+    {
+     "exam": "M24D",
+     "part": "III",
+     "q": "Task 4 (Money2Home): compare web/native/hybrid regarding use of mobile hardware; suggest hardware."
+    },
+    {
+     "exam": "FQA",
+     "part": "III",
+     "q": "Task 4 (TravelFare): compare web/native/hybrid regarding use of mobile hardware; suggest hardware."
+    },
+    {
+     "exam": "P1",
+     "part": "III",
+     "q": "Task 4 (Uber): compare web/native/hybrid regarding the development skills required."
+    },
+    {
+     "exam": "P2",
+     "part": "III",
+     "q": "Task 4 (Metric): advantages and disadvantages of developing as a native application."
+    },
+    {
+     "exam": "P3",
+     "part": "III",
+     "q": "Task 4 (Restaurant): compare web/native/hybrid regarding use of mobile hardware; suggest hardware."
+    },
+    {
+     "exam": "P4",
+     "part": "III",
+     "q": "Task 4 (Calories): compare web/native/hybrid regarding development skills and use of hardware resources."
+    },
+    {
+     "exam": "P5",
+     "part": "III",
+     "q": "Task 4 (Premier League): compare web/native/hybrid regarding development skills and use of hardware resources."
+    },
+    {
+     "exam": "M2425",
+     "part": "III",
+     "q": "Task 4 (Weight converter): compare web/native/hybrid regarding use of mobile hardware; suggest hardware."
+    },
+    {
+     "exam": "M2526",
+     "part": "III",
+     "q": "Task 4 (GPA): compare web/native/hybrid regarding responsiveness and use of hardware resources."
+    }
+   ],
+   "explainedAt": "m-compare"
+  },
+  {
+   "key": "static-content-aws",
+   "topic": "design",
+   "type": "tf",
+   "answer": false,
+   "master": "In AWS, static content is stored in Amazon S3. EC2 is the compute service; Cinder is OpenStack block storage, not AWS.",
+   "reason": "التخزين الثابت في AWS = S3. الـ EC2 = حوسبة، والـ Cinder تبع OpenStack.",
+   "variants": [
+    {
+     "exam": "F21Su",
+     "part": "I",
+     "q": "EC2 service is used for storing static content in AWS for VPC.",
+     "a": false
+    },
+    {
+     "exam": "F22F",
+     "part": "I",
+     "q": "Cinder service is used for storing static content in AWS for VPC.",
+     "a": false
+    },
+    {
+     "exam": "O1",
+     "part": "I",
+     "q": "EC2 service is used for storing static content in AWS for VPC.",
+     "a": false
+    },
+    {
+     "exam": "O2",
+     "part": "I",
+     "q": "EC2 service is used for storing static content in AWS for VPC.",
+     "a": false
+    }
+   ],
+   "explainedAt": "d-aws"
+  },
+  {
+   "key": "horizon",
+   "topic": "design",
+   "type": "tf",
+   "answer": true,
+   "master": "Horizon is the web-based dashboard for managing OpenStack compute, storage and networking.",
+   "reason": "Horizon = لوحة التحكم (dashboard) بالويب.",
+   "variants": [
+    {
+     "exam": "F21Su",
+     "part": "I",
+     "q": "Horizon component serves as a dashboard for users to manage OpenStack compute, storage, and networking services.",
+     "a": true
+    },
+    {
+     "exam": "FQA",
+     "part": "I",
+     "type": "mcq",
+     "q": "In the OpenStack cloud architecture, what is the web-page-based dashboard interface called?",
+     "options": [
+      "Neutron",
+      "Compute",
+      "Horizon",
+      "Identity"
+     ],
+     "a": "Horizon"
+    }
+   ],
+   "explainedAt": "d-services"
+  },
+  {
+   "key": "cloudfront",
+   "topic": "design",
+   "type": "tf",
+   "answer": true,
+   "master": "AWS CloudFront provides edge caching: content is delivered from the edge of the AWS network.",
+   "reason": "CloudFront = كاش على أطراف الشبكة (edge).",
+   "variants": [
+    {
+     "exam": "F21SuO",
+     "part": "I",
+     "q": "In AWS network, content caching is provided using CloudFront service from the network edge.",
+     "a": true
+    },
+    {
+     "exam": "M2425",
+     "part": "I",
+     "q": "In AWS network, content caching is provided using Cloud Front service from the network edge.",
+     "a": true
+    },
+    {
+     "exam": "M2526",
+     "part": "I",
+     "q": "In AWS network, content caching is provided using Cloud Front service from the network edge.",
+     "a": true
+    }
+   ],
+   "explainedAt": "d-aws"
+  },
+  {
+   "key": "glance",
+   "topic": "design",
+   "type": "tf",
+   "answer": true,
+   "master": "Glance is the OpenStack image service: it stores and manages VM and disk images.",
+   "reason": "Glance = خدمة الصور (images) حق الـ VMs.",
+   "variants": [
+    {
+     "exam": "F21SuO",
+     "part": "I",
+     "q": "Glance service is an OpenStack service for storing VM images.",
+     "a": true
+    },
+    {
+     "exam": "M2425",
+     "part": "I",
+     "q": "Glance service is an OpenStack service for storing VM images.",
+     "a": true
+    },
+    {
+     "exam": "M2526",
+     "part": "I",
+     "q": "Glance service is an OpenStack service for storing VM images.",
+     "a": true
+    }
+   ],
+   "explainedAt": "d-services"
+  },
+  {
+   "key": "images-block",
+   "topic": "design",
+   "type": "tf",
+   "answer": false,
+   "master": "The images block is the disk storage for VM images and it IS managed by one of the services running on the controller node.",
+   "reason": "الجملة قالت «not managed» والصح إنها managed بخدمة على الـ controller node.",
+   "variants": [
+    {
+     "exam": "M24D",
+     "part": "I",
+     "q": "In OpenStack cloud architecture the images block represents the disk storage used for VM images and it is not managed by one of the services running on the controller node.",
+     "a": false
+    }
+   ],
+   "explainedAt": "d-openstack"
+  },
+  {
+   "key": "openstack-access",
+   "topic": "design",
+   "type": "tf",
+   "answer": false,
+   "master": "Each OpenStack service supports four access approaches: web dashboard (Horizon), command line (CLI), API, and declarative scripting (YAML).",
+   "reason": "فيه أربع طرق، مو ثنتين.",
+   "variants": [
+    {
+     "exam": "F22F",
+     "part": "I",
+     "q": "There are only two approaches to access each service in OpenStack.",
+     "a": false
+    }
+   ],
+   "explainedAt": "d-services"
+  },
+  {
+   "key": "aws-platform",
+   "topic": "design",
+   "type": "tf",
+   "answer": true,
+   "master": "AWS (Amazon Web Services) is Amazon's cloud platform.",
+   "reason": "AWS منصة السحابة حق Amazon.",
+   "variants": [
+    {
+     "exam": "F22F",
+     "part": "I",
+     "q": "AWS is Cloud Platform by Amazon.",
+     "a": true
+    }
+   ],
+   "explainedAt": "d-aws"
+  },
+  {
+   "key": "s3-route53",
+   "topic": "design",
+   "type": "tf",
+   "answer": false,
+   "master": "Amazon S3 is a storage service. Amazon Route 53 is the DNS service.",
+   "reason": "S3 = تخزين، Route 53 = DNS.",
+   "variants": [
+    {
+     "exam": "M24D",
+     "part": "I",
+     "q": "AWS architecture, 'Amazon S3' is a DNS service by Amazon.",
+     "a": false
+    }
+   ],
+   "explainedAt": "d-aws"
+  },
+  {
+   "key": "essay-openstack-nodes",
+   "topic": "design",
+   "type": "essay",
+   "master": "Compute node: the host computer for the guest VMs. When a VM is launched, the controller node posts a message to the chosen compute node, which loads the image from image storage. It also runs a network service that configures the interfaces and bridges the VM uses, and gives each VM ephemeral storage. Network node: manages the network elements VMs use to reach the internet: assigning IP addresses to VMs and routing traffic among VMs and between VMs and the internet.",
+   "variants": [
+    {
+     "exam": "FQA",
+     "part": "II",
+     "q": "Draw a well-labeled OpenStack cloud architecture diagram showing the major components and nodes. Explain the role of the Compute Node and the Network Node. [10]"
+    }
+   ],
+   "explainedAt": "d-openstack"
+  },
+  {
+   "key": "essay-dmz",
+   "topic": "design",
+   "type": "essay",
+   "master": "A DMZ is a network region between two firewalls: an exterior firewall protecting the whole network and an interior firewall protecting the intranet. Externally accessible services (e.g. web servers) are placed in the DMZ.",
+   "variants": [
+    {
+     "exam": "M2425",
+     "part": "II",
+     "q": "Explain Demilitarized Zone (DMZ) in network security, securing the cloud architecture. [5]"
+    }
+   ],
+   "explainedAt": "d-infra"
+  },
+  {
+   "key": "scaling-out",
+   "topic": "models",
+   "type": "tf",
+   "answer": true,
+   "master": "Scaling out = adding more server instances (e.g. from two load-balanced web servers to three). Scaling up = adding resources to one computer.",
+   "reason": "زيادة عدد السيرفرات = Scaling out.",
+   "variants": [
+    {
+     "exam": "F21S",
+     "part": "I",
+     "q": "Scaling out occurs when going from two load-balanced web server instances to three instances.",
+     "a": true
+    }
+   ],
+   "explainedAt": "c-scaling"
+  },
+  {
+   "key": "container-hardware",
+   "topic": "models",
+   "type": "tf",
+   "answer": false,
+   "master": "A container has no separate OS; it runs on top of the host operating system and does not communicate directly with the hardware.",
+   "reason": "الـ container فوق نظام التشغيل، ما يكلّم الهاردوير مباشرة.",
+   "variants": [
+    {
+     "exam": "F21S",
+     "part": "I",
+     "q": "When using a container, the contained application communicates directly with hardware.",
+     "a": false
+    }
+   ],
+   "explainedAt": "c-containers"
+  },
+  {
+   "key": "vm-share",
+   "topic": "models",
+   "type": "tf",
+   "answer": false,
+   "master": "In the VM model each VM needs its own guest OS, even when two VMs run the same app. Sharing common libraries (Bin/Libs) is a feature of containers, not VMs.",
+   "reason": "المشاركة في المكتبات ميزة الـ containers مو الـ VMs.",
+   "variants": [
+    {
+     "exam": "F21SuO",
+     "part": "I",
+     "q": "In the Virtualization model, if two VMs run the same application, they can share any common functionalities or libraries.",
+     "a": false
+    },
+    {
+     "exam": "M2425",
+     "part": "I",
+     "q": "In the Virtualization model, if two VMs run the same application they can share any common functionalities or libraries.",
+     "a": false
+    },
+    {
+     "exam": "M2526",
+     "part": "I",
+     "q": "In the Virtualization model, if two VMs run the same application they can share any common functionalities or libraries.",
+     "a": false
+    }
+   ],
+   "explainedAt": "c-containers"
+  },
+  {
+   "key": "vm-guest",
+   "topic": "models",
+   "type": "tf",
+   "answer": true,
+   "master": "In virtualization each guest appears to be an independent, self-contained computer with its own processor, memory and peripherals, running a standard OS.",
+   "reason": "هذا تعريف الـ VM من الكتاب حرفياً تقريباً.",
+   "variants": [
+    {
+     "exam": "O1",
+     "part": "I",
+     "q": "In virtualization, each guest appears to be an independent, self-contained computer with its own processor, memory, and peripherals, running a standard operating system.",
+     "a": true
+    },
+    {
+     "exam": "O2",
+     "part": "I",
+     "q": "In virtualization each guest appears to be an independent, self-contained computer with its own processor, memory, and peripherals, running a standard operating system.",
+     "a": true
+    }
+   ],
+   "explainedAt": "c-virt"
+  },
+  {
+   "key": "iaas",
+   "topic": "models",
+   "type": "tf",
+   "answer": true,
+   "master": "IaaS: the consumer provisions processing, storage, networks and runs arbitrary software (including the OS); does not manage the underlying infrastructure but controls the OS, storage and deployed apps.",
+   "reason": "التحكم بنظام التشغيل والتخزين وتشغيل أي برنامج = IaaS.",
+   "variants": [
+    {
+     "exam": "F21Su",
+     "part": "I",
+     "q": "In IaaS, the tenant can provision any computing resources where the consumer is able to deploy and run arbitrary software.",
+     "a": true
+    },
+    {
+     "exam": "O2",
+     "part": "I",
+     "q": "In IaaS cloud service model, the tenant does not manage or control the underlying cloud infrastructure but has control over operating systems, storage, and deployed applications and possibly limited control of select networking components.",
+     "a": true
+    },
+    {
+     "exam": "FQA",
+     "part": "I",
+     "type": "mcq",
+     "q": "Which cloud service model allows the consumer to provision processing, storage, networks, and run arbitrary software, but the consumer does not manage the underlying physical infrastructure?",
+     "options": [
+      "Software as a Service (SaaS)",
+      "Platform as a Service (PaaS)",
+      "Infrastructure as a Service (IaaS)",
+      "Identity as a Service (IDaaS)"
+     ],
+     "a": "Infrastructure as a Service (IaaS)"
+    }
+   ],
+   "explainedAt": "c-service"
+  },
+  {
+   "key": "saas-deploy",
+   "topic": "models",
+   "type": "tf",
+   "answer": false,
+   "master": "Deploying your own applications built with the provider's languages, libraries and tools describes PaaS, not SaaS. SaaS users only use ready applications.",
+   "reason": "نشر تطبيقاتك بأدوات المزوّد = PaaS.",
+   "fix": "مفتاح 2022/2023 Fall حط True. هذا وصف الـ PaaS حسب تعريف NIST في الكتاب، والمفتاح الثاني (Other exams 1) حطها False. الإجابة الصحيحة False.",
+   "variants": [
+    {
+     "exam": "O1",
+     "part": "I",
+     "q": "In SaaS, the tenant can deploy applications onto the cloud infrastructure that are created using programming languages, libraries, services, and tools supported by the provider.",
+     "a": false
+    },
+    {
+     "exam": "F22F",
+     "part": "I",
+     "q": "In SaaS, the tenant can deploy applications onto the cloud infrastructure that are created using programming languages, libraries, services, and tools supported by the provider.",
+     "a": true,
+     "note": "answer key says True"
+    }
+   ],
+   "explainedAt": "c-service"
+  },
+  {
+   "key": "saas-control",
+   "topic": "models",
+   "type": "tf",
+   "answer": false,
+   "master": "Control over the OS, storage and deployed applications describes IaaS. In SaaS the tenant controls none of these; it only uses the provider's application.",
+   "reason": "الوصف هذا حق الـ IaaS. مستخدم الـ SaaS ما يتحكم بنظام ولا تخزين ولا ينشر تطبيقات.",
+   "fix": "الإجابة False صحيحة، لكن السبب في ملف الـ T/F («يتحكم فقط بالتطبيقات اللي ينشرها») غلط: مستخدم الـ SaaS ما ينشر تطبيقات (هذا PaaS)، والجملة كلها تعريف الـ IaaS.",
+   "variants": [
+    {
+     "exam": "M24D",
+     "part": "I",
+     "q": "In SaaS, the tenant does not manage or control the underlying cloud infrastructure but has control over operating systems, storage, and deployed applications and possibly limited control of select networking components.",
+     "a": false
+    }
+   ],
+   "explainedAt": "c-service"
+  },
+  {
+   "key": "flavors",
+   "topic": "models",
+   "type": "tf",
+   "answer": true,
+   "master": "To maximise use of a single host, most cloud providers offer a limited number of guest configurations called flavors (number of processors, memory, local disk).",
+   "reason": "الـ flavors عددها محدود عشان تتعبّى السيرفرات بكفاءة.",
+   "variants": [
+    {
+     "exam": "M24D",
+     "part": "I",
+     "q": "By Flavors, most cloud providers limit the number of guest configurations to maximize the use of a single host.",
+     "a": true
+    }
+   ],
+   "explainedAt": "c-scaling"
+  },
+  {
+   "key": "essay-service-models",
+   "topic": "models",
+   "type": "essay",
+   "master": "SaaS: ready applications used over the internet (e.g. Gmail); the user manages no servers or systems. PaaS: a platform to develop and run applications (e.g. Google App Engine); the provider manages the infrastructure, the user manages the application. IaaS: provides servers, storage and networks (e.g. Amazon EC2); the user installs and manages the OS and applications.",
+   "variants": [
+    {
+     "exam": "M2526",
+     "part": "II",
+     "q": "Compare between cloud service models. [10]"
+    }
+   ],
+   "explainedAt": "c-service"
+  },
+  {
+   "key": "fluid-design",
+   "topic": "mobweb",
+   "type": "tf",
+   "answer": false,
+   "master": "Fluid design is the opposite of fixed-width design: it uses percentages so the page flows to fit any viewport. It is not specifically for sites built for mobile first.",
+   "reason": "الـ Fluid يتكيّف مع كل الشاشات، مو خاص بمواقع الجوال.",
+   "variants": [
+    {
+     "exam": "F21S",
+     "part": "I",
+     "q": "Fluid design technique is used for solving screen size issues that face websites that are initially and basically developed for mobile users.",
+     "a": false
+    }
+   ],
+   "explainedAt": "mw-rwd"
+  },
+  {
+   "key": "user-agent",
+   "topic": "mobweb",
+   "type": "tf",
+   "answer": true,
+   "master": "Browser sniffing reads the user agent string sent with each page request to detect the browser/platform and redirect mobile users.",
+   "reason": "الـ user agent string هو اللي يخلّي الـ browser sniffing ممكن.",
+   "variants": [
+    {
+     "exam": "F21S",
+     "part": "I",
+     "q": "User agent string is sent in page requests for performing browser sniffing.",
+     "a": true
+    }
+   ],
+   "explainedAt": "mw-strategies"
+  },
+  {
+   "key": "rwd-principles",
+   "topic": "mobweb",
+   "type": "tf",
+   "answer": false,
+   "master": "Responsive web design relies on three techniques: fluid design, flexible images and CSS media queries. Fixed-width design and a separate mobile site are NOT among them.",
+   "reason": "الثلاثة: Fluid + Flexible images + Media queries. الـ fixed-width عكس الـ responsive.",
+   "variants": [
+    {
+     "exam": "F21SuO",
+     "part": "I",
+     "q": "Fixed-width design is one of the main techniques used in responsive web design.",
+     "a": false
+    },
+    {
+     "exam": "M2425",
+     "part": "I",
+     "q": "fixed-width design is one of the main techniques used in responsive web design.",
+     "a": false
+    },
+    {
+     "exam": "M2526",
+     "part": "I",
+     "q": "fixed-width design is one of the main techniques used in responsive web design.",
+     "a": false
+    },
+    {
+     "exam": "FQA",
+     "part": "I",
+     "type": "mcq",
+     "q": "Which of the following is NOT one of the three principles of responsive web design?",
+     "options": [
+      "Fluid design",
+      "Flexible images",
+      "CSS media queries",
+      "Separate mobile site architecture"
+     ],
+     "a": "Separate mobile site architecture"
+    }
+   ],
+   "explainedAt": "mw-rwd"
+  },
+  {
+   "key": "breakpoints",
+   "topic": "mobweb",
+   "type": "tf",
+   "answer": true,
+   "master": "Breakpoints are the widths at which a responsive site's display changes as you narrow the browser window.",
+   "reason": "هذا تعريف الـ breakpoints.",
+   "variants": [
+    {
+     "exam": "M24D",
+     "part": "I",
+     "q": "In a responsive website when narrowing your browser window, you'll notice that there are certain widths at which the display contents change, these widths are called breakpoints.",
+     "a": true
+    }
+   ],
+   "explainedAt": "mw-rwd"
+  },
+  {
+   "key": "ajax",
+   "topic": "mobweb",
+   "type": "tf",
+   "answer": true,
+   "master": "AJAX solved some web-app weaknesses by sending and receiving data between client and server without page reloads.",
+   "reason": "AJAX = تبادل بيانات في الخلفية بدون إعادة تحميل.",
+   "variants": [
+    {
+     "exam": "O2",
+     "part": "I",
+     "q": "Some of the weaknesses of web apps were solved with the introduction of Asynchronous JavaScript and XML (AJAX), which allows sending and receiving of data from client to server without the need for page reloads.",
+     "a": true
+    }
+   ],
+   "explainedAt": "mw-spa"
+  },
+  {
+   "key": "spa",
+   "topic": "mobweb",
+   "type": "tf",
+   "answer": true,
+   "master": "In a single-page application, JavaScript fetches data behind the scenes and manipulates the DOM to show a new view without reloading the page.",
+   "reason": "هذا تعريف الـ SPA.",
+   "variants": [
+    {
+     "exam": "O2",
+     "part": "I",
+     "q": "In a single page application (SPA), the JavaScript fetches the data behind the scenes and then manipulates the Document Object Model (DOM) to present the user with a different view without requiring a page reload.",
+     "a": true
+    }
+   ],
+   "explainedAt": "mw-spa"
+  },
+  {
+   "key": "scenario-a",
+   "topic": "practical",
+   "type": "scenario",
+   "explainedAt": "p-pattern-a",
+   "master": "Part III RESTful scenario, Pattern A — lookup & multiply (Tasks 1–3).",
+   "variants": [
+    {
+     "exam": "M24D",
+     "part": "III",
+     "q": "Money2Home (SAR2Any.json)",
+     "pattern": "A"
+    },
+    {
+     "exam": "FQA",
+     "part": "III",
+     "q": "TravelFare (FareRates.json)",
+     "pattern": "A"
+    },
+    {
+     "exam": "P1",
+     "part": "III",
+     "q": "Uber (riders.json)",
+     "pattern": "A"
+    },
+    {
+     "exam": "P3",
+     "part": "III",
+     "q": "Restaurant (food.json)",
+     "pattern": "A"
+    },
+    {
+     "exam": "P4",
+     "part": "III",
+     "q": "Calories (Calories.json)",
+     "pattern": "A"
+    }
+   ]
+  },
+  {
+   "key": "scenario-b",
+   "topic": "practical",
+   "type": "scenario",
+   "explainedAt": "p-pattern-b",
+   "master": "Part III RESTful scenario, Pattern B — append to file (Tasks 1–3).",
+   "variants": [
+    {
+     "exam": "P2",
+     "part": "III",
+     "q": "Metric converter + transactions.json",
+     "pattern": "B"
+    }
+   ]
+  },
+  {
+   "key": "scenario-c",
+   "topic": "practical",
+   "type": "scenario",
+   "explainedAt": "p-pattern-c",
+   "master": "Part III RESTful scenario, Pattern C — aggregate (Tasks 1–3).",
+   "variants": [
+    {
+     "exam": "P5",
+     "part": "III",
+     "q": "Premier League points (results.json)",
+     "pattern": "C"
+    },
+    {
+     "exam": "M2526",
+     "part": "III",
+     "q": "GPA calculator (course files)",
+     "pattern": "C"
+    }
+   ]
+  },
+  {
+   "key": "scenario-none",
+   "topic": "practical",
+   "type": "scenario",
+   "explainedAt": "p-nofile",
+   "master": "Part III RESTful scenario, No-file converter (Tasks 1–3).",
+   "variants": [
+    {
+     "exam": "M2425",
+     "part": "III",
+     "q": "Weight converter (no file)",
+     "pattern": "none"
+    }
+   ]
+  },
+  {
+   "key": "json-to-xml",
+   "topic": "practical",
+   "type": "essay",
+   "master": "Add one root element, one child element per array item, and one element per field; element names cannot contain spaces.",
+   "variants": [
+    {
+     "exam": "FQA",
+     "part": "III",
+     "q": "Provide the XML representation of the Premier League JSON. [8]"
+    },
+    {
+     "exam": "M2425",
+     "part": "II",
+     "q": "Provide the XML representation of the employees JSON. [10]"
+    },
+    {
+     "exam": "M2526",
+     "part": "II",
+     "q": "Provide the XML representation of the employees JSON. [10]"
+    }
+   ],
+   "explainedAt": "p-xml"
+  },
+  {
+   "key": "soap-complete",
+   "topic": "practical",
+   "type": "essay",
+   "master": "Response element is <ns2:opNameResponse> containing <return>; fix mismatched open/close tags.",
+   "variants": [
+    {
+     "exam": "M24D",
+     "part": "II",
+     "q": "Complete the missing XML elements in the SOAP request and response (areaOfCircle). [6]"
+    }
+   ],
+   "explainedAt": "p-soap"
+  }
+ ]
 }

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>TM352 Review · مراجعة النهائي</title>
-<meta name="description" content="مراجعة TM352 للنهائي: ملخص بالعربي مرتب حسب تكرار الأسئلة، مع اختبارات وحلول العملي.">
+<meta name="description" content="مراجعة TM352 للنهائي: مصطلحات بالإنجليزي وشرح بالعربي، مرتبة حسب تكرار الأسئلة، مع اختبارات وحلول العملي.">
 <meta name="theme-color" content="#1A0F23">
 <link rel="icon" href="assets/icons/asterisk.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/ibm-plex-sans-arabic-arabic-400-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -14,19 +14,22 @@
 <a class="skip" href="#main">تخطَّ إلى المحتوى</a>
 
 <header class="topbar">
-  <a class="brand" href="#/" aria-label="الصفحة الرئيسية: فهرس الملفات">
-    <svg class="asterisk" viewBox="0 0 100 100" aria-hidden="true"><use href="assets/icons/asterisk.svg#a"/></svg>
+  <a class="brand" href="#/" aria-label="TM352: الصفحة الرئيسية">
+    <img class="asterisk" src="assets/icons/asterisk.svg" alt="" width="26" height="26">
     <span dir="ltr">TM352</span>
   </a>
   <nav class="top-actions" aria-label="أدوات">
-    <button type="button" class="tbtn" id="btn-find" title="بحث في الصفحة (Ctrl+F)" hidden>بحث في الملف</button>
+    <a class="tbtn folders-btn" href="#/" id="btn-folders">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6.5A1.5 1.5 0 0 1 4.5 5h4.2l2 2.2h8.8A1.5 1.5 0 0 1 21 8.7v8.8a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 17.5z"/></svg>
+      الملفات</a>
+    <button type="button" class="tbtn" id="btn-find" title="بحث في الصفحة (Ctrl+F)" hidden>بحث في الصفحة</button>
     <button type="button" class="tbtn" id="btn-search" title="بحث في كل المادة (/ أو Ctrl+K)">بحث <kbd dir="ltr">/</kbd></button>
-    <a class="tbtn" href="#/glossary">المصطلحات</a>
+    <a class="tbtn" id="btn-gloss" href="#/glossary">المصطلحات</a>
   </nav>
 </header>
 
 <div class="findbar" id="findbar" role="search" hidden>
-  <input type="search" id="find-input" placeholder="ابحث في هذا الملف…" aria-label="ابحث في هذا الملف" autocomplete="off">
+  <input type="search" id="find-input" placeholder="ابحث في الصفحة…" aria-label="ابحث في الصفحة" autocomplete="off">
   <span class="find-count" id="find-count" aria-live="polite">0 / 0</span>
   <button type="button" id="find-prev" aria-label="النتيجة السابقة">▲</button>
   <button type="button" id="find-next" aria-label="النتيجة التالية">▼</button>
@@ -35,19 +38,25 @@
 
 <main id="main" tabindex="-1"></main>
 
-<nav class="rail" id="rail" aria-label="خريطة الملفات والأقسام"></nav>
-<button type="button" class="sheet-btn" id="sheet-btn" aria-expanded="false" aria-controls="sheet">الملفات</button>
-<div class="sheet" id="sheet" hidden><div class="sheet-panel" role="dialog" aria-label="الملفات"><button type="button" class="sheet-close" id="sheet-close" aria-label="إغلاق">✕</button><div id="sheet-list"></div></div></div>
+<nav class="rail" id="rail" aria-label="خريطة الملف: السابق والأقسام والتالي" hidden></nav>
 
-<button type="button" class="edge edge-prev" id="edge-prev" aria-label="الملف السابق" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
-<button type="button" class="edge edge-next" id="edge-next" aria-label="الملف التالي" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+<button type="button" class="fab" id="fab" aria-expanded="false" aria-controls="fabmenu" aria-label="القائمة: الملفات والتنقل والبحث" hidden>
+  <svg viewBox="0 0 100 100" width="30" height="30" aria-hidden="true" fill="#261732"><g id="fp"><path d="M50 50 C40 36 41 14 50 6 C59 14 60 36 50 50Z"/></g><use href="#fp" transform="rotate(60 50 50)"/><use href="#fp" transform="rotate(120 50 50)"/><use href="#fp" transform="rotate(180 50 50)"/><use href="#fp" transform="rotate(240 50 50)"/><use href="#fp" transform="rotate(300 50 50)"/></svg>
+</button>
+<div class="fabmenu" id="fabmenu" hidden>
+  <div class="fab-panel" role="dialog" aria-label="القائمة">
+    <div class="fab-actions">
+      <a href="#/" id="fm-folders">الملفات</a>
+      <button type="button" id="fm-prev">السابق</button>
+      <button type="button" id="fm-next">التالي</button>
+      <button type="button" id="fm-search">بحث</button>
+    </div>
+    <p class="fab-h">الفهرس</p>
+    <div class="fab-index" id="fab-index"></div>
+  </div>
+</div>
 
-<nav class="bottombar" aria-label="تنقل">
-  <button type="button" id="bb-prev">السابق</button>
-  <button type="button" id="bb-folders">الملفات</button>
-  <button type="button" id="bb-search">بحث</button>
-  <button type="button" id="bb-next">التالي</button>
-</nav>
+<button type="button" class="backq" id="backq" hidden>ارجع للسؤال</button>
 
 <div class="search" id="search" hidden>
   <div class="search-panel" role="dialog" aria-modal="true" aria-label="بحث في كل المادة">
