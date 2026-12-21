@@ -59,6 +59,10 @@
   "P5": {
    "name": "Final paper 5 (Premier League)",
    "file": "Fianl_-_TM352_-_5"
+  },
+  "FM": {
+   "name": "Final Mock (MCQ version)",
+   "file": "TM352_Final_Mock.docx"
   }
  },
  "topics": {
@@ -92,6 +96,78 @@
   }
  },
  "keys": [
+  {
+   "key": "stream-cipher",
+   "topic": "security",
+   "type": "mcq",
+   "explainedAt": "s-classic",
+   "answer": "Stream cipher",
+   "master": "In a stream cipher the encryption of each part depends on the cipher's current state.",
+   "reason": "حسب مفتاح الإجابة: التشفير اللي يعتمد على حالة الشفرة هو Stream cipher.",
+   "variants": [
+    {
+     "exam": "FM",
+     "part": "I",
+     "type": "mcq",
+     "q": "In _______ the encryption depends on the cipher's state.",
+     "options": [
+      "Caesar cipher",
+      "Stream cipher",
+      "Block cipher",
+      "None of the choices"
+     ],
+     "a": "Stream cipher"
+    }
+   ]
+  },
+  {
+   "key": "confidentiality",
+   "topic": "security",
+   "type": "mcq",
+   "explainedAt": "s-cia",
+   "answer": "Confidentiality",
+   "master": "Confidentiality means information is accessible for reading only by authorised parties.",
+   "reason": "«بس المصرّح لهم يقرون» يعني Confidentiality.",
+   "variants": [
+    {
+     "exam": "FM",
+     "part": "I",
+     "type": "mcq",
+     "q": "In computer security, _______ means that the information is only accessible for reading by authorized parties.",
+     "options": [
+      "Confidentiality",
+      "Availability",
+      "Integrity",
+      "Authenticity"
+     ],
+     "a": "Confidentiality"
+    }
+   ]
+  },
+  {
+   "key": "decryption",
+   "topic": "security",
+   "type": "mcq",
+   "explainedAt": "s-keys",
+   "answer": "Decryption",
+   "master": "Decryption turns ciphertext back into readable plaintext; encryption does the opposite.",
+   "reason": "رجوع النص المشفّر لنص مقروء اسمه Decryption.",
+   "variants": [
+    {
+     "exam": "FM",
+     "part": "I",
+     "type": "mcq",
+     "q": "_______ is the process of making ciphertext into readable form.",
+     "options": [
+      "Encryption",
+      "Decryption",
+      "Text Security Break",
+      "Information process"
+     ],
+     "a": "Decryption"
+    }
+   ]
+  },
   {
    "key": "caesar-substitution",
    "topic": "security",
@@ -421,6 +497,19 @@
      "part": "I",
      "q": "Digital signature is achieved by using public key encryption method, where public key is used for encryption and private key is used for decryption.",
      "a": false
+    },
+    {
+     "exam": "FM",
+     "part": "I",
+     "type": "mcq",
+     "q": "To verify a digital signature, we need:",
+     "options": [
+      "Sender Public Key",
+      "Sender Private Key",
+      "Receiver Public Key",
+      "Receiver Private Key"
+     ],
+     "a": "Sender Public Key"
     }
    ],
    "explainedAt": "s-hash"
@@ -553,6 +642,102 @@
    "explainedAt": "s-dh"
   },
   {
+   "key": "form-action",
+   "topic": "web",
+   "type": "mcq",
+   "explainedAt": "wb-http",
+   "answer": "Action",
+   "master": "The action attribute of an HTML form gives the destination (URL) where the submitted data is sent; method gives GET or POST.",
+   "reason": "الـ action هو عنوان الوجهة اللي تنرسل له البيانات، والـ method هو GET أو POST.",
+   "variants": [
+    {
+     "exam": "FM",
+     "part": "I",
+     "type": "mcq",
+     "q": "In an HTML form element, which attribute is used to identify the destination of submitted data?",
+     "options": [
+      "Action",
+      "Name",
+      "Method",
+      "Send"
+     ],
+     "a": "Action"
+    }
+   ]
+  },
+  {
+   "key": "osi-transport",
+   "topic": "web",
+   "type": "mcq",
+   "explainedAt": "wb-http",
+   "answer": "Transport Layer",
+   "master": "The transport layer of the OSI model carries data reliably between points on a network; TCP and UDP are transport-layer protocols.",
+   "reason": "الطبقة اللي فيها TCP و UDP هي Transport layer.",
+   "variants": [
+    {
+     "exam": "FM",
+     "part": "I",
+     "type": "mcq",
+     "q": "Which layer of the OSI model performs reliable transmission of data between points on a network, and UDP is one of its protocols?",
+     "options": [
+      "Presentation Layer",
+      "DataLink Layer",
+      "Session Layer",
+      "Transport Layer"
+     ],
+     "a": "Transport Layer"
+    }
+   ]
+  },
+  {
+   "key": "soap-node",
+   "topic": "web",
+   "type": "mcq",
+   "explainedAt": "wb-soap",
+   "answer": "SOAP node",
+   "master": "Any software agent that sends and receives SOAP messages is called a SOAP node.",
+   "reason": "أي برنامج يرسل ويستقبل رسائل SOAP اسمه SOAP node.",
+   "variants": [
+    {
+     "exam": "FM",
+     "part": "I",
+     "type": "mcq",
+     "q": "Any software agent that sends and receives SOAP messages is called:",
+     "options": [
+      "SOAP node",
+      "SOAP RPC",
+      "SOAP envelop",
+      "SOAP header"
+     ],
+     "a": "SOAP node"
+    }
+   ]
+  },
+  {
+   "key": "rest-standards",
+   "topic": "web",
+   "type": "mcq",
+   "explainedAt": "wb-soap",
+   "answer": "HTTP, XML, URL, HTML",
+   "master": "RESTful web services use the common web standards HTTP, XML, URL and HTML, so their data is usable by machines and by humans.",
+   "reason": "الـ REST يعتمد على معايير الويب العادية: HTTP و URL و XML و HTML.",
+   "variants": [
+    {
+     "exam": "FM",
+     "part": "I",
+     "type": "mcq",
+     "q": "_______ standards are used by RESTful web services to make data available for both machines as well as humans.",
+     "options": [
+      "HTTP, XML, URL, HTML",
+      "UDP, SMTP",
+      "PPP, POP3, FTP",
+      "None of the given options"
+     ],
+     "a": "HTTP, XML, URL, HTML"
+    }
+   ]
+  },
+  {
    "key": "soap-xml",
    "topic": "web",
    "type": "tf",
@@ -606,6 +791,19 @@
      "part": "I",
      "q": "In a RESTful web service, the request is transported as URI.",
      "a": true
+    },
+    {
+     "exam": "FM",
+     "part": "I",
+     "type": "mcq",
+     "q": "When using REST web services, requests are sent as:",
+     "options": [
+      "Html",
+      "XML",
+      "JSON",
+      "None of the choices"
+     ],
+     "a": "None of the choices"
     }
    ],
    "explainedAt": "wb-soap"
@@ -675,6 +873,19 @@
      "part": "I",
      "q": "{\"key\":\"123\"} is a valid JavaScript Object.",
      "a": true
+    },
+    {
+     "exam": "FM",
+     "part": "I",
+     "type": "mcq",
+     "q": "Which of these is the correct format of a JSON name-value pair?",
+     "options": [
+      "'name : value'",
+      "Name = \"value\"",
+      "\"name\" : value",
+      "\"Name\" : \"value\""
+     ],
+     "a": "\"Name\" : \"value\""
     }
    ],
    "explainedAt": "wb-json"

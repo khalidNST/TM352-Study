@@ -56,9 +56,12 @@ A: False. Username and password is "what you know".
 - {#t-ca} **Certificate Authority (CA)**: a trusted organisation that checks who you are and signs your certificate.
 - {#t-csr} **CSR (Certificate Signing Request)**: the request you send to the CA. It holds your public key and your company/domain details.
 - {#t-keypair} **Key pair**: a private key and a matching public key, generated together.
+- {#t-certdef} **What a certificate is**: a digitally signed document that binds a public key to the identity of a person or organisation. The CA is the trusted third party that checks the identity (e.g. through credit agencies or company records) and signs it with its own private key.
 :::
 
 عشان السيرفر يشتغل HTTPS لازم يكون عنده [[t-cert|شهادة]] موقّعة من [[t-ca|CA]] موثوقة. الخطوات بالترتيب: تولّد [[t-keypair|زوج مفاتيح]]، تسوي [[t-csr|CSR]]، ترسله للـ CA، تثبت هويتك وملكية الدومين، الـ CA يوقّع ويصدر الشهادة، وتركّبها على السيرفر.
+
+والشهادة نفسها [[t-certdef|وثيقة موقّعة]] تربط المفتاح العام بهوية الشركة. والـ CA طرف ثالث موثوق، يتأكد من الشركة من سجلاتها أو وكالات الائتمان، وبعدين يوقّع بمفتاحه الخاص. ولما تتركّب الشهادة، المستخدم يطمّن إن الموقع فعلاً للشركة وإن الاتصال مشفّر.
 
 ::: q essay-ca-steps
 جا مرتين بنفس النص. احفظ ست خطوات بالترتيب، وأهم كلمتين لازم يطلعون في جوابك: [[t-csr|CSR]] و[[t-ca|CA]].
@@ -98,9 +101,12 @@ A: Wrong modulus. With Unicode the modulus must be 144697: c = (p + K) mod 14469
 - {#t-integrity} **Integrity**: data is not changed on the way; if it changes, the change is detected.
 - {#t-availability} **Availability**: the system works when authorised users need it.
 - {#t-authenticity} **Authenticity**: proof of who sent the data (the source's identity).
+- {#t-cia-sub} **Sub-concepts**: Confidentiality = data confidentiality + privacy (you control what is collected about you and who sees it). Integrity = data integrity (changed only in an authorised way) + system integrity (the system works as intended, free from unauthorised manipulation).
 :::
 
 الأهداف الثلاثة: [[t-confidentiality|السرية]] و[[t-integrity|السلامة]] و[[t-availability|التوفر]]. الاختبار يحب يلخبط بين [[t-integrity|Integrity]] و[[t-authenticity|Authenticity]]: الأولى «ما تغيّرت البيانات»، والثانية «مين أرسلها».
+
+وكل هدف تحته [[t-cia-sub|مفهومين]]: السرية فيها سرية البيانات والخصوصية، والسلامة فيها سلامة البيانات وسلامة النظام. وفي سؤال اختيار: «المعلومة يقراها بس المصرّح لهم» جوابه Confidentiality.
 
 ::: ex
 رقم حساب تغيّر في الطريق ← مشكلة Integrity.
@@ -138,6 +144,7 @@ A: False. That is denial-of-service (DoS).
 - {#t-substitution} **Substitution cipher**: each letter of the plaintext is replaced by another letter.
 - {#t-caesar} **Caesar cipher**: a substitution cipher that shifts every letter by the same number of places (the key).
 - {#t-block} **Block cipher**: encrypts a whole block of data together, so it hides the language's letter patterns better than Caesar.
+- {#t-stream} **Stream cipher**: encrypts the data piece by piece; the encryption depends on the cipher's current state.
 :::
 
 [[t-caesar|Caesar]] نوع من [[t-substitution|Substitution]]: كل حرف ينزاح نفس العدد. مشكلته إن الحرف نفسه يصير دايماً نفس الحرف المشفّر، فتكرار الحروف في اللغة يبقى ظاهر. أما [[t-block|Block cipher]] فيشفّر كتلة كاملة مع بعض ويخفي هذي الإحصائيات أحسن.
@@ -146,16 +153,19 @@ A: False. That is denial-of-service (DoS).
 مفتاح 3: A ← D، و B ← E، و C ← F.
 :::
 
+وفي سؤال اختيار من مفتاح الإجابة: التشفير اللي **يعتمد على حالة الشفرة** هو [[t-stream|Stream cipher]]. هالمعلومة ما جات في الكتب.
+
 ## المفتاح المتماثل وغير المتماثل · Symmetric vs asymmetric {#s-keys old="s1-4,s1-4-1,s1-4-2" src="FQA-Answers:p2-p3; T/F:p3-p4; Review:q10"}
 
 ::: terms
 - {#t-symmetric} **Symmetric key**: the same key encrypts and decrypts. It is fast, but both sides must share the key.
 - {#t-asymmetric} **Asymmetric key**: two related keys made as a pair, public and private; what one encrypts, the other decrypts.
 - {#t-conf-steps} **Confidentiality with asymmetric keys**: encrypt with the receiver's public key; only the receiver's private key can decrypt.
+- {#t-decrypt} **Encryption / decryption**: encryption turns readable plaintext into ciphertext; decryption turns ciphertext back into readable text.
 - {#t-hybrid-enc} **Hybrid encryption**: a symmetric method encrypts the message first (fast), and a public-key system protects the key.
 :::
 
-في [[t-symmetric|المتماثل]] مفتاح واحد للطرفين. في [[t-asymmetric|غير المتماثل]] مفتاحين: عام وخاص. عشان السرية، المرسل يشفّر بـ[[t-conf-steps|المفتاح العام حق المستقبل]]، والمستقبل وحده يفك. و[[t-hybrid-enc|التشفير الهجين]] يبدأ بالمتماثل لأنه أسرع.
+في [[t-symmetric|المتماثل]] مفتاح واحد للطرفين. في [[t-asymmetric|غير المتماثل]] مفتاحين: عام وخاص. عشان السرية، المرسل يشفّر بـ[[t-conf-steps|المفتاح العام حق المستقبل]]، والمستقبل وحده يفك. و[[t-hybrid-enc|التشفير الهجين]] يبدأ بالمتماثل لأنه أسرع. و[[t-decrypt|فك التشفير]] هو رجوع النص المشفّر لنص مقروء.
 
 ::: ex
 عمر يرسل لأحمد: عمر يشفّر بمفتاح أحمد العام، وأحمد يفك بمفتاحه الخاص.
@@ -166,6 +176,7 @@ A: False. That is denial-of-service (DoS).
 ::: terms
 - {#t-hash} **Hash function**: makes a short message digest from a message. Any tiny change in the message gives a different hash.
 - {#t-signature} **Digital signature**: the sender encrypts the message hash with the sender's private key. It proves integrity and the sender's identity.
+- {#t-alice} **Alice example**: Alice signs "I am Alice" with her private key. Anyone with her public key can read it, and only Alice could have made it, because only she has the matching private key.
 - {#t-verify} **Verifying a signature**: the receiver decrypts the hash with the sender's public key and compares it with a new hash of the message.
 :::
 

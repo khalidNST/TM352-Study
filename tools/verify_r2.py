@@ -116,7 +116,7 @@ with sync_playwright() as p:
         # final bank: all choice questions by exam + short theory answers
         go(page, "#/f/exams/x-choices"); clear_toasts(page)
         n_cards = page.locator("#x-choices .qcard.choice").count()
-        check(f"{size}: final bank has all 80 choice questions (8 papers)", n_cards == 80 and page.locator("#x-choices .exam-paper").count() == 8, str(n_cards))
+        check(f"{size}: final bank has all 90 choice questions (9 papers)", n_cards == 90 and page.locator("#x-choices .exam-paper").count() == 9, str(n_cards))
         bc = page.locator("#x-choices .qcard.choice").first
         bc.locator(".opt").nth(0).click(); bc.locator(".submit").click(); page.wait_for_timeout(200)
         bc.evaluate("c=>{c.scrollIntoView({block:'start'});window.scrollBy(0,-110)}"); page.wait_for_timeout(200)

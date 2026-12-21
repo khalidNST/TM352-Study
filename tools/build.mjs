@@ -295,7 +295,7 @@ function choiceCard({ cid, num, q, options, answer, tags, k, fromIdx, others = [
     </div></article>`;
 }
 // Final bank: every choice question, grouped by exam paper (identical papers merged)
-const EXAM_ORDER = ["F21S", "F21Su", "F21SuO", "M2425", "M2526", "F22F", "M24D", "O1", "O2", "FQA"];
+const EXAM_ORDER = ["F21S", "F21Su", "F21SuO", "M2425", "M2526", "F22F", "M24D", "O1", "O2", "FQA", "FM"];
 function allChoicesHtml(ctx) {
   const fromIdx = secInfo[ctx.sec].idx;
   const groups = [];

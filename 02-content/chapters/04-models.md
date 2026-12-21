@@ -15,10 +15,11 @@ block: Block 2 · Part 1
 - {#t-saas} **SaaS (Software as a Service)**: you use a ready application from the provider in your browser, e.g. Gmail. You control no servers, OS or storage, and you don't deploy apps.
 - {#t-paas} **PaaS (Platform as a Service)**: you deploy your own application, built with the provider's languages and tools, e.g. Google App Engine. The provider manages the infrastructure and the OS.
 - {#t-iaas} **IaaS (Infrastructure as a Service)**: you get processing, storage and networks and can run any software, even the OS, e.g. Amazon EC2. You control the OS, storage and deployed apps, but not the physical hardware.
+- {#t-tenant} **Tenant**: a person, group or organisation that rents space, resources or services from a cloud provider.
 - {#t-layers} **NIST layers**: a physical layer (server, storage, network) under an abstraction layer where IaaS, PaaS and SaaS sit on top of each other.
 :::
 
-السؤال الأساسي في نماذج الخدمة (SaaS / PaaS / IaaS) هو: **من يتحكّم بإيش؟** في [[t-saas|SaaS]] أنت بس تستخدم تطبيق جاهز. في [[t-paas|PaaS]] تنشر تطبيقك بأدوات المزوّد. في [[t-iaas|IaaS]] تتحكم حتى بنظام التشغيل والتخزين.
+السؤال الأساسي في نماذج الخدمة (SaaS / PaaS / IaaS) هو: **من يتحكّم بإيش؟** والـ [[t-tenant|tenant]] هو المستأجر، يعني العميل اللي يستأجر الموارد من مزوّد السحابة. في [[t-saas|SaaS]] أنت بس تستخدم تطبيق جاهز. في [[t-paas|PaaS]] تنشر تطبيقك بأدوات المزوّد. في [[t-iaas|IaaS]] تتحكم حتى بنظام التشغيل والتخزين.
 
 والخدمات [[t-layers|مبنية فوق بعض]]: شركة تقدّم SaaS ممكن تستأجر PaaS، والـ PaaS نفسه مبني على IaaS.
 

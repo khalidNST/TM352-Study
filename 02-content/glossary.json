@@ -1,110 +1,701 @@
 {
-  "aliases": [
-    ["DH", "Diffie-Hellman", "Diffie–Hellman", "ديفي هيلمان", "ديفي", "key exchange", "تبادل المفاتيح"],
-    ["SaaS", "Software as a Service", "البرمجيات كخدمة"],
-    ["PaaS", "Platform as a Service", "المنصة كخدمة"],
-    ["IaaS", "Infrastructure as a Service", "البنية التحتية كخدمة"],
-    ["Glance", "images service", "image service", "VM images", "صور الأجهزة"],
-    ["Horizon", "dashboard", "لوحة التحكم"],
-    ["Nova", "compute service"],
-    ["Neutron", "networking service"],
-    ["@FormParam", "FormParam", "form parameter", "form parameters", "بارامتر الفورم"],
-    ["hybrid", "هايبرد", "هجين", "الهجينة", "Cordova", "كوردوفا"],
-    ["native", "نيتف", "الأصلية", "أصلي"],
-    ["responsive", "متجاوب", "ريسبونسف", "RWD"],
-    ["breakpoints", "breakpoint", "نقاط التحول"],
-    ["media queries", "media query", "CSS media queries"],
-    ["readObject", "readObject()", "JsonObject"],
-    ["readArray", "readArray()", "JsonArray"],
-    ["DoS", "denial-of-service", "denial of service", "حجب الخدمة"],
-    ["digital signature", "التوقيع الرقمي", "توقيع"],
-    ["CA", "Certificate Authority", "certificate", "شهادة", "CSR"],
-    ["MD5", "Digest", "digest authentication", "nonce"],
-    ["Caesar", "قيصر", "substitution", "استبدال"],
-    ["VM", "virtual machine", "الآلة الافتراضية", "hypervisor", "هايبرفايزر"],
-    ["container", "containers", "الحاويات", "حاوية"],
-    ["S3", "Simple Storage Service", "static content"],
-    ["Route 53", "Route-53", "DNS"],
-    ["CloudFront", "Cloud Front", "edge caching"],
-    ["EC2", "Elastic Compute Cloud", "AMI"],
-    ["SPA", "single-page application", "single page application"],
-    ["AJAX", "Asynchronous JavaScript and XML"],
-    ["user agent", "browser sniffing", "sniffing"],
-    ["JSON to XML", "JSON→XML", "XML representation", "XML"],
-    ["SOAP", "Envelope", "return"],
-    ["DMZ", "Demilitarized Zone", "demilitarised zone", "firewall"],
-    ["MVC", "model-view-controller", "Controller"],
-    ["Node.js", "Node", "npm"]
+ "aliases": [
+  [
+   "DH",
+   "Diffie-Hellman",
+   "Diffie–Hellman",
+   "ديفي هيلمان",
+   "ديفي",
+   "key exchange",
+   "تبادل المفاتيح"
   ],
-  "terms": [
-    {"term": "AJAX", "ar": "تبادل بيانات في الخلفية بدون إعادة تحميل الصفحة", "aliases": ["Asynchronous JavaScript"]},
-    {"term": "Asymmetric key", "ar": "تشفير بمفتاحين عام وخاص", "aliases": ["asymmetric", "public key"]},
-    {"term": "Authenticity", "ar": "التأكد من هوية المرسل", "aliases": []},
-    {"term": "AWS", "ar": "منصة السحابة حق Amazon", "aliases": ["Amazon"]},
-    {"term": "Basic authentication", "ar": "تحقق باسم وكلمة مرور بـ Base64", "aliases": ["Basic", "Base64"]},
-    {"term": "Block cipher", "ar": "تشفير كتلة كاملة، يخفي الإحصائيات", "aliases": []},
-    {"term": "Breakpoints", "ar": "العروض اللي يتغير عندها التصميم", "aliases": ["breakpoint"]},
-    {"term": "Browser sniffing", "ar": "كشف المتصفح من الـ user agent", "aliases": ["user agent"]},
-    {"term": "Caesar cipher", "ar": "شفرة قيصر: إزاحة الحروف", "aliases": ["Caesar"]},
-    {"term": "Certificate Authority (CA)", "ar": "جهة توقّع الشهادات الرقمية", "aliases": ["CSR", "Certificate Authority"]},
-    {"term": "CIA triad", "ar": "السرية والسلامة والتوفر", "aliases": ["Confidentiality", "Availability"]},
-    {"term": "Cinder", "ar": "تخزين block في OpenStack", "aliases": []},
-    {"term": "CloudFront", "ar": "كاش على أطراف شبكة AWS", "aliases": ["Cloud Front", "edge caching"]},
-    {"term": "Compute node", "ar": "الجهاز المضيف للـ VMs", "aliases": []},
-    {"term": "Container", "ar": "حاوية: تطبيق ومكتباته بدون نظام تشغيل", "aliases": ["containers"]},
-    {"term": "Cordova", "ar": "إطار التطبيقات الهجينة", "aliases": ["plug-in", "plug-ins"]},
-    {"term": "Diffie–Hellman", "ar": "خوارزمية تبادل المفاتيح", "aliases": ["Diffie-Hellman", "DH"]},
-    {"term": "Digest authentication", "ar": "تحقق بـ MD5 و nonce", "aliases": ["Digest", "MD5", "nonce"]},
-    {"term": "Digital signature", "ar": "توقيع رقمي بالمفتاح الخاص للمرسل", "aliases": ["signature"]},
-    {"term": "DMZ", "ar": "منطقة بين جدارين ناريين", "aliases": ["Demilitarized"]},
-    {"term": "DNS", "ar": "تحويل اسم الدومين إلى IP", "aliases": ["Route 53"]},
-    {"term": "DoS", "ar": "حجب الخدمة عن المستخدمين", "aliases": ["denial-of-service"]},
-    {"term": "EC2", "ar": "خدمة الحوسبة (السيرفرات) في AWS", "aliases": []},
-    {"term": "Fabrication", "ar": "رسالة مزوّرة باسم شخص", "aliases": []},
-    {"term": "Flavors", "ar": "إعدادات محدودة للـ guest", "aliases": ["flavor"]},
-    {"term": "Fluid design", "ar": "تصميم بالنسب المئوية بدل العرض الثابت", "aliases": ["fixed-width"]},
-    {"term": "@FormParam", "ar": "بارامتر من فورم HTML", "aliases": ["FormParam", "form parameters"]},
-    {"term": "Glance", "ar": "خدمة صور الـ VMs في OpenStack", "aliases": ["images"]},
-    {"term": "Hashing", "ar": "بصمة الرسالة؛ أي تغيير يغيّرها", "aliases": ["hash", "message digest"]},
-    {"term": "HEAD", "ar": "طلب الهيدرز بدون الجسم", "aliases": []},
-    {"term": "Horizon", "ar": "لوحة تحكم OpenStack بالويب", "aliases": ["dashboard"]},
-    {"term": "Hybrid app", "ar": "تطبيق هجين من كود ويب واحد", "aliases": ["hybrid"]},
-    {"term": "Hybrid encryption", "ar": "متماثل للرسالة + عام للمفتاح", "aliases": []},
-    {"term": "Hypervisor", "ar": "برنامج يدير الآلات الافتراضية", "aliases": []},
-    {"term": "IaaS", "ar": "البنية التحتية كخدمة", "aliases": ["Infrastructure as a Service"]},
-    {"term": "IETF", "ar": "جهة معايير تنشر RFCs", "aliases": ["RFC"]},
-    {"term": "Integrity", "ar": "عدم تعديل البيانات في الطريق", "aliases": []},
-    {"term": "Interception", "ar": "الاطلاع على البيانات بدون إذن", "aliases": []},
-    {"term": "JSON to XML", "ar": "تحويل JSON إلى XML", "aliases": ["XML representation", "PremierLeague"]},
-    {"term": "Load balancer", "ar": "موزّع الطلبات على السيرفرات", "aliases": ["round robin", "ELB"]},
-    {"term": "Media queries", "ar": "CSS مختلف حسب عرض الشاشة", "aliases": ["media query"]},
-    {"term": "Modification", "ar": "تعديل محتوى البيانات", "aliases": []},
-    {"term": "MVC", "ar": "نموذج Model-View-Controller", "aliases": ["Controller"]},
-    {"term": "Native app", "ar": "تطبيق أصلي لمنصة وحدة", "aliases": ["native"]},
-    {"term": "Network node", "ar": "عقدة الشبكة: IP وتوجيه", "aliases": []},
-    {"term": "Neutron", "ar": "خدمة الشبكة في OpenStack", "aliases": []},
-    {"term": "NIST", "ar": "تعريف السحابة القياسي", "aliases": []},
-    {"term": "Node.js", "ar": "محرك JavaScript على السيرفر", "aliases": ["npm"]},
-    {"term": "Nova", "ar": "خدمة الحوسبة في OpenStack", "aliases": []},
-    {"term": "NTP", "ar": "مزامنة ساعات السيرفرات", "aliases": []},
-    {"term": "OpenStack", "ar": "مشروع IaaS مفتوح المصدر", "aliases": []},
-    {"term": "PaaS", "ar": "المنصة كخدمة", "aliases": ["Platform as a Service"]},
-    {"term": "Port", "ar": "رقم يحدد التطبيق على الجهاز", "aliases": ["port 53", "port 80"]},
-    {"term": "readArray()", "ar": "قراءة ملف مصفوفة عارية", "aliases": ["readArray"]},
-    {"term": "readObject()", "ar": "قراءة ملف كائن { \"Name\": [...] }", "aliases": ["readObject"]},
-    {"term": "REST", "ar": "خدمة ويب عبر الـ URI", "aliases": ["RESTful"]},
-    {"term": "Responsive web design", "ar": "تصميم متجاوب لكل الشاشات", "aliases": ["responsive"]},
-    {"term": "Route 53", "ar": "خدمة DNS في AWS", "aliases": ["Route-53"]},
-    {"term": "S3", "ar": "تخزين ثابت (object) في AWS", "aliases": ["Simple Storage Service"]},
-    {"term": "SaaS", "ar": "البرمجيات كخدمة", "aliases": ["Software as a Service"]},
-    {"term": "Scaling out", "ar": "زيادة عدد السيرفرات", "aliases": ["scaling up", "elasticity"]},
-    {"term": "SOAP", "ar": "خدمة ويب برسائل XML", "aliases": ["Envelope"]},
-    {"term": "SPA", "ar": "تطبيق صفحة واحدة", "aliases": ["single-page"]},
-    {"term": "Substitution cipher", "ar": "شفرة استبدال الحروف", "aliases": ["substitution"]},
-    {"term": "Swift", "ar": "تخزين object في OpenStack", "aliases": []},
-    {"term": "Symmetric key", "ar": "مفتاح واحد للتشفير والفك", "aliases": ["symmetric"]},
-    {"term": "VPC", "ar": "سحابة خاصة معزولة داخل AWS", "aliases": ["Virtual Private Cloud"]},
-    {"term": "Virtual machine (VM)", "ar": "آلة افتراضية بنظام تشغيل كامل", "aliases": ["VM", "virtual machine"]},
-    {"term": "Web app", "ar": "تطبيق داخل المتصفح", "aliases": ["web apps"]}
+  [
+   "SaaS",
+   "Software as a Service",
+   "البرمجيات كخدمة"
+  ],
+  [
+   "PaaS",
+   "Platform as a Service",
+   "المنصة كخدمة"
+  ],
+  [
+   "IaaS",
+   "Infrastructure as a Service",
+   "البنية التحتية كخدمة"
+  ],
+  [
+   "Glance",
+   "images service",
+   "image service",
+   "VM images",
+   "صور الأجهزة"
+  ],
+  [
+   "Horizon",
+   "dashboard",
+   "لوحة التحكم"
+  ],
+  [
+   "Nova",
+   "compute service"
+  ],
+  [
+   "Neutron",
+   "networking service"
+  ],
+  [
+   "@FormParam",
+   "FormParam",
+   "form parameter",
+   "form parameters",
+   "بارامتر الفورم"
+  ],
+  [
+   "hybrid",
+   "هايبرد",
+   "هجين",
+   "الهجينة",
+   "Cordova",
+   "كوردوفا"
+  ],
+  [
+   "native",
+   "نيتف",
+   "الأصلية",
+   "أصلي"
+  ],
+  [
+   "responsive",
+   "متجاوب",
+   "ريسبونسف",
+   "RWD"
+  ],
+  [
+   "breakpoints",
+   "breakpoint",
+   "نقاط التحول"
+  ],
+  [
+   "media queries",
+   "media query",
+   "CSS media queries"
+  ],
+  [
+   "readObject",
+   "readObject()",
+   "JsonObject"
+  ],
+  [
+   "readArray",
+   "readArray()",
+   "JsonArray"
+  ],
+  [
+   "DoS",
+   "denial-of-service",
+   "denial of service",
+   "حجب الخدمة"
+  ],
+  [
+   "digital signature",
+   "التوقيع الرقمي",
+   "توقيع"
+  ],
+  [
+   "CA",
+   "Certificate Authority",
+   "certificate",
+   "شهادة",
+   "CSR"
+  ],
+  [
+   "MD5",
+   "Digest",
+   "digest authentication",
+   "nonce"
+  ],
+  [
+   "Caesar",
+   "قيصر",
+   "substitution",
+   "استبدال"
+  ],
+  [
+   "VM",
+   "virtual machine",
+   "الآلة الافتراضية",
+   "hypervisor",
+   "هايبرفايزر"
+  ],
+  [
+   "container",
+   "containers",
+   "الحاويات",
+   "حاوية"
+  ],
+  [
+   "S3",
+   "Simple Storage Service",
+   "static content"
+  ],
+  [
+   "Route 53",
+   "Route-53",
+   "DNS"
+  ],
+  [
+   "CloudFront",
+   "Cloud Front",
+   "edge caching"
+  ],
+  [
+   "EC2",
+   "Elastic Compute Cloud",
+   "AMI"
+  ],
+  [
+   "SPA",
+   "single-page application",
+   "single page application"
+  ],
+  [
+   "AJAX",
+   "Asynchronous JavaScript and XML"
+  ],
+  [
+   "user agent",
+   "browser sniffing",
+   "sniffing"
+  ],
+  [
+   "JSON to XML",
+   "JSON→XML",
+   "XML representation",
+   "XML"
+  ],
+  [
+   "SOAP",
+   "Envelope",
+   "return"
+  ],
+  [
+   "DMZ",
+   "Demilitarized Zone",
+   "demilitarised zone",
+   "firewall"
+  ],
+  [
+   "MVC",
+   "model-view-controller",
+   "Controller"
+  ],
+  [
+   "Node.js",
+   "Node",
+   "npm"
   ]
+ ],
+ "terms": [
+  {
+   "term": "AJAX",
+   "ar": "تبادل بيانات في الخلفية بدون إعادة تحميل الصفحة",
+   "aliases": [
+    "Asynchronous JavaScript"
+   ]
+  },
+  {
+   "term": "Asymmetric key",
+   "ar": "تشفير بمفتاحين عام وخاص",
+   "aliases": [
+    "asymmetric",
+    "public key"
+   ]
+  },
+  {
+   "term": "Authenticity",
+   "ar": "التأكد من هوية المرسل",
+   "aliases": []
+  },
+  {
+   "term": "AWS",
+   "ar": "منصة السحابة حق Amazon",
+   "aliases": [
+    "Amazon"
+   ]
+  },
+  {
+   "term": "Basic authentication",
+   "ar": "تحقق باسم وكلمة مرور بـ Base64",
+   "aliases": [
+    "Basic",
+    "Base64"
+   ]
+  },
+  {
+   "term": "Block cipher",
+   "ar": "تشفير كتلة كاملة، يخفي الإحصائيات",
+   "aliases": []
+  },
+  {
+   "term": "Breakpoints",
+   "ar": "العروض اللي يتغير عندها التصميم",
+   "aliases": [
+    "breakpoint"
+   ]
+  },
+  {
+   "term": "Browser sniffing",
+   "ar": "كشف المتصفح من الـ user agent",
+   "aliases": [
+    "user agent"
+   ]
+  },
+  {
+   "term": "Caesar cipher",
+   "ar": "شفرة قيصر: إزاحة الحروف",
+   "aliases": [
+    "Caesar"
+   ]
+  },
+  {
+   "term": "Certificate Authority (CA)",
+   "ar": "جهة توقّع الشهادات الرقمية",
+   "aliases": [
+    "CSR",
+    "Certificate Authority"
+   ]
+  },
+  {
+   "term": "CIA triad",
+   "ar": "السرية والسلامة والتوفر",
+   "aliases": [
+    "Confidentiality",
+    "Availability"
+   ]
+  },
+  {
+   "term": "Cinder",
+   "ar": "تخزين block في OpenStack",
+   "aliases": []
+  },
+  {
+   "term": "CloudFront",
+   "ar": "كاش على أطراف شبكة AWS",
+   "aliases": [
+    "Cloud Front",
+    "edge caching"
+   ]
+  },
+  {
+   "term": "Compute node",
+   "ar": "الجهاز المضيف للـ VMs",
+   "aliases": []
+  },
+  {
+   "term": "Container",
+   "ar": "حاوية: تطبيق ومكتباته بدون نظام تشغيل",
+   "aliases": [
+    "containers"
+   ]
+  },
+  {
+   "term": "Cordova",
+   "ar": "إطار التطبيقات الهجينة",
+   "aliases": [
+    "plug-in",
+    "plug-ins"
+   ]
+  },
+  {
+   "term": "Diffie–Hellman",
+   "ar": "خوارزمية تبادل المفاتيح",
+   "aliases": [
+    "Diffie-Hellman",
+    "DH"
+   ]
+  },
+  {
+   "term": "Digest authentication",
+   "ar": "تحقق بـ MD5 و nonce",
+   "aliases": [
+    "Digest",
+    "MD5",
+    "nonce"
+   ]
+  },
+  {
+   "term": "Digital signature",
+   "ar": "توقيع رقمي بالمفتاح الخاص للمرسل",
+   "aliases": [
+    "signature"
+   ]
+  },
+  {
+   "term": "DMZ",
+   "ar": "منطقة بين جدارين ناريين",
+   "aliases": [
+    "Demilitarized"
+   ]
+  },
+  {
+   "term": "DNS",
+   "ar": "تحويل اسم الدومين إلى IP",
+   "aliases": [
+    "Route 53"
+   ]
+  },
+  {
+   "term": "DoS",
+   "ar": "حجب الخدمة عن المستخدمين",
+   "aliases": [
+    "denial-of-service"
+   ]
+  },
+  {
+   "term": "EC2",
+   "ar": "خدمة الحوسبة (السيرفرات) في AWS",
+   "aliases": []
+  },
+  {
+   "term": "Fabrication",
+   "ar": "رسالة مزوّرة باسم شخص",
+   "aliases": []
+  },
+  {
+   "term": "Flavors",
+   "ar": "إعدادات محدودة للـ guest",
+   "aliases": [
+    "flavor"
+   ]
+  },
+  {
+   "term": "Fluid design",
+   "ar": "تصميم بالنسب المئوية بدل العرض الثابت",
+   "aliases": [
+    "fixed-width"
+   ]
+  },
+  {
+   "term": "@FormParam",
+   "ar": "بارامتر من فورم HTML",
+   "aliases": [
+    "FormParam",
+    "form parameters"
+   ]
+  },
+  {
+   "term": "Glance",
+   "ar": "خدمة صور الـ VMs في OpenStack",
+   "aliases": [
+    "images"
+   ]
+  },
+  {
+   "term": "Hashing",
+   "ar": "بصمة الرسالة؛ أي تغيير يغيّرها",
+   "aliases": [
+    "hash",
+    "message digest"
+   ]
+  },
+  {
+   "term": "HEAD",
+   "ar": "طلب الهيدرز بدون الجسم",
+   "aliases": []
+  },
+  {
+   "term": "Horizon",
+   "ar": "لوحة تحكم OpenStack بالويب",
+   "aliases": [
+    "dashboard"
+   ]
+  },
+  {
+   "term": "Hybrid app",
+   "ar": "تطبيق هجين من كود ويب واحد",
+   "aliases": [
+    "hybrid"
+   ]
+  },
+  {
+   "term": "Hybrid encryption",
+   "ar": "متماثل للرسالة + عام للمفتاح",
+   "aliases": []
+  },
+  {
+   "term": "Hypervisor",
+   "ar": "برنامج يدير الآلات الافتراضية",
+   "aliases": []
+  },
+  {
+   "term": "IaaS",
+   "ar": "البنية التحتية كخدمة",
+   "aliases": [
+    "Infrastructure as a Service"
+   ]
+  },
+  {
+   "term": "IETF",
+   "ar": "جهة معايير تنشر RFCs",
+   "aliases": [
+    "RFC"
+   ]
+  },
+  {
+   "term": "Integrity",
+   "ar": "عدم تعديل البيانات في الطريق",
+   "aliases": []
+  },
+  {
+   "term": "Interception",
+   "ar": "الاطلاع على البيانات بدون إذن",
+   "aliases": []
+  },
+  {
+   "term": "JSON to XML",
+   "ar": "تحويل JSON إلى XML",
+   "aliases": [
+    "XML representation",
+    "PremierLeague"
+   ]
+  },
+  {
+   "term": "Load balancer",
+   "ar": "موزّع الطلبات على السيرفرات",
+   "aliases": [
+    "round robin",
+    "ELB"
+   ]
+  },
+  {
+   "term": "Media queries",
+   "ar": "CSS مختلف حسب عرض الشاشة",
+   "aliases": [
+    "media query"
+   ]
+  },
+  {
+   "term": "Modification",
+   "ar": "تعديل محتوى البيانات",
+   "aliases": []
+  },
+  {
+   "term": "MVC",
+   "ar": "نموذج Model-View-Controller",
+   "aliases": [
+    "Controller"
+   ]
+  },
+  {
+   "term": "Native app",
+   "ar": "تطبيق أصلي لمنصة وحدة",
+   "aliases": [
+    "native"
+   ]
+  },
+  {
+   "term": "Network node",
+   "ar": "عقدة الشبكة: IP وتوجيه",
+   "aliases": []
+  },
+  {
+   "term": "Neutron",
+   "ar": "خدمة الشبكة في OpenStack",
+   "aliases": []
+  },
+  {
+   "term": "NIST",
+   "ar": "تعريف السحابة القياسي",
+   "aliases": []
+  },
+  {
+   "term": "Node.js",
+   "ar": "محرك JavaScript على السيرفر",
+   "aliases": [
+    "npm"
+   ]
+  },
+  {
+   "term": "Nova",
+   "ar": "خدمة الحوسبة في OpenStack",
+   "aliases": []
+  },
+  {
+   "term": "NTP",
+   "ar": "مزامنة ساعات السيرفرات",
+   "aliases": []
+  },
+  {
+   "term": "OpenStack",
+   "ar": "مشروع IaaS مفتوح المصدر",
+   "aliases": []
+  },
+  {
+   "term": "PaaS",
+   "ar": "المنصة كخدمة",
+   "aliases": [
+    "Platform as a Service"
+   ]
+  },
+  {
+   "term": "Port",
+   "ar": "رقم يحدد التطبيق على الجهاز",
+   "aliases": [
+    "port 53",
+    "port 80"
+   ]
+  },
+  {
+   "term": "readArray()",
+   "ar": "قراءة ملف مصفوفة عارية",
+   "aliases": [
+    "readArray"
+   ]
+  },
+  {
+   "term": "readObject()",
+   "ar": "قراءة ملف كائن { \"Name\": [...] }",
+   "aliases": [
+    "readObject"
+   ]
+  },
+  {
+   "term": "REST",
+   "ar": "خدمة ويب عبر الـ URI",
+   "aliases": [
+    "RESTful"
+   ]
+  },
+  {
+   "term": "Responsive web design",
+   "ar": "تصميم متجاوب لكل الشاشات",
+   "aliases": [
+    "responsive"
+   ]
+  },
+  {
+   "term": "Route 53",
+   "ar": "خدمة DNS في AWS",
+   "aliases": [
+    "Route-53"
+   ]
+  },
+  {
+   "term": "S3",
+   "ar": "تخزين ثابت (object) في AWS",
+   "aliases": [
+    "Simple Storage Service"
+   ]
+  },
+  {
+   "term": "SaaS",
+   "ar": "البرمجيات كخدمة",
+   "aliases": [
+    "Software as a Service"
+   ]
+  },
+  {
+   "term": "Scaling out",
+   "ar": "زيادة عدد السيرفرات",
+   "aliases": [
+    "scaling up",
+    "elasticity"
+   ]
+  },
+  {
+   "term": "SOAP",
+   "ar": "خدمة ويب برسائل XML",
+   "aliases": [
+    "Envelope"
+   ]
+  },
+  {
+   "term": "SPA",
+   "ar": "تطبيق صفحة واحدة",
+   "aliases": [
+    "single-page"
+   ]
+  },
+  {
+   "term": "Substitution cipher",
+   "ar": "شفرة استبدال الحروف",
+   "aliases": [
+    "substitution"
+   ]
+  },
+  {
+   "term": "Swift",
+   "ar": "تخزين object في OpenStack",
+   "aliases": []
+  },
+  {
+   "term": "Symmetric key",
+   "ar": "مفتاح واحد للتشفير والفك",
+   "aliases": [
+    "symmetric"
+   ]
+  },
+  {
+   "term": "VPC",
+   "ar": "سحابة خاصة معزولة داخل AWS",
+   "aliases": [
+    "Virtual Private Cloud"
+   ]
+  },
+  {
+   "term": "Virtual machine (VM)",
+   "ar": "آلة افتراضية بنظام تشغيل كامل",
+   "aliases": [
+    "VM",
+    "virtual machine"
+   ]
+  },
+  {
+   "term": "Web app",
+   "ar": "تطبيق داخل المتصفح",
+   "aliases": [
+    "web apps"
+   ]
+  },
+  {
+   "term": "SOAP node",
+   "ar": "أي برنامج يرسل ويستقبل رسائل SOAP",
+   "aliases": []
+  },
+  {
+   "term": "Stream cipher",
+   "ar": "تشفير يعتمد على حالة الشفرة",
+   "aliases": []
+  },
+  {
+   "term": "Tenant",
+   "ar": "المستأجر: العميل اللي يستأجر موارد السحابة",
+   "aliases": [
+    "tenants"
+   ]
+  },
+  {
+   "term": "Transport layer",
+   "ar": "طبقة النقل في OSI (فيها TCP و UDP)",
+   "aliases": [
+    "UDP",
+    "OSI"
+   ]
+  },
+  {
+   "term": "Decryption",
+   "ar": "فك التشفير: رجوع النص المقروء",
+   "aliases": [
+    "ciphertext"
+   ]
+  },
+  {
+   "term": "Digital certificate",
+   "ar": "وثيقة موقّعة تربط المفتاح العام بالهوية",
+   "aliases": [
+    "certificate"
+   ]
+  }
+ ]
 }

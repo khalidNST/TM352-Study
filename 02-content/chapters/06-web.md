@@ -28,9 +28,13 @@ block1: true
 - {#t-head} **HEAD**: like GET, but the server returns only the headers, no body. It does not change anything.
 - {#t-tcpport} **Port number**: the IP address finds the computer; the TCP port number finds the application on it.
 - {#t-port80} **Port 80**: HTTP. **Port 53**: DNS.
+- {#t-formaction} **Form action and method**: in an HTML form, action is the destination URL that receives the submitted data; method says GET or POST.
+- {#t-transport} **Transport layer (OSI)**: the layer that carries data reliably between points on a network; TCP and UDP are its protocols.
 :::
 
 [[t-get|GET]] يحط البيانات في الرابط، و[[t-post|POST]] يحطها في جسم الطلب، فهو أأمن. و[[t-head|HEAD]] يجيب الهيدرز بس وما يعدّل شي.
+
+وفي فورم HTML، الـ [[t-formaction|action]] هو **وين تروح البيانات**، والـ method هو **كيف تروح** (GET أو POST). والـ TCP والـ UDP بروتوكولات من [[t-transport|طبقة النقل]] في نموذج OSI. هالمعلومة الأخيرة من مفتاح إجابة الاختبار بس، وما لقيتها في الكتب.
 
 عنوان IP يحدد الجهاز، و[[t-tcpport|المنفذ]] يحدد التطبيق. المنفذ Port 53 للـ DNS مو للـ HTTP، والـ HTTP على [[t-port80|المنفذ 80]].
 
@@ -58,14 +62,26 @@ A: False. Viewing content is the job of the View; the Controller handles input a
 العرض شغل [[t-view|View]]. والجملة الثانية في الاختبارات («الـ Controller ينظّم التفاعل بين Model و View») صح.
 :::
 
-## SOAP مقابل REST {#wb-soap old="s2-4" src="T/F:p1,p5,p7,p8,p10"}
+## SOAP مقابل REST {#wb-soap old="s2-4" src="T/F:p1,p5,p7,p8,p10; Fall23 notes p.1; Final Mock (MCQ)"}
 
 ::: terms
 - {#t-soap} **SOAP**: a web service whose messages are XML documents (Envelope, Header, Body). Not JSON, and not sent in the URI.
 - {#t-rest} **REST**: a web service where each request is sent as a URI (every resource has its own URL); the data is often JSON.
+- {#t-reststd} **REST standards**: REST uses the normal web standards HTTP, URL, XML and HTML, so its data is usable by machines and humans.
+- {#t-soapnode} **SOAP node**: any software agent that sends and receives SOAP messages.
 :::
 
-الفرق بجملة: [[t-soap|SOAP]] رسائله XML، و[[t-rest|REST]] طلبه URI وبياناته غالباً JSON. ومفاتيح الإجابة اعتبرت الجملتين «REST ينتقل كـ URI» و«كـ JSON» صح.
+الفرق بجملة: [[t-soap|SOAP]] رسائله XML، و[[t-rest|REST]] طلبه URI وبياناته غالباً JSON. ومفاتيح الإجابة اعتبرت الجملتين «REST ينتقل كـ URI» و«كـ JSON» صح. وفي سؤال اختيار عن شكل طلب REST كانت الخيارات Html و XML و JSON و None، والجواب None لأن الطلب نفسه URI.
+
+والـ REST يعتمد على [[t-reststd|معايير الويب العادية]]: HTTP و URL و XML و HTML. وأي برنامج يرسل ويستقبل رسائل SOAP اسمه [[t-soapnode|SOAP node]].
+
+| | REST | SOAP |
+|---|---|---|
+| النوع | أسلوب (style) بدون حالة | معيار من W3C |
+| النقل | HTTP أو HTTPS | HTTP و HTTPS، وممكن SMTP و FTP |
+| الطلب | URI | XML |
+| الرد | XML أو JSON أو نص | XML |
+| النية | من الـ URI وطريقة HTTP | لازم نقرأ محتوى الرسالة |
 
 ::: trick
 Q: In a SOAP web service the request is transported as URI.

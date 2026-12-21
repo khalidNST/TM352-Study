@@ -205,6 +205,55 @@ exams: true
 - JavaScript fetches data in the background and updates the page (DOM) without reloading.
 :::
 
+::: exam Fall23 notes q1 @c-nist | Define cloud computing in your own words.
+- On-demand network access to a shared pool of configurable resources (networks, servers, storage, apps, services).
+- Resources are provisioned and released quickly.
+- Little management effort or provider interaction is needed.
+:::
+
+::: exam Fall23 notes q15 @d-infra | What is the role of a firewall?
+- It blocks (filters) unwanted data packets between the internet and the LAN.
+- This protects the servers behind it.
+:::
+
+::: exam Fall23 notes q16 @d-openstack | OpenStack is an open-source IaaS project. What is it?
+- A global collaboration of developers producing an open-standard cloud platform for public and private clouds.
+- Aims: simple to implement, massively scalable, feature rich.
+:::
+
+::: exam Fall23 notes q19 @d-openstack | What does an image represent within the OpenStack project?
+- Disk storage for VM images, managed by a service on the controller node.
+- Tenants can load, remove, share or make images private.
+:::
+
+::: exam Fall23 notes q38 @m-native | List the main advantages of native apps.
+- Quality control through user ratings and feedback.
+- Distributed through app stores (Google, Apple, Windows).
+- Work more efficiently with the target operating system.
+- Full use of the device hardware.
+:::
+
+::: exam Fall23 notes q40 @m-web | List the main advantages of web apps.
+- Work on all operating systems (cross-platform).
+- Developers need less skill and experience.
+- No download or installation; just a URL.
+:::
+
+::: exam Fall23 notes q45 @m-cordova | What is the main role of a Cordova plug-in?
+- A JavaScript broker between browser events and native APIs (Java for Android, Objective-C for iOS).
+- It frees programmers from the details of each native OS.
+:::
+
+::: exam Fall23 notes q31, q32 @mw-rwd | What is fluid design, and how are CSS media queries used?
+- Fluid design: the opposite of fixed-width; widths are percentages of the viewport, not pixels.
+- Media queries: the same HTML with different CSS for each screen width.
+:::
+
+::: exam Fall23 notes p.1 @wb-soap | Compare REST and SOAP.
+- REST: a stateless style; request sent as a URI; response XML, JSON or text; intent from the URI + HTTP method.
+- SOAP: a W3C standard; request and response are XML; can also use SMTP/FTP; the payload must be processed to know the intent.
+:::
+
 ::: exam Review q1, q47 @wb-mvc | Explain the model-view-controller (MVC) pattern.
 - Model: the data and logic.
 - View: shows the data to the user.

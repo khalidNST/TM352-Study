@@ -601,6 +601,13 @@ A: The paper's formula, × 100000. The marker grades against the paper.
 لا تصحّح الورقة. [[t-paperformula|اكتب معادلتها]] زي ما هي.
 :::
 
+::: fix
+Q: Another model answer for the same paper (Mock KSA copy) uses Math.pow(10, 6) for kg ↔ mg.
+A: 10^6 is the physically correct factor, but the paper itself says × 100000. The safest choice is the paper's formula, with a short comment that the true factor is 10^6.
+
+حل نموذجي ثاني لنفس الورقة استخدم المليون، وهذا الصح علمياً، لكن نص السؤال نفسه يقول مية ألف. اكتب معادلة الورقة، وحط تعليق قصير يذكر الرقم الصحيح، وبهذا تضمن الدرجة في الحالتين. وانتبه: نفس الحل نسي @Path، وكتب الـ action كرابط كامل لـ localhost، وهذا مقبول بس الأسهل ./converter.
+:::
+
 :::: reveal أظهر الحل: Weight converter
 ```java
 @POST

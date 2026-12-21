@@ -14,11 +14,11 @@ Ties are broken by the number of Theory-Review essay questions on the topic.
 | Order | Chapter | Block | Non-choice appearances | Review essays (tie-break) | Choice questions (not counted) | Exams |
 |---|---|---|---|---|---|---|
 | 1 | Mobile apps: native / web / hybrid | B3P2 | **10** | 4 | 8 | Final (Questions/Answers set) ×2; Mock 2024 First Semester; Final 2021/2022 Summer KSA (Uber); Final 2021/2022 Summer KSA (Metric); Final paper 3 (Restaurant); Final paper 4 (Calories); Final paper 5 (Premier League); Mock 24-25 Spring; Mock 25-26 Fall |
-| 2 | Web security & encryption | B1P5 | **5** | 4 | 32 | Final (Questions/Answers set); Mock 24-25 Spring ×2; Mock 25-26 Fall ×2 |
+| 2 | Web security & encryption | B1P5 | **5** | 4 | 36 | Final (Questions/Answers set); Mock 24-25 Spring ×2; Mock 25-26 Fall ×2 |
 | 3 | Designing a cloud: OpenStack & AWS | B2P2 | **2** | 4 | 16 | Final (Questions/Answers set); Mock 24-25 Spring |
 | 4 | Cloud models & virtualization | B2P1 | **1** | 3 | 14 | Mock 25-26 Fall |
 | 5 | Mobile web & responsive design | B3P1 | **0** | 2 | 9 | — |
-| 6 | Web foundations & services | B1P1-P4 | **0** | 1 | 21 | — |
+| 6 | Web foundations & services | B1P1-P4 | **0** | 1 | 27 | — |
 | 7 | Practical: RESTful scenarios, JSON→XML, SOAP | Part III | **13** | 0 | 0 | Mock 2024 First Semester ×2; Final (Questions/Answers set) ×2; Final 2021/2022 Summer KSA (Uber); Final paper 3 (Restaurant); Final paper 4 (Calories); Final 2021/2022 Summer KSA (Metric); Final paper 5 (Premier League); Mock 25-26 Fall ×2; Mock 24-25 Spring ×2 |
 
 ## 2. Section order inside each chapter (by non-choice count; ties keep reading order)

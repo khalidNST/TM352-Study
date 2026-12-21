@@ -238,9 +238,12 @@ A: False. Username and password is "what you know".
 - {#t-ca} **Certificate Authority (CA)**: a trusted organisation that checks who you are and signs your certificate.
 - {#t-csr} **CSR (Certificate Signing Request)**: the request you send to the CA. It holds your public key and your company/domain details.
 - {#t-keypair} **Key pair**: a private key and a matching public key, generated together.
+- {#t-certdef} **What a certificate is**: a digitally signed document that binds a public key to the identity of a person or organisation. The CA is the trusted third party that checks the identity (e.g. through credit agencies or company records) and signs it with its own private key.
 :::
 
 عشان السيرفر يشتغل HTTPS لازم يكون عنده [[t-cert|شهادة]] موقّعة من [[t-ca|CA]] موثوقة. الخطوات بالترتيب: تولّد [[t-keypair|زوج مفاتيح]]، تسوي [[t-csr|CSR]]، ترسله للـ CA، تثبت هويتك وملكية الدومين، الـ CA يوقّع ويصدر الشهادة، وتركّبها على السيرفر.
+
+والشهادة نفسها [[t-certdef|وثيقة موقّعة]] تربط المفتاح العام بهوية الشركة. والـ CA طرف ثالث موثوق، يتأكد من الشركة من سجلاتها أو وكالات الائتمان، وبعدين يوقّع بمفتاحه الخاص. ولما تتركّب الشهادة، المستخدم يطمّن إن الموقع فعلاً للشركة وإن الاتصال مشفّر.
 
 ::: q essay-ca-steps
 جا مرتين بنفس النص. احفظ ست خطوات بالترتيب، وأهم كلمتين لازم يطلعون في جوابك: [[t-csr|CSR]] و[[t-ca|CA]].
@@ -280,9 +283,12 @@ A: Wrong modulus. With Unicode the modulus must be 144697: c = (p + K) mod 14469
 - {#t-integrity} **Integrity**: data is not changed on the way; if it changes, the change is detected.
 - {#t-availability} **Availability**: the system works when authorised users need it.
 - {#t-authenticity} **Authenticity**: proof of who sent the data (the source's identity).
+- {#t-cia-sub} **Sub-concepts**: Confidentiality = data confidentiality + privacy (you control what is collected about you and who sees it). Integrity = data integrity (changed only in an authorised way) + system integrity (the system works as intended, free from unauthorised manipulation).
 :::
 
 الأهداف الثلاثة: [[t-confidentiality|السرية]] و[[t-integrity|السلامة]] و[[t-availability|التوفر]]. الاختبار يحب يلخبط بين [[t-integrity|Integrity]] و[[t-authenticity|Authenticity]]: الأولى «ما تغيّرت البيانات»، والثانية «مين أرسلها».
+
+وكل هدف تحته [[t-cia-sub|مفهومين]]: السرية فيها سرية البيانات والخصوصية، والسلامة فيها سلامة البيانات وسلامة النظام. وفي سؤال اختيار: «المعلومة يقراها بس المصرّح لهم» جوابه Confidentiality.
 
 ::: ex
 رقم حساب تغيّر في الطريق ← مشكلة Integrity.
@@ -320,6 +326,7 @@ A: False. That is denial-of-service (DoS).
 - {#t-substitution} **Substitution cipher**: each letter of the plaintext is replaced by another letter.
 - {#t-caesar} **Caesar cipher**: a substitution cipher that shifts every letter by the same number of places (the key).
 - {#t-block} **Block cipher**: encrypts a whole block of data together, so it hides the language's letter patterns better than Caesar.
+- {#t-stream} **Stream cipher**: encrypts the data piece by piece; the encryption depends on the cipher's current state.
 :::
 
 [[t-caesar|Caesar]] نوع من [[t-substitution|Substitution]]: كل حرف ينزاح نفس العدد. مشكلته إن الحرف نفسه يصير دايماً نفس الحرف المشفّر، فتكرار الحروف في اللغة يبقى ظاهر. أما [[t-block|Block cipher]] فيشفّر كتلة كاملة مع بعض ويخفي هذي الإحصائيات أحسن.
@@ -328,16 +335,19 @@ A: False. That is denial-of-service (DoS).
 مفتاح 3: A ← D، و B ← E، و C ← F.
 :::
 
+وفي سؤال اختيار من مفتاح الإجابة: التشفير اللي **يعتمد على حالة الشفرة** هو [[t-stream|Stream cipher]]. هالمعلومة ما جات في الكتب.
+
 ## المفتاح المتماثل وغير المتماثل · Symmetric vs asymmetric {#s-keys old="s1-4,s1-4-1,s1-4-2" src="FQA-Answers:p2-p3; T/F:p3-p4; Review:q10"}
 
 ::: terms
 - {#t-symmetric} **Symmetric key**: the same key encrypts and decrypts. It is fast, but both sides must share the key.
 - {#t-asymmetric} **Asymmetric key**: two related keys made as a pair, public and private; what one encrypts, the other decrypts.
 - {#t-conf-steps} **Confidentiality with asymmetric keys**: encrypt with the receiver's public key; only the receiver's private key can decrypt.
+- {#t-decrypt} **Encryption / decryption**: encryption turns readable plaintext into ciphertext; decryption turns ciphertext back into readable text.
 - {#t-hybrid-enc} **Hybrid encryption**: a symmetric method encrypts the message first (fast), and a public-key system protects the key.
 :::
 
-في [[t-symmetric|المتماثل]] مفتاح واحد للطرفين. في [[t-asymmetric|غير المتماثل]] مفتاحين: عام وخاص. عشان السرية، المرسل يشفّر بـ[[t-conf-steps|المفتاح العام حق المستقبل]]، والمستقبل وحده يفك. و[[t-hybrid-enc|التشفير الهجين]] يبدأ بالمتماثل لأنه أسرع.
+في [[t-symmetric|المتماثل]] مفتاح واحد للطرفين. في [[t-asymmetric|غير المتماثل]] مفتاحين: عام وخاص. عشان السرية، المرسل يشفّر بـ[[t-conf-steps|المفتاح العام حق المستقبل]]، والمستقبل وحده يفك. و[[t-hybrid-enc|التشفير الهجين]] يبدأ بالمتماثل لأنه أسرع. و[[t-decrypt|فك التشفير]] هو رجوع النص المشفّر لنص مقروء.
 
 ::: ex
 عمر يرسل لأحمد: عمر يشفّر بمفتاح أحمد العام، وأحمد يفك بمفتاحه الخاص.
@@ -348,6 +358,7 @@ A: False. That is denial-of-service (DoS).
 ::: terms
 - {#t-hash} **Hash function**: makes a short message digest from a message. Any tiny change in the message gives a different hash.
 - {#t-signature} **Digital signature**: the sender encrypts the message hash with the sender's private key. It proves integrity and the sender's identity.
+- {#t-alice} **Alice example**: Alice signs "I am Alice" with her private key. Anyone with her public key can read it, and only Alice could have made it, because only she has the matching private key.
 - {#t-verify} **Verifying a signature**: the receiver decrypts the hash with the sender's public key and compares it with a new hash of the message.
 :::
 
@@ -548,10 +559,11 @@ block: Block 2 · Part 1
 - {#t-saas} **SaaS (Software as a Service)**: you use a ready application from the provider in your browser, e.g. Gmail. You control no servers, OS or storage, and you don't deploy apps.
 - {#t-paas} **PaaS (Platform as a Service)**: you deploy your own application, built with the provider's languages and tools, e.g. Google App Engine. The provider manages the infrastructure and the OS.
 - {#t-iaas} **IaaS (Infrastructure as a Service)**: you get processing, storage and networks and can run any software, even the OS, e.g. Amazon EC2. You control the OS, storage and deployed apps, but not the physical hardware.
+- {#t-tenant} **Tenant**: a person, group or organisation that rents space, resources or services from a cloud provider.
 - {#t-layers} **NIST layers**: a physical layer (server, storage, network) under an abstraction layer where IaaS, PaaS and SaaS sit on top of each other.
 :::
 
-السؤال الأساسي في نماذج الخدمة (SaaS / PaaS / IaaS) هو: **من يتحكّم بإيش؟** في [[t-saas|SaaS]] أنت بس تستخدم تطبيق جاهز. في [[t-paas|PaaS]] تنشر تطبيقك بأدوات المزوّد. في [[t-iaas|IaaS]] تتحكم حتى بنظام التشغيل والتخزين.
+السؤال الأساسي في نماذج الخدمة (SaaS / PaaS / IaaS) هو: **من يتحكّم بإيش؟** والـ [[t-tenant|tenant]] هو المستأجر، يعني العميل اللي يستأجر الموارد من مزوّد السحابة. في [[t-saas|SaaS]] أنت بس تستخدم تطبيق جاهز. في [[t-paas|PaaS]] تنشر تطبيقك بأدوات المزوّد. في [[t-iaas|IaaS]] تتحكم حتى بنظام التشغيل والتخزين.
 
 والخدمات [[t-layers|مبنية فوق بعض]]: شركة تقدّم SaaS ممكن تستأجر PaaS، والـ PaaS نفسه مبني على IaaS.
 
@@ -786,9 +798,13 @@ block1: true
 - {#t-head} **HEAD**: like GET, but the server returns only the headers, no body. It does not change anything.
 - {#t-tcpport} **Port number**: the IP address finds the computer; the TCP port number finds the application on it.
 - {#t-port80} **Port 80**: HTTP. **Port 53**: DNS.
+- {#t-formaction} **Form action and method**: in an HTML form, action is the destination URL that receives the submitted data; method says GET or POST.
+- {#t-transport} **Transport layer (OSI)**: the layer that carries data reliably between points on a network; TCP and UDP are its protocols.
 :::
 
 [[t-get|GET]] يحط البيانات في الرابط، و[[t-post|POST]] يحطها في جسم الطلب، فهو أأمن. و[[t-head|HEAD]] يجيب الهيدرز بس وما يعدّل شي.
+
+وفي فورم HTML، الـ [[t-formaction|action]] هو **وين تروح البيانات**، والـ method هو **كيف تروح** (GET أو POST). والـ TCP والـ UDP بروتوكولات من [[t-transport|طبقة النقل]] في نموذج OSI. هالمعلومة الأخيرة من مفتاح إجابة الاختبار بس، وما لقيتها في الكتب.
 
 عنوان IP يحدد الجهاز، و[[t-tcpport|المنفذ]] يحدد التطبيق. المنفذ Port 53 للـ DNS مو للـ HTTP، والـ HTTP على [[t-port80|المنفذ 80]].
 
@@ -816,14 +832,26 @@ A: False. Viewing content is the job of the View; the Controller handles input a
 العرض شغل [[t-view|View]]. والجملة الثانية في الاختبارات («الـ Controller ينظّم التفاعل بين Model و View») صح.
 :::
 
-## SOAP مقابل REST {#wb-soap old="s2-4" src="T/F:p1,p5,p7,p8,p10"}
+## SOAP مقابل REST {#wb-soap old="s2-4" src="T/F:p1,p5,p7,p8,p10; Fall23 notes p.1; Final Mock (MCQ)"}
 
 ::: terms
 - {#t-soap} **SOAP**: a web service whose messages are XML documents (Envelope, Header, Body). Not JSON, and not sent in the URI.
 - {#t-rest} **REST**: a web service where each request is sent as a URI (every resource has its own URL); the data is often JSON.
+- {#t-reststd} **REST standards**: REST uses the normal web standards HTTP, URL, XML and HTML, so its data is usable by machines and humans.
+- {#t-soapnode} **SOAP node**: any software agent that sends and receives SOAP messages.
 :::
 
-الفرق بجملة: [[t-soap|SOAP]] رسائله XML، و[[t-rest|REST]] طلبه URI وبياناته غالباً JSON. ومفاتيح الإجابة اعتبرت الجملتين «REST ينتقل كـ URI» و«كـ JSON» صح.
+الفرق بجملة: [[t-soap|SOAP]] رسائله XML، و[[t-rest|REST]] طلبه URI وبياناته غالباً JSON. ومفاتيح الإجابة اعتبرت الجملتين «REST ينتقل كـ URI» و«كـ JSON» صح. وفي سؤال اختيار عن شكل طلب REST كانت الخيارات Html و XML و JSON و None، والجواب None لأن الطلب نفسه URI.
+
+والـ REST يعتمد على [[t-reststd|معايير الويب العادية]]: HTTP و URL و XML و HTML. وأي برنامج يرسل ويستقبل رسائل SOAP اسمه [[t-soapnode|SOAP node]].
+
+| | REST | SOAP |
+|---|---|---|
+| النوع | أسلوب (style) بدون حالة | معيار من W3C |
+| النقل | HTTP أو HTTPS | HTTP و HTTPS، وممكن SMTP و FTP |
+| الطلب | URI | XML |
+| الرد | XML أو JSON أو نص | XML |
+| النية | من الـ URI وطريقة HTTP | لازم نقرأ محتوى الرسالة |
 
 ::: trick
 Q: In a SOAP web service the request is transported as URI.
@@ -1454,6 +1482,13 @@ A: The paper's formula, × 100000. The marker grades against the paper.
 لا تصحّح الورقة. [[t-paperformula|اكتب معادلتها]] زي ما هي.
 :::
 
+::: fix
+Q: Another model answer for the same paper (Mock KSA copy) uses Math.pow(10, 6) for kg ↔ mg.
+A: 10^6 is the physically correct factor, but the paper itself says × 100000. The safest choice is the paper's formula, with a short comment that the true factor is 10^6.
+
+حل نموذجي ثاني لنفس الورقة استخدم المليون، وهذا الصح علمياً، لكن نص السؤال نفسه يقول مية ألف. اكتب معادلة الورقة، وحط تعليق قصير يذكر الرقم الصحيح، وبهذا تضمن الدرجة في الحالتين. وانتبه: نفس الحل نسي @Path، وكتب الـ action كرابط كامل لـ localhost، وهذا مقبول بس الأسهل ./converter.
+:::
+
 :::: reveal أظهر الحل: Weight converter
 ```java
 @POST
@@ -1904,6 +1939,55 @@ exams: true
 ::: exam Review q50 @mw-spa | What is a single-page application (SPA)?
 - The whole web app is one page.
 - JavaScript fetches data in the background and updates the page (DOM) without reloading.
+:::
+
+::: exam Fall23 notes q1 @c-nist | Define cloud computing in your own words.
+- On-demand network access to a shared pool of configurable resources (networks, servers, storage, apps, services).
+- Resources are provisioned and released quickly.
+- Little management effort or provider interaction is needed.
+:::
+
+::: exam Fall23 notes q15 @d-infra | What is the role of a firewall?
+- It blocks (filters) unwanted data packets between the internet and the LAN.
+- This protects the servers behind it.
+:::
+
+::: exam Fall23 notes q16 @d-openstack | OpenStack is an open-source IaaS project. What is it?
+- A global collaboration of developers producing an open-standard cloud platform for public and private clouds.
+- Aims: simple to implement, massively scalable, feature rich.
+:::
+
+::: exam Fall23 notes q19 @d-openstack | What does an image represent within the OpenStack project?
+- Disk storage for VM images, managed by a service on the controller node.
+- Tenants can load, remove, share or make images private.
+:::
+
+::: exam Fall23 notes q38 @m-native | List the main advantages of native apps.
+- Quality control through user ratings and feedback.
+- Distributed through app stores (Google, Apple, Windows).
+- Work more efficiently with the target operating system.
+- Full use of the device hardware.
+:::
+
+::: exam Fall23 notes q40 @m-web | List the main advantages of web apps.
+- Work on all operating systems (cross-platform).
+- Developers need less skill and experience.
+- No download or installation; just a URL.
+:::
+
+::: exam Fall23 notes q45 @m-cordova | What is the main role of a Cordova plug-in?
+- A JavaScript broker between browser events and native APIs (Java for Android, Objective-C for iOS).
+- It frees programmers from the details of each native OS.
+:::
+
+::: exam Fall23 notes q31, q32 @mw-rwd | What is fluid design, and how are CSS media queries used?
+- Fluid design: the opposite of fixed-width; widths are percentages of the viewport, not pixels.
+- Media queries: the same HTML with different CSS for each screen width.
+:::
+
+::: exam Fall23 notes p.1 @wb-soap | Compare REST and SOAP.
+- REST: a stateless style; request sent as a URI; response XML, JSON or text; intent from the URI + HTTP method.
+- SOAP: a W3C standard; request and response are XML; can also use SMTP/FTP; the payload must be processed to know the intent.
 :::
 
 ::: exam Review q1, q47 @wb-mvc | Explain the model-view-controller (MVC) pattern.
