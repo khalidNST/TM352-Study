@@ -10,6 +10,133 @@ block: Part III · 50 marks
 practical: true
 ---
 
+## كيف تنبني أسئلة الفاينل · How final questions are built {#p-build src="All past finals and mocks (see 02-content/CUES.md)"}
+
+::: terms
+- {#t-cue} **Exam cue**: a phrase that keeps coming back in past finals and tells you what is expected: which code to write, which definition to give, or which True/False answer is right.
+- {#t-trig} **Trigger words**: the few words inside a cue that decide the answer. They are underlined on this site.
+- {#t-angle} **Angle**: the word after "regarding" in Task 4. It names the only point of view the marker wants.
+:::
+
+أسئلة الفاينل تتكرر بنفس الجمل تقريباً. كل [[t-cue|إشارة]] جملة من اختبار حقيقي، وتحتها اللي المصحح يبيه بالضبط. ركّز على [[t-trig|الكلمات المسطّرة]]: هي اللي تحدد الجواب.
+
+الإشارات موزعة داخل الشرح نفسه، كل وحدة تحت المفهوم اللي تشير له، ومجمعة كلها في الفهرس آخر هذا القسم. الرقم جنب كل إشارة = كم مرة جت في الاختبارات، واضغطه تشوف وين.
+
+### هيكل سيناريو الجزء الثالث · The Part III skeleton {#p-build-skeleton src="TM352_-_Final_-_Questions.pdf:p7; TM352_-_Final_-_Answers.pdf:p6-p8"}
+
+هذا سيناريو TravelFare من الاختبار، جملة جملة. كل جملة في الورقة تطلع منها سطر كود أو جزء من الجواب. نفس الهيكل في كل أوراق العملي، بس تتغير الأسماء.
+
+::: say
+Q: One such application, TravelFare, uses web services to calculate the total fare based on the selected transportation type and travel distance.
+A: The story. It names the service (`@Path("/calculateFare")`) and tells you what Task 4 hardware fits (GPS for the distance).
+القصة نفسها ما فيها كود، بس منها تاخذ اسم الخدمة، ومنها تعرف وش الجهاز اللي يناسب في [[t-task4|Task 4]].
+:::
+
+::: say
+Q: The fare rates for different transportation modes are stored in a JSON file named FareRates.json.
+A: `Json.createReader(new FileReader("FareRates.json"))` + `reader.close()` + `throws FileNotFoundException`
+«stored in a JSON file named» = تقرأ ملف. اسم الملف ينكتب حرفياً، و[[t-c-throws|throws]] لازم لأنك تفتح ملف.
+:::
+
+::: say
+Q: { "FareRates": [ { "type": "BUS", "rate": "0.50" }, … ] }
+A: `reader.readObject()` then `getJsonArray("FareRates")`; `"0.50"` is in quotes, so `Double.parseDouble(mode.getString("rate"))`
+القالب يحدد طريقة القراءة: اسم قبل المصفوفة = [[t-readobject|readObject]]. والرقم بين تنصيص = نص لازم تحوله ([[t-c-parsedouble|parseDouble]]).
+:::
+
+::: say
+Q: totalFare = distance × rate        (equation – 1)
+A: `double totalFare = Double.parseDouble(distance) * rate;`
+المعادلة تنكتب زي ما هي، بنفس الأسماء. أي قيمة جاية من الفورم نص، فتحولها قبل الضرب.
+:::
+
+::: say
+Q: Write a web service that accepts the distance and transportation type and returns the totalFare in HTML format.
+A: `@FormParam("distance") String distance, @FormParam("type") String type` + `@Produces(MediaType.TEXT_HTML)` + `return "<p>Total fare: " + totalFare + "</p>";`
+هذي أهم جملة: اللي بعد «accepts» هي البارامترات، واللي بعد «returns» هو الـ return، و«HTML» تعني [[t-produces|@Produces(TEXT_HTML)]].
+:::
+
+::: say
+Q: Implement the service as a RESTful web service with the required annotations.
+A: `@POST` + `@Path` + `@Consumes(MediaType.APPLICATION_FORM_URLENCODED)` + `@Produces(MediaType.TEXT_HTML)`
+«required annotations» = الأربع فوق الميثود. نسيان وحدة منها يخصم درجات.
+:::
+
+::: say
+Q: The file contains an array of transportation modes, where each element contains the transportation type and its rate.
+A: `for (int i = 0; i < rates.size(); i++)` → `getJsonObject(i)` → `getString("type").equals(type)` → take `rate` → `break`
+«each element contains A and B» = تلف، تقارن بـ A، وتاخذ B.
+:::
+
+::: say
+Q: Design an HTML page and write the HTML code required to consume (call) the web service and display the calculated fare to the user.
+A: `<form action="./calculateFare" method="post">` + `<input name="distance">` + `<select name="type">` + submit
+الـ action نفس الـ @Path، والـ method هو post، وكل name نفس اسم الـ @FormParam. «selects a transportation type» تعني select.
+:::
+
+::: say
+Q: Specify the parameter type you have used in your implementation and the HTTP method used to call the service.
+A: Form parameters (`@FormParam`). POST.
+سطرين بس، ولازم يطابقون كودك.
+:::
+
+::: say
+Q: compare the development of the application as web, native, or hybrid application regarding the use of mobile hardware capabilities. Suggest the hardware capabilities that could be used for this application.
+A: Native: full use. Web: limited. Hybrid: some, through Cordova plug-ins. Suggested: GPS to find the location and the distance.
+الكلمة بعد «regarding» هي [[t-angle|الزاوية]]. جاوب الثلاثة منها بس، وبعدها جهاز مرتبط بالقصة.
+:::
+
+### قواعد القرار · Decision rules {#p-build-rules src="Model answers of all Part III papers"}
+
+::: terms
+- {#t-rule-method} **POST or GET**: default to POST with @FormParam (every model answer uses it). Use GET with @QueryParam only if the question says the values are sent in the URL. The four pieces must match: @POST/@GET, @FormParam/@QueryParam, @Consumes (POST only), and the form's method.
+- {#t-rule-type} **String or double parameter**: both are valid Java, because JAX-RS converts a @FormParam to double by itself. The model answers use String + Double.parseDouble, so prefer that. A number you compute with must become double; an ID, name or type you compare stays a String and is compared with .equals().
+- {#t-rule-throws} **throws**: reading a file → throws FileNotFoundException. Writing a file → throws IOException (it covers both). No file → no throws.
+- {#t-rule-template} **Missing JSON template**: invent an example file, write it as a comment above the code, and make the code match it.
+- {#t-rule-getobj} **getJsonObject(i) or getJsonObject("name")**: on a JsonArray it takes an index and returns one element (one card of the list). On a JsonObject it takes a key.
+:::
+
+[[t-rule-method|POST أو GET]]: كل حلول الاختبارات استخدمت POST مع @FormParam، فخلّه الافتراضي. GET مع @QueryParam ما جا في أي اختبار، تستخدمه بس لو السؤال قال صراحة إن القيم تنرسل في الرابط. والمهم إن القطع الأربع تتطابق.
+
+```java
+// default (every model answer)                 // only if the paper sends values in the URL
+@POST                                            // @GET
+@Consumes(MediaType.APPLICATION_FORM_URLENCODED) // (no @Consumes)
+@FormParam("type") String type                   // @QueryParam("type") String type
+// <form method="post">                         // <form method="get">
+```
+
+[[t-rule-type|String أو double]]: الاثنين يشتغلون. بس الحلول النموذجية تاخذ String وتحوله، فامشِ عليها. القاعدة: الرقم اللي بتحسب فيه يصير double، والـ ID أو الاسم يبقى String وتقارنه بـ equals.
+
+::: ex
+@FormParam("distance") String distance → Double.parseDouble(distance) * rate
+@FormParam("type") String type → mode.getString("type").equals(type)
+:::
+
+[[t-rule-throws|throws]]: تقرأ ملف ← FileNotFoundException. تكتب في ملف ← IOException (تغطي الاثنين). ما فيه ملف زي الـ Weight converter ← لا تكتب throws.
+
+[[t-rule-template|القالب الناقص]]: إذا الورقة ما أعطتك شكل الملف، اخترع مثال واكتبه تعليق فوق الكود، وخلّ الكود يمشي عليه. مثال Uber: لو الخصم محفوظ "10" لازم تقسم على 100، لأن 1 − 10 تطلع أجرة بالسالب.
+
+```java
+// riders.json (assumed):
+// [ {"riderID":"R1","discount":"10"}, {"riderID":"R2","discount":"5"} ]
+discount = Double.parseDouble(r.getString("discount")) / 100;   // "10" -> 0.10
+```
+
+[[t-rule-getobj|getJsonObject]]: نفس الاسم بس شغلين. على مصفوفة تعطيه رقم وترجع لك عنصر واحد من القائمة. على كائن تعطيه اسم مفتاح.
+
+::: ex
+rates.getJsonObject(i) → JsonArray + index → one element of the list
+file.getJsonObject("settings") → JsonObject + key → the object stored under that name
+:::
+
+### فهرس الإشارات · Cue index {#p-build-index src="02-content/CUES.md"}
+
+كل الإشارات من كل الاختبارات، مقسمة حسب النوع ومرتبة من الأكثر تكرار. اضغط أي وحدة تروح لمكانها في الشرح.
+
+::: cueindex
+:::
+
 ## القالب الثابت · The Part III template {#p-template old="s7-1,s7-2" keys="scenario-a,scenario-b,scenario-c,scenario-none" src="All Part III papers; FQA-Answers:p7"}
 
 ::: terms

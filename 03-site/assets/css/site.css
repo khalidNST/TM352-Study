@@ -237,6 +237,42 @@ ul.short li{margin:3px 0}
 .fi.sec{padding-inline-start:22px}
 .fi.on{color:var(--sage);background:var(--violet)}
 
+/* Exam cues (إشارة سؤال): same inline rule as the other notes; the exam words carry a sage underline */
+.note.cue .badge{min-height:26px;padding:0 9px;vertical-align:middle}
+.cue-type{display:inline-block;margin-inline-start:10px;font-size:13px;color:var(--muted)}
+.cue-q,.cue-a{display:grid;grid-template-columns:9.2em minmax(0,1fr);gap:0 12px;margin:8px 0 0;font:400 16px/1.65 var(--sans);overflow-wrap:anywhere}
+.cue-k{font:500 12.5px/2.1 var(--sans);color:var(--muted)}
+.cue-q q{color:var(--linen);font-style:italic}
+.cue-q q::before{content:"“"}.cue-q q::after{content:"”"}
+.cue-a span:last-child{color:#F3EEE6}
+.trig{font-style:normal;font-weight:500;text-decoration:underline;text-decoration-color:var(--sage);text-decoration-thickness:2px;text-underline-offset:4px}
+.note.cue > p[dir="rtl"]{margin:8px 0 0}
+.note.say{border-inline-start-style:dashed}
+.note.say .na b{margin-right:6px}
+@media (max-width:600px){ .cue-q,.cue-a{grid-template-columns:1fr} .cue-k{line-height:1.6} }
+
+/* Cue index */
+.cue-index{margin:16px 0 8px}
+.ci-search{display:flex;flex-direction:column;gap:6px;margin-bottom:8px;font-size:14px;color:var(--muted)}
+.ci-filter{min-height:46px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--linen);padding:0 14px;font:16px var(--ar)}
+.ci-filter:focus{border-color:var(--sage);outline:none}
+.ci-h{margin:26px 0 4px;font:600 17px var(--ar);color:var(--sage)}
+.ci-count{font:400 14px var(--sans);color:var(--muted)}
+.ci-list{list-style:none;margin:0;padding:0}
+.ci-row a{display:grid;grid-template-columns:3em minmax(0,1fr);gap:2px 10px;padding:10px 6px;border-bottom:1px solid var(--line);color:var(--linen);text-decoration:none;font:400 15px/1.55 var(--sans)}
+.ci-row a:hover,.ci-row a:focus-visible{background:var(--violet)}
+.ci-n{grid-row:span 3;color:var(--sage);font-weight:600}
+.ci-cue{font-style:italic;overflow-wrap:anywhere}
+.ci-exp{color:var(--muted);font-size:14px;overflow-wrap:anywhere}
+.ci-at{color:var(--sage);font-size:13px}
+.ci-empty{color:var(--muted)}
+
+/* Home: link to «كيف تنبني أسئلة الفاينل» */
+.cover-link{display:flex;flex-direction:column;gap:2px;width:fit-content;max-width:100%;margin:26px 0 0;padding:4px 0 8px;border-bottom:2px solid var(--sage);color:var(--linen);text-decoration:none;font:600 clamp(18px,2.2vw,22px) var(--ar)}
+.cover-link .cl-sub{font:400 15px var(--ar);color:var(--sage)}
+.cover-link:hover{color:var(--sage)}
+.sr-cues{font-family:var(--ar);letter-spacing:0}
+
 .backq{position:fixed;bottom:calc(88px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);z-index:41;min-height:48px;padding:0 20px;border:0;border-radius:999px;background:var(--linen);color:var(--violet);font-weight:600;box-shadow:0 10px 24px rgba(0,0,0,.45);cursor:pointer}
 
 /* ---------- search + find ---------- */
