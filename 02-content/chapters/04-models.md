@@ -9,6 +9,33 @@ ar: نماذج السحابة والافتراضية
 block: Block 2 · Part 1
 ---
 
+## الحاويات · Containers {#c-containers old="s5-5" keys="essay-vm-containers" src="B2P1:p30-p32; Review:q9,q18; 3in1:p4,p18"}
+
+::: terms
+- {#t-container} **Application container**: a file with an application and its libraries, but no separate OS. It is megabytes instead of gigabytes.
+- {#t-overhead} **VM overhead**: every VM must load a full guest OS, which uses memory and takes time to boot.
+- {#t-sharelibs} **Shared libraries**: containers running the same app can share common Bin/Libs; VMs cannot.
+:::
+
+مشكلة الـ VM هي [[t-overhead|الـ overhead]]، والحل [[t-container|الحاوية]]: ما فيها نظام تشغيل منفصل، فحجمها أصغر بكثير. والحاويات اللي تشغّل نفس التطبيق [[t-sharelibs|تتشارك المكتبات]]، أما الـ VMs فلا.
+
+| | VM | Container |
+|---|---|---|
+| نظام التشغيل | لكل VM نظامها | يشارك نظام المضيف |
+| الحجم | غيغابايت | ميغابايت |
+| المكتبات | ما تتشارك | تتشارك |
+
+::: trick
+Q: In the virtualization model, if two VMs run the same application, they can share any common functionalities or libraries.
+A: False. Each VM needs its own guest OS; sharing libraries is a feature of containers.
+
+ثلاث مرات جت. كلمة VMs هي الفخ: [[t-sharelibs|المشاركة]] حق الحاويات. وفيه فخ ثاني: «الحاوية تكلّم الهاردوير مباشرة» خطأ، لأنها فوق نظام التشغيل. ونفس الفكرة جت اختيار من متعدد: التطبيق داخل الحاوية يتكلم مباشرة مع **Host operating system**.
+:::
+
+::: q essay-vm-containers
+جا مرتين (5 و 10 درجات) ونموذج الإجابة نقطتين بس: في الـ VM كل وحدة تحتاج guest OS حتى لو تشغّل نفس التطبيق، والحاوية تستخدم [[t-container|نظام المضيف]] بدون guest OS، والحاويات اللي تشغّل نفس التطبيق [[t-sharelibs|تتشارك Bin/Libs]]. ارسم الشكلين جنب بعض لو تقدر.
+:::
+
 ## نماذج الخدمة · SaaS / PaaS / IaaS {#c-service old="s5-2,s5-2-1" keys="essay-service-models" src="B2P1:p10-p14; Review:q29-32,q36-38,q44; Mock25-26-Solved:p3"}
 
 ::: terms
@@ -46,6 +73,33 @@ A: False. Deploying your own app with the provider's tools is PaaS.
 مفتاح 2022/2023 Fall حطها صح، ومفتاح Other exams 1 حطها خطأ. الصحيح خطأ، لأن هذا تعريف [[t-paas|PaaS]] في الكتاب.
 :::
 
+## نموذج UCSB+IBM · The UCSB+IBM model {#c-ucsb keys="essay-ucsb-nist" src="2-1:p14; part2-examples:p4-p5; 3in1:p2; part1-examples:p2"}
+
+::: terms
+- {#t-ucsb} **UCSB+IBM model**: a layered cloud model from the University of California Santa Barbara and IBM, built on SOA for teaching cloud computing. It has five layers, two more than NIST, because the physical layer is split: the software that manages the hardware is separated from the hardware itself.
+- {#t-ucsb-layers} **Its layers, top to bottom**: cloud applications (SaaS); cloud software environments (PaaS); cloud software infrastructure (computational resources IaaS, storage DaaS, communications CaaS); software kernels and middleware; firmware/hardware (HaaS).
+- {#t-ucsb-vs-nist} **Against NIST**: NIST has three services (SaaS, PaaS, IaaS) over one physical layer (server, storage and network). UCSB+IBM has five services in its abstraction layer: SaaS, PaaS, IaaS, DaaS and CaaS.
+:::
+
+[[t-ucsb|نموذج UCSB+IBM]] نسخة أكبر من NIST: خمس طبقات بدل ثلاث. الفرق الأول إن الطبقة الفيزيائية انقسمت لقسمين: البرامج اللي تدير الهاردوير، والهاردوير نفسه (HaaS). والفرق الثاني إن طبقة البنية فيها [[t-ucsb-layers|ثلاث خدمات]] مو وحدة: IaaS للحوسبة، و DaaS للتخزين، و CaaS للاتصالات.
+
+| | NIST | UCSB+IBM |
+|---|---|---|
+| عدد الطبقات | 3 | 5 |
+| خدمات طبقة الـ abstraction | SaaS و PaaS و IaaS | SaaS و PaaS و IaaS و DaaS و CaaS |
+| الطبقة الفيزيائية | Server و Storage و Network | Software kernels + Firmware/Hardware (HaaS) |
+
+::: q essay-ucsb-nist
+السؤال بخمس درجات، ونموذج الإجابة جدول برسمتين: [[t-ucsb-vs-nist|خمس خدمات مقابل ثلاث]]. ارسم الطبقتين لكل نموذج واكتب اسم كل خدمة جنبها.
+:::
+
+::: trick
+Q: According to UCSB and IBM cloud model, the number of supported layers in IaaS is two.
+A: False, according to the answer key. IaaS is one service inside the cloud software infrastructure layer, next to DaaS and CaaS.
+
+وفي سؤال اختيار ثاني: «عدد الخدمات في الـ abstraction layer» والجواب **5**. لا تلخبط بين عدد الطبقات (5) وعدد الخدمات (5 برضو) وعدد خدمات NIST (3).
+:::
+
 ## تعريف السحابة · NIST definition {#c-nist old="s5-1,s5-1-1" src="B2P1:p3-p9; Review:q27-28"}
 
 ::: terms
@@ -80,29 +134,6 @@ A: False. Deploying your own app with the provider's tools is PaaS.
 
 الافتراضية هي التقنية الأساسية للسحابة. كل [[t-vm|VM]] تبان كأنها جهاز مستقل. والـ [[t-hypervisor|Hypervisor]] يعزل كل VM عن الثانية، ويجدول المعالج، وينظّف بعد الحذف. وداخل كل VM فيه [[t-guestos|guest OS]].
 
-## الحاويات · Containers {#c-containers old="s5-5" src="B2P1:p30-p32; Review:q9,q18"}
-
-::: terms
-- {#t-container} **Application container**: a file with an application and its libraries, but no separate OS. It is megabytes instead of gigabytes.
-- {#t-overhead} **VM overhead**: every VM must load a full guest OS, which uses memory and takes time to boot.
-- {#t-sharelibs} **Shared libraries**: containers running the same app can share common Bin/Libs; VMs cannot.
-:::
-
-مشكلة الـ VM هي [[t-overhead|الـ overhead]]، والحل [[t-container|الحاوية]]: ما فيها نظام تشغيل منفصل، فحجمها أصغر بكثير. والحاويات اللي تشغّل نفس التطبيق [[t-sharelibs|تتشارك المكتبات]]، أما الـ VMs فلا.
-
-| | VM | Container |
-|---|---|---|
-| نظام التشغيل | لكل VM نظامها | يشارك نظام المضيف |
-| الحجم | غيغابايت | ميغابايت |
-| المكتبات | ما تتشارك | تتشارك |
-
-::: trick
-Q: In the virtualization model, if two VMs run the same application, they can share any common functionalities or libraries.
-A: False. Each VM needs its own guest OS; sharing libraries is a feature of containers.
-
-ثلاث مرات جت. كلمة VMs هي الفخ: [[t-sharelibs|المشاركة]] حق الحاويات. وفيه فخ ثاني: «الحاوية تكلّم الهاردوير مباشرة» خطأ، لأنها فوق نظام التشغيل.
-:::
-
 ## التوسّع · Scaling & flavors {#c-scaling old="s5-6" src="B2P1:p33-p39; Review:q2,q19"}
 
 ::: terms
@@ -113,12 +144,6 @@ A: False. Each VM needs its own guest OS; sharing libraries is a feature of cont
 :::
 
 موزّع الأحمال الأول استخدم [[t-roundrobin|round robin]]. و[[t-scaleout|Scaling out]] يزيد عدد السيرفرات، وهو اللي يحقق المرونة. و[[t-scaleup|Scaling up]] يكبّر جهاز واحد، ونادر إلا مع الافتراضية. و[[t-flavor|الـ flavors]] عددها محدود عشان يتعبّى الجهاز المضيف بكفاءة.
-
-::: essay Review q9 @c-containers | Compare using virtual machines and containers in applying virtualization.
-A: VMs: each runs a full guest OS; heavier but fully isolated. Containers: share the host OS, are much smaller (megabytes vs gigabytes) and faster to start, but less isolated; containers running the same app can share libraries.
-
-قارن في ثلاث نقاط: نظام التشغيل، والحجم، والمشاركة.
-:::
 
 ::: essay Review q28 @c-nist | The NIST cloud model is composed of five essential characteristics. List them.
 A: On-demand self-service, broad network access, resource pooling, rapid elasticity, measured service.

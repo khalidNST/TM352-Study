@@ -29,6 +29,249 @@
 
 ---
 num: 1
+old: 1
+slug: security
+topic: security
+label: SECURITY
+en: Web *Security*
+ar: أمن الويب والتشفير
+block: Block 1 · Part 5
+block1: true
+---
+
+## الهاش والتوقيع الرقمي · Hashing & digital signature {#s-hash old="s1-6,s1-6-1" keys="essay-ds-steps,essay-pk-ds" src="T/F:p2,p6,p10; Review:q8,q72,q76; 3in1:p4,p10; Fall2025-26-KSA; part2-examples:p4"}
+
+::: terms
+- {#t-hash} **Hash function**: makes a short message digest from a message. Any tiny change in the message gives a different hash.
+- {#t-signature} **Digital signature**: the sender encrypts the message hash with the sender's private key. It proves integrity and the sender's identity.
+- {#t-alice} **Alice example**: Alice signs "I am Alice" with her private key. Anyone with her public key can read it, and only Alice could have made it, because only she has the matching private key.
+- {#t-verify} **Verifying a signature**: the receiver decrypts the hash with the sender's public key and compares it with a new hash of the message.
+:::
+
+[[t-hash|الهاش]] يكشف أي تلاعب، لأن أي تغيير بسيط يغيّر القيمة. و[[t-signature|التوقيع الرقمي]] هو هاش مشفّر بالمفتاح الخاص حق المرسل. والمستقبل [[t-verify|يتحقق]] بالمفتاح العام حق المرسل.
+
+::: ex
+المرسلة (علياء): تطلع الهاش، وتشفّره بمفتاحها الخاص، وترسل الرسالة مع الهاش المشفّر.
+المستقبلة (دينا): تفك الهاش بمفتاح علياء العام، وتحسب هاش جديد، وتقارن. متطابقين يعني الرسالة سليمة ومن علياء.
+:::
+
+::: q essay-ds-steps
+هذا أكثر سؤال مقالي تكرر في الأمن، وجا بأسماء مختلفة: علي وحسام، وعلياء ودينا، وبدون أسماء («steps for applying digital signature»). التوزيع في نموذج الإجابة: ثلاث خطوات عند المرسل، وثلاث عند المستقبل، ودرجة لجملة الختام: أي اختلاف يعني إن الرسالة [[t-hash|تعدّلت]] أو إنها مو من المرسل. واكتب «المرسل» و«المستقبل» كعناوين واضحة.
+:::
+
+::: q essay-pk-ds
+جزئين: أول شي [[t-asymmetric|زوج المفاتيح]] (العام يشفّر والخاص يفك، أو العكس). بعدين [[t-signature|التوقيع]]: المرسل يشفّر بمفتاحه الخاص، وأي أحد يفك بمفتاحه العام، فنعرف مين كتب الرسالة مثل التوقيع بالقلم.
+:::
+
+::: trick
+Q: Symmetric key cryptography is used to achieve digital signature.
+A: False. A digital signature uses asymmetric keys: the sender's private key signs, the sender's public key verifies.
+
+نفس الفكرة جت بثلاث صيغ كلها خطأ: «symmetric»، و«receiver's private key»، و«public encrypts / private decrypts». القاعدة: [[t-signature|يوقّع بخاصّه]]، و[[t-verify|يتحقق بعامّه]].
+:::
+
+## التحقق من الهوية · Authentication {#s-auth old="s1-7,s1-7-1,s1-7-2,s1-7-3,s1-7-4" keys="essay-basic-digest,essay-basic-steps,essay-digest-steps" src="T/F:p1-p2; FQA-Answers:p2,p4; Mock24-25-Solved:p5; Review:q77; 3in1:p1,p10; part2-examples:p2-p3"}
+
+::: terms
+- {#t-know} **What you know**: a secret you remember, like a username and password.
+- {#t-are} **Something you are**: part of your body, like a fingerprint.
+- {#t-basic} **Basic authentication**: the browser sends username:password encoded in Base64 in the Authorization header. Base64 is easy to decode, so it is almost plain text.
+- {#t-digest} **Digest authentication**: the server sends a random nonce; the client sends back an MD5 hash of the username, password, nonce and URI. The password never travels.
+- {#t-nonce} **Nonce**: a random value the server sends once. It stops an attacker from replaying an old captured reply.
+- {#t-md5} **MD5**: a hash function: it turns data into a fixed "fingerprint" value.
+- {#t-401} **401 Unauthorized**: the server's reply that means "send your credentials first".
+- {#t-clientcert} **Client certificate**: a third way for a web server to authenticate a client, next to Basic and Digest authentication.
+:::
+
+### عوامل التحقق {#s-auth-factors}
+
+المصادر تذكر عاملين: [[t-know|شي تعرفه]] مثل كلمة المرور، و[[t-are|شي من جسمك]] مثل البصمة. العامل الثالث «شي تملكه» ما جا في أي مصدر.
+
+::: trick
+Q: Username and password authentication is an example of "what you are" authentication.
+A: False. Username and password is "what you know".
+
+كلمة المرور تحفظها في راسك، فهي [[t-know|what you know]]. البصمة هي [[t-are|something you are]].
+:::
+
+### الفرق بين Basic و Digest {#s-auth-compare}
+
+في [[t-basic|Basic]] كلمة المرور تمشي على الشبكة بترميز Base64، وأي أحد يلتقطها يقدر يفكها. في [[t-digest|Digest]] السيرفر يرسل [[t-nonce|nonce]]، والعميل يرد بـ [[t-md5|MD5 hash]]، فكلمة المرور نفسها ما تمشي أبداً، والـ nonce يمنع إعادة استخدام رد قديم.
+
+::: q essay-basic-digest
+الجواب ثلاث نقاط: كيف يشتغل كل واحد، ومين يستخدم [[t-md5|MD5]] (الـ [[t-digest|Digest]])، وليش هو أأمن: كلمة المرور ما تمشي على الشبكة، والـ [[t-nonce|nonce]] يمنع الـ replay.
+:::
+
+::: q essay-digest-steps
+نفس بداية Basic: السيرفر يرد «unauthorised»، بس هنا يرسل معه [[t-nonce|nonce]]. العميل يرسل اسم المستخدم بدون كلمة المرور، مع [[t-md5|MD5 hash]] للبيانات والـ nonce. السيرفر يحسب نفس الهاش ويقارن. واختم بالجملة اللي تجيب الدرجة: كلمة المرور ما تنرسل أبداً.
+:::
+
+وفي سؤال اختيار من Summer 2020/2021: «السيرفر يتحقق من العميل عن طريق...» والخيارات Digest و Basic و [[t-clientcert|Client certificate]]. الجواب **All of the choices**.
+
+### خطوات Basic authentication {#s-auth-steps}
+
+العميل يطلب رابط محمي، والسيرفر يرد [[t-401|401]]، والمستخدم يدخل بياناته، والعميل يعيد الطلب مع الهيدر، والسيرفر يتحقق.
+
+::: q essay-basic-steps
+اكتب الخطوات الخمس بالترتيب. أهم نقطتين: رد [[t-401|401]] قبل إدخال البيانات، وإن البيانات تنرسل بـ Base64 في الهيدر.
+:::
+
+## الشهادات الرقمية · Certificates & CA {#s-ca old="s1-8" keys="essay-ca-steps" src="Mock24-25-Solved:p5; Mock25-26-Solved:p3; Review:q71,q75,q79"}
+
+::: terms
+- {#t-cert} **Digital certificate**: a file, signed by a trusted authority, that proves a server's identity and holds its public key. HTTPS needs it.
+- {#t-ca} **Certificate Authority (CA)**: a trusted organisation that checks who you are and signs your certificate.
+- {#t-csr} **CSR (Certificate Signing Request)**: the request you send to the CA. It holds your public key and your company/domain details.
+- {#t-keypair} **Key pair**: a private key and a matching public key, generated together.
+- {#t-certdef} **What a certificate is**: a digitally signed document that binds a public key to the identity of a person or organisation. The CA is the trusted third party that checks the identity (e.g. through credit agencies or company records) and signs it with its own private key.
+:::
+
+عشان السيرفر يشتغل HTTPS لازم يكون عنده [[t-cert|شهادة]] موقّعة من [[t-ca|CA]] موثوقة. الخطوات بالترتيب: تولّد [[t-keypair|زوج مفاتيح]]، تسوي [[t-csr|CSR]]، ترسله للـ CA، تثبت هويتك وملكية الدومين، الـ CA يوقّع ويصدر الشهادة، وتركّبها على السيرفر.
+
+والشهادة نفسها [[t-certdef|وثيقة موقّعة]] تربط المفتاح العام بهوية الشركة. والـ CA طرف ثالث موثوق، يتأكد من الشركة من سجلاتها أو وكالات الائتمان، وبعدين يوقّع بمفتاحه الخاص. ولما تتركّب الشهادة، المستخدم يطمّن إن الموقع فعلاً للشركة وإن الاتصال مشفّر.
+
+::: q essay-ca-steps
+جا مرتين بنفس النص. احفظ ست خطوات بالترتيب، وأهم كلمتين لازم يطلعون في جوابك: [[t-csr|CSR]] و[[t-ca|CA]].
+:::
+
+## المفتاح المتماثل وغير المتماثل · Symmetric vs asymmetric {#s-keys old="s1-4,s1-4-1,s1-4-2" keys="essay-sym-confidentiality,essay-sym-vs-asym" src="FQA-Answers:p2-p3; T/F:p3-p4; Review:q10; 3in1:p18; part2-examples:p3"}
+
+::: terms
+- {#t-symmetric} **Symmetric key**: the same key encrypts and decrypts. It is fast, but both sides must share the key.
+- {#t-asymmetric} **Asymmetric key**: two related keys made as a pair, public and private; what one encrypts, the other decrypts.
+- {#t-conf-steps} **Confidentiality with asymmetric keys**: encrypt with the receiver's public key; only the receiver's private key can decrypt.
+- {#t-decrypt} **Encryption / decryption**: encryption turns readable plaintext into ciphertext; decryption turns ciphertext back into readable text.
+- {#t-hybrid-enc} **Hybrid encryption**: a symmetric method encrypts the message first (fast), and a public-key system protects the key.
+- {#t-sym-steps} **Confidentiality with a symmetric key**: the sender encrypts the plaintext with an encryption algorithm and the common secret key into ciphertext; the receiver decrypts it with the same key.
+- {#t-key-cons} **Disadvantages**: symmetric keys are hard to exchange safely; asymmetric keys consume more time and processing.
+:::
+
+في [[t-symmetric|المتماثل]] مفتاح واحد للطرفين. في [[t-asymmetric|غير المتماثل]] مفتاحين: عام وخاص. عشان السرية، المرسل يشفّر بـ[[t-conf-steps|المفتاح العام حق المستقبل]]، والمستقبل وحده يفك. و[[t-hybrid-enc|التشفير الهجين]] يبدأ بالمتماثل لأنه أسرع. و[[t-decrypt|فك التشفير]] هو رجوع النص المشفّر لنص مقروء.
+
+::: ex
+عمر يرسل لأحمد: عمر يشفّر بمفتاح أحمد العام، وأحمد يفك بمفتاحه الخاص.
+:::
+
+انتبه: نفس قصة عمر وأحمد جت في Summer 2021/2022 بس **بالمفتاح المتماثل**. هنا ما فيه عام وخاص: [[t-sym-steps|مفتاح سري واحد]] يشفّر عند عمر ويفك عند أحمد.
+
+::: q essay-sym-confidentiality
+خطوتين بس: عند المرسل النص الأصلي (plaintext) + خوارزمية تشفير + المفتاح السري المشترك ← ciphertext. وعند المستقبل نفس المفتاح + خوارزمية فك ← يرجع النص الأصلي. لا تذكر مفتاح عام أو خاص هنا.
+:::
+
+::: q essay-sym-vs-asym
+سوّها جدول بعمودين: المتماثل وغير المتماثل. في كل عمود سطر لطريقة الشغل وسطر [[t-key-cons|للعيب]]: المتماثل صعوبة تبادل المفتاح، وغير المتماثل يستهلك وقت ومعالجة أكثر.
+:::
+
+## ديفي هيلمان · Diffie–Hellman {#s-dh old="s1-5,s1-5-1" keys="essay-caesar-dh" src="T/F:p1,p8; Mock25-26-Solved:p4"}
+
+::: terms
+- {#t-dh} **Diffie–Hellman**: a method for two people to agree on the same secret key without sending the key over the network. It is key exchange, not encryption.
+- {#t-caesar-formula} **Caesar with a key K**: encrypt c = (p + K) mod N, decrypt p = (c − K) mod N, where N is the number of characters in the alphabet.
+:::
+
+[[t-dh|Diffie–Hellman]] يخلي الطرفين يوصلون لنفس المفتاح السري بدون ما يرسلونه على الشبكة. هو **مو** طريقة تشفير. بعد ما يطلع المفتاح نشفّر فيه بأي طريقة، مثل [[t-caesar-formula|Caesar]].
+
+::: fix
+Q: Diffie–Hellman algorithm is used for asymmetric key encryption.
+A: False. Diffie–Hellman is used for key exchange, not for encrypting the message.
+
+مفتاح إجابة «Other exams 1» حطها صح، ومفتاح 2021/2022 Spring حطها خطأ وكتب السبب: تبادل المفاتيح. اعتمدنا خطأ لأن [[t-dh|Diffie–Hellman]] وظيفته تبادل المفتاح بس.
+:::
+
+::: q essay-caesar-dh
+المفتاح هنا إن الأبجدية كل حروف Unicode، يعني N = 144697 بدل 26. الطرفين يحسبون نفس المفتاح K بـ [[t-dh|Diffie–Hellman]]، وبعدين يطبّقون [[t-caesar-formula|معادلة Caesar]] بـ mod 144697.
+:::
+
+::: fix
+Q: Published Mock 25-26 solution: c = (p + K) mod 26.
+A: Wrong modulus. With Unicode the modulus must be 144697: c = (p + K) mod 144697.
+
+الحل المنشور كتب mod 26، وهذا غلط لأن السؤال نفسه يقول عدد الحروف 144697. والحل ما حسب أي رقم. معادلة DH الحسابية مو موجودة في أي ملف من المصادر، فما حسبنا قيمة K عشان ما نخترع.
+:::
+
+## مثلث الأمن · CIA triad {#s-cia old="s1-1" keys="essay-cia" src="Review:q70,q74; part2-examples:p7"}
+
+::: terms
+- {#t-confidentiality} **Confidentiality**: private information is seen only by people who are allowed to see it.
+- {#t-integrity} **Integrity**: data is not changed on the way; if it changes, the change is detected.
+- {#t-availability} **Availability**: the system works when authorised users need it.
+- {#t-authenticity} **Authenticity**: proof of who sent the data (the source's identity).
+- {#t-cia-sub} **Sub-concepts**: Confidentiality = data confidentiality + privacy (you control what is collected about you and who sees it). Integrity = data integrity (changed only in an authorised way) + system integrity (the system works as intended, free from unauthorised manipulation).
+:::
+
+الأهداف الثلاثة: [[t-confidentiality|السرية]] و[[t-integrity|السلامة]] و[[t-availability|التوفر]]. الاختبار يحب يلخبط بين [[t-integrity|Integrity]] و[[t-authenticity|Authenticity]]: الأولى «ما تغيّرت البيانات»، والثانية «مين أرسلها».
+
+وكل هدف تحته [[t-cia-sub|مفهومين]]: السرية فيها سرية البيانات والخصوصية، والسلامة فيها سلامة البيانات وسلامة النظام. وفي سؤال اختيار: «المعلومة يقراها بس المصرّح لهم» جوابه Confidentiality.
+
+::: ex
+رقم حساب تغيّر في الطريق ← مشكلة Integrity.
+رسالة باسم مديرك وهو ما أرسلها ← مشكلة Authenticity.
+:::
+
+::: trick
+Q: Authenticity is one of the key security concepts meant to ensure data has not been modified on the way to its destination.
+A: False. That is Integrity. Authenticity verifies the identity of the sender.
+
+«ما تعدّلت في الطريق» = [[t-integrity|Integrity]] دايماً. جاء نفس المعنى كسؤال اختيار: الجواب Integrity.
+:::
+
+::: q essay-cia
+السؤال جا بثمان درجات: ثلاث للسرية، وثلاث للسلامة، وثنتين للتوفر. يعني لازم تكتب [[t-cia-sub|المفهومين]] تحت كل من السرية والسلامة، مو تعريف واحد بس.
+:::
+
+## أصناف التهديدات · Threat classes {#s-threats old="s1-2" src="T/F:p1-p4"}
+
+::: terms
+- {#t-interception} **Interception**: someone reads or listens to data without permission.
+- {#t-modification} **Modification**: someone changes the content of data.
+- {#t-fabrication} **Fabrication**: a fake message that seems to come from someone who never sent it.
+- {#t-dos} **Denial-of-service (DoS)**: users cannot reach a service, for example because of a flood of fake requests.
+:::
+
+الاختبار يعطيك موقف ويسألك عن الصنف: [[t-interception|اعتراض]] يعني تجسس، و[[t-modification|تعديل]] يعني تغيير المحتوى، و[[t-fabrication|تلفيق]] يعني رسالة مزوّرة باسم شخص، و[[t-dos|DoS]] يعني منع الوصول للخدمة.
+
+::: trick
+Q: Modification is the threat that happens when a client cannot access the online shop because of a huge number of fake shopping requests.
+A: False. That is denial-of-service (DoS).
+
+أي جملة فيها «ما يقدر يوصل» أو «يمنع من الوصول» جوابها [[t-dos|DoS]]، مهما كان اسم التهديد المكتوب. نفس الفخ جا مع Interception والـ bulk-mailers.
+:::
+
+::: trick
+Q: Interruption is the security class threat that happens when a student receives an email appearing to be from his tutor, but his tutor did not send the email.
+A: False. A message that seems to come from someone who never sent it is fabrication.
+
+قصة الإيميل المزوّر باسم الدكتور جت مرتين: مرة بكلمة Fabrication وكانت صح، ومرة بكلمة Interruption وكانت خطأ. الإيميل المزوّر دايماً [[t-fabrication|Fabrication]].
+:::
+
+## الشفرات الكلاسيكية · Substitution & Caesar {#s-classic old="s1-3" src="T/F:p1,p2,p5,p6,p8; Mock24-25:p2"}
+
+::: terms
+- {#t-substitution} **Substitution cipher**: each letter of the plaintext is replaced by another letter.
+- {#t-caesar} **Caesar cipher**: a substitution cipher that shifts every letter by the same number of places (the key).
+- {#t-block} **Block cipher**: encrypts a whole block of data together, so it hides the language's letter patterns better than Caesar.
+- {#t-stream} **Stream cipher**: encrypts the data piece by piece; the encryption depends on the cipher's current state.
+:::
+
+[[t-caesar|Caesar]] نوع من [[t-substitution|Substitution]]: كل حرف ينزاح نفس العدد. مشكلته إن الحرف نفسه يصير دايماً نفس الحرف المشفّر، فتكرار الحروف في اللغة يبقى ظاهر. أما [[t-block|Block cipher]] فيشفّر كتلة كاملة مع بعض ويخفي هذي الإحصائيات أحسن.
+
+::: ex
+مفتاح 3: A ← D، و B ← E، و C ← F.
+:::
+
+وفي سؤال اختيار من مفتاح الإجابة: التشفير اللي **يعتمد على حالة الشفرة** هو [[t-stream|Stream cipher]]. هالمعلومة ما جات في الكتب.
+
+::: essay Review q10 @s-keys | Demonstrate the steps at sender and receiver to preserve the confidentiality of a message sent from Omar to Ahmed using an asymmetric key method.
+A: Sender (Omar): encrypts the message with Ahmed's public key. Receiver (Ahmed): decrypts it with his own private key.
+
+السرية دايماً بمفاتيح المستقبل: عامّه للتشفير وخاصّه للفك.
+:::
+
+
+---
+
+---
+num: 2
 old: 3
 slug: mobile
 topic: mobile
@@ -87,12 +330,13 @@ A: Plug-ins belong to hybrid (Cordova) apps. A web app reaches the hardware only
 السؤال يبيك تقارن بين نوعين، فاكتب خمس نقاط لكل واحد. خذها من [[t-native|Native]] (منصة وحدة، متاجر، تقييمات، كفاءة وهاردوير كامل، وقت ومهارات) ومن [[t-webapp|Web]] (متصفح، كل المنصات، مهارات أقل، أبطأ وهاردوير محدود، يكشف الكود).
 :::
 
-## تطبيقات الويب · Web apps {#m-web old="s3-3" src="B3P2:p3-p5; Review:q49,q52,q55,q64-65"}
+## تطبيقات الويب · Web apps {#m-web old="s3-3" src="B3P2:p3-p5,p8; Review:q49,q52,q55,q64-65; part1-examples:p2"}
 
 ::: terms
 - {#t-html5} **HTML5, CSS3, JavaScript**: HTML5 builds the interface, CSS3 gives the look and feel, and JavaScript runs the business logic.
 - {#t-crossplatform} **Cross-platform**: works on any operating system that has a standard web browser.
 - {#t-source} **Source-code exposure**: users can see a web app's code, which is a security issue.
+- {#t-webworkers} **Web Workers**: one of the HTML5 features web apps can use (with Canvas and Video): client-side scripts that run in the background.
 :::
 
 الـ [[t-webapp|Web app]] يشتغل داخل المتصفح ويقلّد التطبيق المحلي. ينبني بـ [[t-html5|HTML5 و CSS3 و JavaScript]]، لكل واحد دور: الواجهة، والشكل، ومنطق العمل.
@@ -102,6 +346,8 @@ A: Plug-ins belong to hybrid (Cordova) apps. A web app reaches the hardware only
 ::: ex
 أمثلة الكتاب: Gmail و Outlook و Google Maps.
 :::
+
+ومن مزايا HTML5 اللي يستخدمها تطبيق الويب: Canvas و Video و [[t-webworkers|Web Workers]]. جات صح/خطأ: «web workers سكربتات على جهاز العميل تشتغل في الخلفية»، والجواب صح.
 
 ## التطبيقات الهجينة · Hybrid apps {#m-hybrid old="s3-4" src="B3P2:p8-p14; Review:q7,q66-67"}
 
@@ -113,7 +359,7 @@ A: Plug-ins belong to hybrid (Cordova) apps. A web app reaches the hardware only
 
 الـ [[t-hybrid|Hybrid]] يخليك تنشر تطبيق على منصات كثيرة من [[t-codebase|كود واحد]]. مميزاته: ما تحتاج مهارات native، ومهارات الويب تكفي لنشر سريع، وما تحتاج تعرف [[t-deviceapi|الـ APIs الخاصة بكل جهاز]]. وكل هذا يشتغل عبر [[t-framework|framework]]، وأشهرها Apache Cordova.
 
-### كيف يشتغل Cordova · How Cordova works {#m-cordova old="s3-4-1" src="B3P2:p10-p14; Review:q3,q45,q68"}
+### كيف يشتغل Cordova · How Cordova works {#m-cordova old="s3-4-1" src="B3P2:p10-p14; Review:q3,q45,q68; 3in1:p2; part1-examples:p2"}
 
 ::: terms
 - {#t-webview} **Web view container**: a browser window inside a native app, without the normal browser menus. Cordova runs the app's HTML, CSS and JavaScript in it.
@@ -135,6 +381,8 @@ Q: Cordova enables developers to access native mobile APIs using Objective-C.
 A: False. Cordova uses JavaScript APIs and plug-ins; the plug-in translates the call into Objective-C or Java.
 
 هذا أكثر سؤال صح/خطأ تكرر في المادة كلها. الكلمة اللي تكشفه «using Objective-C»: المطوّر في Cordova يكتب JavaScript، والـ [[t-plugin|plug-in]] هو اللي يحوّل.
+
+وجا بصيغة ثالثة: «Cordova plug-in enables developers to control device's hardware using native APIs»، ومفتاح الإجابة حطها خطأ لنفس السبب: المطوّر يستخدم [[t-jsapi|JavaScript API]]، مو الـ native APIs مباشرة. وفي سؤال اختيار: «Cordova applications use ... for business logic» والجواب **javascript**.
 :::
 
 ### Node.js {#m-node old="s3-4-2" src="B3P2:p15-p16; Review:q46"}
@@ -181,229 +429,6 @@ A: HTML5 and CSS for the presentation, and JavaScript for the business logic.
 ---
 
 ---
-num: 2
-old: 1
-slug: security
-topic: security
-label: SECURITY
-en: Web *Security*
-ar: أمن الويب والتشفير
-block: Block 1 · Part 5
-block1: true
----
-
-## التحقق من الهوية · Authentication {#s-auth old="s1-7,s1-7-1,s1-7-2,s1-7-3,s1-7-4" keys="essay-basic-digest,essay-basic-steps" src="T/F:p1-p2; FQA-Answers:p2,p4; Mock24-25-Solved:p5; Review:q77"}
-
-::: terms
-- {#t-know} **What you know**: a secret you remember, like a username and password.
-- {#t-are} **Something you are**: part of your body, like a fingerprint.
-- {#t-basic} **Basic authentication**: the browser sends username:password encoded in Base64 in the Authorization header. Base64 is easy to decode, so it is almost plain text.
-- {#t-digest} **Digest authentication**: the server sends a random nonce; the client sends back an MD5 hash of the username, password, nonce and URI. The password never travels.
-- {#t-nonce} **Nonce**: a random value the server sends once. It stops an attacker from replaying an old captured reply.
-- {#t-md5} **MD5**: a hash function: it turns data into a fixed "fingerprint" value.
-- {#t-401} **401 Unauthorized**: the server's reply that means "send your credentials first".
-:::
-
-### عوامل التحقق {#s-auth-factors}
-
-المصادر تذكر عاملين: [[t-know|شي تعرفه]] مثل كلمة المرور، و[[t-are|شي من جسمك]] مثل البصمة. العامل الثالث «شي تملكه» ما جا في أي مصدر.
-
-::: trick
-Q: Username and password authentication is an example of "what you are" authentication.
-A: False. Username and password is "what you know".
-
-كلمة المرور تحفظها في راسك، فهي [[t-know|what you know]]. البصمة هي [[t-are|something you are]].
-:::
-
-### الفرق بين Basic و Digest {#s-auth-compare}
-
-في [[t-basic|Basic]] كلمة المرور تمشي على الشبكة بترميز Base64، وأي أحد يلتقطها يقدر يفكها. في [[t-digest|Digest]] السيرفر يرسل [[t-nonce|nonce]]، والعميل يرد بـ [[t-md5|MD5 hash]]، فكلمة المرور نفسها ما تمشي أبداً، والـ nonce يمنع إعادة استخدام رد قديم.
-
-::: q essay-basic-digest
-الجواب ثلاث نقاط: كيف يشتغل كل واحد، ومين يستخدم [[t-md5|MD5]] (الـ [[t-digest|Digest]])، وليش هو أأمن: كلمة المرور ما تمشي على الشبكة، والـ [[t-nonce|nonce]] يمنع الـ replay.
-:::
-
-### خطوات Basic authentication {#s-auth-steps}
-
-العميل يطلب رابط محمي، والسيرفر يرد [[t-401|401]]، والمستخدم يدخل بياناته، والعميل يعيد الطلب مع الهيدر، والسيرفر يتحقق.
-
-::: q essay-basic-steps
-اكتب الخطوات الخمس بالترتيب. أهم نقطتين: رد [[t-401|401]] قبل إدخال البيانات، وإن البيانات تنرسل بـ Base64 في الهيدر.
-:::
-
-## الشهادات الرقمية · Certificates & CA {#s-ca old="s1-8" keys="essay-ca-steps" src="Mock24-25-Solved:p5; Mock25-26-Solved:p3; Review:q71,q75,q79"}
-
-::: terms
-- {#t-cert} **Digital certificate**: a file, signed by a trusted authority, that proves a server's identity and holds its public key. HTTPS needs it.
-- {#t-ca} **Certificate Authority (CA)**: a trusted organisation that checks who you are and signs your certificate.
-- {#t-csr} **CSR (Certificate Signing Request)**: the request you send to the CA. It holds your public key and your company/domain details.
-- {#t-keypair} **Key pair**: a private key and a matching public key, generated together.
-- {#t-certdef} **What a certificate is**: a digitally signed document that binds a public key to the identity of a person or organisation. The CA is the trusted third party that checks the identity (e.g. through credit agencies or company records) and signs it with its own private key.
-:::
-
-عشان السيرفر يشتغل HTTPS لازم يكون عنده [[t-cert|شهادة]] موقّعة من [[t-ca|CA]] موثوقة. الخطوات بالترتيب: تولّد [[t-keypair|زوج مفاتيح]]، تسوي [[t-csr|CSR]]، ترسله للـ CA، تثبت هويتك وملكية الدومين، الـ CA يوقّع ويصدر الشهادة، وتركّبها على السيرفر.
-
-والشهادة نفسها [[t-certdef|وثيقة موقّعة]] تربط المفتاح العام بهوية الشركة. والـ CA طرف ثالث موثوق، يتأكد من الشركة من سجلاتها أو وكالات الائتمان، وبعدين يوقّع بمفتاحه الخاص. ولما تتركّب الشهادة، المستخدم يطمّن إن الموقع فعلاً للشركة وإن الاتصال مشفّر.
-
-::: q essay-ca-steps
-جا مرتين بنفس النص. احفظ ست خطوات بالترتيب، وأهم كلمتين لازم يطلعون في جوابك: [[t-csr|CSR]] و[[t-ca|CA]].
-:::
-
-## ديفي هيلمان · Diffie–Hellman {#s-dh old="s1-5,s1-5-1" keys="essay-caesar-dh" src="T/F:p1,p8; Mock25-26-Solved:p4"}
-
-::: terms
-- {#t-dh} **Diffie–Hellman**: a method for two people to agree on the same secret key without sending the key over the network. It is key exchange, not encryption.
-- {#t-caesar-formula} **Caesar with a key K**: encrypt c = (p + K) mod N, decrypt p = (c − K) mod N, where N is the number of characters in the alphabet.
-:::
-
-[[t-dh|Diffie–Hellman]] يخلي الطرفين يوصلون لنفس المفتاح السري بدون ما يرسلونه على الشبكة. هو **مو** طريقة تشفير. بعد ما يطلع المفتاح نشفّر فيه بأي طريقة، مثل [[t-caesar-formula|Caesar]].
-
-::: fix
-Q: Diffie–Hellman algorithm is used for asymmetric key encryption.
-A: False. Diffie–Hellman is used for key exchange, not for encrypting the message.
-
-مفتاح إجابة «Other exams 1» حطها صح، ومفتاح 2021/2022 Spring حطها خطأ وكتب السبب: تبادل المفاتيح. اعتمدنا خطأ لأن [[t-dh|Diffie–Hellman]] وظيفته تبادل المفتاح بس.
-:::
-
-::: q essay-caesar-dh
-المفتاح هنا إن الأبجدية كل حروف Unicode، يعني N = 144697 بدل 26. الطرفين يحسبون نفس المفتاح K بـ [[t-dh|Diffie–Hellman]]، وبعدين يطبّقون [[t-caesar-formula|معادلة Caesar]] بـ mod 144697.
-:::
-
-::: fix
-Q: Published Mock 25-26 solution: c = (p + K) mod 26.
-A: Wrong modulus. With Unicode the modulus must be 144697: c = (p + K) mod 144697.
-
-الحل المنشور كتب mod 26، وهذا غلط لأن السؤال نفسه يقول عدد الحروف 144697. والحل ما حسب أي رقم. معادلة DH الحسابية مو موجودة في أي ملف من المصادر، فما حسبنا قيمة K عشان ما نخترع.
-:::
-
-## مثلث الأمن · CIA triad {#s-cia old="s1-1" src="Review:q70,q74"}
-
-::: terms
-- {#t-confidentiality} **Confidentiality**: private information is seen only by people who are allowed to see it.
-- {#t-integrity} **Integrity**: data is not changed on the way; if it changes, the change is detected.
-- {#t-availability} **Availability**: the system works when authorised users need it.
-- {#t-authenticity} **Authenticity**: proof of who sent the data (the source's identity).
-- {#t-cia-sub} **Sub-concepts**: Confidentiality = data confidentiality + privacy (you control what is collected about you and who sees it). Integrity = data integrity (changed only in an authorised way) + system integrity (the system works as intended, free from unauthorised manipulation).
-:::
-
-الأهداف الثلاثة: [[t-confidentiality|السرية]] و[[t-integrity|السلامة]] و[[t-availability|التوفر]]. الاختبار يحب يلخبط بين [[t-integrity|Integrity]] و[[t-authenticity|Authenticity]]: الأولى «ما تغيّرت البيانات»، والثانية «مين أرسلها».
-
-وكل هدف تحته [[t-cia-sub|مفهومين]]: السرية فيها سرية البيانات والخصوصية، والسلامة فيها سلامة البيانات وسلامة النظام. وفي سؤال اختيار: «المعلومة يقراها بس المصرّح لهم» جوابه Confidentiality.
-
-::: ex
-رقم حساب تغيّر في الطريق ← مشكلة Integrity.
-رسالة باسم مديرك وهو ما أرسلها ← مشكلة Authenticity.
-:::
-
-::: trick
-Q: Authenticity is one of the key security concepts meant to ensure data has not been modified on the way to its destination.
-A: False. That is Integrity. Authenticity verifies the identity of the sender.
-
-«ما تعدّلت في الطريق» = [[t-integrity|Integrity]] دايماً. جاء نفس المعنى كسؤال اختيار: الجواب Integrity.
-:::
-
-## أصناف التهديدات · Threat classes {#s-threats old="s1-2" src="T/F:p1-p4"}
-
-::: terms
-- {#t-interception} **Interception**: someone reads or listens to data without permission.
-- {#t-modification} **Modification**: someone changes the content of data.
-- {#t-fabrication} **Fabrication**: a fake message that seems to come from someone who never sent it.
-- {#t-dos} **Denial-of-service (DoS)**: users cannot reach a service, for example because of a flood of fake requests.
-:::
-
-الاختبار يعطيك موقف ويسألك عن الصنف: [[t-interception|اعتراض]] يعني تجسس، و[[t-modification|تعديل]] يعني تغيير المحتوى، و[[t-fabrication|تلفيق]] يعني رسالة مزوّرة باسم شخص، و[[t-dos|DoS]] يعني منع الوصول للخدمة.
-
-::: trick
-Q: Modification is the threat that happens when a client cannot access the online shop because of a huge number of fake shopping requests.
-A: False. That is denial-of-service (DoS).
-
-أي جملة فيها «ما يقدر يوصل» أو «يمنع من الوصول» جوابها [[t-dos|DoS]]، مهما كان اسم التهديد المكتوب. نفس الفخ جا مع Interception والـ bulk-mailers.
-:::
-
-## الشفرات الكلاسيكية · Substitution & Caesar {#s-classic old="s1-3" src="T/F:p1,p2,p5,p6,p8; Mock24-25:p2"}
-
-::: terms
-- {#t-substitution} **Substitution cipher**: each letter of the plaintext is replaced by another letter.
-- {#t-caesar} **Caesar cipher**: a substitution cipher that shifts every letter by the same number of places (the key).
-- {#t-block} **Block cipher**: encrypts a whole block of data together, so it hides the language's letter patterns better than Caesar.
-- {#t-stream} **Stream cipher**: encrypts the data piece by piece; the encryption depends on the cipher's current state.
-:::
-
-[[t-caesar|Caesar]] نوع من [[t-substitution|Substitution]]: كل حرف ينزاح نفس العدد. مشكلته إن الحرف نفسه يصير دايماً نفس الحرف المشفّر، فتكرار الحروف في اللغة يبقى ظاهر. أما [[t-block|Block cipher]] فيشفّر كتلة كاملة مع بعض ويخفي هذي الإحصائيات أحسن.
-
-::: ex
-مفتاح 3: A ← D، و B ← E، و C ← F.
-:::
-
-وفي سؤال اختيار من مفتاح الإجابة: التشفير اللي **يعتمد على حالة الشفرة** هو [[t-stream|Stream cipher]]. هالمعلومة ما جات في الكتب.
-
-## المفتاح المتماثل وغير المتماثل · Symmetric vs asymmetric {#s-keys old="s1-4,s1-4-1,s1-4-2" src="FQA-Answers:p2-p3; T/F:p3-p4; Review:q10"}
-
-::: terms
-- {#t-symmetric} **Symmetric key**: the same key encrypts and decrypts. It is fast, but both sides must share the key.
-- {#t-asymmetric} **Asymmetric key**: two related keys made as a pair, public and private; what one encrypts, the other decrypts.
-- {#t-conf-steps} **Confidentiality with asymmetric keys**: encrypt with the receiver's public key; only the receiver's private key can decrypt.
-- {#t-decrypt} **Encryption / decryption**: encryption turns readable plaintext into ciphertext; decryption turns ciphertext back into readable text.
-- {#t-hybrid-enc} **Hybrid encryption**: a symmetric method encrypts the message first (fast), and a public-key system protects the key.
-:::
-
-في [[t-symmetric|المتماثل]] مفتاح واحد للطرفين. في [[t-asymmetric|غير المتماثل]] مفتاحين: عام وخاص. عشان السرية، المرسل يشفّر بـ[[t-conf-steps|المفتاح العام حق المستقبل]]، والمستقبل وحده يفك. و[[t-hybrid-enc|التشفير الهجين]] يبدأ بالمتماثل لأنه أسرع. و[[t-decrypt|فك التشفير]] هو رجوع النص المشفّر لنص مقروء.
-
-::: ex
-عمر يرسل لأحمد: عمر يشفّر بمفتاح أحمد العام، وأحمد يفك بمفتاحه الخاص.
-:::
-
-## الهاش والتوقيع الرقمي · Hashing & digital signature {#s-hash old="s1-6,s1-6-1" src="T/F:p2,p6,p10; Review:q8,q72,q76"}
-
-::: terms
-- {#t-hash} **Hash function**: makes a short message digest from a message. Any tiny change in the message gives a different hash.
-- {#t-signature} **Digital signature**: the sender encrypts the message hash with the sender's private key. It proves integrity and the sender's identity.
-- {#t-alice} **Alice example**: Alice signs "I am Alice" with her private key. Anyone with her public key can read it, and only Alice could have made it, because only she has the matching private key.
-- {#t-verify} **Verifying a signature**: the receiver decrypts the hash with the sender's public key and compares it with a new hash of the message.
-:::
-
-[[t-hash|الهاش]] يكشف أي تلاعب، لأن أي تغيير بسيط يغيّر القيمة. و[[t-signature|التوقيع الرقمي]] هو هاش مشفّر بالمفتاح الخاص حق المرسل. والمستقبل [[t-verify|يتحقق]] بالمفتاح العام حق المرسل.
-
-::: ex
-المرسلة (علياء): تطلع الهاش، وتشفّره بمفتاحها الخاص، وترسل الرسالة مع الهاش المشفّر.
-المستقبلة (دينا): تفك الهاش بمفتاح علياء العام، وتحسب هاش جديد، وتقارن. متطابقين يعني الرسالة سليمة ومن علياء.
-:::
-
-::: trick
-Q: Symmetric key cryptography is used to achieve digital signature.
-A: False. A digital signature uses asymmetric keys: the sender's private key signs, the sender's public key verifies.
-
-نفس الفكرة جت بثلاث صيغ كلها خطأ: «symmetric»، و«receiver's private key»، و«public encrypts / private decrypts». القاعدة: [[t-signature|يوقّع بخاصّه]]، و[[t-verify|يتحقق بعامّه]].
-:::
-
-::: essay Review q70, q74 @s-cia | What is the CIA triad in computer security? Discuss C – I – A.
-A: Confidentiality: private information is not disclosed to unauthorised people. Integrity: data is changed only by authorised methods and changes are detectable. Availability: systems and services are accessible to authorised users when needed.
-
-عرّف الثلاثة بجملة لكل واحد.
-:::
-
-::: essay Review q8, q72, q76 @s-hash | Demonstrate the steps to confirm the integrity and sender's identity of a message sent from Ali to Hossam, separating sender and receiver steps.
-A: Sender (Ali): hashes the message, encrypts the hash with his private key, sends the message with the encrypted hash. Receiver (Hossam): decrypts the hash with Ali's public key, hashes the received message, compares the two; if they match, the message is intact and from Ali.
-
-افصل خطوات المرسل عن خطوات المستقبل، وانتبه لمين مفتاحه في كل خطوة.
-:::
-
-::: essay Review q10 @s-keys | Demonstrate the steps at sender and receiver to preserve the confidentiality of a message sent from Omar to Ahmed using an asymmetric key method.
-A: Sender (Omar): encrypts the message with Ahmed's public key. Receiver (Ahmed): decrypts it with his own private key.
-
-السرية دايماً بمفاتيح المستقبل: عامّه للتشفير وخاصّه للفك.
-:::
-
-::: essay Review q77 @s-auth | Demonstrate the steps for digest authentication.
-A: The client requests a protected resource; the server sends a challenge with a nonce; the client hashes the credentials with the nonce and sends the hash; the server compares it with its own hash; access is granted if they match, otherwise denied.
-
-خمس خطوات، والـ nonce يجي في الخطوة الثانية.
-:::
-
-
----
-
----
 num: 3
 old: 4
 slug: design
@@ -414,7 +439,39 @@ ar: تصميم السحابة: OpenStack و AWS
 block: Block 2 · Part 2
 ---
 
-## البنية التقليدية و DMZ · Traditional infrastructure {#d-infra old="s4-1,s4-1-1" keys="essay-dmz" src="B2P2:p3-p7; Mock24-25-Solved:p3; Review:q2,q5,q19-23"}
+## عُقد OpenStack · OpenStack nodes {#d-openstack old="s4-2,s4-2-1" keys="essay-openstack-nodes,essay-openstack-arch" src="B2P2:p8-p14; FQA-Answers:p4; Review:q24-26,q42; Fall2025-26-KSA; part2-examples:p2"}
+
+::: terms
+- {#t-openstack} **OpenStack**: an open-source IaaS project for building public and private clouds.
+- {#t-ctrlnode} **Controller node**: runs the management services, including the images and storage services.
+- {#t-compute} **Compute node**: the host computer for the VMs. It loads the VM image when the controller asks, configures the VM's network interfaces, and gives it ephemeral (temporary) storage.
+- {#t-netnode} **Network node**: gives VMs their IP addresses and routes traffic between VMs and to the internet.
+- {#t-images} **Images block**: disk storage for VM images, managed by a service on the controller node.
+- {#t-storage} **Storage block**: persistent disk storage, attached to a VM as a virtual disk.
+:::
+
+[[t-openstack|OpenStack]] مشروع IaaS مفتوح المصدر. الرسم فيه: [[t-ctrlnode|عقدة تحكم]]، و[[t-netnode|عقدة شبكة]]، وعدة [[t-compute|عقد حوسبة]]، و[[t-images|Images]]، و[[t-storage|Storage]]، وقاعدة بيانات، وشبكتين: وحدة للإدارة ووحدة لترافيك الـ VMs، والكل متصل بالإنترنت.
+
+الـ [[t-compute|Compute node]] هو البيت حق الـ VMs، والـ [[t-netnode|Network node]] مسؤول عن العناوين والتوجيه.
+
+::: q essay-openstack-nodes
+السؤال يبي رسم + دور عقدتين. ارسم كل العقد والشبكتين، وبعدين اشرح [[t-compute|Compute]] (يحمّل الصورة، ويجهّز الشبكة، وتخزين مؤقت) و[[t-netnode|Network]] (عناوين IP وتوجيه).
+:::
+
+::: q essay-openstack-arch
+نسخة أكبر من نفس السؤال في Fall 2025/2026 (10 درجات): درجتين ونص للمقدمة ([[t-openstack|OpenStack]] منصة IaaS مفتوحة المصدر)، ودرجتين ونص لكل عقدة، **وأي ثلاث عقد تكفي**. أسهل ثلاث: [[t-ctrlnode|Controller]] و[[t-netnode|Network]] و[[t-compute|Compute]].
+:::
+
+وفي سؤال اختيار من Summer 2020/2021: «OpenStack basically intended to offer...» والجواب IaaS.
+
+::: trick
+Q: In OpenStack the images block is disk storage for VM images and it is not managed by one of the services running on the controller node.
+A: False. The images block is managed by a service running on the controller node.
+
+كلمة «not» هي الفخ. الصور تديرها خدمة على [[t-ctrlnode|عقدة التحكم]].
+:::
+
+## البنية التقليدية و DMZ · Traditional infrastructure {#d-infra old="s4-1,s4-1-1" keys="essay-dmz,essay-infra-design" src="B2P2:p3-p7; Mock24-25-Solved:p3; Review:q2,q5,q19-23; 3in1:p6"}
 
 ::: terms
 - {#t-ntp} **NTP server**: keeps the clocks of all servers in sync. This matters when data made on one server is stored on another.
@@ -437,58 +494,11 @@ block: Block 2 · Part 2
 لا تكتفي بالرسم: التصحيح يعطي درجتين بس لو رسمت بدون شرح. اذكر الجدارين ([[t-dmz|الخارجي والداخلي]]) ومين ينحط في المنطقة اللي بينهم.
 :::
 
-## عُقد OpenStack · OpenStack nodes {#d-openstack old="s4-2,s4-2-1" keys="essay-openstack-nodes" src="B2P2:p8-p14; FQA-Answers:p4; Review:q24-26,q42"}
-
-::: terms
-- {#t-openstack} **OpenStack**: an open-source IaaS project for building public and private clouds.
-- {#t-ctrlnode} **Controller node**: runs the management services, including the images and storage services.
-- {#t-compute} **Compute node**: the host computer for the VMs. It loads the VM image when the controller asks, configures the VM's network interfaces, and gives it ephemeral (temporary) storage.
-- {#t-netnode} **Network node**: gives VMs their IP addresses and routes traffic between VMs and to the internet.
-- {#t-images} **Images block**: disk storage for VM images, managed by a service on the controller node.
-- {#t-storage} **Storage block**: persistent disk storage, attached to a VM as a virtual disk.
+::: q essay-infra-design
+هنا السؤال رسم بس (سيناريو باص المدرسة، 15 درجة). نموذج الإجابة يوزّع الدرجات أربع أربع: [[t-dmz|DMZ]]، وقاعدة البيانات، و[[t-dns|سيرفر DNS محلي]]، والخطوط اللي تربطهم. يعني لو رسمت العناصر ونسيت الأسهم بينها، تخسر ربع الدرجة.
 :::
 
-[[t-openstack|OpenStack]] مشروع IaaS مفتوح المصدر. الرسم فيه: [[t-ctrlnode|عقدة تحكم]]، و[[t-netnode|عقدة شبكة]]، وعدة [[t-compute|عقد حوسبة]]، و[[t-images|Images]]، و[[t-storage|Storage]]، وقاعدة بيانات، وشبكتين: وحدة للإدارة ووحدة لترافيك الـ VMs، والكل متصل بالإنترنت.
-
-الـ [[t-compute|Compute node]] هو البيت حق الـ VMs، والـ [[t-netnode|Network node]] مسؤول عن العناوين والتوجيه.
-
-::: q essay-openstack-nodes
-السؤال يبي رسم + دور عقدتين. ارسم كل العقد والشبكتين، وبعدين اشرح [[t-compute|Compute]] (يحمّل الصورة، ويجهّز الشبكة، وتخزين مؤقت) و[[t-netnode|Network]] (عناوين IP وتوجيه).
-:::
-
-::: trick
-Q: In OpenStack the images block is disk storage for VM images and it is not managed by one of the services running on the controller node.
-A: False. The images block is managed by a service running on the controller node.
-
-كلمة «not» هي الفخ. الصور تديرها خدمة على [[t-ctrlnode|عقدة التحكم]].
-:::
-
-## خدمات OpenStack · OpenStack services {#d-services old="s4-2-2,s4-2-3" src="Review:q15-17,q39; T/F:p2,p5,p6; FQA-Answers:p2"}
-
-::: terms
-- {#t-horizon} **Horizon**: the web dashboard to manage OpenStack compute, storage and networking.
-- {#t-nova} **Nova**: the compute service; it creates, schedules and deletes VMs.
-- {#t-neutron} **Neutron**: the networking service; it connects VMs to the outside world.
-- {#t-glance} **Glance**: the image service; it stores and manages VM and disk images.
-- {#t-cinder} **Cinder**: block storage. **Swift**: object storage.
-- {#t-access} **Four access approaches**: web dashboard (Horizon), command line (CLI), API, and declarative YAML scripts.
-:::
-
-احفظ كل خدمة مع شغلها: [[t-horizon|Horizon]] لوحة التحكم، و[[t-nova|Nova]] الحوسبة، و[[t-neutron|Neutron]] الشبكة، و[[t-glance|Glance]] الصور، و[[t-cinder|Cinder و Swift]] للتخزين. وكل خدمة لها [[t-access|أربع طرق وصول]].
-
-::: ex
-مثال الـ CLI من المراجعة: glance image-list
-مثال الـ API: glance.images.list()
-:::
-
-::: trick
-Q: There are only two approaches to access each service in OpenStack.
-A: False. There are four: web dashboard, CLI, API and YAML scripting.
-
-العدد هو الفخ: [[t-access|أربع]] مو ثنتين.
-:::
-
-## سحابة Amazon · AWS {#d-aws old="s4-3,s4-3-1" src="B2P2:p18-p29; Review:q14,q73,q78; T/F:p2-p6"}
+## سحابة Amazon · AWS {#d-aws old="s4-3,s4-3-1" keys="essay-aws-openstack" src="B2P2:p18-p29; Review:q14,q73,q78; T/F:p2-p6; 3in1:p10-p11; part2-examples:p6-p7"}
 
 ::: terms
 - {#t-vpc} **VPC (Virtual Private Cloud)**: the starting point of an AWS solution; a logically isolated, single-tenant space inside the AWS public cloud.
@@ -513,6 +523,36 @@ Q: EC2 service is used for storing static content in AWS for VPC.
 A: False. Static content is stored in Amazon S3; EC2 is the compute service.
 
 جا ثلاث مرات بـ EC2 ومرة بـ Cinder، وCinder أصلاً تبع OpenStack. الجواب دايماً [[t-s3|S3]]. وفيه فخ ثاني يقول إن S3 خدمة DNS، والصح إن الـ DNS هو [[t-route53|Route 53]].
+:::
+
+::: q essay-aws-openstack
+مرة جا سؤال مقالي، ومرة جدول تعبّيه (درجتين لكل خانة، 12 درجة). اكتب لكل خانة الخدمة ووش تسوي بجملة: الحوسبة [[t-ec2|EC2]] (و AMI) مقابل [[t-nova|Nova]]، والشبكة [[t-route53|Route 53]] مقابل [[t-neutron|Neutron]]، والتخزين [[t-s3|S3]] و [[t-cloudfront|CloudFront]] مقابل Swift و [[t-cinder|Cinder]].
+:::
+
+## خدمات OpenStack · OpenStack services {#d-services old="s4-2-2,s4-2-3" src="Review:q15-17,q39; T/F:p2,p5,p6; FQA-Answers:p2; part1-examples:p2; 3in1:p2"}
+
+::: terms
+- {#t-horizon} **Horizon**: the web dashboard to manage OpenStack compute, storage and networking.
+- {#t-nova} **Nova**: the compute service; it creates, schedules and deletes VMs.
+- {#t-neutron} **Neutron**: the networking service; it connects VMs to the outside world.
+- {#t-glance} **Glance**: the image service; it stores and manages VM and disk images.
+- {#t-cinder} **Cinder**: block storage. **Swift**: object storage.
+- {#t-access} **Four access approaches**: web dashboard (Horizon), command line (CLI), API, and declarative YAML scripts.
+- {#t-ceilometer} **Ceilometer**: the OpenStack component that provides usage measurement information (from an exam key; not in the course books).
+:::
+
+احفظ كل خدمة مع شغلها: [[t-horizon|Horizon]] لوحة التحكم، و[[t-nova|Nova]] الحوسبة، و[[t-neutron|Neutron]] الشبكة، و[[t-glance|Glance]] الصور، و[[t-cinder|Cinder و Swift]] للتخزين. وكل خدمة لها [[t-access|أربع طرق وصول]]. وجا في ورقة اسم خدمة ما في الكتب: [[t-ceilometer|Ceilometer]] لقياس الاستخدام.
+
+::: ex
+مثال الـ CLI من المراجعة: glance image-list
+مثال الـ API: glance.images.list()
+:::
+
+::: trick
+Q: There are only two approaches to access each service in OpenStack.
+A: False. There are four: web dashboard, CLI, API and YAML scripting.
+
+العدد هو الفخ: [[t-access|أربع]] مو ثنتين.
 :::
 
 ::: essay Review q4, q13 @d-services | How can an admin manage/control the OpenStack cloud system?
@@ -553,6 +593,33 @@ ar: نماذج السحابة والافتراضية
 block: Block 2 · Part 1
 ---
 
+## الحاويات · Containers {#c-containers old="s5-5" keys="essay-vm-containers" src="B2P1:p30-p32; Review:q9,q18; 3in1:p4,p18"}
+
+::: terms
+- {#t-container} **Application container**: a file with an application and its libraries, but no separate OS. It is megabytes instead of gigabytes.
+- {#t-overhead} **VM overhead**: every VM must load a full guest OS, which uses memory and takes time to boot.
+- {#t-sharelibs} **Shared libraries**: containers running the same app can share common Bin/Libs; VMs cannot.
+:::
+
+مشكلة الـ VM هي [[t-overhead|الـ overhead]]، والحل [[t-container|الحاوية]]: ما فيها نظام تشغيل منفصل، فحجمها أصغر بكثير. والحاويات اللي تشغّل نفس التطبيق [[t-sharelibs|تتشارك المكتبات]]، أما الـ VMs فلا.
+
+| | VM | Container |
+|---|---|---|
+| نظام التشغيل | لكل VM نظامها | يشارك نظام المضيف |
+| الحجم | غيغابايت | ميغابايت |
+| المكتبات | ما تتشارك | تتشارك |
+
+::: trick
+Q: In the virtualization model, if two VMs run the same application, they can share any common functionalities or libraries.
+A: False. Each VM needs its own guest OS; sharing libraries is a feature of containers.
+
+ثلاث مرات جت. كلمة VMs هي الفخ: [[t-sharelibs|المشاركة]] حق الحاويات. وفيه فخ ثاني: «الحاوية تكلّم الهاردوير مباشرة» خطأ، لأنها فوق نظام التشغيل. ونفس الفكرة جت اختيار من متعدد: التطبيق داخل الحاوية يتكلم مباشرة مع **Host operating system**.
+:::
+
+::: q essay-vm-containers
+جا مرتين (5 و 10 درجات) ونموذج الإجابة نقطتين بس: في الـ VM كل وحدة تحتاج guest OS حتى لو تشغّل نفس التطبيق، والحاوية تستخدم [[t-container|نظام المضيف]] بدون guest OS، والحاويات اللي تشغّل نفس التطبيق [[t-sharelibs|تتشارك Bin/Libs]]. ارسم الشكلين جنب بعض لو تقدر.
+:::
+
 ## نماذج الخدمة · SaaS / PaaS / IaaS {#c-service old="s5-2,s5-2-1" keys="essay-service-models" src="B2P1:p10-p14; Review:q29-32,q36-38,q44; Mock25-26-Solved:p3"}
 
 ::: terms
@@ -590,6 +657,33 @@ A: False. Deploying your own app with the provider's tools is PaaS.
 مفتاح 2022/2023 Fall حطها صح، ومفتاح Other exams 1 حطها خطأ. الصحيح خطأ، لأن هذا تعريف [[t-paas|PaaS]] في الكتاب.
 :::
 
+## نموذج UCSB+IBM · The UCSB+IBM model {#c-ucsb keys="essay-ucsb-nist" src="2-1:p14; part2-examples:p4-p5; 3in1:p2; part1-examples:p2"}
+
+::: terms
+- {#t-ucsb} **UCSB+IBM model**: a layered cloud model from the University of California Santa Barbara and IBM, built on SOA for teaching cloud computing. It has five layers, two more than NIST, because the physical layer is split: the software that manages the hardware is separated from the hardware itself.
+- {#t-ucsb-layers} **Its layers, top to bottom**: cloud applications (SaaS); cloud software environments (PaaS); cloud software infrastructure (computational resources IaaS, storage DaaS, communications CaaS); software kernels and middleware; firmware/hardware (HaaS).
+- {#t-ucsb-vs-nist} **Against NIST**: NIST has three services (SaaS, PaaS, IaaS) over one physical layer (server, storage and network). UCSB+IBM has five services in its abstraction layer: SaaS, PaaS, IaaS, DaaS and CaaS.
+:::
+
+[[t-ucsb|نموذج UCSB+IBM]] نسخة أكبر من NIST: خمس طبقات بدل ثلاث. الفرق الأول إن الطبقة الفيزيائية انقسمت لقسمين: البرامج اللي تدير الهاردوير، والهاردوير نفسه (HaaS). والفرق الثاني إن طبقة البنية فيها [[t-ucsb-layers|ثلاث خدمات]] مو وحدة: IaaS للحوسبة، و DaaS للتخزين، و CaaS للاتصالات.
+
+| | NIST | UCSB+IBM |
+|---|---|---|
+| عدد الطبقات | 3 | 5 |
+| خدمات طبقة الـ abstraction | SaaS و PaaS و IaaS | SaaS و PaaS و IaaS و DaaS و CaaS |
+| الطبقة الفيزيائية | Server و Storage و Network | Software kernels + Firmware/Hardware (HaaS) |
+
+::: q essay-ucsb-nist
+السؤال بخمس درجات، ونموذج الإجابة جدول برسمتين: [[t-ucsb-vs-nist|خمس خدمات مقابل ثلاث]]. ارسم الطبقتين لكل نموذج واكتب اسم كل خدمة جنبها.
+:::
+
+::: trick
+Q: According to UCSB and IBM cloud model, the number of supported layers in IaaS is two.
+A: False, according to the answer key. IaaS is one service inside the cloud software infrastructure layer, next to DaaS and CaaS.
+
+وفي سؤال اختيار ثاني: «عدد الخدمات في الـ abstraction layer» والجواب **5**. لا تلخبط بين عدد الطبقات (5) وعدد الخدمات (5 برضو) وعدد خدمات NIST (3).
+:::
+
 ## تعريف السحابة · NIST definition {#c-nist old="s5-1,s5-1-1" src="B2P1:p3-p9; Review:q27-28"}
 
 ::: terms
@@ -624,29 +718,6 @@ A: False. Deploying your own app with the provider's tools is PaaS.
 
 الافتراضية هي التقنية الأساسية للسحابة. كل [[t-vm|VM]] تبان كأنها جهاز مستقل. والـ [[t-hypervisor|Hypervisor]] يعزل كل VM عن الثانية، ويجدول المعالج، وينظّف بعد الحذف. وداخل كل VM فيه [[t-guestos|guest OS]].
 
-## الحاويات · Containers {#c-containers old="s5-5" src="B2P1:p30-p32; Review:q9,q18"}
-
-::: terms
-- {#t-container} **Application container**: a file with an application and its libraries, but no separate OS. It is megabytes instead of gigabytes.
-- {#t-overhead} **VM overhead**: every VM must load a full guest OS, which uses memory and takes time to boot.
-- {#t-sharelibs} **Shared libraries**: containers running the same app can share common Bin/Libs; VMs cannot.
-:::
-
-مشكلة الـ VM هي [[t-overhead|الـ overhead]]، والحل [[t-container|الحاوية]]: ما فيها نظام تشغيل منفصل، فحجمها أصغر بكثير. والحاويات اللي تشغّل نفس التطبيق [[t-sharelibs|تتشارك المكتبات]]، أما الـ VMs فلا.
-
-| | VM | Container |
-|---|---|---|
-| نظام التشغيل | لكل VM نظامها | يشارك نظام المضيف |
-| الحجم | غيغابايت | ميغابايت |
-| المكتبات | ما تتشارك | تتشارك |
-
-::: trick
-Q: In the virtualization model, if two VMs run the same application, they can share any common functionalities or libraries.
-A: False. Each VM needs its own guest OS; sharing libraries is a feature of containers.
-
-ثلاث مرات جت. كلمة VMs هي الفخ: [[t-sharelibs|المشاركة]] حق الحاويات. وفيه فخ ثاني: «الحاوية تكلّم الهاردوير مباشرة» خطأ، لأنها فوق نظام التشغيل.
-:::
-
 ## التوسّع · Scaling & flavors {#c-scaling old="s5-6" src="B2P1:p33-p39; Review:q2,q19"}
 
 ::: terms
@@ -657,12 +728,6 @@ A: False. Each VM needs its own guest OS; sharing libraries is a feature of cont
 :::
 
 موزّع الأحمال الأول استخدم [[t-roundrobin|round robin]]. و[[t-scaleout|Scaling out]] يزيد عدد السيرفرات، وهو اللي يحقق المرونة. و[[t-scaleup|Scaling up]] يكبّر جهاز واحد، ونادر إلا مع الافتراضية. و[[t-flavor|الـ flavors]] عددها محدود عشان يتعبّى الجهاز المضيف بكفاءة.
-
-::: essay Review q9 @c-containers | Compare using virtual machines and containers in applying virtualization.
-A: VMs: each runs a full guest OS; heavier but fully isolated. Containers: share the host OS, are much smaller (megabytes vs gigabytes) and faster to start, but less isolated; containers running the same app can share libraries.
-
-قارن في ثلاث نقاط: نظام التشغيل، والحجم، والمشاركة.
-:::
 
 ::: essay Review q28 @c-nist | The NIST cloud model is composed of five essential characteristics. List them.
 A: On-demand self-service, broad network access, resource pooling, rapid elasticity, measured service.
@@ -690,20 +755,7 @@ ar: الويب على الجوال والتصميم المتجاوب
 block: Block 3 · Part 1
 ---
 
-## البداية: WAP 2.0 · The first mobile web {#mw-wap old="s6-1" src="B3P1:p2; Review:q56"}
-
-::: terms
-- {#t-wap} **WAP 2.0**: the mobile web standard from about 2002, for small, low-resolution phone screens.
-- {#t-wml} **WML (Wireless Markup Language)**: the markup language used to build mobile web pages at that time.
-:::
-
-أول ويب للجوال كان [[t-wap|WAP 2.0]] تقريباً سنة 2002، لشاشات صغيرة ودقة منخفضة، والصفحات تنكتب بـ [[t-wml|WML]].
-
-::: ex
-أول جوال بمتصفح WAP: نوكيا 7110 سنة 1999، بدون شاشة لمس وبشاشة رمادية.
-:::
-
-## ثلاث استراتيجيات لحجم الشاشة · Screen-size strategies {#mw-strategies old="s6-2,s6-2-1" src="B3P1:p3-p6; Review:q40,q57-59,q69"}
+## ثلاث استراتيجيات لحجم الشاشة · Screen-size strategies {#mw-strategies old="s6-2,s6-2-1" keys="essay-screen-size" src="B3P1:p3-p6; Review:q40,q57-59,q69; Fall2025-26-KSA; part2-examples:p4; part1-examples:p1"}
 
 ::: terms
 - {#t-donothing} **Do nothing**: keep the desktop site. No extra work or cost, but mobile users must zoom and may leave.
@@ -711,13 +763,20 @@ block: Block 3 · Part 1
 - {#t-onesite} **One site for all devices**: a single site that adapts to every screen. This is responsive design, the recommended way.
 - {#t-sniffing} **Browser sniffing**: reading the user agent string sent with each request to detect a mobile browser and redirect it.
 - {#t-useragent} **User agent string**: text the browser sends with every page request, saying which browser and platform it is.
+- {#t-audience} **Know your audience**: as a website designer it is crucial to know your audience, because a growing part of it is likely to use a mobile device.
 :::
 
 ثلاث طرق: [[t-donothing|ما تسوي شي]] (بدون تكلفة بس المستخدم ممكن يطلع)، أو [[t-separate|موقع منفصل للجوال]]، أو [[t-onesite|موقع واحد لكل الأجهزة]] وهو المُوصى به.
 
 الموقع المنفصل يحتاج يكشف الجوال، وهذا اسمه [[t-sniffing|browser sniffing]]: يقرأ [[t-useragent|الـ user agent string]] ويحوّل الزائر.
 
-## التصميم المتجاوب · Responsive web design {#mw-rwd old="s6-3,s6-3-1" src="B3P1:p6-p11; Review:q43,q60-63"}
+والسبب اللي يخلي المصمم يفكر بهذا كله: لازم [[t-audience|يعرف جمهوره]]، وجزء كبير منه على الجوال. هذي الجملة جت صح/خطأ وجوابها صح.
+
+::: q essay-screen-size
+جا مرتين بخمس درجات: درجة لـ [[t-donothing|do nothing]]، ودرجتين لـ [[t-separate|الموقع المنفصل]]، ودرجتين لـ [[t-onesite|الموقع الواحد]]. اكتب الاسم مع جملة توضيح لكل وحدة.
+:::
+
+## التصميم المتجاوب · Responsive web design {#mw-rwd old="s6-3,s6-3-1" keys="essay-rwd-techniques" src="B3P1:p6-p11; Review:q43,q60-63; 3in1:p5; part2-examples:p2; part1-examples:p1"}
 
 ::: terms
 - {#t-rwd} **Responsive web design**: one design that gives the best experience on any device, screen size or resolution; the user does nothing.
@@ -740,18 +799,47 @@ A: False. Responsive design uses fluid design, flexible images and CSS media que
 الـ fixed-width عكس الـ [[t-fluid|fluid]]. وفي سؤال الاختيار: الشي اللي **مو** من المبادئ الثلاثة هو الموقع المنفصل للجوال. وفيه فخ ثالث: «الـ fluid مخصص لمواقع الجوال» خطأ، لأنه يتكيّف مع كل الشاشات.
 :::
 
-## تطبيقات الويب و SPA · Web apps & SPA {#mw-spa old="s6-4,s6-4-1" src="B3P1:p12-p20; Review:q50,q64"}
+::: fix
+Q: In a responsive website when narrowing your browser window, there are certain widths at which the display contents change; these widths are called media queries.
+A: False. These widths are called breakpoints. Media queries are the CSS rules used at those widths.
+
+مفتاح إجابة الورقة حطها صح، بس نموذج إجابة الجزء الثاني في نفس الملف يقول «these widths are called breakpoints». الاسم الصحيح [[t-breakpoint|breakpoints]]، و[[t-mq|media queries]] هي الأداة.
+:::
+
+::: q essay-rwd-techniques
+مرة «List» بثلاث درجات (الأسماء تكفي)، ومرة «Describe» بست درجات (درجة للاسم ودرجة للشرح). الثلاثة: [[t-fluid|Fluid design]]، و[[t-flexible|Flexible images]]، و[[t-mq|CSS media queries]]. وفي الشرح الثالث اذكر [[t-breakpoint|الـ breakpoints]].
+:::
+
+## البداية: WAP 2.0 · The first mobile web {#mw-wap old="s6-1" src="B3P1:p2; Review:q56"}
+
+::: terms
+- {#t-wap} **WAP 2.0**: the mobile web standard from about 2002, for small, low-resolution phone screens.
+- {#t-wml} **WML (Wireless Markup Language)**: the markup language used to build mobile web pages at that time.
+:::
+
+أول ويب للجوال كان [[t-wap|WAP 2.0]] تقريباً سنة 2002، لشاشات صغيرة ودقة منخفضة، والصفحات تنكتب بـ [[t-wml|WML]].
+
+::: ex
+أول جوال بمتصفح WAP: نوكيا 7110 سنة 1999، بدون شاشة لمس وبشاشة رمادية.
+:::
+
+## تطبيقات الويب و SPA · Web apps & SPA {#mw-spa old="s6-4,s6-4-1" src="B3P1:p12-p20; Review:q50,q64; part1-examples:p1-p2"}
 
 ::: terms
 - {#t-ajax} **AJAX**: sends and receives data between client and server in the background, without reloading the page.
 - {#t-spa} **Single-page application (SPA)**: the whole app lives in one page; JavaScript fetches data and changes the DOM to show a new view without a reload.
 - {#t-appcache} **AppCache**: an HTML5 feature that stores the app's files so it can work offline.
 - {#t-urlscheme} **URL scheme**: the prefix before the colon in a link (like tel:) that opens a built-in app.
+- {#t-pages-apps} **Web pages vs web apps**: web pages offer information; web apps focus on interaction and let the user 'get things done' (Gmail: check and send email).
+- {#t-dom} **DOM (Document Object Model)**: the page as objects; the document object lets JavaScript change the page.
+- {#t-alert} **alert()**: a JavaScript method that shows a message in a dialog box (from an exam key).
 :::
 
 [[t-ajax|AJAX]] حل جزء من عيوب تطبيقات الويب، لأنه يجيب البيانات في الخلفية. وبعدها جا [[t-spa|SPA]]: صفحة وحدة، و JavaScript يغيّر المحتوى بدون إعادة تحميل، وتقدر تشتغل بدون إنترنت عن طريق [[t-appcache|AppCache]].
 
 وعشان تطبيق الويب يحس كأنه native: اختصار على الشاشة يفتحه بملء الشاشة، و[[t-urlscheme|URL scheme]] يفتح تطبيق الاتصال مثلاً.
+
+والفرق بين [[t-pages-apps|الصفحة والتطبيق]]: الصفحة تعطيك معلومة، والتطبيق يخليك تنجز شي. وكل هذا يمشي لأن الـ JavaScript يعدّل الصفحة عن طريق [[t-dom|الـ DOM]]. وجا صح/خطأ عن [[t-alert|alert()]]: يطلّع رسالة في مربع حوار، وجوابه صح.
 
 ::: essay Review q58 @mw-strategies | If mobile web designers choose to do nothing about the screen size issue, what are the pros and cons?
 A: Pro: no extra work or cost for designers and developers. Con: mobile users must zoom and pan on the scaled-down site, so they may leave for a competitor with a better mobile experience.
@@ -815,7 +903,7 @@ A: False. HEAD only requests the headers of a resource, without the body.
 جا مرتين. و[[t-head|HEAD]] ما يعدّل أي شي. وانتبه لفخ ثاني: «POST أقل أماناً من GET» خطأ، والعكس هو الصح.
 :::
 
-## نمط MVC · Model–View–Controller {#wb-mvc old="s2-3" src="T/F:p1-p2; Review:q1,q47"}
+## نمط MVC · Model–View–Controller {#wb-mvc old="s2-3" src="T/F:p1-p2; Review:q1,q47; part1-examples:p2"}
 
 ::: terms
 - {#t-model} **Model**: the data and the business logic.
@@ -832,16 +920,26 @@ A: False. Viewing content is the job of the View; the Controller handles input a
 العرض شغل [[t-view|View]]. والجملة الثانية في الاختبارات («الـ Controller ينظّم التفاعل بين Model و View») صح.
 :::
 
-## SOAP مقابل REST {#wb-soap old="s2-4" src="T/F:p1,p5,p7,p8,p10; Fall23 notes p.1; Final Mock (MCQ)"}
+::: fix
+Q: Controller component of the MVC design pattern is responsible for the business logic.
+A: False by the book: the Model holds the data and the business logic. One answer key marked it True.
+
+مفتاح ورقة وحدة قال صح، بس الكتاب واضح: «Model: Data and business logic». منطق العمل في [[t-model|Model]]، والـ [[t-controller|Controller]] يستقبل المدخلات وينظّم التفاعل.
+:::
+
+## SOAP مقابل REST {#wb-soap old="s2-4" src="T/F:p1,p5,p7,p8,p10; Fall23 notes p.1; Final Mock (MCQ); Fall2025-26-KSA; 3in1:p2; part1-examples:p1-p2"}
 
 ::: terms
 - {#t-soap} **SOAP**: a web service whose messages are XML documents (Envelope, Header, Body). Not JSON, and not sent in the URI.
 - {#t-rest} **REST**: a web service where each request is sent as a URI (every resource has its own URL); the data is often JSON.
 - {#t-reststd} **REST standards**: REST uses the normal web standards HTTP, URL, XML and HTML, so its data is usable by machines and humans.
 - {#t-soapnode} **SOAP node**: any software agent that sends and receives SOAP messages.
+- {#t-restname} **REST**: stands for Representational State Transfer.
 :::
 
-الفرق بجملة: [[t-soap|SOAP]] رسائله XML، و[[t-rest|REST]] طلبه URI وبياناته غالباً JSON. ومفاتيح الإجابة اعتبرت الجملتين «REST ينتقل كـ URI» و«كـ JSON» صح. وفي سؤال اختيار عن شكل طلب REST كانت الخيارات Html و XML و JSON و None، والجواب None لأن الطلب نفسه URI.
+الفرق بجملة: [[t-soap|SOAP]] رسائله XML، و[[t-rest|REST]] طلبه URI وبياناته غالباً JSON. واسمه الكامل [[t-restname|Representational State Transfer]].
+
+انتبه لجملة «REST ينتقل كـ JSON»: نفس الجملة جت في ورقتين بمفتاحين مختلفين. مفتاح 2022/2023 Fall قال صح، ومفتاح 2025/2026 Fall KSA قال **خطأ**. الأحدث هو الأدق: الطلب يروح كـ URI، و JSON مجرد شكل للبيانات. ونفس الشي في سؤال الاختيار (Html و XML و JSON و None): الجواب None، وجا مرتين.
 
 والـ REST يعتمد على [[t-reststd|معايير الويب العادية]]: HTTP و URL و XML و HTML. وأي برنامج يرسل ويستقبل رسائل SOAP اسمه [[t-soapnode|SOAP node]].
 
@@ -857,7 +955,7 @@ A: False. Viewing content is the job of the View; the Controller handles input a
 Q: In a SOAP web service the request is transported as URI.
 A: False. SOAP requests are XML messages; the URI belongs to REST.
 
-جا مرتين، ومعه «SOAP يستخدم JSON» خطأ كذلك. أي شي غير XML مع [[t-soap|SOAP]] غلط.
+جا ثلاث مرات، ومعه «SOAP يستخدم JSON» خطأ كذلك. أي شي غير XML مع [[t-soap|SOAP]] غلط. وبالعكس: «SOAP messages contain XML document» صح.
 :::
 
 حل سؤال **إكمال رسالة SOAP** موجود في الملف العملي.
@@ -970,14 +1068,14 @@ A: Native: full use. Web: limited. Hybrid: some, through Cordova plug-ins. Sugge
 ### قواعد القرار · Decision rules {#p-build-rules src="Model answers of all Part III papers"}
 
 ::: terms
-- {#t-rule-method} **POST or GET**: default to POST with @FormParam (every model answer uses it). Use GET with @QueryParam only if the question says the values are sent in the URL. The four pieces must match: @POST/@GET, @FormParam/@QueryParam, @Consumes (POST only), and the form's method.
+- {#t-rule-method} **POST or GET**: default to POST with @FormParam (every form-based model answer uses it). Use GET only when the values are part of the URL: with @PathParam when the paper asks for "an example of the URL" (the School bus paper), with @QueryParam only if it says the values come after a ?. The four pieces must match: @POST/@GET, @FormParam/@PathParam/@QueryParam, @Consumes (POST only), and the form's method.
 - {#t-rule-type} **String or double parameter**: both are valid Java, because JAX-RS converts a @FormParam to double by itself. The model answers use String + Double.parseDouble, so prefer that. A number you compute with must become double; an ID, name or type you compare stays a String and is compared with .equals().
 - {#t-rule-throws} **throws**: reading a file → throws FileNotFoundException. Writing a file → throws IOException (it covers both). No file → no throws.
 - {#t-rule-template} **Missing JSON template**: invent an example file, write it as a comment above the code, and make the code match it.
 - {#t-rule-getobj} **getJsonObject(i) or getJsonObject("name")**: on a JsonArray it takes an index and returns one element (one card of the list). On a JsonObject it takes a key.
 :::
 
-[[t-rule-method|POST أو GET]]: كل حلول الاختبارات استخدمت POST مع @FormParam، فخلّه الافتراضي. GET مع @QueryParam ما جا في أي اختبار، تستخدمه بس لو السؤال قال صراحة إن القيم تنرسل في الرابط. والمهم إن القطع الأربع تتطابق.
+[[t-rule-method|POST أو GET]]: كل حلول الاختبارات اللي فيها فورم استخدمت POST مع @FormParam، فخلّه الافتراضي. الاستثناء الوحيد جا في Summer 2020/2021 (باص المدرسة): ما فيه فورم، والقيم جزء من الرابط نفسه، والسؤال طلب «example of the URL». هناك الحل @GET مع @PathParam، وشرحه في [[t-pp-path|قسم الـ @PathParam]]. أما @QueryParam فما جا في أي اختبار. والمهم إن القطع الأربع تتطابق.
 
 ```java
 // default (every model answer)                 // only if the paper sends values in the URL
@@ -1107,9 +1205,12 @@ A: readObject(), then getJsonArray("SAR2Any"). The file is an object that holds 
 - {#t-angle-skills} **Angle 2 — development skills**: Native needs a specialised skillset for each platform and is time-consuming to develop and port. Web needs less skill and experience (HTML5, CSS3, JavaScript). Hybrid needs no native skills; web skills allow quick deployment to many platforms without knowing device-specific APIs.
 - {#t-angle-native} **Angle 3 — native pros and cons**: Pros: better performance, full hardware use, distribution and quality control through app stores. Cons: time-consuming and hard to develop, hard to port to another platform, needs specialised skills.
 - {#t-angle-resp} **Angle 4 — responsiveness**: Native apps are the most efficient and responsive. Web apps are slower to load and less responsive, but responsive design adapts their layout to any screen. Hybrid apps run web code in a native web view and use plug-ins for device features.
+- {#t-angle-ux} **Angle 5 — web app vs mobile app (user experience and cost)**: Installation: a native app must be installed (somehow easy); a web app needs no installation. Access time: native is fast and can work offline; web is slower because it needs an internet connection. Development and update cost: native must be built and updated on each of the most popular OSs; web is built and updated once. Technologies: native libraries (iOS Objective-C/Swift, Android Java) against HTML, CSS and JavaScript. Device resources: native makes full use of the hardware (GPS for the user's location, microphone, accelerometer); web uses it less efficiently.
 :::
 
-Task 4 جا في الأوراق التسع كلها، بس كل مرة بزاوية: [[t-angle-hw|الهاردوير]]، أو [[t-angle-skills|المهارات]]، أو [[t-angle-native|مميزات وعيوب الـ native]]، أو [[t-angle-resp|الاستجابة]]. اقرأ السؤال، واختر الزاوية، واكتب ثلاث نقاط (native و web و hybrid)، وأضف اقتراح هاردوير لو طُلب.
+Task 4 جا في كل ورقة عملي عندنا، بس كل مرة بزاوية: [[t-angle-hw|الهاردوير]] (وهي الأكثر)، أو [[t-angle-skills|المهارات]]، أو [[t-angle-native|مميزات وعيوب الـ native]]، أو [[t-angle-resp|الاستجابة]]. اقرأ السؤال، واختر الزاوية، واكتب ثلاث نقاط (native و web و hybrid)، وأضف اقتراح هاردوير لو طُلب.
+
+وفي Summer 2020/2021 جا بشكل أكبر (15 درجة): تطبيق تسجيل لقاح COVID-19، وقارن **web app مقابل mobile app** في جدول بأربع نقاط. هذي [[t-angle-ux|الزاوية الخامسة]]: كل خانة درجة ونص، والقرار في الآخر ثلاث درجات. نموذج الإجابة قبل اختيار hybrid عشان يرسل الموقع بتعديل بسيط، وقال إن أي اختيار مبرّر ياخذ الدرجة.
 
 ::: q task4
 الدرجة على شيئين: المقارنة الصحيحة حسب الزاوية المطلوبة، واقتراح هاردوير يناسب القصة. لا تكتب إن تطبيق الويب يستخدم plug-ins، لأنها حق الـ hybrid.
@@ -1125,17 +1226,21 @@ Task 4 جا في الأوراق التسع كلها، بس كل مرة بزاو�
 | Weight و Metric | Camera أو microphone للإدخال |
 | Premier League | vibration و notifications للنتائج |
 | GPA | notifications عند صدور الدرجات |
+| Hydration | notifications تذكير بالشرب |
+| Electricity | Camera لقراءة العداد |
+| Discount | GPS لموقع العميل والمسافة (من ملف التدريب) |
+| COVID-19 | GPS لموقع المستخدم (من الإجابة النموذجية) |
 
-اقتراح TravelFare من الإجابة النموذجية، والباقي اقتراحات منّا مبنية على قائمة الـ plug-ins في الكتاب، وأي اقتراح منطقي يناسب القصة ينقبل.
+اقتراح TravelFare و COVID-19 من الإجابة النموذجية، و Discount من ملف التدريب، والباقي اقتراحات منّا مبنية على قائمة الـ plug-ins في الكتاب، وأي اقتراح منطقي يناسب القصة ينقبل.
 
-## النمط A: بحث وضرب · Pattern A — lookup & multiply {#p-pattern-a old="s7-3,s7-3-1,s7-4" keys="scenario-a" src="TM352-Mock_Exam.docx; FQA-Answers:p6-p8; Fianl-1; Fianl-3; Fianl-4"}
+## النمط A: بحث وضرب · Pattern A — lookup & multiply {#p-pattern-a old="s7-3,s7-3-1,s7-4" keys="scenario-a" src="TM352-Mock_Exam.docx; FQA-Answers:p6-p8; Fianl-1; Fianl-3; Fianl-4; Fall2025-26-KSA; 3in1:p11-p15; TM352-PART.docx"}
 
 ::: terms
 - {#t-pattern-a} **Pattern A**: loop the array, find the element whose key matches the user's choice, read its value, and put it in the formula.
 - {#t-parse} **Double.parseDouble()**: values in these files are strings like "0.50", so parse them before you calculate.
 :::
 
-النمط هذا خمس سيناريوهات، وكلها نفس [[t-pattern-a|الخطوات]]: لف، ولاقي، واقرأ، واحسب. والقيم في الملفات نصوص، فلازم [[t-parse|تحوّلها لرقم]].
+النمط هذا ثمان سيناريوهات، وكلها نفس [[t-pattern-a|الخطوات]]: لف، ولاقي، واقرأ، واحسب. والقيم في الملفات نصوص، فلازم [[t-parse|تحوّلها لرقم]].
 
 ### TravelFare: أجرة التنقل {#p-travelfare old="s7-4-2" src="FQA-Answers:p6-p8"}
 
@@ -1245,6 +1350,8 @@ Task 3: form parameters (@FormParam) and POST.
 Task 4: زاوية المهارات.
 ::::
 
+وفي ملف تدريب الجزء الثالث جات نفس المعادلة لتطبيق توصيل أكل: الملف customer.json فيه custID و discount، بس الخصم محفوظ كنسبة جاهزة (0.10). هنا ما تقسم على 100: 2 × 100 × (1 − 0.10) = 180. اقرأ القالب قبل لا تقرر.
+
 ### Restaurant: فاتورة المطعم {#p-restaurant old="s7-4-4" src="Fianl-3:p1"}
 
 الملف `food.json` يبدأ بـ `"Foods": [` وفيه foodname و price. والمعادلة: Amount = price × quantity.
@@ -1344,19 +1451,177 @@ Task 3: form parameters (@FormParam) and POST.
 Task 4: زاوية المهارات والهاردوير، مع اقتراح Camera و accelerometer.
 ::::
 
-## تحويل JSON إلى XML · JSON → XML {#p-xml old="s7-6" keys="json-to-xml" src="FQA-Answers:p8; Mock24-25-Solved:p4; Mock25-26-Solved:p9"}
+### Hydration: كمية الماء {#p-hydration src="TM352_Final_Fall 2025-2026_KSA_AK.docx"}
+
+::: terms
+- {#t-hy-number} **A number without quotes**: in Hydration.json "servingUnit": 250 has no quotes, so it is a JSON number. Read it with getInt("servingUnit") (or getJsonNumber), not getString.
+:::
+
+هذا سيناريو الجزء الثالث في **فاينل Fall 2025/2026 KSA**. الملف `Hydration.json` يبدأ بـ `{` وفيه مصفوفة اسمها `"hydration"`، وكل عنصر فيه beverageType و servingUnit. المستخدم يدخل اسم المشروب وعدد الحصص، والمعادلة: total = servingUnit × servings. والجديد هنا إن [[t-hy-number|servingUnit رقم بدون علامات تنصيص]]، فتقراه بـ getInt.
+
+:::: reveal أظهر الحل: Hydration
+```java
+@POST
+@Path("/water")
+@Consumes(MediaType.APPLICATION_FORM_URLENCODED)
+@Produces(MediaType.TEXT_HTML)
+public String water(@FormParam("beverage") String beverage,
+                    @FormParam("servings") String servings)
+                    throws FileNotFoundException {
+    JsonReader reader = Json.createReader(new FileReader("Hydration.json"));
+    JsonObject file = reader.readObject();            // { "hydration": [ ... ] } -> object
+    reader.close();
+    JsonArray drinks = file.getJsonArray("hydration");
+    double total = 0;
+    for (int i = 0; i < drinks.size(); i++) {
+        JsonObject d = drinks.getJsonObject(i);
+        if (d.getString("beverageType").equals(beverage)) {
+            total = d.getInt("servingUnit") * Double.parseDouble(servings); // 250 is a number
+            break;
+        }
+    }
+    return "<p>Total water intake: " + total + " ml</p>";
+}
+```
+```html
+<form action="./water" method="post">
+  <label>Beverage:</label>
+  <select name="beverage" id="beverage">
+    <option value="Water">Water</option>
+    <option value="Green Tea">Green Tea</option>
+    <option value="Coffee">Coffee</option>
+    <option value="Soda">Soda</option>
+  </select>
+  <label>Number of servings:</label>
+  <input type="number" min="1" name="servings" id="servings" />
+  <input type="submit" value="Calculate" />
+</form>
+```
+Task 3: form parameters (@FormParam) and POST.
+
+Task 4: زاوية الهاردوير. مثال: Water و 3 حصص = 750 ml.
+::::
+
+::: fix
+Q: The model answer reads Hydration.json with reader.readArray() and loops with hydrationArray.getJSONObject(i).
+A: The file starts with {, so it needs readObject() then getJsonArray("hydration"). JSONObject, getJSONObject and hydrationArray do not exist in this code.
+
+نموذج الإجابة الرسمي فيه أخطاء ما تمشي: [[t-rule-getobj|readArray]] على ملف يبدأ بـ `{`، وأسماء كلاسات غلط، ومسافات داخل أسماء الحقول ("beverage "). التوزيع: annotations خمس درجات، رأس الدالة مع throws درجتين، قراءة الملف ثلاث، اللوب والقراءة خمس، الحساب درجتين، وتطابق الكود مع الفورم ثلاث.
+:::
+
+### Electricity: فاتورة الكهرباء {#p-electricity src="3 in 1.pdf p.11-p15"}
+
+الجزء الثالث في **Spring 2021/2022**. الملف `electricity.json` فيه لكل مشترك رقمه وكمية الكهرباء المستهلكة، والورقة ما أعطت قالب. المستخدم يدخل رقم الاشتراك وسعر الطاقة، والمعادلة: cost = power consumed × energy price. وبما إن القالب ناقص، طبّق [[t-rule-template|القاعدة]]: اكتب مثال للملف كتعليق، وخلّ الكود يمشي عليه.
+
+:::: reveal أظهر الحل: Electricity
+```java
+// electricity.json (assumed; the paper gives no template):
+// [ {"subscriberID":"S100","consumed":"350"}, {"subscriberID":"S101","consumed":"420"} ]
+@POST
+@Path("/cost")
+@Consumes(MediaType.APPLICATION_FORM_URLENCODED)
+@Produces(MediaType.TEXT_HTML)
+public String cost(@FormParam("subscriberID") String subscriberID,
+                   @FormParam("price") String price)
+                   throws FileNotFoundException {
+    JsonReader reader = Json.createReader(new FileReader("electricity.json"));
+    JsonArray subscribers = reader.readArray();       // file starts with [ -> array
+    reader.close();
+    double cost = 0;
+    for (int i = 0; i < subscribers.size(); i++) {
+        JsonObject s = subscribers.getJsonObject(i);
+        if (s.getString("subscriberID").equals(subscriberID)) {
+            cost = Double.parseDouble(s.getString("consumed"))
+                 * Double.parseDouble(price);
+            break;
+        }
+    }
+    return "<p>Cost: " + cost + "</p>";
+}
+```
+```html
+<form action="./cost" method="post">
+  <label>Subscriber ID:</label>
+  <input type="text" name="subscriberID" id="subscriberID" />
+  <label>Energy price:</label>
+  <input type="number" step="any" name="price" id="price" />
+  <input type="submit" value="Calculate cost" />
+</form>
+```
+Task 3: form parameters (@FormParam) and POST.
+
+Task 4: زاوية الهاردوير.
+::::
+
+::: fix
+Q: The model answer reads the consumption with ob.getJsonObject("consumed ") and priceObject.getInt(consumed).
+A: The consumption is a plain value inside each subscriber, not an object: read it with getString("consumed") (or getInt) on the same element.
+
+نفس خطأ Uber و Restaurant في نماذج الإجابة: يطلّعون القيمة كأنها كائن. القيمة داخل العنصر نفسه، تقراها مباشرة.
+:::
+
+### Discount: المبلغ بعد الخصم {#p-discount src="TM352 PART (1).docx (Part III workbook)"}
+
+من ملف تدريب الجزء الثالث: تطبيق سوبرماركت يحسب المبلغ بعد الخصم. الملف `customer.json` مصفوفة، كل عنصر فيه custID و discount (رقم مثل 10 يعني 10%). والمعادلة من الورقة: TAAD = total_purchase − (total_purchase × discountPercent / 100).
+
+:::: reveal أظهر الحل: Discount
+```java
+// customer.json (from the workbook):
+// [ {"custID":"C001","discount":10}, {"custID":"C002","discount":15}, {"custID":"C003","discount":0} ]
+@POST
+@Path("/discount")
+@Consumes(MediaType.APPLICATION_FORM_URLENCODED)
+@Produces(MediaType.TEXT_HTML)
+public String discount(@FormParam("custID") String custID,
+                       @FormParam("total_purchase") String totalPurchase)
+                       throws FileNotFoundException {
+    JsonReader reader = Json.createReader(new FileReader("customer.json"));
+    JsonArray customers = reader.readArray();         // file starts with [ -> array
+    reader.close();
+    double total = Double.parseDouble(totalPurchase);
+    double taad = total;
+    for (int i = 0; i < customers.size(); i++) {
+        JsonObject c = customers.getJsonObject(i);
+        if (c.getString("custID").equals(custID)) {
+            double percent = c.getJsonNumber("discount").doubleValue();
+            taad = total - (total * percent / 100);
+            break;
+        }
+    }
+    return "<p>Total after discount: " + taad + "</p>";
+}
+```
+```html
+<form action="./discount" method="post">
+  <label>Customer ID:</label>
+  <input type="text" name="custID" id="custID" />
+  <label>Total purchase:</label>
+  <input type="number" step="any" name="total_purchase" id="total_purchase" />
+  <input type="submit" value="Calculate" />
+</form>
+```
+Task 3: form parameters (@FormParam) and POST.
+
+Task 4: زاوية الهاردوير، مع اقتراح GPS. مثال الملف: 200 مع خصم 10% = 180.
+::::
+
+## تحويل JSON إلى XML · JSON → XML {#p-xml old="s7-6" keys="json-to-xml,to-json" src="FQA-Answers:p8; Mock24-25-Solved:p4; Mock25-26-Solved:p9; Fall2025-26-KSA; 3in1:p3-p4,p9,p17-p18; part2-examples:p1,p3,p5-p6"}
 
 ::: terms
 - {#t-root} **Root element**: one element that wraps everything, named after the array.
 - {#t-item} **Item element**: one element for each array item, with a singular name (Club, employee).
 - {#t-nospace} **No spaces in names**: XML element names cannot contain spaces, so "Matches played" becomes MatchesPlayed.
+- {#t-nested} **Nested object**: a JSON object inside an object becomes an element inside an element (driver → <driver><name>…</name></driver>).
+- {#t-named} **Named objects**: when each object has its own name ("HPVictus16": {…}), that name becomes the element name.
 :::
 
 القواعد ثلاث: [[t-root|عنصر جذر]] واحد، و[[t-item|عنصر لكل عنصر في المصفوفة]] وداخله عنصر لكل حقل، و[[t-nospace|بدون مسافات]] في الأسماء.
 
 ::: q json-to-xml
-جا ثلاث مرات. أكثر خطأ يسقط الدرجة هو المسافة في اسم العنصر: Premier League تصير PremierLeague، و Matches played تصير MatchesPlayed.
+من أكثر أسئلة المادة تكرار، والـ Premier League لحاله جا ثلاث مرات. أكثر خطأ يسقط الدرجة هو المسافة في اسم العنصر: Premier League تصير PremierLeague، و Matches played تصير MatchesPlayed. حتى نماذج الإجابة الرسمية كتبت `< Premier League >` بمسافات، وهذا XML غير صحيح.
 :::
+
+التوزيع في Fall 2025/2026: درجتين لكل كائن، ودرجة للجذر، ودرجة لإن الـ XML صحيح (well-formed). وفيه ثلاث أشكال جت في الأوراق: مصفوفة كائنات (Premier League و employees)، و[[t-named|كائنات لها أسماء]] (Laptop specs و Trips)، و[[t-nested|كائن داخل كائن]] (السائق والراكب في Trips).
 
 ```xml
 <PremierLeague>
@@ -1407,6 +1672,136 @@ Task 4: زاوية المهارات والهاردوير، مع اقتراح Cam
     </employee>
 </employees>
 ```
+::::
+
+:::: reveal أظهر الحل: Laptop specs (كائنات لها أسماء)
+```xml
+<LaptopSpecs>
+    <HPVictus16>
+        <Storage>1TB SSD</Storage>
+        <Processor>AMD Ryzen7</Processor>
+        <Performance>Nvidia GeForce RTX 3060</Performance>
+        <Ram>32GB</Ram>
+    </HPVictus16>
+    <AsusROGZephyrus>
+        <Storage>2TB SSD</Storage>
+        <Processor>11th gen Intel Core i9</Processor>
+        <Performance>GeForce RTX 3070</Performance>
+        <Ram>48GB</Ram>
+    </AsusROGZephyrus>
+    <SamsungGalaxyBook2NP750XED>
+        <Storage>512GB SSD</Storage>
+        <Processor>12th Intel Core i5</Processor>
+        <Performance>Intel Iris Xe</Performance>
+        <Ram>8GB</Ram>
+    </SamsungGalaxyBook2NP750XED>
+</LaptopSpecs>
+```
+التوزيع: درجة للجذر، وثلاث لكل لابتوب. "Laptop specs" فيها مسافة، فتصير LaptopSpecs.
+::::
+
+:::: reveal أظهر الحل: Trips (كائن داخل كائن)
+```xml
+<Trips>
+    <trip1>
+        <distanceTravelled>285</distanceTravelled>
+        <driver><name>Hassan</name><rating>5</rating></driver>
+        <rider><name>Ahmed</name><rating>5</rating></rider>
+    </trip1>
+    <trip2>
+        <distanceTravelled>1029</distanceTravelled>
+        <driver><name>Amgad</name><rating>4</rating></driver>
+        <rider><name>Ali</name><rating>54</rating></rider>
+    </trip2>
+    <trip3>
+        <distanceTravelled>8459</distanceTravelled>
+        <driver><name>Osama</name><rating>1</rating></driver>
+        <rider><name>Amany</name><rating>5</rating></rider>
+    </trip3>
+    <trip4>
+        <distanceTravelled>443</distanceTravelled>
+        <driver><name>Kamal</name><rating>5</rating></driver>
+        <rider><name>Magdi</name><rating>5</rating></rider>
+    </trip4>
+</Trips>
+```
+انسخ القيم زي ما هي في السؤال. نموذج الإجابة غيّر بعضها بالغلط (8459 صارت 8495، و Amany صارت Aimen).
+::::
+
+:::: reveal أظهر الحل: cars (مصفوفة داخل كائن)
+```xml
+<cars>
+    <Nissan>
+        <car><model>Sentra</model><doors>4</doors></car>
+        <car><model>Maxima</model><doors>4</doors></car>
+        <car><model>Skyline</model><doors>2</doors></car>
+    </Nissan>
+    <Ford>
+        <car><model>Taurus</model><doors>4</doors></car>
+        <car><model>Escort</model><doors>4</doors></car>
+    </Ford>
+</cars>
+```
+نموذج الإجابة سمّى كل عنصر `<element>` وحط فوق الكل `<root>`، والاثنين مقبولين. المهم: Nissan و Ford مصفوفات، فكل سيارة عنصر لحالها.
+::::
+
+### العكس: من XML أو جدول إلى JSON · XML or table → JSON {#p-tojson}
+
+::: terms
+- {#t-tj-repeat} **Repeated element → array**: a tag that appears many times (book, author) becomes a JSON array.
+- {#t-tj-attr} **Attribute → pair**: an attribute such as category="COOKING" becomes a normal name/value pair inside the object.
+- {#t-tj-compose} **Composition with _**: in a table, a column called Trip_driver_name means a driver object inside the trip, holding name.
+:::
+
+السؤال جا بالعكس مرتين: من XML إلى JSON (bookstore)، ومن جدول إلى JSON (Trips). القواعد ثلاث: [[t-tj-repeat|العنصر المتكرر يصير مصفوفة]]، و[[t-tj-attr|الـ attribute يصير زوج عادي]]، و[[t-tj-compose|الشرطة السفلية تعني كائن داخل كائن]].
+
+::: q to-json
+توزيع bookstore: درجة للجذر، ودرجة لمصفوفة book، ودرجتين لكل كتاب (نص درجة منها لـ category)، ودرجة زيادة لمصفوفة المؤلفين في الكتاب الثالث. يعني الدرجة الزيادة على [[t-tj-repeat|المتكرر]].
+:::
+
+:::: reveal أظهر الحل: bookstore (XML → JSON)
+```json
+{
+  "bookstore": {
+    "book": [
+      { "category": "COOKING", "title": "The Boston Cooking-School Cookbook",
+        "author": "Fannie Merrit Farmer", "year": "1896", "price": "49.99" },
+      { "category": "CHILDREN", "title": "The Wonderful Wizard of Oz",
+        "author": "L. Frank Baum", "year": "1900", "price": "39.95" },
+      { "category": "CHILDREN", "title": "Alice's Adventures in Wonderland",
+        "author": [ "Charles "Lewis Carroll" Dodgeson", "Charles Dodgeson", "Lewis Carroll" ],
+        "year": "1865", "price": "29.99" }
+    ]
+  }
+}
+```
+انتبه للتنصيص داخل النص: "Lewis Carroll" داخل الاسم تنكتب `"`.
+::::
+
+:::: reveal أظهر الحل: Trips table (جدول → JSON)
+```json
+{
+  "Trips": {
+    "trip1": { "distanceTravelled": 285,
+               "driver": { "name": "Hassan", "rating": 5 },
+               "rider":  { "name": "Ahmed",  "rating": 5 },
+               "car": { "color": "Black", "make": "Cadillac", "model": "XTS", "productionYear": 2013 } },
+    "trip2": { "distanceTravelled": 1029,
+               "driver": { "name": "Amgad", "rating": 4 },
+               "rider":  { "name": "Ali",   "rating": 5 },
+               "car": { "color": "Black", "make": "Cadillac", "model": "XTS", "productionYear": 2013 } },
+    "trip3": { "distanceTravelled": 8459,
+               "driver": { "name": "Osama", "rating": 1 },
+               "rider":  { "name": "Amany", "rating": 5 },
+               "car": { "color": "Gray", "make": "Bentley", "model": "Continental GT", "productionYear": 2013 } },
+    "trip4": { "distanceTravelled": 443,
+               "driver": { "name": "Kamal", "rating": 5 },
+               "rider":  { "name": "Magdi", "rating": 5 },
+               "car": { "color": "Gray", "make": "Bentley", "model": "Continental GT", "productionYear": 2013 } }
+  }
+}
+```
+كل عمود Trip_driver_… صار داخل "driver"، وكل Trip_car_… صار داخل "car". والأرقام بدون تنصيص.
 ::::
 
 ## النمط C: تجميع · Pattern C — aggregate {#p-pattern-c old="s7-3-3,s7-4-7" keys="scenario-c" src="Fianl-5:p1; Mock25-26-Solved:p5-p8"}
@@ -1660,6 +2055,39 @@ Task 3: form parameters (@FormParam) and POST.
 Task 4: زاوية الهاردوير، مع اقتراح Camera أو microphone.
 ::::
 
+## بدون فورم: @GET و @PathParam · Path parameters {#p-pathparam keys="rest-pathparam" src="3 in 1.pdf p.5-p6"}
+
+::: terms
+- {#t-pp-path} **@Path with {templates}**: @Path("calculateDiff/{latitude1}/{longitude1}/{latitude2}/{longitude2}") puts each value in the URL itself, between slashes.
+- {#t-pp-param} **@PathParam("latitude1")**: reads the value that sits in the {latitude1} place of the URL.
+- {#t-pp-get} **@GET without @Consumes**: nothing is posted from a form, so there is no @Consumes.
+- {#t-pp-url} **Example URL**: the class path followed by the method path and real values, e.g. http://School_site/BusMonitoring/BusLocation/calculateDiff/24.71/46.67/24.77/46.73
+:::
+
+سؤال باص المدرسة في **Summer 2020/2021** هو الوحيد اللي ما فيه فورم. الخدمة تحسب المسافة بين الباص وأهل الطالب بدالة جاهزة اسمها calculateHaversine، والقيم الأربع تجي [[t-pp-path|داخل الرابط]]. فالحل [[t-pp-get|@GET]]، وكل قيمة تنقرا بـ [[t-pp-param|@PathParam]]، والسؤال طلب كمان [[t-pp-url|مثال للرابط]].
+
+:::: reveal أظهر الحل: School bus
+```java
+// the class is reached at http://School_site/BusMonitoring/BusLocation/
+@GET
+@Path("calculateDiff/{latitude1}/{longitude1}/{latitude2}/{longitude2}")
+@Produces(MediaType.TEXT_HTML)
+public String calculateDiff(@PathParam("latitude1") String latitude1,
+                            @PathParam("longitude1") String longitude1,
+                            @PathParam("latitude2") String latitude2,
+                            @PathParam("longitude2") String longitude2) {
+    double d = calculateHaversine(Double.parseDouble(longitude1), Double.parseDouble(latitude1),
+                                  Double.parseDouble(longitude2), Double.parseDouble(latitude2));
+    return "<p>Distance: " + d + "</p>";
+}
+```
+Example URL: http://School_site/BusMonitoring/BusLocation/calculateDiff/24.71/46.67/24.77/46.73
+::::
+
+::: q rest-pathparam
+التوزيع من نموذج الإجابة: @GET درجتين، و@Path بالقوالب أربع، و@Produces درجة، ورأس الدالة درجتين ونص، والـ return درجتين ونص، ومثال الرابط ثلاث. انتبه لترتيب الدالة الجاهزة: longitude قبل latitude، عكس ترتيب الرابط. ونموذج الإجابة أرسل النصوص للدالة مباشرة وهي تاخذ double، فحوّلها بـ Double.parseDouble.
+:::
+
 ## إكمال رسالة SOAP · SOAP completion {#p-soap old="s7-7" keys="soap-complete" src="TM352-Mock_Exam.docx p.4"}
 
 ::: terms
@@ -1847,6 +2275,28 @@ Responsive: fluid و صور مرنة و media queries. المنفذ 80 للـ HT
 - [[t-c-select|select]]: نستخدمه لما الخيارات ثابتة، مثل العملات أو أنواع التحويل أو الأكل. المصحح يحب يشوفه بدل حقل نص حر.
 - [[t-c-submit|submit]]: زر الإرسال.
 
+::: q html-page
+سؤال الجزء الثاني في Summer 2020/2021 كان فورم بس، بدون خدمة (10 درجات): الهيكل درجتين، والعنوان درجة، والفورم سبع (الوسم، والـ method، والـ action اللي ينتهي بـ /borrow، وثلاث حقول، وزر الإرسال). نموذج الإجابة كتب `<label/>` بالغلط، والصحيح `</label>`.
+:::
+
+:::: reveal أظهر الحل: BorrowingPage
+```html
+<html>
+  <head>
+    <title>BorrowingPage</title>
+  </head>
+  <body>
+    <form method="post" action="./borrow">
+      <label>Book ID:</label> <input type="text" name="bookID" />
+      <label>Book name:</label> <input type="text" name="bookName" />
+      <label>Number of days:</label> <input type="number" name="days" />
+      <input type="submit" value="Borrow" />
+    </form>
+  </body>
+</html>
+```
+::::
+
 ### الصورة الكاملة: من الفورم إلى الناتج · The whole flow {#p-code-flow}
 
 ::: ex
@@ -1893,21 +2343,129 @@ exams: true
 
 ### من الاختبارات · From past exams {#x-theory-exams}
 
-::: exam Task 4 ×9 (every Part III) @m-compare | Compare developing the application as a web, native or hybrid app regarding the use of mobile hardware. Suggest hardware the app could use.
+::: exam Task 4 ×13 (every Part III) @m-compare | Compare developing the application as a web, native or hybrid app regarding the use of mobile hardware. Suggest hardware the app could use.
 - Native: full use of the device hardware (GPS, camera, microphone, accelerometer); most efficient.
 - Web: runs in the browser, so hardware access is limited and less efficient.
 - Hybrid: one web code base; reaches some device functions through Cordova plug-ins.
 - Suggested hardware: GPS (location / distance) or camera, depending on the story.
-غيّر الزاوية حسب السؤال: المهارات، أو مميزات وعيوب الـ native، أو الاستجابة. البنك الكامل في الملف العملي.
+غيّر الزاوية حسب السؤال: المهارات، أو مميزات وعيوب الـ native، أو الاستجابة، أو web مقابل mobile (COVID-19). البنك الكامل في الملف العملي.
 :::
 
-::: exam Mock 24-25 · Mock 25-26 @s-ca | Demonstrate the steps required to obtain a certificate for a web server signed by a Certificate Authority (CA).
+::: exam ×8: Final (Q/A) · Mocks · Summer 21/22 · Fall 25/26 KSA · Examples @p-xml | Provide the XML representation of the given JSON.
+- One root element named after the array (e.g. PremierLeague).
+- One element per array item (e.g. Club), with one child element per field.
+- Named objects (HPVictus16, trip1) become elements with that name; nested objects become nested elements.
+- No spaces in element names: "Matches played" → MatchesPlayed.
+:::
+
+::: exam ×4: Summer 20/21 · Spring 21/22 · Fall 25/26 KSA · Examples @s-hash | Demonstrate the steps to confirm the integrity and the sender's identity of a message sent by Alia to Dina (digital signature), separating sender and receiver.
+- Sender: write the message and hash it.
+- Sender: encrypt the message digest with the sender's private key.
+- Sender: send the plaintext message and the encrypted digest.
+- Receiver: decrypt the digest with the sender's public key.
+- Receiver: hash the plaintext again and compare the two digests.
+- Any difference: the message was tampered with, or it did not come from the sender.
+:::
+
+::: exam ×2: Mock 24-25 · Mock 25-26 @s-ca | Demonstrate the steps required to obtain a certificate for a web server signed by a Certificate Authority (CA).
 - Generate a key pair (private + public key).
 - Create a CSR with the public key and company/domain details.
 - Submit the CSR to a CA.
 - Prove identity / domain ownership; the CA verifies.
 - The CA signs and issues the certificate.
 - Install the certificate on the server and enable HTTPS.
+:::
+
+::: exam ×2: Mock 24-25 · Examples @s-auth | Demonstrate the steps of basic authentication when a user tries to access a restricted URI.
+- Client requests the restricted URI.
+- Server replies 401 Unauthorized.
+- User enters username and password.
+- Client resends with "Authorization: Basic" + Base64 credentials.
+- Server checks: 200 OK, or 401 again.
+:::
+
+::: exam ×2: Final (Q/A) · Examples @d-openstack | Draw the OpenStack architecture and explain the Compute node and the Network node.
+- Draw: controller node, network node, compute nodes, images, storage, database; management network + VM traffic network; internet.
+- Compute node: hosts the VMs; loads the VM image when the controller asks; sets up the VM's network interfaces; gives ephemeral storage.
+- Network node: assigns IP addresses to VMs; routes traffic between VMs and to the internet.
+:::
+
+::: exam ×2: Spring 21/22 · Examples @d-aws | Compare AWS and OpenStack regarding computing, networking and storage services.
+- Computing: AWS EC2 (VMs, image format AMI) | OpenStack Nova (creates, schedules, removes VMs).
+- Networking: AWS Route 53 (DNS) | OpenStack Neutron (network connectivity as a service).
+- Storage: AWS S3 (static content, each object has a URL) + CloudFront (edge caching) | OpenStack Swift (object storage) + Cinder (block storage).
+:::
+
+::: exam ×2: Summer 20/21 · Summer 21/22 @c-containers | Compare virtual machines and containers.
+- VM: each VM needs its own guest OS, even when two VMs run the same app.
+- Container: uses the host OS, no guest OS.
+- Containers running the same app share common Bin/Libs.
+:::
+
+::: exam ×2: Summer 20/21 · Examples @mw-rwd | List and describe the three main techniques used for responsive design.
+- Fluid design: widths in percentages, not pixels.
+- Flexible images: the whole image shrinks instead of being cropped.
+- CSS media queries: different CSS for different widths; the widths are breakpoints.
+:::
+
+::: exam ×2: Fall 25/26 KSA · Examples @mw-strategies | Describe the three solutions mobile web designers can choose to address the screen size issue.
+- Do nothing.
+- Maintain separate websites for desktop and mobile devices.
+- Have one website that works for both desktop and mobile devices.
+:::
+
+::: exam ×2: Summer 20/21 · Spring 21/22 @p-xml | Provide the JSON for the given XML (bookstore) or table (Trips, '_' = composition).
+- The root becomes an object; a repeated element (book, author) becomes an array.
+- An attribute (category="COOKING") becomes a normal name/value pair.
+- Trip_driver_name means "driver": { "name": … } inside the trip.
+:::
+
+::: exam Fall 25/26 KSA @d-openstack | Explain the key components and management structure of the OpenStack cloud architecture.
+- OpenStack: an open-source IaaS platform for public and private clouds.
+- Controller node: central management; core services and orchestration; APIs and dashboard.
+- Network node: IP addresses, routing and bridging for the VMs.
+- Compute node: hosts the VMs; loads images; configures VM networking; ephemeral storage.
+- (Any three nodes are enough; image storage and storage node also count.)
+:::
+
+::: exam Fall 25/26 KSA @s-hash | Explain the keys used in public key encryption. How is a digital signature achieved with a public key system?
+- Two related keys: the public key encrypts, the private key decrypts (or vice versa).
+- Signature: encrypt with the sender's private key; anyone decrypts with the related public key.
+- This identifies the author, like a written signature.
+:::
+
+::: exam Spring 21/22 @s-auth | Demonstrate the steps for digest authentication.
+- Client requests a restricted resource; server answers "unauthorised" with a unique nonce.
+- Client sends the user name (not the password) with an MD5 hash of the credentials and the nonce.
+- Server looks up the password and computes the same MD5 hash with its nonce.
+- Equal hashes: access granted; otherwise denied. The password is never transmitted.
+:::
+
+::: exam Summer 21/22 @s-keys | Demonstrate the sender and receiver steps to keep a message from Omar to Ahmed confidential using the symmetric key method.
+- Sender: plaintext + encryption algorithm + common secret key → ciphertext.
+- Receiver: ciphertext + decryption algorithm + the same secret key → plaintext.
+:::
+
+::: exam Examples @s-keys | Compare the two methods of key encryption regarding their process and disadvantages.
+- Symmetric: the same key encrypts and decrypts; disadvantage: key exchange is difficult.
+- Asymmetric: two related keys made in pairs; one encrypts, the other decrypts; disadvantage: more time and processing.
+:::
+
+::: exam Examples @s-cia | Discuss C – I – A in the CIA triad.
+- Confidentiality: data confidentiality (not disclosed to unauthorised people) + privacy (you control what is collected about you).
+- Integrity: data integrity (changed only in an authorised way) + system integrity (works as intended, free from unauthorised manipulation).
+- Availability: systems work promptly and service is not denied to authorised users.
+:::
+
+::: exam Examples @c-ucsb | Compare the UCSB+IBM and NIST models regarding the available services and layers.
+- NIST: three services (SaaS, PaaS, IaaS) over one physical layer.
+- UCSB+IBM: five layers (two more than NIST) and five services: SaaS, PaaS, IaaS, DaaS, CaaS.
+- UCSB+IBM splits the physical layer: software kernels and middleware, then firmware/hardware (HaaS).
+:::
+
+::: exam Summer 20/21 @d-infra | Suggest a traditional infrastructure design that supports a DMZ, a database and a local DNS server, and show the connections.
+- Draw the exterior firewall, the DMZ with the public servers, the interior firewall and the intranet with the database.
+- Add the local DNS server and draw every connection (connections carry a quarter of the marks).
 :::
 
 ::: exam Final (Q/A) @s-auth | Discuss Basic and Digest authentication. Which one uses MD5, and why is it more secure?
@@ -1917,23 +2475,9 @@ exams: true
 - Digest is more secure: the password never travels, and the nonce stops replay.
 :::
 
-::: exam Mock 24-25 @s-auth | Demonstrate the steps of basic authentication when a user tries to access a restricted URI.
-- Client requests the restricted URI.
-- Server replies 401 Unauthorized.
-- User enters username and password.
-- Client resends with "Authorization: Basic" + Base64 credentials.
-- Server checks: 200 OK, or 401 again.
-:::
-
 ::: exam Final (Q/A) @m-native | A company is choosing between a native app and a web app. Explain the characteristics of each.
 - Native: built for one platform; from app stores; user ratings; efficient; full hardware use; slow to develop and port; needs specialised skills.
 - Web: runs in the browser (HTML5, CSS3, JavaScript); cross-platform; needs less skill; slower; limited hardware; reveals source code.
-:::
-
-::: exam Final (Q/A) @d-openstack | Draw the OpenStack architecture and explain the Compute node and the Network node.
-- Draw: controller node, network node, compute nodes, images, storage, database; management network + VM traffic network; internet.
-- Compute node: hosts the VMs; loads the VM image when the controller asks; sets up the VM's network interfaces; gives ephemeral storage.
-- Network node: assigns IP addresses to VMs; routes traffic between VMs and to the internet.
 :::
 
 ::: exam Mock 24-25 @d-infra | Explain the Demilitarized Zone (DMZ) in securing the cloud architecture.
@@ -1956,25 +2500,7 @@ exams: true
 - The modulus is 144697 (all Unicode characters), not 26.
 :::
 
-::: exam Final (Q/A) · Mock 24-25 · Mock 25-26 @p-xml | Provide the XML representation of the given JSON.
-- One root element named after the array (e.g. PremierLeague).
-- One element per array item (e.g. Club), with one child element per field.
-- No spaces in element names: "Matches played" → MatchesPlayed.
-:::
-
 ### من المراجعة · From the theory review {#x-theory-review}
-
-::: exam Review q70, q74 @s-cia | Discuss the CIA triad.
-- Confidentiality: only authorised people can see the data.
-- Integrity: data is not changed without detection.
-- Availability: the system works when authorised users need it.
-:::
-
-::: exam Review q8, q72, q76 @s-hash | Show the sender and receiver steps to confirm a message's integrity and the sender's identity (digital signature).
-- Sender: hash the message, encrypt the hash with the sender's private key, send both.
-- Receiver: decrypt the hash with the sender's public key, hash the message again, compare.
-- Same hash = message is intact and from the sender.
-:::
 
 ::: exam Review q10 @s-keys | Show the steps to keep a message confidential using asymmetric keys.
 - Sender encrypts with the receiver's public key.
@@ -2014,11 +2540,6 @@ exams: true
 - Cleans up when a VM is deleted.
 :::
 
-::: exam Review q9, q18 @c-containers | Compare virtual machines and containers.
-- VM: own guest OS; gigabytes; slow to start; fully isolated.
-- Container: no separate OS; megabytes; fast; shares libraries with other containers.
-:::
-
 ::: exam Review q28 @c-nist | List the five essential characteristics of the NIST cloud model.
 - On-demand self-service.
 - Broad network access.
@@ -2044,18 +2565,6 @@ exams: true
 - Nova: compute; creates, schedules and deletes VMs.
 - Neutron: networking; connects VMs to the outside world.
 - Glance: images; stores and manages VM and disk images.
-:::
-
-::: exam Review q73, q78 @d-aws | Compare AWS and OpenStack in computing, networking and storage.
-- Computing: OpenStack Nova vs AWS EC2.
-- Networking: OpenStack Neutron vs AWS VPC / Route 53.
-- Storage: OpenStack Swift + Cinder vs AWS S3 + EBS.
-:::
-
-::: exam Review q61, q63 @mw-rwd | Responsive web design relies on three techniques. List and explain them.
-- Fluid design: widths in percentages, not fixed pixels.
-- Flexible images: images shrink with the screen.
-- CSS media queries: same HTML, different CSS for each screen width.
 :::
 
 ::: exam Review q40, q59 @mw-strategies | What is browser sniffing and where is it used?

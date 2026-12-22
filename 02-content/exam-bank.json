@@ -2,11 +2,11 @@
  "exams": {
   "F21S": {
    "name": "Final 2021/2022 Spring",
-   "file": "True & False compilation p.1"
+   "file": "True & False compilation p.1 + 3 in 1.pdf p.8-15"
   },
   "F21Su": {
    "name": "Final 2021/2022 Summer",
-   "file": "True & False compilation p.2"
+   "file": "True & False compilation p.2 + 3 in 1.pdf p.16-22"
   },
   "F21SuO": {
    "name": "Final 2021/2022 Summer (other branches)",
@@ -63,6 +63,38 @@
   "FM": {
    "name": "Final Mock (MCQ version)",
    "file": "TM352_Final_Mock.docx"
+  },
+  "F20Su": {
+   "name": "Final 2020/2021 Summer",
+   "file": "3 in 1.pdf p.1-7"
+  },
+  "F25F": {
+   "name": "Final 2025/2026 Fall KSA",
+   "file": "TM352_Final_Fall 2025-2026_KSA_AK.docx"
+  },
+  "X1": {
+   "name": "Final examples · T/F set 1",
+   "file": "part1 TM352 final exams examples.pdf p.1"
+  },
+  "X2": {
+   "name": "Final examples · T/F set 3",
+   "file": "part1 TM352 final exams examples.pdf p.2-3"
+  },
+  "X3": {
+   "name": "Final examples · Part II (Laptop specs)",
+   "file": "part2 TM352 final exams examples.pdf p.1-3"
+  },
+  "X4": {
+   "name": "Final examples · Part II (Premier League)",
+   "file": "part2 TM352 final exams examples.pdf p.3-5"
+  },
+  "X5": {
+   "name": "Final examples · Part II (Trips)",
+   "file": "part2 TM352 final exams examples.pdf p.5-7"
+  },
+  "TP": {
+   "name": "Part III workbook (Discount)",
+   "file": "TM352 PART (1).docx"
   }
  },
  "topics": {
@@ -110,6 +142,19 @@
      "part": "I",
      "type": "mcq",
      "q": "In _______ the encryption depends on the cipher's state.",
+     "options": [
+      "Caesar cipher",
+      "Stream cipher",
+      "Block cipher",
+      "None of the choices"
+     ],
+     "a": "Stream cipher"
+    },
+    {
+     "exam": "F20Su",
+     "part": "I",
+     "type": "mcq",
+     "q": "In……….the encryption depends on the cipher’s state",
      "options": [
       "Caesar cipher",
       "Stream cipher",
@@ -198,6 +243,12 @@
      "exam": "O1",
      "part": "I",
      "q": "The Caesar cipher is a substitution cipher.",
+     "a": true
+    },
+    {
+     "exam": "F25F",
+     "part": "I",
+     "q": "Caesar cipher is an example of Substitution cipher",
      "a": true
     }
    ],
@@ -356,6 +407,19 @@
      "part": "I",
      "q": "Fingerprint authentication is an example of \"something you are\" authentication.",
      "a": true
+    },
+    {
+     "exam": "F20Su",
+     "part": "I",
+     "type": "mcq",
+     "q": "When using your fingerprint, you prove your identity by…..",
+     "options": [
+      "something you know.",
+      "something you are.",
+      "something you have.",
+      "None of the choices"
+     ],
+     "a": "something you are."
     }
    ],
    "explainedAt": "s-auth"
@@ -510,6 +574,12 @@
       "Receiver Private Key"
      ],
      "a": "Sender Public Key"
+    },
+    {
+     "exam": "X2",
+     "part": "I",
+     "q": "To verify a digital signature, we need the Sender’s Private key.",
+     "a": false
     }
    ],
    "explainedAt": "s-hash"
@@ -526,6 +596,12 @@
      "exam": "M24D",
      "part": "I",
      "q": "In Message Hashing technique, the hash function is chosen so that any minor change to the original message will result in a different hash value.",
+     "a": true
+    },
+    {
+     "exam": "X1",
+     "part": "I",
+     "q": "In Message Hashing technique, the hash function is chosen so that any change to the original message will result in a different hash value.",
      "a": true
     }
    ],
@@ -601,6 +677,11 @@
    "variants": [
     {
      "exam": "M2425",
+     "part": "II",
+     "q": "Demonstrate the steps of basic authentication applied when user attempts to access a restricted URI. [5]"
+    },
+    {
+     "exam": "X3",
      "part": "II",
      "q": "Demonstrate the steps of basic authentication applied when user attempts to access a restricted URI. [5]"
     }
@@ -768,6 +849,18 @@
      "part": "I",
      "q": "In a SOAP web service, the request is transported as URI.",
      "a": false
+    },
+    {
+     "exam": "F25F",
+     "part": "I",
+     "q": "SOAP messages contain XML document",
+     "a": true
+    },
+    {
+     "exam": "X1",
+     "part": "I",
+     "q": "In a SOAP web service the request is transported as URI",
+     "a": false
     }
    ],
    "explainedAt": "wb-soap"
@@ -777,15 +870,9 @@
    "topic": "web",
    "type": "tf",
    "answer": true,
-   "master": "In a RESTful web service the request is transported as a URI (resources are addressed by URL); data is commonly exchanged as JSON.",
-   "reason": "الـ REST يعتمد على الـ URI، والبيانات غالباً JSON. المفتاحين حطوا الاثنين True.",
+   "master": "In a RESTful web service the request is transported as a URI: the resource address plus the HTTP method. JSON, XML and HTML are only formats for the data.",
+   "reason": "الـ REST يعتمد على الـ URI. لما تكون الخيارات Html / XML / JSON بس، الجواب «None of the choices».",
    "variants": [
-    {
-     "exam": "F22F",
-     "part": "I",
-     "q": "In a RESTful web service, the request is transported as JSON.",
-     "a": true
-    },
     {
      "exam": "O2",
      "part": "I",
@@ -797,6 +884,19 @@
      "part": "I",
      "type": "mcq",
      "q": "When using REST web services, requests are sent as:",
+     "options": [
+      "Html",
+      "XML",
+      "JSON",
+      "None of the choices"
+     ],
+     "a": "None of the choices"
+    },
+    {
+     "exam": "F20Su",
+     "part": "I",
+     "type": "mcq",
+     "q": "When using REST web services, requests are sent as",
      "options": [
       "Html",
       "XML",
@@ -850,6 +950,25 @@
      "part": "I",
      "q": "HEAD HTTP method used for modifying files on the server.",
      "a": false
+    },
+    {
+     "exam": "F20Su",
+     "part": "I",
+     "type": "mcq",
+     "q": "………….is an HTTP method responsible for getting the headers of a web page",
+     "options": [
+      "PUT",
+      "HEAD",
+      "GET",
+      "POST"
+     ],
+     "a": "HEAD"
+    },
+    {
+     "exam": "F25F",
+     "part": "I",
+     "q": "HEAD HTTP method used for modifying files on the server",
+     "a": false
     }
    ],
    "explainedAt": "wb-http"
@@ -886,6 +1005,12 @@
       "\"Name\" : \"value\""
      ],
      "a": "\"Name\" : \"value\""
+    },
+    {
+     "exam": "F25F",
+     "part": "I",
+     "q": "\"Name\":null is a valid Java Script Object",
+     "a": true
     }
    ],
    "explainedAt": "wb-json"
@@ -908,6 +1033,12 @@
      "exam": "O1",
      "part": "I",
      "q": "TCP Port numbers distinguish between different applications running on any one computer in a network.",
+     "a": true
+    },
+    {
+     "exam": "F25F",
+     "part": "I",
+     "q": "TCP Port number distinguish between different applications running on any one computer in a network.",
      "a": true
     }
    ],
@@ -961,6 +1092,12 @@
      "part": "I",
      "q": "The POST method of HTML form element is considered as most insecure than GET method.",
      "a": false
+    },
+    {
+     "exam": "X1",
+     "part": "I",
+     "q": "The POST method of html form element is considered as more secure then GET method",
+     "a": true
     }
    ],
    "explainedAt": "wb-http"
@@ -1050,6 +1187,12 @@
      "part": "I",
      "q": "Cordova enables developers to access native mobile APIs using Objective-C.",
      "a": false
+    },
+    {
+     "exam": "X2",
+     "part": "I",
+     "q": "Cordova plug-in enables developers to control device’s hardware using native APIs.",
+     "a": false
     }
    ],
    "explainedAt": "m-cordova"
@@ -1097,6 +1240,18 @@
      "part": "I",
      "q": "Node.js allows JavaScript to execute in the web browser.",
      "a": false
+    },
+    {
+     "exam": "X1",
+     "part": "I",
+     "q": "With Node.js we can run the javascript on server",
+     "a": true
+    },
+    {
+     "exam": "X2",
+     "part": "I",
+     "q": "Node.js allows the execution of JavaScript without the need to a web browser.",
+     "a": true
     }
    ],
    "explainedAt": "m-node"
@@ -1166,6 +1321,26 @@
      "exam": "M2526",
      "part": "III",
      "q": "Task 4 (GPA): compare web/native/hybrid regarding responsiveness and use of hardware resources."
+    },
+    {
+     "exam": "F20Su",
+     "part": "III",
+     "q": "Question 2 (COVID-19 vaccination): compare a web app and a mobile app regarding user experience (installation, access time), development and update costs, technologies, and efficiency of device resources."
+    },
+    {
+     "exam": "F21S",
+     "part": "III",
+     "q": "Task 4 (Electricity): compare web/native/hybrid regarding use of mobile hardware; suggest hardware."
+    },
+    {
+     "exam": "F25F",
+     "part": "III",
+     "q": "Task 4 (Hydration): compare web/native/hybrid regarding use of mobile hardware; suggest hardware."
+    },
+    {
+     "exam": "TP",
+     "part": "III",
+     "q": "Task 4 (Discount): compare web/native/hybrid regarding use of mobile hardware; suggest hardware."
     }
    ],
    "explainedAt": "m-compare"
@@ -1200,6 +1375,12 @@
      "exam": "O2",
      "part": "I",
      "q": "EC2 service is used for storing static content in AWS for VPC.",
+     "a": false
+    },
+    {
+     "exam": "F25F",
+     "part": "I",
+     "q": "Cinder service is used for storing static content in AWS for VPC",
      "a": false
     }
    ],
@@ -1323,6 +1504,12 @@
      "part": "I",
      "q": "There are only two approaches to access each service in OpenStack.",
      "a": false
+    },
+    {
+     "exam": "F25F",
+     "part": "I",
+     "q": "There are only two approaches to access each service in openStack",
+     "a": false
     }
    ],
    "explainedAt": "d-services"
@@ -1339,6 +1526,12 @@
      "exam": "F22F",
      "part": "I",
      "q": "AWS is Cloud Platform by Amazon.",
+     "a": true
+    },
+    {
+     "exam": "F25F",
+     "part": "I",
+     "q": "AWS is Cloud Platform by Amazon",
      "a": true
     }
    ],
@@ -1371,6 +1564,11 @@
      "exam": "FQA",
      "part": "II",
      "q": "Draw a well-labeled OpenStack cloud architecture diagram showing the major components and nodes. Explain the role of the Compute Node and the Network Node. [10]"
+    },
+    {
+     "exam": "X3",
+     "part": "II",
+     "q": "Explain the roles of compute node and network node in OpenStack cloud project. [4]"
     }
    ],
    "explainedAt": "d-openstack"
@@ -1419,6 +1617,19 @@
      "part": "I",
      "q": "When using a container, the contained application communicates directly with hardware.",
      "a": false
+    },
+    {
+     "exam": "F20Su",
+     "part": "I",
+     "type": "mcq",
+     "q": "When using a container, the contained application communicates directly with",
+     "options": [
+      "Hypervisor",
+      "Guest operating system",
+      "Host operating system",
+      "Hardware"
+     ],
+     "a": "Host operating system"
     }
    ],
    "explainedAt": "c-containers"
@@ -1532,6 +1743,12 @@
      "q": "In SaaS, the tenant can deploy applications onto the cloud infrastructure that are created using programming languages, libraries, services, and tools supported by the provider.",
      "a": true,
      "note": "answer key says True"
+    },
+    {
+     "exam": "F25F",
+     "part": "I",
+     "q": "In SaaS, The tenant can deploy applications onto the cloud infrastructure that are created using programming languages, libraries, services, and tools supported by the provider.",
+     "a": false
     }
    ],
    "explainedAt": "c-service"
@@ -1541,7 +1758,7 @@
    "topic": "models",
    "type": "tf",
    "answer": false,
-   "master": "Control over the OS, storage and deployed applications describes IaaS. In SaaS the tenant controls none of these; it only uses the provider's application.",
+   "master": "Control over the operating system, storage and deployed applications is the NIST definition of IaaS. A SaaS tenant controls none of these, and a PaaS tenant controls only its deployed applications.",
    "reason": "الوصف هذا حق الـ IaaS. مستخدم الـ SaaS ما يتحكم بنظام ولا تخزين ولا ينشر تطبيقات.",
    "fix": "الإجابة False صحيحة، لكن السبب في ملف الـ T/F («يتحكم فقط بالتطبيقات اللي ينشرها») غلط: مستخدم الـ SaaS ما ينشر تطبيقات (هذا PaaS)، والجملة كلها تعريف الـ IaaS.",
    "variants": [
@@ -1549,6 +1766,12 @@
      "exam": "M24D",
      "part": "I",
      "q": "In SaaS, the tenant does not manage or control the underlying cloud infrastructure but has control over operating systems, storage, and deployed applications and possibly limited control of select networking components.",
+     "a": false
+    },
+    {
+     "exam": "X1",
+     "part": "I",
+     "q": "In PaaS, the tenant does not manage or control the underlying cloud infrastructure but has control over operating systems, storage, and deployed applications and possibly limited control of select networking components.",
      "a": false
     }
    ],
@@ -1748,6 +1971,24 @@
      "part": "III",
      "q": "Calories (Calories.json)",
      "pattern": "A"
+    },
+    {
+     "exam": "F21S",
+     "part": "III",
+     "q": "Electricity cost (electricity.json)",
+     "pattern": "A"
+    },
+    {
+     "exam": "F25F",
+     "part": "III",
+     "q": "Hydration tracker (Hydration.json)",
+     "pattern": "A"
+    },
+    {
+     "exam": "TP",
+     "part": "III",
+     "q": "Discount / TAAD (customer.json)",
+     "pattern": "A"
     }
    ]
   },
@@ -1822,6 +2063,31 @@
      "exam": "M2526",
      "part": "II",
      "q": "Provide the XML representation of the employees JSON. [10]"
+    },
+    {
+     "exam": "F21Su",
+     "part": "II",
+     "q": "Provide the XML representation of the cars JSON (Nissan / Ford). [10]"
+    },
+    {
+     "exam": "F25F",
+     "part": "III",
+     "q": "Provide the XML representation of the Premier League JSON. [8]"
+    },
+    {
+     "exam": "X3",
+     "part": "II",
+     "q": "Provide the XML representation of the Laptop specs JSON. [10]"
+    },
+    {
+     "exam": "X4",
+     "part": "II",
+     "q": "Provide the XML representation of the Premier League JSON. [10]"
+    },
+    {
+     "exam": "X5",
+     "part": "II",
+     "q": "Convert the Trips JSON into well-formed XML. [10]"
     }
    ],
    "explainedAt": "p-xml"
@@ -1839,6 +2105,620 @@
     }
    ],
    "explainedAt": "p-soap"
+  },
+  {
+   "key": "rest-json",
+   "topic": "web",
+   "type": "tf",
+   "answer": false,
+   "master": "In REST the request is transported as a URI with an HTTP method. JSON is only one possible format for the data, so \"the request is transported as JSON\" is False.",
+   "reason": "مفتاح 2025/2026 قال خطأ، ومفتاح 2022/2023 قال صح لنفس الجملة. الأحدث والأدق: خطأ، لأن الطلب يروح كـ URI، و JSON مجرد شكل للبيانات.",
+   "variants": [
+    {
+     "exam": "F25F",
+     "part": "I",
+     "q": "In a RESTful web service the request is transported as JSON",
+     "a": false
+    },
+    {
+     "exam": "F22F",
+     "part": "I",
+     "q": "In a RESTful web service, the request is transported as JSON.",
+     "a": true,
+     "note": "answer key says True"
+    }
+   ],
+   "explainedAt": "wb-soap"
+  },
+  {
+   "key": "rest-acronym",
+   "topic": "web",
+   "type": "tf",
+   "answer": true,
+   "master": "REST stands for Representational State Transfer.",
+   "reason": "حسب مفتاح الإجابة: صح. احفظ الاسم الكامل.",
+   "variants": [
+    {
+     "exam": "X2",
+     "part": "I",
+     "q": "REST stands for Representational State Transfer.",
+     "a": true
+    }
+   ],
+   "explainedAt": "wb-soap"
+  },
+  {
+   "key": "mvc-controller-logic",
+   "topic": "web",
+   "type": "tf",
+   "answer": false,
+   "master": "In MVC the Model holds the data and the business logic; the Controller handles user input and controls the interaction between Model and View.",
+   "reason": "مفتاح هذي الورقة قال صح، بس الكتاب يقول: Model = Data and business logic. الـ Controller يتحكم بالتفاعل بين الـ Model والـ View.",
+   "variants": [
+    {
+     "exam": "X2",
+     "part": "I",
+     "q": "Controller component of the MVC design pattern is responsible for the business logic.",
+     "a": true,
+     "note": "answer key says True"
+    }
+   ],
+   "explainedAt": "wb-mvc"
+  },
+  {
+   "key": "dom-document",
+   "topic": "mobweb",
+   "type": "tf",
+   "answer": true,
+   "master": "The Document Object Model (DOM) represents the web page; JavaScript manipulates it to change what the user sees.",
+   "reason": "الـ JavaScript يعدّل الصفحة عن طريق الـ DOM، مثل ما يسوي الـ SPA.",
+   "variants": [
+    {
+     "exam": "X1",
+     "part": "I",
+     "q": "Document object of DOM allow you to manipulate the web page",
+     "a": true
+    }
+   ],
+   "explainedAt": "mw-spa"
+  },
+  {
+   "key": "js-alert",
+   "topic": "mobweb",
+   "type": "tf",
+   "answer": true,
+   "master": "The JavaScript alert() method displays a message in a dialog box.",
+   "reason": "حسب مفتاح الإجابة: صح. alert() يطلّع رسالة في مربع حوار.",
+   "variants": [
+    {
+     "exam": "X2",
+     "part": "I",
+     "q": "alert() method is used to display a message in a dialog box using javascript.",
+     "a": true
+    }
+   ],
+   "explainedAt": "mw-spa"
+  },
+  {
+   "key": "pages-vs-apps",
+   "topic": "mobweb",
+   "type": "tf",
+   "answer": true,
+   "master": "Web apps offer much more than web pages: web pages offer information, web apps focus on interaction and on letting the user 'get things done'.",
+   "reason": "الجملة نفسها من الكتاب: الصفحة تعطي معلومة، والتطبيق يخليك تنجز شي (مثل Gmail).",
+   "variants": [
+    {
+     "exam": "X1",
+     "part": "I",
+     "q": "While web pages offer information, web apps focus on interaction and enabling the user to ‘get things done’",
+     "a": true
+    }
+   ],
+   "explainedAt": "mw-spa"
+  },
+  {
+   "key": "know-audience",
+   "topic": "mobweb",
+   "type": "tf",
+   "answer": true,
+   "master": "As a website designer it is crucial to know your audience, because a growing part of it is likely to use a mobile device.",
+   "reason": "جملة من الكتاب حرفياً: لازم تعرف جمهورك، لأن جزء كبير منه يستخدم الجوال.",
+   "variants": [
+    {
+     "exam": "X1",
+     "part": "I",
+     "q": "As a website designer, it is crucial to know your audience",
+     "a": true
+    }
+   ],
+   "explainedAt": "mw-strategies"
+  },
+  {
+   "key": "mq-breakpoints",
+   "topic": "mobweb",
+   "type": "tf",
+   "answer": false,
+   "master": "The widths at which a responsive site's display changes are called breakpoints. Media queries are the CSS rules that apply different styles at those widths.",
+   "reason": "مفتاح هذي الورقة قال صح، لكن الكتاب (ونموذج إجابة الجزء الثاني) يسمّي هذي العروض breakpoints. الـ media queries هي قواعد الـ CSS اللي تشتغل عندها.",
+   "variants": [
+    {
+     "exam": "X1",
+     "part": "I",
+     "q": "In a responsive website when narrowing your browser window, you’ll notice that there are certain widths at which the display contents change, these widths are called media queries.",
+     "a": true,
+     "note": "answer key says True"
+    }
+   ],
+   "explainedAt": "mw-rwd"
+  },
+  {
+   "key": "cordova-js",
+   "topic": "mobile",
+   "type": "mcq",
+   "answer": "javascript",
+   "master": "Cordova apps use HTML and CSS for the presentation and JavaScript for the business logic.",
+   "reason": "تطبيق Cordova مكتوب بتقنيات الويب: HTML و CSS للشكل، و JavaScript للمنطق.",
+   "variants": [
+    {
+     "exam": "F20Su",
+     "part": "I",
+     "type": "mcq",
+     "q": "Cordova applications use ………….. for business logic",
+     "options": [
+      "Java",
+      "Swift",
+      "Objective-C",
+      "javascript"
+     ],
+     "a": "javascript"
+    }
+   ],
+   "explainedAt": "m-cordova"
+  },
+  {
+   "key": "web-workers",
+   "topic": "mobile",
+   "type": "tf",
+   "answer": true,
+   "master": "Web Workers are one of the HTML5 features web apps can use: client-side scripts that run in the background.",
+   "reason": "حسب مفتاح الإجابة: صح. الكتاب يذكر Web Workers من مزايا HTML5 لتطبيقات الويب.",
+   "variants": [
+    {
+     "exam": "X2",
+     "part": "I",
+     "q": "web workers are client side scripts that run in the background and uses client storage.",
+     "a": true
+    }
+   ],
+   "explainedAt": "m-web"
+  },
+  {
+   "key": "auth-client",
+   "topic": "security",
+   "type": "mcq",
+   "answer": "All of the choices",
+   "master": "A web server can authenticate a client with Basic authentication, Digest authentication or a client certificate.",
+   "reason": "الثلاث طرق كلها تتحقق من العميل، فالجواب All of the choices.",
+   "variants": [
+    {
+     "exam": "F20Su",
+     "part": "I",
+     "type": "mcq",
+     "q": "Authenticating a client of a web server can be done by",
+     "options": [
+      "Digest authentication",
+      "Basic authentication",
+      "Client certificate",
+      "All of the choices"
+     ],
+     "a": "All of the choices"
+    }
+   ],
+   "explainedAt": "s-auth"
+  },
+  {
+   "key": "ca-issue",
+   "topic": "security",
+   "type": "tf",
+   "answer": true,
+   "master": "A Certificate Authority (CA) issues a digital certificate only after verifying the organisation's details.",
+   "reason": "الـ CA يتحقق من بيانات الشركة أول، بعدين يوقّع ويصدر الشهادة.",
+   "variants": [
+    {
+     "exam": "X1",
+     "part": "I",
+     "q": "Digital Certificates are issued by CA after verifying the organization details.",
+     "a": true
+    }
+   ],
+   "explainedAt": "s-ca"
+  },
+  {
+   "key": "interruption-email",
+   "topic": "security",
+   "type": "tf",
+   "answer": false,
+   "master": "An email that appears to come from the tutor, who never sent it, is fabrication, not interruption.",
+   "reason": "نفس قصة الإيميل جت قبل بكلمة Fabrication وكانت صح. هنا حطوا Interruption فصارت خطأ.",
+   "variants": [
+    {
+     "exam": "X2",
+     "part": "I",
+     "q": "Interruption is the security class threat that happens when A student receives an email appearing to be from his tutor, but his tutor did not send the email.",
+     "a": false
+    }
+   ],
+   "explainedAt": "s-threats"
+  },
+  {
+   "key": "neutron",
+   "topic": "design",
+   "type": "mcq",
+   "answer": "Neutron",
+   "master": "Neutron is the OpenStack networking service.",
+   "reason": "Nova للحوسبة، Neutron للشبكة، Swift و Cinder للتخزين.",
+   "variants": [
+    {
+     "exam": "F20Su",
+     "part": "I",
+     "type": "mcq",
+     "q": "Networking service is provided in OpenStack cloud by",
+     "options": [
+      "Nova",
+      "Neutron",
+      "Swift",
+      "Cinder"
+     ],
+     "a": "Neutron"
+    }
+   ],
+   "explainedAt": "d-services"
+  },
+  {
+   "key": "ceilometer",
+   "topic": "design",
+   "type": "tf",
+   "answer": true,
+   "master": "Ceilometer is the OpenStack component that provides usage measurement information.",
+   "reason": "حسب مفتاح الإجابة: صح. Ceilometer يقيس الاستخدام.",
+   "variants": [
+    {
+     "exam": "X2",
+     "part": "I",
+     "q": "Ceilometer is the component responsible for providing usage measurement information in an OpenStack environment.",
+     "a": true
+    }
+   ],
+   "explainedAt": "d-services"
+  },
+  {
+   "key": "openstack-iaas",
+   "topic": "design",
+   "type": "mcq",
+   "answer": "IaaS",
+   "master": "OpenStack is an open-source IaaS platform.",
+   "reason": "OpenStack مشروع IaaS مفتوح المصدر.",
+   "variants": [
+    {
+     "exam": "F20Su",
+     "part": "I",
+     "type": "mcq",
+     "q": "OpenStack cloud is basically intended to offer……..",
+     "options": [
+      "PaaS",
+      "IaaS",
+      "SaaS",
+      "HaaS"
+     ],
+     "a": "IaaS"
+    }
+   ],
+   "explainedAt": "d-openstack"
+  },
+  {
+   "key": "ucsb-services",
+   "topic": "models",
+   "type": "mcq",
+   "answer": "5",
+   "master": "The UCSB+IBM model has five services in its abstraction layer (SaaS, PaaS, IaaS, DaaS, CaaS), against NIST's three.",
+   "reason": "UCSB+IBM فيه خمس خدمات: SaaS و PaaS و IaaS و DaaS و CaaS.",
+   "variants": [
+    {
+     "exam": "F20Su",
+     "part": "I",
+     "type": "mcq",
+     "q": "According to UCSB and IBM cloud model, the number of supported services in the abstraction layer is",
+     "options": [
+      "8",
+      "1",
+      "5",
+      "11"
+     ],
+     "a": "5"
+    }
+   ],
+   "explainedAt": "c-ucsb"
+  },
+  {
+   "key": "ucsb-iaas-layers",
+   "topic": "models",
+   "type": "tf",
+   "answer": false,
+   "master": "In the UCSB+IBM model IaaS is one service inside the 'cloud software infrastructure' layer, next to DaaS and CaaS.",
+   "reason": "حسب مفتاح الإجابة: خطأ. في الرسم IaaS خدمة وحدة داخل طبقة cloud software infrastructure.",
+   "variants": [
+    {
+     "exam": "X2",
+     "part": "I",
+     "q": "According to UCSB and IBM cloud model, the number of supported layers in IaaS is two.",
+     "a": false
+    }
+   ],
+   "explainedAt": "c-ucsb"
+  },
+  {
+   "key": "essay-ds-steps",
+   "topic": "security",
+   "type": "essay",
+   "master": "Sender: (1) writes the message and hashes it; (2) encrypts the message digest with the sender's private key; (3) sends the plaintext message and the encrypted digest. Receiver: (1) decrypts the digest with the sender's public key; (2) re-computes the digest by hashing the plaintext; (3) compares the two digests: any difference means the message was tampered with or did not come from the sender.",
+   "variants": [
+    {
+     "exam": "F20Su",
+     "part": "II",
+     "q": "Demonstrate the steps required to confirm the integrity and sender's identity of a message that should be sent by Ali to Hossam, separating the steps that should be done at the sender and receiver. [7]"
+    },
+    {
+     "exam": "F21S",
+     "part": "II",
+     "q": "Demonstrate the steps for applying digital signature. [10]"
+    },
+    {
+     "exam": "F25F",
+     "part": "II",
+     "q": "Demonstrate the steps required to confirm the integrity and sender's identity of a message that should be sent by Alia to Dina, separating the steps that should be done at the sender and receiver. [10]"
+    },
+    {
+     "exam": "X4",
+     "part": "II",
+     "q": "Demonstrate the steps required to confirm the integrity and sender's identity of a message that should be sent by Alia to Dina, separating the steps that should be done at the sender and receiver. [10]"
+    }
+   ],
+   "explainedAt": "s-hash"
+  },
+  {
+   "key": "essay-pk-ds",
+   "topic": "security",
+   "type": "essay",
+   "master": "Public key encryption uses a pair of related keys: the public key encrypts and the private key decrypts (or the other way round). A digital signature is achieved by encrypting with the sender's private key, so anyone can decrypt with the related public key; this identifies the author, like a written signature.",
+   "variants": [
+    {
+     "exam": "F25F",
+     "part": "II",
+     "q": "Explain the keys used in public key encryption method. Discuss how digital signature is achieved using public key system. [5]"
+    }
+   ],
+   "explainedAt": "s-hash"
+  },
+  {
+   "key": "essay-digest-steps",
+   "topic": "security",
+   "type": "essay",
+   "master": "Digest authentication protects the credentials with the MD5 hash. (1) The user requests a restricted resource and the server answers 'unauthorised' together with a unique nonce. (2) The client sends the user name (not the password) with the MD5 hash of the credentials and the nonce. (3) The server looks up the user's password and computes the same MD5 hash with its copy of the nonce. (4) Equal hashes: access granted; otherwise denied. The password is never transmitted.",
+   "variants": [
+    {
+     "exam": "F21S",
+     "part": "II",
+     "q": "Demonstrate the steps for digest authentication. [10]"
+    }
+   ],
+   "explainedAt": "s-auth"
+  },
+  {
+   "key": "essay-sym-confidentiality",
+   "topic": "security",
+   "type": "essay",
+   "master": "Sender: encrypts the plaintext with an encryption algorithm and the common secret key, producing the ciphertext. Receiver: restores the plaintext from the ciphertext with the decryption algorithm and the same secret key.",
+   "variants": [
+    {
+     "exam": "F21Su",
+     "part": "II",
+     "q": "Demonstrate the steps that should occur at sender and receiver to preserve the confidentiality of a message sent from Omar to Ahmed using the symmetric key method. [10]"
+    }
+   ],
+   "explainedAt": "s-keys"
+  },
+  {
+   "key": "essay-sym-vs-asym",
+   "topic": "security",
+   "type": "essay",
+   "master": "Symmetric: the same key encrypts and decrypts; disadvantage: the difficulty of exchanging the key. Asymmetric: two related keys produced in pairs, one encrypts and the other decrypts (and vice versa); disadvantage: it consumes more time and processing.",
+   "variants": [
+    {
+     "exam": "X3",
+     "part": "II",
+     "q": "Compare between two different methods of key encryption regarding their process and disadvantages. [5]"
+    }
+   ],
+   "explainedAt": "s-keys"
+  },
+  {
+   "key": "essay-cia",
+   "topic": "security",
+   "type": "essay",
+   "master": "Confidentiality: data confidentiality (private information is not disclosed to unauthorised people) and privacy (individuals control what is collected about them and who sees it). Integrity: data integrity (information and programs change only in a specified, authorised way) and system integrity (the system does its intended function unimpaired). Availability: systems work promptly and service is not denied to authorised users.",
+   "variants": [
+    {
+     "exam": "X5",
+     "part": "II",
+     "q": "According to Stallings (2014) … these three objectives form the CIA triad. Discuss C – I – A in CIA triad. [8]"
+    }
+   ],
+   "explainedAt": "s-cia"
+  },
+  {
+   "key": "essay-openstack-arch",
+   "topic": "design",
+   "type": "essay",
+   "master": "OpenStack is an open-source IaaS platform. Controller node: the central management point; runs the core services (images, storage control, orchestration) and provides the APIs and the dashboard. Network node: lets VMs talk to each other and to the internet (IP addresses, routing, bridging). Compute node: hosts the VMs; loads the image, configures the VM's network interfaces, gives ephemeral storage. Image storage: VM disk images used as templates. Storage node: persistent storage (virtual disks) for VMs. Management: web dashboard and RESTful APIs.",
+   "variants": [
+    {
+     "exam": "F25F",
+     "part": "II",
+     "q": "Explain the key components and management structure of the OpenStack cloud architecture. Discuss the roles of its major nodes and how they collectively support cloud operations. [10]"
+    }
+   ],
+   "explainedAt": "d-openstack"
+  },
+  {
+   "key": "essay-aws-openstack",
+   "topic": "design",
+   "type": "essay",
+   "master": "Computing: AWS EC2 instances (VMs) with its own image format AMI; OpenStack Nova manages the lifecycle of compute instances. Networking: AWS Route 53 is the DNS service that registers domains and directs traffic; OpenStack Neutron gives network connectivity as a service with an API to define networks. Storage: AWS S3 object storage for static content (each object has an HTTP URL) and CloudFront edge caching; OpenStack Swift object storage over a RESTful HTTP API and Cinder persistent block storage.",
+   "variants": [
+    {
+     "exam": "F21S",
+     "part": "II",
+     "q": "Compare between Openstack and AWS services regarding computing, networking, and storage services. [10]"
+    },
+    {
+     "exam": "X5",
+     "part": "II",
+     "q": "Fill in the table comparing AWS and OpenStack with regards to Computing, Networking and Storage services. [12]"
+    }
+   ],
+   "explainedAt": "d-aws"
+  },
+  {
+   "key": "essay-infra-design",
+   "topic": "design",
+   "type": "essay",
+   "master": "Draw the traditional design and connect every part: the exterior firewall, the DMZ with the externally accessible services (the web servers behind the load balancer), the interior firewall protecting the intranet where the database sits, and the local DNS server. The marks: DMZ 4, database 4, local DNS server 4, connections 4.",
+   "variants": [
+    {
+     "exam": "F20Su",
+     "part": "III",
+     "q": "Suggest a traditional infrastructure design for the complete system that supports DMZ, database and local DNS server and show the connections between components. [15]"
+    }
+   ],
+   "explainedAt": "d-infra"
+  },
+  {
+   "key": "essay-vm-containers",
+   "topic": "models",
+   "type": "essay",
+   "master": "VM model: each VM needs its own guest OS, even when two VMs run the same application. Container model: containers use the host OS and need no guest OS; containers running the same application can share common functionality such as the Bin/Libs middleware.",
+   "variants": [
+    {
+     "exam": "F20Su",
+     "part": "II",
+     "q": "Compare between using virtual machines and container in applying virtualizations. [5]"
+    },
+    {
+     "exam": "F21Su",
+     "part": "II",
+     "q": "Compare between containers and virtual machines. [10]"
+    }
+   ],
+   "explainedAt": "c-containers"
+  },
+  {
+   "key": "essay-ucsb-nist",
+   "topic": "models",
+   "type": "essay",
+   "master": "NIST: three services (SaaS, PaaS, IaaS) in the abstraction layer over one physical layer (server, storage and network). UCSB+IBM: five layers, two more than NIST, and five services: cloud applications (SaaS), cloud software environments (PaaS), cloud software infrastructure (IaaS, DaaS, CaaS), then software kernels and middleware, and firmware/hardware (HaaS); the physical layer is split to separate the software that manages the hardware from the hardware.",
+   "variants": [
+    {
+     "exam": "X4",
+     "part": "II",
+     "q": "Compare the UCSB+IBM and NIST models regarding the available services and layers. [5]"
+    }
+   ],
+   "explainedAt": "c-ucsb"
+  },
+  {
+   "key": "essay-rwd-techniques",
+   "topic": "mobweb",
+   "type": "essay",
+   "master": "Fluid design: widths in percentages of the viewport instead of pixels. Flexible images: the whole image shrinks as the viewport narrows instead of being cropped. CSS media queries: the same HTML with different CSS for different screen widths; the widths where the display changes are the breakpoints.",
+   "variants": [
+    {
+     "exam": "F20Su",
+     "part": "II",
+     "q": "List three main techniques used for responsive design, that helps in creating sites for mobile environments. [3]"
+    },
+    {
+     "exam": "X3",
+     "part": "II",
+     "q": "Describe three main techniques used for responsive design, that helps in creating sites for mobile environments. [6]"
+    }
+   ],
+   "explainedAt": "mw-rwd"
+  },
+  {
+   "key": "essay-screen-size",
+   "topic": "mobweb",
+   "type": "essay",
+   "master": "Do nothing; maintain separate websites for desktop and mobile devices; have one website that works for both desktop and mobile devices.",
+   "variants": [
+    {
+     "exam": "F25F",
+     "part": "II",
+     "q": "Describe any three solutions from which mobile web designers can choose to address the screen size issue. [5]"
+    },
+    {
+     "exam": "X4",
+     "part": "II",
+     "q": "Describe the three solutions from which mobile web designers can choose to address the screen size issue. [5]"
+    }
+   ],
+   "explainedAt": "mw-strategies"
+  },
+  {
+   "key": "to-json",
+   "topic": "practical",
+   "type": "essay",
+   "master": "Build the JSON from the outside in: the root becomes an object, a repeated element becomes an array, attributes become normal name/value pairs, and a composed name (Trip_driver_name) becomes a nested object.",
+   "variants": [
+    {
+     "exam": "F20Su",
+     "part": "II",
+     "q": "Provide a JSON object corresponding to the bookstore XML description. [10]"
+    },
+    {
+     "exam": "F21S",
+     "part": "II",
+     "q": "Provide the JSON representation of the Trips data, considering '_' as a composition relationship. [10]"
+    }
+   ],
+   "explainedAt": "p-xml"
+  },
+  {
+   "key": "html-page",
+   "topic": "practical",
+   "type": "essay",
+   "master": "A complete page: <html><head><title>…</title></head><body> with one <form method=\"POST\" action=\"…/service\">, one labelled text input per value, and a submit button.",
+   "variants": [
+    {
+     "exam": "F20Su",
+     "part": "II",
+     "q": "Provide a complete HTML page that sends an HTTP 'post' request to a REST service named 'borrow' using a form; the title is 'BorrowingPage'; the librarian sends the bookID, book name and number of borrowing days. [10]"
+    }
+   ],
+   "explainedAt": "p-code-html"
+  },
+  {
+   "key": "rest-pathparam",
+   "topic": "practical",
+   "type": "essay",
+   "master": "@GET + @Path(\"calculateDiff/{latitude1}/{longitude1}/{latitude2}/{longitude2}\") + @Produces(MediaType.TEXT_HTML); each value is read with @PathParam; the example URL is the class path followed by the four values.",
+   "variants": [
+    {
+     "exam": "F20Su",
+     "part": "III",
+     "q": "Implement a REST Web Service with appropriate annotations to calculate the distance to the parents' position using the 'haversine' formula … Provide an example of the URL that could be used to call the service. [15]"
+    }
+   ],
+   "explainedAt": "p-pathparam"
   }
  ]
 }

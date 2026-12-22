@@ -30,21 +30,129 @@ exams: true
 
 ### من الاختبارات · From past exams {#x-theory-exams}
 
-::: exam Task 4 ×9 (every Part III) @m-compare | Compare developing the application as a web, native or hybrid app regarding the use of mobile hardware. Suggest hardware the app could use.
+::: exam Task 4 ×13 (every Part III) @m-compare | Compare developing the application as a web, native or hybrid app regarding the use of mobile hardware. Suggest hardware the app could use.
 - Native: full use of the device hardware (GPS, camera, microphone, accelerometer); most efficient.
 - Web: runs in the browser, so hardware access is limited and less efficient.
 - Hybrid: one web code base; reaches some device functions through Cordova plug-ins.
 - Suggested hardware: GPS (location / distance) or camera, depending on the story.
-غيّر الزاوية حسب السؤال: المهارات، أو مميزات وعيوب الـ native، أو الاستجابة. البنك الكامل في الملف العملي.
+غيّر الزاوية حسب السؤال: المهارات، أو مميزات وعيوب الـ native، أو الاستجابة، أو web مقابل mobile (COVID-19). البنك الكامل في الملف العملي.
 :::
 
-::: exam Mock 24-25 · Mock 25-26 @s-ca | Demonstrate the steps required to obtain a certificate for a web server signed by a Certificate Authority (CA).
+::: exam ×8: Final (Q/A) · Mocks · Summer 21/22 · Fall 25/26 KSA · Examples @p-xml | Provide the XML representation of the given JSON.
+- One root element named after the array (e.g. PremierLeague).
+- One element per array item (e.g. Club), with one child element per field.
+- Named objects (HPVictus16, trip1) become elements with that name; nested objects become nested elements.
+- No spaces in element names: "Matches played" → MatchesPlayed.
+:::
+
+::: exam ×4: Summer 20/21 · Spring 21/22 · Fall 25/26 KSA · Examples @s-hash | Demonstrate the steps to confirm the integrity and the sender's identity of a message sent by Alia to Dina (digital signature), separating sender and receiver.
+- Sender: write the message and hash it.
+- Sender: encrypt the message digest with the sender's private key.
+- Sender: send the plaintext message and the encrypted digest.
+- Receiver: decrypt the digest with the sender's public key.
+- Receiver: hash the plaintext again and compare the two digests.
+- Any difference: the message was tampered with, or it did not come from the sender.
+:::
+
+::: exam ×2: Mock 24-25 · Mock 25-26 @s-ca | Demonstrate the steps required to obtain a certificate for a web server signed by a Certificate Authority (CA).
 - Generate a key pair (private + public key).
 - Create a CSR with the public key and company/domain details.
 - Submit the CSR to a CA.
 - Prove identity / domain ownership; the CA verifies.
 - The CA signs and issues the certificate.
 - Install the certificate on the server and enable HTTPS.
+:::
+
+::: exam ×2: Mock 24-25 · Examples @s-auth | Demonstrate the steps of basic authentication when a user tries to access a restricted URI.
+- Client requests the restricted URI.
+- Server replies 401 Unauthorized.
+- User enters username and password.
+- Client resends with "Authorization: Basic" + Base64 credentials.
+- Server checks: 200 OK, or 401 again.
+:::
+
+::: exam ×2: Final (Q/A) · Examples @d-openstack | Draw the OpenStack architecture and explain the Compute node and the Network node.
+- Draw: controller node, network node, compute nodes, images, storage, database; management network + VM traffic network; internet.
+- Compute node: hosts the VMs; loads the VM image when the controller asks; sets up the VM's network interfaces; gives ephemeral storage.
+- Network node: assigns IP addresses to VMs; routes traffic between VMs and to the internet.
+:::
+
+::: exam ×2: Spring 21/22 · Examples @d-aws | Compare AWS and OpenStack regarding computing, networking and storage services.
+- Computing: AWS EC2 (VMs, image format AMI) | OpenStack Nova (creates, schedules, removes VMs).
+- Networking: AWS Route 53 (DNS) | OpenStack Neutron (network connectivity as a service).
+- Storage: AWS S3 (static content, each object has a URL) + CloudFront (edge caching) | OpenStack Swift (object storage) + Cinder (block storage).
+:::
+
+::: exam ×2: Summer 20/21 · Summer 21/22 @c-containers | Compare virtual machines and containers.
+- VM: each VM needs its own guest OS, even when two VMs run the same app.
+- Container: uses the host OS, no guest OS.
+- Containers running the same app share common Bin/Libs.
+:::
+
+::: exam ×2: Summer 20/21 · Examples @mw-rwd | List and describe the three main techniques used for responsive design.
+- Fluid design: widths in percentages, not pixels.
+- Flexible images: the whole image shrinks instead of being cropped.
+- CSS media queries: different CSS for different widths; the widths are breakpoints.
+:::
+
+::: exam ×2: Fall 25/26 KSA · Examples @mw-strategies | Describe the three solutions mobile web designers can choose to address the screen size issue.
+- Do nothing.
+- Maintain separate websites for desktop and mobile devices.
+- Have one website that works for both desktop and mobile devices.
+:::
+
+::: exam ×2: Summer 20/21 · Spring 21/22 @p-xml | Provide the JSON for the given XML (bookstore) or table (Trips, '_' = composition).
+- The root becomes an object; a repeated element (book, author) becomes an array.
+- An attribute (category="COOKING") becomes a normal name/value pair.
+- Trip_driver_name means "driver": { "name": … } inside the trip.
+:::
+
+::: exam Fall 25/26 KSA @d-openstack | Explain the key components and management structure of the OpenStack cloud architecture.
+- OpenStack: an open-source IaaS platform for public and private clouds.
+- Controller node: central management; core services and orchestration; APIs and dashboard.
+- Network node: IP addresses, routing and bridging for the VMs.
+- Compute node: hosts the VMs; loads images; configures VM networking; ephemeral storage.
+- (Any three nodes are enough; image storage and storage node also count.)
+:::
+
+::: exam Fall 25/26 KSA @s-hash | Explain the keys used in public key encryption. How is a digital signature achieved with a public key system?
+- Two related keys: the public key encrypts, the private key decrypts (or vice versa).
+- Signature: encrypt with the sender's private key; anyone decrypts with the related public key.
+- This identifies the author, like a written signature.
+:::
+
+::: exam Spring 21/22 @s-auth | Demonstrate the steps for digest authentication.
+- Client requests a restricted resource; server answers "unauthorised" with a unique nonce.
+- Client sends the user name (not the password) with an MD5 hash of the credentials and the nonce.
+- Server looks up the password and computes the same MD5 hash with its nonce.
+- Equal hashes: access granted; otherwise denied. The password is never transmitted.
+:::
+
+::: exam Summer 21/22 @s-keys | Demonstrate the sender and receiver steps to keep a message from Omar to Ahmed confidential using the symmetric key method.
+- Sender: plaintext + encryption algorithm + common secret key → ciphertext.
+- Receiver: ciphertext + decryption algorithm + the same secret key → plaintext.
+:::
+
+::: exam Examples @s-keys | Compare the two methods of key encryption regarding their process and disadvantages.
+- Symmetric: the same key encrypts and decrypts; disadvantage: key exchange is difficult.
+- Asymmetric: two related keys made in pairs; one encrypts, the other decrypts; disadvantage: more time and processing.
+:::
+
+::: exam Examples @s-cia | Discuss C – I – A in the CIA triad.
+- Confidentiality: data confidentiality (not disclosed to unauthorised people) + privacy (you control what is collected about you).
+- Integrity: data integrity (changed only in an authorised way) + system integrity (works as intended, free from unauthorised manipulation).
+- Availability: systems work promptly and service is not denied to authorised users.
+:::
+
+::: exam Examples @c-ucsb | Compare the UCSB+IBM and NIST models regarding the available services and layers.
+- NIST: three services (SaaS, PaaS, IaaS) over one physical layer.
+- UCSB+IBM: five layers (two more than NIST) and five services: SaaS, PaaS, IaaS, DaaS, CaaS.
+- UCSB+IBM splits the physical layer: software kernels and middleware, then firmware/hardware (HaaS).
+:::
+
+::: exam Summer 20/21 @d-infra | Suggest a traditional infrastructure design that supports a DMZ, a database and a local DNS server, and show the connections.
+- Draw the exterior firewall, the DMZ with the public servers, the interior firewall and the intranet with the database.
+- Add the local DNS server and draw every connection (connections carry a quarter of the marks).
 :::
 
 ::: exam Final (Q/A) @s-auth | Discuss Basic and Digest authentication. Which one uses MD5, and why is it more secure?
@@ -54,23 +162,9 @@ exams: true
 - Digest is more secure: the password never travels, and the nonce stops replay.
 :::
 
-::: exam Mock 24-25 @s-auth | Demonstrate the steps of basic authentication when a user tries to access a restricted URI.
-- Client requests the restricted URI.
-- Server replies 401 Unauthorized.
-- User enters username and password.
-- Client resends with "Authorization: Basic" + Base64 credentials.
-- Server checks: 200 OK, or 401 again.
-:::
-
 ::: exam Final (Q/A) @m-native | A company is choosing between a native app and a web app. Explain the characteristics of each.
 - Native: built for one platform; from app stores; user ratings; efficient; full hardware use; slow to develop and port; needs specialised skills.
 - Web: runs in the browser (HTML5, CSS3, JavaScript); cross-platform; needs less skill; slower; limited hardware; reveals source code.
-:::
-
-::: exam Final (Q/A) @d-openstack | Draw the OpenStack architecture and explain the Compute node and the Network node.
-- Draw: controller node, network node, compute nodes, images, storage, database; management network + VM traffic network; internet.
-- Compute node: hosts the VMs; loads the VM image when the controller asks; sets up the VM's network interfaces; gives ephemeral storage.
-- Network node: assigns IP addresses to VMs; routes traffic between VMs and to the internet.
 :::
 
 ::: exam Mock 24-25 @d-infra | Explain the Demilitarized Zone (DMZ) in securing the cloud architecture.
@@ -93,25 +187,7 @@ exams: true
 - The modulus is 144697 (all Unicode characters), not 26.
 :::
 
-::: exam Final (Q/A) · Mock 24-25 · Mock 25-26 @p-xml | Provide the XML representation of the given JSON.
-- One root element named after the array (e.g. PremierLeague).
-- One element per array item (e.g. Club), with one child element per field.
-- No spaces in element names: "Matches played" → MatchesPlayed.
-:::
-
 ### من المراجعة · From the theory review {#x-theory-review}
-
-::: exam Review q70, q74 @s-cia | Discuss the CIA triad.
-- Confidentiality: only authorised people can see the data.
-- Integrity: data is not changed without detection.
-- Availability: the system works when authorised users need it.
-:::
-
-::: exam Review q8, q72, q76 @s-hash | Show the sender and receiver steps to confirm a message's integrity and the sender's identity (digital signature).
-- Sender: hash the message, encrypt the hash with the sender's private key, send both.
-- Receiver: decrypt the hash with the sender's public key, hash the message again, compare.
-- Same hash = message is intact and from the sender.
-:::
 
 ::: exam Review q10 @s-keys | Show the steps to keep a message confidential using asymmetric keys.
 - Sender encrypts with the receiver's public key.
@@ -151,11 +227,6 @@ exams: true
 - Cleans up when a VM is deleted.
 :::
 
-::: exam Review q9, q18 @c-containers | Compare virtual machines and containers.
-- VM: own guest OS; gigabytes; slow to start; fully isolated.
-- Container: no separate OS; megabytes; fast; shares libraries with other containers.
-:::
-
 ::: exam Review q28 @c-nist | List the five essential characteristics of the NIST cloud model.
 - On-demand self-service.
 - Broad network access.
@@ -181,18 +252,6 @@ exams: true
 - Nova: compute; creates, schedules and deletes VMs.
 - Neutron: networking; connects VMs to the outside world.
 - Glance: images; stores and manages VM and disk images.
-:::
-
-::: exam Review q73, q78 @d-aws | Compare AWS and OpenStack in computing, networking and storage.
-- Computing: OpenStack Nova vs AWS EC2.
-- Networking: OpenStack Neutron vs AWS VPC / Route 53.
-- Storage: OpenStack Swift + Cinder vs AWS S3 + EBS.
-:::
-
-::: exam Review q61, q63 @mw-rwd | Responsive web design relies on three techniques. List and explain them.
-- Fluid design: widths in percentages, not fixed pixels.
-- Flexible images: images shrink with the screen.
-- CSS media queries: same HTML, different CSS for each screen width.
 :::
 
 ::: exam Review q40, q59 @mw-strategies | What is browser sniffing and where is it used?

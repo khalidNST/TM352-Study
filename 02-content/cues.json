@@ -13,7 +13,7 @@
  "unconfirmed": [
   {
    "seed": "query-string / URL parameters wording → @GET + @QueryParam",
-   "why": "No past exam sends the values in the URL. Kept only as a decision rule, not as a cue."
+   "why": "No past exam sends the values after a ? in the URL. One paper (Summer 2020/2021, School bus) puts them in the URL path with @GET + @PathParam: that is a separate cue (cue-example-url). @QueryParam stays a decision rule only."
   },
   {
    "seed": "\"cannot access … fake requests\" → Interruption",
@@ -44,7 +44,9 @@
     "P4",
     "P5",
     "M2425",
-    "M2526"
+    "M2526",
+    "F25F",
+    "F21S"
    ],
    "src": [
     "Fianl_-_TM352_-_1.pdf:p1",
@@ -56,6 +58,12 @@
     "TM352-MOCK-25-26-Solved.pdf:p5",
     "TM352-Mock_Exam.docx",
     "TM352_Final_Mock.docx",
+    "TM352_Final_Fall_2025-2026_KSA_AK.docx",
+    "3_in_1.pdf:p11",
+    "3_in_1.pdf:p19",
+    "part3_final_exams_examples.pdf:p1",
+    "part3_final_exams_examples.pdf:p4",
+    "part3_final_exams_examples.pdf:p7",
     "TM352_-_Final_-_Questions.pdf:p7",
     "TM352_-_Final_-_Answers.pdf:p7"
    ]
@@ -83,7 +91,9 @@
     "P4",
     "P5",
     "M2425",
-    "M2526"
+    "M2526",
+    "F25F",
+    "F21S"
    ],
    "src": [
     "Fianl_-_TM352_-_1.pdf:p1",
@@ -94,6 +104,12 @@
     "TM352-MOCK-24-25-Solved.pdf:p6",
     "TM352-MOCK-25-26-Solved.pdf:p5",
     "TM352_Final_Mock.docx",
+    "TM352_Final_Fall_2025-2026_KSA_AK.docx",
+    "3_in_1.pdf:p11",
+    "3_in_1.pdf:p19",
+    "part3_final_exams_examples.pdf:p1",
+    "part3_final_exams_examples.pdf:p4",
+    "part3_final_exams_examples.pdf:p7",
     "TM352-Mock_Exam.docx",
     "TM352_-_Final_-_Questions.pdf:p7",
     "TM352_-_Final_-_Answers.pdf:p6"
@@ -127,18 +143,24 @@
     "P4",
     "P5",
     "M2425",
-    "M2526"
+    "M2526",
+    "F21S"
    ],
    "src": [
     "Fianl_-_TM352_-_1.pdf:p1",
     "TM352-MOCK-25-26-Solved.pdf:p5",
     "TM352_Final_Mock.docx",
+    "3_in_1.pdf:p11",
+    "3_in_1.pdf:p19",
     "TM352-Mock_Exam.docx",
     "TM352_-_Final_-_Questions.pdf:p7",
     "TM352_-_Final_-_Answers.pdf:p6",
     "Fianl_-_TM352_-_3.pdf:p1",
+    "part3_final_exams_examples.pdf:p1",
     "Fianl_-_TM352_-_4.pdf:p1",
+    "part3_final_exams_examples.pdf:p7",
     "Fianl_-_TM352_-_5.pdf:p1",
+    "part3_final_exams_examples.pdf:p4",
     "TM352-MOCK-24-25-Solved.pdf:p6",
     "Fianl_-_TM352_-_2.pdf:p1"
    ]
@@ -185,7 +207,9 @@
     "P4",
     "P5",
     "M2425",
-    "M2526"
+    "M2526",
+    "F25F",
+    "F21S"
    ],
    "src": [
     "Fianl_-_TM352_-_1.pdf:p1",
@@ -196,6 +220,12 @@
     "TM352-MOCK-25-26-Solved.pdf:p5",
     "TM352-Mock_Exam.docx",
     "TM352_Final_Mock.docx",
+    "TM352_Final_Fall_2025-2026_KSA_AK.docx",
+    "3_in_1.pdf:p11",
+    "3_in_1.pdf:p19",
+    "part3_final_exams_examples.pdf:p1",
+    "part3_final_exams_examples.pdf:p4",
+    "part3_final_exams_examples.pdf:p7",
     "Fianl_-_TM352_-_2.pdf:p1",
     "TM352_-_Final_-_Questions.pdf:p7",
     "TM352_-_Final_-_Answers.pdf:p7"
@@ -247,7 +277,9 @@
     "P4",
     "P5",
     "M2425",
-    "M2526"
+    "M2526",
+    "F25F",
+    "F21S"
    ],
    "src": [
     "Fianl_-_TM352_-_1.pdf:p1",
@@ -260,6 +292,12 @@
     "TM352-MOCK-25-26-Solved.pdf:p5",
     "TM352-Mock_Exam.docx",
     "TM352_Final_Mock.docx",
+    "TM352_Final_Fall_2025-2026_KSA_AK.docx",
+    "3_in_1.pdf:p11",
+    "3_in_1.pdf:p19",
+    "part3_final_exams_examples.pdf:p1",
+    "part3_final_exams_examples.pdf:p4",
+    "part3_final_exams_examples.pdf:p7",
     "Fianl_-_TM352_-_2.pdf:p1"
    ]
   },
@@ -286,14 +324,20 @@
     "P3",
     "P4",
     "P5",
-    "M2526"
+    "M2526",
+    "F21S"
    ],
    "src": [
     "Fianl_-_TM352_-_3.pdf:p1",
     "TM352-Mock_Exam.docx",
+    "part3_final_exams_examples.pdf:p1",
     "Fianl_-_TM352_-_1.pdf:p1",
+    "3_in_1.pdf:p11",
+    "3_in_1.pdf:p19",
     "Fianl_-_TM352_-_4.pdf:p1",
+    "part3_final_exams_examples.pdf:p7",
     "Fianl_-_TM352_-_5.pdf:p1",
+    "part3_final_exams_examples.pdf:p3",
     "TM352-MOCK-25-26-Solved.pdf:p5",
     "TM352_Final_Mock.docx"
    ]
@@ -326,7 +370,9 @@
     "TM352_-_Final_-_Answers.pdf:p6",
     "TM352-Mock_Exam.docx",
     "Fianl_-_TM352_-_3.pdf:p1",
+    "part3_final_exams_examples.pdf:p1",
     "Fianl_-_TM352_-_5.pdf:p1",
+    "part3_final_exams_examples.pdf:p4",
     "TM352-MOCK-25-26-Solved.pdf:p5",
     "TM352_Final_Mock.docx"
    ]
@@ -349,14 +395,18 @@
     "P1",
     "P3",
     "M24D",
-    "FQA"
+    "FQA",
+    "F21S"
    ],
    "src": [
     "Fianl_-_TM352_-_1.pdf:p1",
     "Fianl_-_TM352_-_3.pdf:p1",
     "TM352_-_Final_-_Questions.pdf:p7",
     "TM352_-_Final_-_Answers.pdf:p7",
-    "TM352-Mock_Exam.docx"
+    "TM352-Mock_Exam.docx",
+    "3_in_1.pdf:p11",
+    "3_in_1.pdf:p19",
+    "part3_final_exams_examples.pdf:p1"
    ]
   },
   {
@@ -376,12 +426,16 @@
     "P1",
     "P3",
     "M24D",
-    "FQA"
+    "FQA",
+    "F21S"
    ],
    "src": [
     "Fianl_-_TM352_-_1.pdf:p1",
     "Fianl_-_TM352_-_3.pdf:p1",
     "TM352-Mock_Exam.docx",
+    "3_in_1.pdf:p11",
+    "3_in_1.pdf:p19",
+    "part3_final_exams_examples.pdf:p1",
     "TM352_-_Final_-_Questions.pdf:p7",
     "TM352_-_Final_-_Answers.pdf:p7"
    ]
@@ -409,7 +463,8 @@
     "TM352_-_Final_-_Questions.pdf:p7",
     "TM352_-_Final_-_Answers.pdf:p6",
     "TM352-Mock_Exam.docx",
-    "Fianl_-_TM352_-_3.pdf:p1"
+    "Fianl_-_TM352_-_3.pdf:p1",
+    "part3_final_exams_examples.pdf:p1"
    ]
   },
   {
@@ -448,7 +503,8 @@
     "P1"
    ],
    "src": [
-    "Fianl_-_TM352_-_1.pdf:p1"
+    "Fianl_-_TM352_-_1.pdf:p1",
+    "3_in_1.pdf:p19"
    ]
   },
   {
@@ -558,7 +614,8 @@
     "P5"
    ],
    "src": [
-    "Fianl_-_TM352_-_5.pdf:p1"
+    "Fianl_-_TM352_-_5.pdf:p1",
+    "part3_final_exams_examples.pdf:p3"
    ]
   },
   {
@@ -583,7 +640,9 @@
     "M24D",
     "M2425",
     "M2526",
-    "FQA"
+    "FQA",
+    "F25F",
+    "F21S"
    ],
    "src": [
     "Fianl_-_TM352_-_1.pdf:p1",
@@ -592,10 +651,16 @@
     "TM352_-_Final_-_Answers.pdf:p8",
     "TM352-MOCK-24-25-Solved.pdf:p6",
     "TM352-Mock_Exam.docx",
+    "TM352_Final_Fall_2025-2026_KSA_AK.docx",
+    "3_in_1.pdf:p11",
+    "3_in_1.pdf:p19",
+    "part3_final_exams_examples.pdf:p1",
     "Fianl_-_TM352_-_4.pdf:p1",
     "Fianl_-_TM352_-_5.pdf:p1",
     "TM352-MOCK-25-26-Solved.pdf:p5",
-    "TM352_Final_Mock.docx"
+    "TM352_Final_Mock.docx",
+    "part3_final_exams_examples.pdf:p4",
+    "part3_final_exams_examples.pdf:p7"
    ]
   },
   {
@@ -614,14 +679,17 @@
     "P3",
     "M24D",
     "M2425",
-    "FQA"
+    "FQA",
+    "F25F"
    ],
    "src": [
     "Fianl_-_TM352_-_3.pdf:p1",
     "TM352_-_Final_-_Questions.pdf:p7",
     "TM352_-_Final_-_Answers.pdf:p8",
     "TM352-MOCK-24-25-Solved.pdf:p6",
-    "TM352-Mock_Exam.docx"
+    "TM352-Mock_Exam.docx",
+    "TM352_Final_Fall_2025-2026_KSA_AK.docx",
+    "part3_final_exams_examples.pdf:p1"
    ]
   },
   {
@@ -644,8 +712,11 @@
    ],
    "src": [
     "Fianl_-_TM352_-_1.pdf:p1",
+    "3_in_1.pdf:p19",
     "Fianl_-_TM352_-_4.pdf:p1",
-    "Fianl_-_TM352_-_5.pdf:p1"
+    "Fianl_-_TM352_-_5.pdf:p1",
+    "part3_final_exams_examples.pdf:p4",
+    "part3_final_exams_examples.pdf:p7"
    ]
   },
   {
@@ -771,7 +842,8 @@
    ],
    "src": [
     "True-False-compilation.pdf:p1",
-    "True-False-compilation.pdf:p8"
+    "True-False-compilation.pdf:p8",
+    "3_in_1.pdf:p9"
    ]
   },
   {
@@ -784,13 +856,16 @@
     "did not send"
    ],
    "variants": [],
-   "expect": "Fabrication (True)",
+   "expect": "Fabrication (True). The same email story with the word \"Interruption\" is False",
    "why": "رسالة باسم شخص ما أرسلها = [[t-fabrication|Fabrication]].",
    "exams": [
-    "F21Su"
+    "F21Su",
+    "X2"
    ],
    "src": [
-    "True-False-compilation.pdf:p2"
+    "True-False-compilation.pdf:p2",
+    "3_in_1.pdf:p17",
+    "part1_final_exams_examples.pdf:p2"
    ]
   },
   {
@@ -816,10 +891,12 @@
    ],
    "src": [
     "True-False-compilation.pdf:p2",
+    "3_in_1.pdf:p17",
     "TM352-Mock_Exam.docx",
     "True-False-compilation.pdf:p7",
     "True-False-compilation.pdf:p1",
-    "True-False-compilation.pdf:p8"
+    "True-False-compilation.pdf:p8",
+    "3_in_1.pdf:p9"
    ]
   },
   {
@@ -856,10 +933,12 @@
    "expect": "Stream cipher",
    "why": "«يعتمد على حالة الشفرة» = [[t-stream|Stream cipher]].",
    "exams": [
-    "FM"
+    "FM",
+    "F20Su"
    ],
    "src": [
-    "TM352_Final_Mock.docx"
+    "TM352_Final_Mock.docx",
+    "3_in_1.pdf:p2"
    ]
   },
   {
@@ -882,7 +961,8 @@
    ],
    "src": [
     "True-False-compilation.pdf:p1",
-    "True-False-compilation.pdf:p8"
+    "True-False-compilation.pdf:p8",
+    "3_in_1.pdf:p9"
    ]
   },
   {
@@ -924,7 +1004,8 @@
    ],
    "src": [
     "TM352_-_Final_-_Questions.pdf:p2",
-    "TM352_-_Final_-_Answers.pdf:p2"
+    "TM352_-_Final_-_Answers.pdf:p2",
+    "part2_final_exams_examples.pdf:p3"
    ]
   },
   {
@@ -1011,6 +1092,7 @@
    ],
    "src": [
     "True-False-compilation.pdf:p2",
+    "3_in_1.pdf:p17",
     "TM352-Mock_Exam.docx",
     "True-False-compilation.pdf:p6",
     "TM352_Final_Mock.docx",
@@ -1056,7 +1138,8 @@
     "TM352_-_Final_-_Questions.pdf:p2",
     "TM352_-_Final_-_Questions.pdf:p4",
     "TM352_-_Final_-_Answers.pdf:p2",
-    "TM352_-_Final_-_Answers.pdf:p4"
+    "TM352_-_Final_-_Answers.pdf:p4",
+    "3_in_1.pdf:p10"
    ]
   },
   {
@@ -1078,6 +1161,7 @@
    ],
    "src": [
     "True-False-compilation.pdf:p1",
+    "3_in_1.pdf:p9",
     "True-False-compilation.pdf:p2"
    ]
   },
@@ -1102,7 +1186,8 @@
    "src": [
     "TM352_-_Final_-_Questions.pdf:p2",
     "TM352_-_Final_-_Answers.pdf:p2",
-    "True-False-compilation.pdf:p2"
+    "True-False-compilation.pdf:p2",
+    "3_in_1.pdf:p17"
    ]
   },
   {
@@ -1114,16 +1199,18 @@
     "control over operating systems"
    ],
    "variants": [],
-   "expect": "This is IaaS. With \"In IaaS\" it is True; with \"In SaaS\" it is False",
+   "expect": "This is IaaS. With \"In IaaS\" it is True; with \"In SaaS\" or \"In PaaS\" it is False",
    "why": "التحكم في نظام التشغيل والتخزين يكون في [[t-iaas|IaaS]] بس. شوف اسم النموذج اللي في أول الجملة.",
    "exams": [
     "M24D",
-    "O2"
+    "O2",
+    "X1"
    ],
    "src": [
     "TM352-Mock_Exam.docx",
     "True-False-compilation.pdf:p6",
-    "True-False-compilation.pdf:p10"
+    "True-False-compilation.pdf:p10",
+    "part1_final_exams_examples.pdf:p1"
    ]
   },
   {
@@ -1139,11 +1226,14 @@
    "why": "تنشر تطبيقك بأدوات المزوّد = [[t-paas|PaaS]]. في [[t-saas|SaaS]] أنت تستخدم تطبيقهم بس.",
    "exams": [
     "O1",
-    "F22F"
+    "F22F",
+    "F25F"
    ],
    "src": [
     "True-False-compilation.pdf:p5",
-    "True-False-compilation.pdf:p8"
+    "True-False-compilation.pdf:p8",
+    "TM352_Final_Fall_2025-2026_KSA_AK.docx",
+    "part1_final_exams_examples.pdf:p2"
    ]
   },
   {
@@ -1223,7 +1313,8 @@
     "F21S"
    ],
    "src": [
-    "True-False-compilation.pdf:p1"
+    "True-False-compilation.pdf:p1",
+    "3_in_1.pdf:p9"
    ]
   },
   {
@@ -1263,7 +1354,8 @@
     "F21S"
    ],
    "src": [
-    "True-False-compilation.pdf:p1"
+    "True-False-compilation.pdf:p1",
+    "3_in_1.pdf:p9"
    ]
   },
   {
@@ -1361,10 +1453,13 @@
    "expect": "False (four approaches: web dashboard (Horizon), command line (CLI), API, and declarative YAML scripts)",
    "why": "عددها أربع ([[t-access|طرق الوصول]]).",
    "exams": [
-    "F22F"
+    "F22F",
+    "F25F"
    ],
    "src": [
-    "True-False-compilation.pdf:p5"
+    "True-False-compilation.pdf:p5",
+    "TM352_Final_Fall_2025-2026_KSA_AK.docx",
+    "part1_final_exams_examples.pdf:p2"
    ]
   },
   {
@@ -1428,13 +1523,17 @@
     "F21Su",
     "O1",
     "O2",
-    "F22F"
+    "F22F",
+    "F25F"
    ],
    "src": [
     "True-False-compilation.pdf:p2",
     "True-False-compilation.pdf:p9",
     "True-False-compilation.pdf:p10",
-    "True-False-compilation.pdf:p5"
+    "3_in_1.pdf:p17",
+    "True-False-compilation.pdf:p5",
+    "TM352_Final_Fall_2025-2026_KSA_AK.docx",
+    "part1_final_exams_examples.pdf:p2"
    ]
   },
   {
@@ -1449,10 +1548,13 @@
    "expect": "True",
    "why": "AWS هي منصة Amazon السحابية.",
    "exams": [
-    "F22F"
+    "F22F",
+    "F25F"
    ],
    "src": [
-    "True-False-compilation.pdf:p5"
+    "True-False-compilation.pdf:p5",
+    "TM352_Final_Fall_2025-2026_KSA_AK.docx",
+    "part1_final_exams_examples.pdf:p2"
    ]
   },
   {
@@ -1492,11 +1594,14 @@
    "why": "الـ [[t-tcpport|port]] يفرّق بين البرامج على نفس الجهاز.",
    "exams": [
     "F22F",
-    "O1"
+    "O1",
+    "F25F"
    ],
    "src": [
     "True-False-compilation.pdf:p5",
-    "True-False-compilation.pdf:p8"
+    "True-False-compilation.pdf:p8",
+    "TM352_Final_Fall_2025-2026_KSA_AK.docx",
+    "part1_final_exams_examples.pdf:p2"
    ]
   },
   {
@@ -1515,11 +1620,15 @@
    "why": "[[t-head|HEAD]] زي GET بس بدون المحتوى، ما يعدّل شي.",
    "exams": [
     "F21Su",
-    "F22F"
+    "F22F",
+    "F25F"
    ],
    "src": [
     "True-False-compilation.pdf:p2",
-    "True-False-compilation.pdf:p5"
+    "3_in_1.pdf:p17",
+    "True-False-compilation.pdf:p5",
+    "TM352_Final_Fall_2025-2026_KSA_AK.docx",
+    "part1_final_exams_examples.pdf:p1"
    ]
   },
   {
@@ -1639,7 +1748,9 @@
    ],
    "src": [
     "True-False-compilation.pdf:p1",
-    "True-False-compilation.pdf:p2"
+    "3_in_1.pdf:p9",
+    "True-False-compilation.pdf:p2",
+    "3_in_1.pdf:p17"
    ]
   },
   {
@@ -1662,12 +1773,17 @@
     "M24D",
     "O1",
     "F21S",
-    "F22F"
+    "F22F",
+    "X1",
+    "F25F"
    ],
    "src": [
     "TM352-Mock_Exam.docx",
+    "part1_final_exams_examples.pdf:p1",
     "True-False-compilation.pdf:p1",
+    "3_in_1.pdf:p9",
     "True-False-compilation.pdf:p5",
+    "TM352_Final_Fall_2025-2026_KSA_AK.docx",
     "True-False-compilation.pdf:p7",
     "True-False-compilation.pdf:p8"
    ]
@@ -1683,19 +1799,25 @@
    ],
    "variants": [
     "In a RESTful web service, the request is transported as JSON",
-    "When using REST web services, requests are sent as"
+    "When using REST web services, requests are sent as",
+    "In a RESTful web service the request is transported as JSON"
    ],
-   "expect": "\"as URI\" is True (the request is the resource address + the HTTP method). The F22F key also marked \"as JSON\" True. When the choices were only Html / XML / JSON, the answer was \"None of the choices\"",
+   "expect": "\"as URI\" is True (the request is the resource address + the HTTP method). For \"as JSON\" the F22F key said True and the Fall 2025/2026 key said False: write False. When the choices were only Html / XML / JSON, the answer was \"None of the choices\"",
    "why": "في [[t-rest|REST]] الطلب نفسه عنوان المورد.",
    "exams": [
     "O2",
     "F22F",
-    "FM"
+    "FM",
+    "F20Su",
+    "F25F"
    ],
    "src": [
     "True-False-compilation.pdf:p10",
     "True-False-compilation.pdf:p5",
-    "TM352_Final_Mock.docx"
+    "TM352_Final_Mock.docx",
+    "3_in_1.pdf:p2",
+    "TM352_Final_Fall_2025-2026_KSA_AK.docx",
+    "part1_final_exams_examples.pdf:p2"
    ]
   },
   {
@@ -1784,7 +1906,8 @@
     "True-False-compilation.pdf:p3",
     "True-False-compilation.pdf:p11",
     "TM352-MOCK-24-25-Solved.pdf:p2",
-    "TM352-MOCK-25-26-Solved.pdf:p2"
+    "TM352-MOCK-25-26-Solved.pdf:p2",
+    "3_in_1.pdf:p17"
    ]
   },
   {
@@ -1805,7 +1928,13 @@
     "TM352_-_Final_-_Questions.pdf:p2",
     "TM352_-_Final_-_Answers.pdf:p2",
     "TM352-MOCK-24-25-Solved.pdf:p8",
-    "TM352-MOCK-25-26-Solved.pdf:p8"
+    "TM352-MOCK-25-26-Solved.pdf:p8",
+    "TM352_Final_Fall_2025-2026_KSA_AK.docx",
+    "3_in_1.pdf:p7",
+    "3_in_1.pdf:p14",
+    "part3_final_exams_examples.pdf:p3",
+    "part3_final_exams_examples.pdf:p6",
+    "part3_final_exams_examples.pdf:p9"
    ]
   },
   {
@@ -1905,14 +2034,17 @@
     "certain widths"
    ],
    "variants": [],
-   "expect": "Breakpoints (True)",
+   "expect": "Breakpoints (True). One key also marked \"these widths are called media queries\" True, but the book's name is breakpoints",
    "why": "العرض اللي يتغير عنده الشكل = [[t-breakpoint|breakpoint]].",
    "exams": [
-    "M24D"
+    "M24D",
+    "X1"
    ],
    "src": [
     "TM352-Mock_Exam.docx",
-    "True-False-compilation.pdf:p7"
+    "True-False-compilation.pdf:p7",
+    "part1_final_exams_examples.pdf:p1",
+    "part2_final_exams_examples.pdf:p2"
    ]
   },
   {
@@ -1931,7 +2063,8 @@
     "F21S"
    ],
    "src": [
-    "True-False-compilation.pdf:p1"
+    "True-False-compilation.pdf:p1",
+    "3_in_1.pdf:p9"
    ]
   },
   {
@@ -1987,12 +2120,14 @@
    "exams": [
     "M2425",
     "M2425",
-    "M2526"
+    "M2526",
+    "X3"
    ],
    "src": [
     "TM352-MOCK-24-25-Solved.pdf:p5",
     "TM352-MOCK-25-26-Solved.pdf:p3",
-    "TM352_Final_Mock.docx"
+    "TM352_Final_Mock.docx",
+    "part2_final_exams_examples.pdf:p2"
    ]
   },
   {
@@ -2068,14 +2203,22 @@
    "exams": [
     "M2425",
     "M2526",
-    "FQA"
+    "FQA",
+    "F25F",
+    "F21Su",
+    "X3",
+    "X4"
    ],
    "src": [
     "TM352_-_Final_-_Questions.pdf:p10",
     "TM352_-_Final_-_Answers.pdf:p8",
     "TM352-MOCK-24-25-Solved.pdf:p4",
     "TM352-MOCK-25-26-Solved.pdf:p9",
-    "TM352_Final_Mock.docx"
+    "TM352_Final_Mock.docx",
+    "TM352_Final_Fall_2025-2026_KSA_AK.docx",
+    "3_in_1.pdf:p17",
+    "part2_final_exams_examples.pdf:p1",
+    "part2_final_exams_examples.pdf:p3"
    ]
   },
   {
@@ -2094,6 +2237,24 @@
    ],
    "src": [
     "TM352-Mock_Exam.docx"
+   ]
+  },
+  {
+   "id": "cue-example-url",
+   "type": "question-shape",
+   "at": "p-pathparam",
+   "cue": "Provide an example of the URL that could be used to call the service",
+   "trig": [
+    "example of the URL"
+   ],
+   "variants": [],
+   "expect": "`@GET` + `@Path(\"name/{a}/{b}\")` + `@PathParam` (no form, no `@Consumes`), then write the class path + method path + real values",
+   "why": "لو السؤال طلب مثال للرابط، القيم جاية داخل الرابط نفسه، فالحل [[t-pp-get|@GET]] مع [[t-pp-param|@PathParam]]، مو فورم و POST.",
+   "exams": [
+    "F20Su"
+   ],
+   "src": [
+    "3_in_1.pdf:p5"
    ]
   }
  ]

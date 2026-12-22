@@ -45,7 +45,7 @@ A: False. HEAD only requests the headers of a resource, without the body.
 جا مرتين. و[[t-head|HEAD]] ما يعدّل أي شي. وانتبه لفخ ثاني: «POST أقل أماناً من GET» خطأ، والعكس هو الصح.
 :::
 
-## نمط MVC · Model–View–Controller {#wb-mvc old="s2-3" src="T/F:p1-p2; Review:q1,q47"}
+## نمط MVC · Model–View–Controller {#wb-mvc old="s2-3" src="T/F:p1-p2; Review:q1,q47; part1-examples:p2"}
 
 ::: terms
 - {#t-model} **Model**: the data and the business logic.
@@ -62,16 +62,26 @@ A: False. Viewing content is the job of the View; the Controller handles input a
 العرض شغل [[t-view|View]]. والجملة الثانية في الاختبارات («الـ Controller ينظّم التفاعل بين Model و View») صح.
 :::
 
-## SOAP مقابل REST {#wb-soap old="s2-4" src="T/F:p1,p5,p7,p8,p10; Fall23 notes p.1; Final Mock (MCQ)"}
+::: fix
+Q: Controller component of the MVC design pattern is responsible for the business logic.
+A: False by the book: the Model holds the data and the business logic. One answer key marked it True.
+
+مفتاح ورقة وحدة قال صح، بس الكتاب واضح: «Model: Data and business logic». منطق العمل في [[t-model|Model]]، والـ [[t-controller|Controller]] يستقبل المدخلات وينظّم التفاعل.
+:::
+
+## SOAP مقابل REST {#wb-soap old="s2-4" src="T/F:p1,p5,p7,p8,p10; Fall23 notes p.1; Final Mock (MCQ); Fall2025-26-KSA; 3in1:p2; part1-examples:p1-p2"}
 
 ::: terms
 - {#t-soap} **SOAP**: a web service whose messages are XML documents (Envelope, Header, Body). Not JSON, and not sent in the URI.
 - {#t-rest} **REST**: a web service where each request is sent as a URI (every resource has its own URL); the data is often JSON.
 - {#t-reststd} **REST standards**: REST uses the normal web standards HTTP, URL, XML and HTML, so its data is usable by machines and humans.
 - {#t-soapnode} **SOAP node**: any software agent that sends and receives SOAP messages.
+- {#t-restname} **REST**: stands for Representational State Transfer.
 :::
 
-الفرق بجملة: [[t-soap|SOAP]] رسائله XML، و[[t-rest|REST]] طلبه URI وبياناته غالباً JSON. ومفاتيح الإجابة اعتبرت الجملتين «REST ينتقل كـ URI» و«كـ JSON» صح. وفي سؤال اختيار عن شكل طلب REST كانت الخيارات Html و XML و JSON و None، والجواب None لأن الطلب نفسه URI.
+الفرق بجملة: [[t-soap|SOAP]] رسائله XML، و[[t-rest|REST]] طلبه URI وبياناته غالباً JSON. واسمه الكامل [[t-restname|Representational State Transfer]].
+
+انتبه لجملة «REST ينتقل كـ JSON»: نفس الجملة جت في ورقتين بمفتاحين مختلفين. مفتاح 2022/2023 Fall قال صح، ومفتاح 2025/2026 Fall KSA قال **خطأ**. الأحدث هو الأدق: الطلب يروح كـ URI، و JSON مجرد شكل للبيانات. ونفس الشي في سؤال الاختيار (Html و XML و JSON و None): الجواب None، وجا مرتين.
 
 والـ REST يعتمد على [[t-reststd|معايير الويب العادية]]: HTTP و URL و XML و HTML. وأي برنامج يرسل ويستقبل رسائل SOAP اسمه [[t-soapnode|SOAP node]].
 
@@ -87,7 +97,7 @@ A: False. Viewing content is the job of the View; the Controller handles input a
 Q: In a SOAP web service the request is transported as URI.
 A: False. SOAP requests are XML messages; the URI belongs to REST.
 
-جا مرتين، ومعه «SOAP يستخدم JSON» خطأ كذلك. أي شي غير XML مع [[t-soap|SOAP]] غلط.
+جا ثلاث مرات، ومعه «SOAP يستخدم JSON» خطأ كذلك. أي شي غير XML مع [[t-soap|SOAP]] غلط. وبالعكس: «SOAP messages contain XML document» صح.
 :::
 
 حل سؤال **إكمال رسالة SOAP** موجود في الملف العملي.

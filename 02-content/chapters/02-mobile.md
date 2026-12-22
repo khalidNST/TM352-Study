@@ -1,5 +1,5 @@
 ---
-num: 1
+num: 2
 old: 3
 slug: mobile
 topic: mobile
@@ -58,12 +58,13 @@ A: Plug-ins belong to hybrid (Cordova) apps. A web app reaches the hardware only
 السؤال يبيك تقارن بين نوعين، فاكتب خمس نقاط لكل واحد. خذها من [[t-native|Native]] (منصة وحدة، متاجر، تقييمات، كفاءة وهاردوير كامل، وقت ومهارات) ومن [[t-webapp|Web]] (متصفح، كل المنصات، مهارات أقل، أبطأ وهاردوير محدود، يكشف الكود).
 :::
 
-## تطبيقات الويب · Web apps {#m-web old="s3-3" src="B3P2:p3-p5; Review:q49,q52,q55,q64-65"}
+## تطبيقات الويب · Web apps {#m-web old="s3-3" src="B3P2:p3-p5,p8; Review:q49,q52,q55,q64-65; part1-examples:p2"}
 
 ::: terms
 - {#t-html5} **HTML5, CSS3, JavaScript**: HTML5 builds the interface, CSS3 gives the look and feel, and JavaScript runs the business logic.
 - {#t-crossplatform} **Cross-platform**: works on any operating system that has a standard web browser.
 - {#t-source} **Source-code exposure**: users can see a web app's code, which is a security issue.
+- {#t-webworkers} **Web Workers**: one of the HTML5 features web apps can use (with Canvas and Video): client-side scripts that run in the background.
 :::
 
 الـ [[t-webapp|Web app]] يشتغل داخل المتصفح ويقلّد التطبيق المحلي. ينبني بـ [[t-html5|HTML5 و CSS3 و JavaScript]]، لكل واحد دور: الواجهة، والشكل، ومنطق العمل.
@@ -73,6 +74,8 @@ A: Plug-ins belong to hybrid (Cordova) apps. A web app reaches the hardware only
 ::: ex
 أمثلة الكتاب: Gmail و Outlook و Google Maps.
 :::
+
+ومن مزايا HTML5 اللي يستخدمها تطبيق الويب: Canvas و Video و [[t-webworkers|Web Workers]]. جات صح/خطأ: «web workers سكربتات على جهاز العميل تشتغل في الخلفية»، والجواب صح.
 
 ## التطبيقات الهجينة · Hybrid apps {#m-hybrid old="s3-4" src="B3P2:p8-p14; Review:q7,q66-67"}
 
@@ -84,7 +87,7 @@ A: Plug-ins belong to hybrid (Cordova) apps. A web app reaches the hardware only
 
 الـ [[t-hybrid|Hybrid]] يخليك تنشر تطبيق على منصات كثيرة من [[t-codebase|كود واحد]]. مميزاته: ما تحتاج مهارات native، ومهارات الويب تكفي لنشر سريع، وما تحتاج تعرف [[t-deviceapi|الـ APIs الخاصة بكل جهاز]]. وكل هذا يشتغل عبر [[t-framework|framework]]، وأشهرها Apache Cordova.
 
-### كيف يشتغل Cordova · How Cordova works {#m-cordova old="s3-4-1" src="B3P2:p10-p14; Review:q3,q45,q68"}
+### كيف يشتغل Cordova · How Cordova works {#m-cordova old="s3-4-1" src="B3P2:p10-p14; Review:q3,q45,q68; 3in1:p2; part1-examples:p2"}
 
 ::: terms
 - {#t-webview} **Web view container**: a browser window inside a native app, without the normal browser menus. Cordova runs the app's HTML, CSS and JavaScript in it.
@@ -106,6 +109,8 @@ Q: Cordova enables developers to access native mobile APIs using Objective-C.
 A: False. Cordova uses JavaScript APIs and plug-ins; the plug-in translates the call into Objective-C or Java.
 
 هذا أكثر سؤال صح/خطأ تكرر في المادة كلها. الكلمة اللي تكشفه «using Objective-C»: المطوّر في Cordova يكتب JavaScript، والـ [[t-plugin|plug-in]] هو اللي يحوّل.
+
+وجا بصيغة ثالثة: «Cordova plug-in enables developers to control device's hardware using native APIs»، ومفتاح الإجابة حطها خطأ لنفس السبب: المطوّر يستخدم [[t-jsapi|JavaScript API]]، مو الـ native APIs مباشرة. وفي سؤال اختيار: «Cordova applications use ... for business logic» والجواب **javascript**.
 :::
 
 ### Node.js {#m-node old="s3-4-2" src="B3P2:p15-p16; Review:q46"}
