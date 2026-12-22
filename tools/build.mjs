@@ -211,12 +211,18 @@ function renderBlocks(lines, ctx) {
 function container(type, rest, buf, ctx, id) {
   switch (type) {
     case "terms": {
-      const items = buf.filter((l) => l.startsWith("- ")).map((l) => {
+      const groups = []; // a term line, then an optional "  ع: " Arabic explanation line
+      for (const l of buf) {
+        if (l.startsWith("- ")) groups.push({ l, ar: "" });
+        else if (/^\s+ع:\s*/.test(l) && groups.length) groups.at(-1).ar = l.replace(/^\s+ع:\s*/, "");
+      }
+      const items = groups.map(({ l, ar: arx }) => {
         const m = l.match(/^- \{#([\w-]+)\}\s*(.*)$/);
         if (!m) { problems.push(`${ctx.sec}: term without {#id}: ${l}`); return ""; }
+        if (!arx) problems.push(`${ctx.sec}: term ${m[1]} has no Arabic explanation (add a "  ع: " line)`);
         const body = m[2].replace(/^\*\*([^*]+)\*\*:?\s*/, (_, t) => `<dfn>${esc(t)}</dfn>: `);
-        ctx.blocks.push({ id: m[1], type: "term", text: plain(inline(m[2])) });
-        return `<p class="term" id="${m[1]}">${body.includes("<dfn>") ? body.replace(/^(<dfn>.*?<\/dfn>: )(.*)$/, (_, a, b) => a + inline(b)) : inline(body)}</p>`;
+        ctx.blocks.push({ id: m[1], type: "term", text: `${plain(inline(m[2]))} ${plain(inline(arx))}` });
+        return `<p class="term" id="${m[1]}">${body.includes("<dfn>") ? body.replace(/^(<dfn>.*?<\/dfn>: )(.*)$/, (_, a, b) => a + inline(b)) : inline(body)}${arx ? `<span class="term-ar" dir="rtl" lang="ar">${ar(arx)}</span>` : ""}</p>`;
       });
       return `<div class="terms" dir="ltr" lang="en"><span class="terms-label">Terms</span>${items.join("")}</div>`;
     }
@@ -240,15 +246,17 @@ function container(type, rest, buf, ctx, id) {
       const here = secInfo[ctx.sec].idx;
       const at = k.explainedAt === ctx.sec ? "" : chip(k.explainedAt, here, `q ${rest}`);
       if (k.explainedAt === ctx.sec) chip(k.explainedAt, here, `q ${rest}`);
-      const arx = buf.filter((l) => l.trim()).join(" ");
+      const arPts = buf.filter((l) => l.startsWith("- ")).map((l) => l.slice(2));
+      const arx = buf.filter((l) => l.trim() && !l.startsWith("- ")).join(" ");
+      const arHtml = (arPts.length ? `<ul class="ar-pts" dir="rtl" lang="ar">${arPts.map((p) => `<li>${ar(p)}</li>`).join("")}</ul>` : "") + (arx ? `<p dir="rtl">${ar(arx)}</p>` : "");
       const bid = `fq-${rest}`;
       const pts = [k.master].flat();
-      ctx.blocks.push({ id: bid, type: "q", text: `${vs[0].q} ${pts.join(" ")} ${arx}` });
+      ctx.blocks.push({ id: bid, type: "q", text: `${vs[0].q} ${pts.join(" ")} ${arPts.join(" ")} ${arx}` });
       const variants = vs.slice(1).filter((v) => v.q !== vs[0].q);
       return `<div class="note freq" id="${bid}"><span class="note-label">سؤال متكرر</span>${badge(fq, "×").replace("× ×", "×")}
         <p class="nq" dir="ltr" lang="en"><b>Q.</b> ${esc(vs[0].q)}</p>
         ${pts.length > 1 ? `<ul class="short" dir="ltr" lang="en">${pts.map((p) => `<li>${esc(p)}</li>`).join("")}</ul>` : `<p class="na" dir="ltr" lang="en"><b>A.</b> ${esc(pts[0])}</p>`}
-        <p dir="rtl">${ar(arx)}</p>${at}
+        ${arHtml}${at}
         ${variants.length ? `<details class="variants"><summary>جا بصيغ ثانية (${variants.length})</summary><ul dir="ltr">${variants.map((v) => `<li>${esc(examName(v.exam))}: “${esc(v.q)}”</li>`).join("")}</ul></details>` : ""}</div>`;
     }
     case "essay": {

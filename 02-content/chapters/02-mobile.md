@@ -13,10 +13,15 @@ block: Block 3 · Part 2
 
 ::: terms
 - {#t-native} **Native app**: an app built for one platform (Android or iOS) and downloaded from an app store. It can use all of the phone's hardware.
+  ع: التطبيق الأصلي: تطبيق ينبني لمنصة وحدة (Android أو iOS) وينزل من المتجر، ويقدر يستخدم كل هاردوير الجوال.
 - {#t-webapp} **Web app**: an app that runs inside the web browser, built with HTML5, CSS3 and JavaScript. It works on any platform, but its hardware access is limited.
+  ع: تطبيق الويب: يشتغل داخل المتصفح، ومبني بـ HTML5 و CSS3 و JavaScript. يشتغل على أي منصة، بس وصوله للهاردوير محدود.
 - {#t-hybrid} **Hybrid app**: one HTML/CSS/JavaScript code base wrapped in a native container, so it can be installed on many platforms.
+  ع: التطبيق الهجين: كود HTML و CSS و JavaScript واحد، ملفوف داخل حاوية native، فينزل على منصات كثيرة.
 - {#t-plugin} **Cordova plug-in**: a small bridge that lets JavaScript in a hybrid app use a device feature such as the camera or GPS.
+  ع: Cordova plug-in: جسر صغير يخلي الـ JavaScript في التطبيق الهجين يستخدم ميزة في الجهاز، مثل الكاميرا أو GPS.
 - {#t-hardware} **Hardware capabilities**: phone features an app can use: GPS, camera, microphone, accelerometer, contacts, vibration.
+  ع: إمكانيات الهاردوير: مزايا الجوال اللي يقدر التطبيق يستخدمها: GPS، والكاميرا، والمايك، ومقياس التسارع، وجهات الاتصال، والاهتزاز.
 :::
 
 هذا أهم موضوع في المادة من ناحية الدرجات: **Task 4** في كل ورقة عملي يسأل عنه، وتغيّر بس الزاوية.
@@ -45,8 +50,11 @@ A: Plug-ins belong to hybrid (Cordova) apps. A web app reaches the hardware only
 
 ::: terms
 - {#t-appstore} **App store**: the place where native apps are downloaded, such as Apple App Store or Google Play.
+  ع: المتجر: المكان اللي تنزل منه التطبيقات الأصلية، مثل App Store و Google Play.
 - {#t-port} **Porting**: changing an app so it runs on another platform. For native apps this needs big changes.
+  ع: النقل لمنصة ثانية (porting): تعدّل التطبيق عشان يشتغل على منصة ثانية، وفي التطبيق الأصلي هذا يحتاج تغييرات كبيرة.
 - {#t-rating} **User ratings**: reviews in the app store. They give native apps a kind of quality control.
+  ع: تقييمات المستخدمين: المراجعات في المتجر، وتعطي التطبيقات الأصلية نوع من رقابة الجودة.
 :::
 
 الـ [[t-native|Native app]] ينبني لمنصة ونظام تشغيل معيّن، وينزل من [[t-appstore|المتجر]]، وما يشتغل إلا على منصة متوافقة.
@@ -55,16 +63,21 @@ A: Plug-ins belong to hybrid (Cordova) apps. A web app reaches the hardware only
 العيوب: ياخذ وقت في التطوير، و[[t-port|نقله لمنصة ثانية]] صعب، ويحتاج مهارات متخصصة لكل منصة.
 
 ::: q essay-native-web
-سطر لكل نوع فيه خمس كلمات: المنصة، والكفاءة، والهاردوير، والمهارات، والعيب.
+- الـ Native: ينبني لمنصة وحدة، ينزل من المتجر ومعه تقييمات المستخدمين، كفاءته عالية ويستغل الهاردوير كامل، بس تطويره ونقله لمنصة ثانية ياخذ وقت ويحتاج مهارات متخصصة.
+- الـ Web: يشتغل في المتصفح بـ HTML5 و CSS3 و JavaScript، على كل المنصات، ويحتاج مهارة أقل، بس أبطأ ووصوله للهاردوير محدود، ويكشف الكود للمستخدم.
 :::
 
 ## تطبيقات الويب · Web apps {#m-web old="s3-3" src="B3P2:p3-p5,p8; Review:q49,q52,q55,q64-65; part1-examples:p2"}
 
 ::: terms
 - {#t-html5} **HTML5, CSS3, JavaScript**: HTML5 builds the interface, CSS3 gives the look and feel, and JavaScript runs the business logic.
+  ع: HTML5 و CSS3 و JavaScript: الـ HTML5 يبني الواجهة، والـ CSS3 يعطي الشكل، والـ JavaScript يشغّل منطق العمل.
 - {#t-crossplatform} **Cross-platform**: works on any operating system that has a standard web browser.
+  ع: متعدد المنصات: يشتغل على أي نظام تشغيل فيه متصفح ويب عادي.
 - {#t-source} **Source-code exposure**: users can see a web app's code, which is a security issue.
+  ع: كشف الكود: المستخدم يقدر يشوف كود تطبيق الويب، وهذي مشكلة أمنية.
 - {#t-webworkers} **Web Workers**: one of the HTML5 features web apps can use (with Canvas and Video): client-side scripts that run in the background.
+  ع: Web Workers: من مزايا HTML5 اللي يستخدمها تطبيق الويب (مع Canvas و Video): سكربتات على جهاز العميل تشتغل في الخلفية.
 :::
 
 الـ [[t-webapp|Web app]] يشتغل داخل المتصفح ويقلّد التطبيق المحلي. ينبني بـ [[t-html5|HTML5 و CSS3 و JavaScript]]، لكل واحد دور: الواجهة، والشكل، ومنطق العمل.
@@ -81,8 +94,11 @@ A: Plug-ins belong to hybrid (Cordova) apps. A web app reaches the hardware only
 
 ::: terms
 - {#t-codebase} **Single code base**: one set of HTML, CSS and JavaScript files used for every platform.
+  ع: كود واحد: نفس ملفات HTML و CSS و JavaScript لكل المنصات.
 - {#t-framework} **Hybrid framework**: a software layer between the web code and the device. The most popular one is Apache Cordova.
+  ع: إطار العمل الهجين: طبقة برمجية بين كود الويب والجهاز، وأشهرها Apache Cordova.
 - {#t-deviceapi} **Device-specific API**: the native programming interface of one platform. Hybrid developers don't need to know it.
+  ع: الـ API الخاص بالجهاز: واجهة البرمجة الأصلية لمنصة معيّنة، ومطوّر الهجين ما يحتاج يعرفها.
 :::
 
 الـ [[t-hybrid|Hybrid]] يخليك تنشر تطبيق على منصات كثيرة من [[t-codebase|كود واحد]]. مميزاته: ما تحتاج مهارات native، ومهارات الويب تكفي لنشر سريع، وما تحتاج تعرف [[t-deviceapi|الـ APIs الخاصة بكل جهاز]]. وكل هذا يشتغل عبر [[t-framework|framework]]، وأشهرها Apache Cordova.
@@ -91,8 +107,11 @@ A: Plug-ins belong to hybrid (Cordova) apps. A web app reaches the hardware only
 
 ::: terms
 - {#t-webview} **Web view container**: a browser window inside a native app, without the normal browser menus. Cordova runs the app's HTML, CSS and JavaScript in it.
+  ع: حاوية الـ web view: نافذة متصفح داخل التطبيق الأصلي بدون قوائم المتصفح العادية، و Cordova يشغّل فيها HTML و CSS و JavaScript حق التطبيق.
 - {#t-jsapi} **Cordova JavaScript API**: has two parts: a JavaScript library the app calls, and a library that turns the call into the right native API call.
+  ع: الـ JavaScript API حق Cordova: جزئين: مكتبة JavaScript يستدعيها التطبيق، ومكتبة تحوّل الاستدعاء للـ API الأصلي المناسب.
 - {#t-getpicture} **navigator.camera.getPicture()**: the same JavaScript call on every platform; Cordova turns it into the native camera call.
+  ع: `navigator.camera.getPicture()`: نفس سطر JavaScript على كل المنصات، و Cordova يحوّله لأمر الكاميرا الأصلي في كل جهاز.
 :::
 
 Cordova يغلّف كود الويب داخل [[t-webview|web view]]. لما الكود يبي شي من الجهاز يستخدم [[t-jsapi|JavaScript API]] حق Cordova. نصّه الأول مكتبة JavaScript، ونصّه الثاني يترجم الطلب لاستدعاء native.
@@ -117,7 +136,9 @@ A: False. Cordova uses JavaScript APIs and plug-ins; the plug-in translates the 
 
 ::: terms
 - {#t-node} **Node.js**: a server-side JavaScript engine. It runs JavaScript outside the web browser.
+  ع: `Node.js`: محرك JavaScript على السيرفر، يشغّل JavaScript برّا المتصفح.
 - {#t-npm} **npm**: the command-line tool that comes with Node.js and installs other tools, including Cordova.
+  ع: npm: أداة سطر أوامر تجي مع Node.js وتثبّت فيها أدوات ثانية، ومنها Cordova.
 :::
 
 عشان تثبّت Cordova لازم أول [[t-node|Node.js]]، ومعه [[t-npm|npm]] اللي تثبّت فيه Cordova.
