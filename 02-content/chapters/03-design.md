@@ -25,11 +25,11 @@ block: Block 2 · Part 2
 الـ [[t-compute|Compute node]] هو البيت حق الـ VMs، والـ [[t-netnode|Network node]] مسؤول عن العناوين والتوجيه.
 
 ::: q essay-openstack-nodes
-السؤال يبي رسم + دور عقدتين. ارسم كل العقد والشبكتين، وبعدين اشرح [[t-compute|Compute]] (يحمّل الصورة، ويجهّز الشبكة، وتخزين مؤقت) و[[t-netnode|Network]] (عناوين IP وتوجيه).
+رسم + دور عقدتين: [[t-compute|Compute]] بيت الـ VMs، و[[t-netnode|Network]] للعناوين والتوجيه.
 :::
 
 ::: q essay-openstack-arch
-نسخة أكبر من نفس السؤال في Fall 2025/2026 (10 درجات): درجتين ونص للمقدمة ([[t-openstack|OpenStack]] منصة IaaS مفتوحة المصدر)، ودرجتين ونص لكل عقدة، **وأي ثلاث عقد تكفي**. أسهل ثلاث: [[t-ctrlnode|Controller]] و[[t-netnode|Network]] و[[t-compute|Compute]].
+مقدمة + أي ثلاث عقد. أسهلها [[t-ctrlnode|Controller]] و[[t-netnode|Network]] و[[t-compute|Compute]].
 :::
 
 وفي سؤال اختيار من Summer 2020/2021: «OpenStack basically intended to offer...» والجواب IaaS.
@@ -61,11 +61,11 @@ A: False. The images block is managed by a service running on the controller nod
 :::
 
 ::: q essay-dmz
-لا تكتفي بالرسم: التصحيح يعطي درجتين بس لو رسمت بدون شرح. اذكر الجدارين ([[t-dmz|الخارجي والداخلي]]) ومين ينحط في المنطقة اللي بينهم.
+الرسم لحاله درجتين بس، فاكتب الجدارين ومين ينحط [[t-dmz|بينهم]].
 :::
 
 ::: q essay-infra-design
-هنا السؤال رسم بس (سيناريو باص المدرسة، 15 درجة). نموذج الإجابة يوزّع الدرجات أربع أربع: [[t-dmz|DMZ]]، وقاعدة البيانات، و[[t-dns|سيرفر DNS محلي]]، والخطوط اللي تربطهم. يعني لو رسمت العناصر ونسيت الأسهم بينها، تخسر ربع الدرجة.
+رسم بس: [[t-dmz|DMZ]] وقاعدة البيانات و[[t-dns|DNS]] والأسهم بينهم، كل واحد أربع درجات.
 :::
 
 ## سحابة Amazon · AWS {#d-aws old="s4-3,s4-3-1" keys="essay-aws-openstack" src="B2P2:p18-p29; Review:q14,q73,q78; T/F:p2-p6; 3in1:p10-p11; part2-examples:p6-p7"}
@@ -96,7 +96,7 @@ A: False. Static content is stored in Amazon S3; EC2 is the compute service.
 :::
 
 ::: q essay-aws-openstack
-مرة جا سؤال مقالي، ومرة جدول تعبّيه (درجتين لكل خانة، 12 درجة). اكتب لكل خانة الخدمة ووش تسوي بجملة: الحوسبة [[t-ec2|EC2]] (و AMI) مقابل [[t-nova|Nova]]، والشبكة [[t-route53|Route 53]] مقابل [[t-neutron|Neutron]]، والتخزين [[t-s3|S3]] و [[t-cloudfront|CloudFront]] مقابل Swift و [[t-cinder|Cinder]].
+اسم الخدمة + جملة قصيرة وش تسوي، لكل خانة في الجدول.
 :::
 
 ## خدمات OpenStack · OpenStack services {#d-services old="s4-2-2,s4-2-3" src="Review:q15-17,q39; T/F:p2,p5,p6; FQA-Answers:p2; part1-examples:p2; 3in1:p2"}

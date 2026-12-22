@@ -33,7 +33,7 @@ A: False. Each VM needs its own guest OS; sharing libraries is a feature of cont
 :::
 
 ::: q essay-vm-containers
-جا مرتين (5 و 10 درجات) ونموذج الإجابة نقطتين بس: في الـ VM كل وحدة تحتاج guest OS حتى لو تشغّل نفس التطبيق، والحاوية تستخدم [[t-container|نظام المضيف]] بدون guest OS، والحاويات اللي تشغّل نفس التطبيق [[t-sharelibs|تتشارك Bin/Libs]]. ارسم الشكلين جنب بعض لو تقدر.
+ثلاث نقاط تكفي، والفرق كله في [[t-container|نظام التشغيل]] و[[t-sharelibs|المكتبات]].
 :::
 
 ## نماذج الخدمة · SaaS / PaaS / IaaS {#c-service old="s5-2,s5-2-1" keys="essay-service-models" src="B2P1:p10-p14; Review:q29-32,q36-38,q44; Mock25-26-Solved:p3"}
@@ -56,7 +56,7 @@ A: False. Each VM needs its own guest OS; sharing libraries is a feature of cont
 :::
 
 ::: q essay-service-models
-قارن الثلاثة بنفس الترتيب لكل واحد: وش يقدّم، ومين يدير وش، ومثال. الأمثلة من الحل: Gmail للـ [[t-saas|SaaS]]، و Google App Engine للـ [[t-paas|PaaS]]، و Amazon EC2 للـ [[t-iaas|IaaS]].
+لكل نموذج: وش يقدّم، ومين يدير، ومثال.
 :::
 
 ::: fix
@@ -90,7 +90,7 @@ A: False. Deploying your own app with the provider's tools is PaaS.
 | الطبقة الفيزيائية | Server و Storage و Network | Software kernels + Firmware/Hardware (HaaS) |
 
 ::: q essay-ucsb-nist
-السؤال بخمس درجات، ونموذج الإجابة جدول برسمتين: [[t-ucsb-vs-nist|خمس خدمات مقابل ثلاث]]. ارسم الطبقتين لكل نموذج واكتب اسم كل خدمة جنبها.
+ارسم الطبقات لكل نموذج: [[t-ucsb-vs-nist|خمس خدمات مقابل ثلاث]].
 :::
 
 ::: trick

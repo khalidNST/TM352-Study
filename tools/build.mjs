@@ -242,11 +242,12 @@ function container(type, rest, buf, ctx, id) {
       if (k.explainedAt === ctx.sec) chip(k.explainedAt, here, `q ${rest}`);
       const arx = buf.filter((l) => l.trim()).join(" ");
       const bid = `fq-${rest}`;
-      ctx.blocks.push({ id: bid, type: "q", text: `${vs[0].q} ${k.master} ${arx}` });
+      const pts = [k.master].flat();
+      ctx.blocks.push({ id: bid, type: "q", text: `${vs[0].q} ${pts.join(" ")} ${arx}` });
       const variants = vs.slice(1).filter((v) => v.q !== vs[0].q);
       return `<div class="note freq" id="${bid}"><span class="note-label">سؤال متكرر</span>${badge(fq, "×").replace("× ×", "×")}
         <p class="nq" dir="ltr" lang="en"><b>Q.</b> ${esc(vs[0].q)}</p>
-        <p class="na" dir="ltr" lang="en"><b>A.</b> ${esc(k.master)}</p>
+        ${pts.length > 1 ? `<ul class="short" dir="ltr" lang="en">${pts.map((p) => `<li>${esc(p)}</li>`).join("")}</ul>` : `<p class="na" dir="ltr" lang="en"><b>A.</b> ${esc(pts[0])}</p>`}
         <p dir="rtl">${ar(arx)}</p>${at}
         ${variants.length ? `<details class="variants"><summary>جا بصيغ ثانية (${variants.length})</summary><ul dir="ltr">${variants.map((v) => `<li>${esc(examName(v.exam))}: “${esc(v.q)}”</li>`).join("")}</ul></details>` : ""}</div>`;
     }

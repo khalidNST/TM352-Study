@@ -659,7 +659,11 @@
    "key": "essay-basic-digest",
    "topic": "security",
    "type": "essay",
-   "master": "Basic: the client sends username:password encoded in Base64 in the Authorization header; Base64 is easily decoded, so it is effectively plain text. Digest: the server sends a random nonce; the client replies with an MD5 hash of username, password, nonce and URI; the server compares it with its own hash. Digest uses MD5 and is more secure because the password never travels across the network and the nonce stops replay of a captured response.",
+   "master": [
+    "Basic: username:password in Base64 in the header; easy to decode.",
+    "Digest: server sends a nonce; client sends an MD5 hash of the credentials + nonce.",
+    "Digest uses MD5 and is more secure: the password never travels, the nonce stops replay."
+   ],
    "variants": [
     {
      "exam": "FQA",
@@ -673,7 +677,13 @@
    "key": "essay-basic-steps",
    "topic": "security",
    "type": "essay",
-   "master": "1) Client requests the restricted URI. 2) Server responds 401 Unauthorized. 3) User enters username/password. 4) Client re-sends the request with 'Authorization: Basic' + Base64 credentials. 5) Server verifies and returns 200 OK, or 401 again.",
+   "master": [
+    "Client requests the restricted URI.",
+    "Server replies 401 Unauthorized.",
+    "User enters username and password.",
+    "Client resends with the Base64 credentials in the header.",
+    "Server checks them: access granted, or 401 again."
+   ],
    "variants": [
     {
      "exam": "M2425",
@@ -692,7 +702,14 @@
    "key": "essay-ca-steps",
    "topic": "security",
    "type": "essay",
-   "master": "1) Generate a key pair (private + public key). 2) Create a Certificate Signing Request (CSR) with the public key and company/domain details. 3) Submit the CSR to a Certificate Authority (CA). 4) Prove identity / domain ownership; the CA verifies it. 5) The CA signs and issues the certificate. 6) Install the certificate on the server and enable HTTPS.",
+   "master": [
+    "Generate a key pair (private + public).",
+    "Create a CSR (public key + company/domain details).",
+    "Submit the CSR to a CA.",
+    "The CA verifies your identity / domain.",
+    "The CA signs and issues the certificate.",
+    "Install it on the server and enable HTTPS."
+   ],
    "variants": [
     {
      "exam": "M2425",
@@ -711,7 +728,12 @@
    "key": "essay-caesar-dh",
    "topic": "security",
    "type": "essay",
-   "master": "Sender and receiver first agree a shared key K with Diffie–Hellman (sender secret = 3, receiver secret = 5, shared public value = 2). Each side computes its public value from its secret, exchanges it, then both compute the same K. Encryption at the sender: c = (p + K) mod 144697 for every Unicode character p. Decryption at the receiver: p = (c − K) mod 144697. The modulus is 144697 because the alphabet is all Unicode characters, not 26 letters.",
+   "master": [
+    "Both sides compute the same key K with Diffie–Hellman (secrets 3 and 5, shared value 2).",
+    "Sender: c = (p + K) mod 144697.",
+    "Receiver: p = (c − K) mod 144697.",
+    "144697 = number of Unicode characters (not 26)."
+   ],
    "fix": "الحل المنشور يستخدم mod 26، لكن السؤال يقول عدد حروف Unicode = 144697، فلازم mod 144697. والحل ما حسب الأرقام أصلاً. معادلة Diffie–Hellman الحسابية مو موجودة في أي ملف من المصادر، فما نقدر نحسب K هنا بدون اختراع.",
    "variants": [
     {
@@ -1260,7 +1282,10 @@
    "key": "essay-native-web",
    "topic": "mobile",
    "type": "essay",
-   "master": "Native app: built for and deployed to one platform/OS; downloaded from app stores and runs only on a compatible platform; quality control through user ratings; works more efficiently and makes full use of the hardware (GPS, microphone, accelerometer); time-consuming to develop and port, needs a specialised skillset. Web app: runs inside a browser, built with HTML5, CSS3 and JavaScript; cross-platform; needs less skill; slower and less responsive with limited hardware access; security issue: reveals its source code.",
+   "master": [
+    "Native: one platform; app stores + ratings; efficient; full hardware use; slow to develop and port; specialised skills.",
+    "Web: runs in the browser (HTML5, CSS3, JS); cross-platform; less skill; slower; limited hardware; reveals source code."
+   ],
    "variants": [
     {
      "exam": "FQA",
@@ -1275,7 +1300,12 @@
    "topic": "mobile",
    "type": "essay",
    "practical": true,
-   "master": "See the Task 4 answer bank in the practical chapter.",
+   "master": [
+    "Native: full hardware use, most efficient, needs platform skills.",
+    "Web: in the browser, limited hardware, easiest skills.",
+    "Hybrid: one web code base, some hardware through Cordova plug-ins.",
+    "Suggest hardware that fits the story (e.g. GPS, camera)."
+   ],
    "variants": [
     {
      "exam": "M24D",
@@ -1558,7 +1588,11 @@
    "key": "essay-openstack-nodes",
    "topic": "design",
    "type": "essay",
-   "master": "Compute node: the host computer for the guest VMs. When a VM is launched, the controller node posts a message to the chosen compute node, which loads the image from image storage. It also runs a network service that configures the interfaces and bridges the VM uses, and gives each VM ephemeral storage. Network node: manages the network elements VMs use to reach the internet: assigning IP addresses to VMs and routing traffic among VMs and between VMs and the internet.",
+   "master": [
+    "Draw: controller, network, compute nodes, images, storage, two networks, internet.",
+    "Compute node: hosts the VMs; loads the image; sets up VM networking; ephemeral storage.",
+    "Network node: gives VMs IP addresses; routes traffic between VMs and to the internet."
+   ],
    "variants": [
     {
      "exam": "FQA",
@@ -1577,7 +1611,11 @@
    "key": "essay-dmz",
    "topic": "design",
    "type": "essay",
-   "master": "A DMZ is a network region between two firewalls: an exterior firewall protecting the whole network and an interior firewall protecting the intranet. Externally accessible services (e.g. web servers) are placed in the DMZ.",
+   "master": [
+    "A network area between two firewalls.",
+    "Exterior firewall protects the whole network; interior firewall protects the intranet.",
+    "Public services (web servers) sit in the DMZ."
+   ],
    "variants": [
     {
      "exam": "M2425",
@@ -1798,7 +1836,11 @@
    "key": "essay-service-models",
    "topic": "models",
    "type": "essay",
-   "master": "SaaS: ready applications used over the internet (e.g. Gmail); the user manages no servers or systems. PaaS: a platform to develop and run applications (e.g. Google App Engine); the provider manages the infrastructure, the user manages the application. IaaS: provides servers, storage and networks (e.g. Amazon EC2); the user installs and manages the OS and applications.",
+   "master": [
+    "SaaS: ready app over the internet; user manages nothing (Gmail).",
+    "PaaS: platform to build and run your app; provider manages infrastructure (Google App Engine).",
+    "IaaS: servers, storage, networks; user manages OS and apps (Amazon EC2)."
+   ],
    "variants": [
     {
      "exam": "M2526",
@@ -2047,7 +2089,11 @@
    "key": "json-to-xml",
    "topic": "practical",
    "type": "essay",
-   "master": "Add one root element, one child element per array item, and one element per field; element names cannot contain spaces.",
+   "master": [
+    "One root element (named after the array).",
+    "One element per array item; one child element per field.",
+    "No spaces in element names: Premier League → PremierLeague."
+   ],
    "variants": [
     {
      "exam": "FQA",
@@ -2096,7 +2142,10 @@
    "key": "soap-complete",
    "topic": "practical",
    "type": "essay",
-   "master": "Response element is <ns2:opNameResponse> containing <return>; fix mismatched open/close tags.",
+   "master": [
+    "Fix the request's closing tag to match its opening tag.",
+    "Response: <ns2:opNameResponse> with <return>value</return> inside."
+   ],
    "variants": [
     {
      "exam": "M24D",
@@ -2460,7 +2509,14 @@
    "key": "essay-ds-steps",
    "topic": "security",
    "type": "essay",
-   "master": "Sender: (1) writes the message and hashes it; (2) encrypts the message digest with the sender's private key; (3) sends the plaintext message and the encrypted digest. Receiver: (1) decrypts the digest with the sender's public key; (2) re-computes the digest by hashing the plaintext; (3) compares the two digests: any difference means the message was tampered with or did not come from the sender.",
+   "master": [
+    "Sender: hash the message.",
+    "Sender: encrypt the digest with the sender's private key.",
+    "Sender: send the message + encrypted digest.",
+    "Receiver: decrypt the digest with the sender's public key.",
+    "Receiver: hash the message again and compare.",
+    "Different = tampered with, or not from the sender."
+   ],
    "variants": [
     {
      "exam": "F20Su",
@@ -2489,7 +2545,11 @@
    "key": "essay-pk-ds",
    "topic": "security",
    "type": "essay",
-   "master": "Public key encryption uses a pair of related keys: the public key encrypts and the private key decrypts (or the other way round). A digital signature is achieved by encrypting with the sender's private key, so anyone can decrypt with the related public key; this identifies the author, like a written signature.",
+   "master": [
+    "Two related keys: public encrypts, private decrypts (or vice versa).",
+    "Signature: sender encrypts with the private key; anyone decrypts with the public key.",
+    "This proves who wrote it, like a written signature."
+   ],
    "variants": [
     {
      "exam": "F25F",
@@ -2503,7 +2563,12 @@
    "key": "essay-digest-steps",
    "topic": "security",
    "type": "essay",
-   "master": "Digest authentication protects the credentials with the MD5 hash. (1) The user requests a restricted resource and the server answers 'unauthorised' together with a unique nonce. (2) The client sends the user name (not the password) with the MD5 hash of the credentials and the nonce. (3) The server looks up the user's password and computes the same MD5 hash with its copy of the nonce. (4) Equal hashes: access granted; otherwise denied. The password is never transmitted.",
+   "master": [
+    "Client requests a restricted resource; server replies 'unauthorised' + a nonce.",
+    "Client sends the user name + MD5 hash of the credentials and nonce.",
+    "Server computes the same hash with its nonce and compares.",
+    "Match: access granted; no match: denied. The password never travels."
+   ],
    "variants": [
     {
      "exam": "F21S",
@@ -2517,7 +2582,10 @@
    "key": "essay-sym-confidentiality",
    "topic": "security",
    "type": "essay",
-   "master": "Sender: encrypts the plaintext with an encryption algorithm and the common secret key, producing the ciphertext. Receiver: restores the plaintext from the ciphertext with the decryption algorithm and the same secret key.",
+   "master": [
+    "Sender: plaintext + encryption algorithm + shared secret key → ciphertext.",
+    "Receiver: ciphertext + decryption algorithm + the same key → plaintext."
+   ],
    "variants": [
     {
      "exam": "F21Su",
@@ -2531,7 +2599,10 @@
    "key": "essay-sym-vs-asym",
    "topic": "security",
    "type": "essay",
-   "master": "Symmetric: the same key encrypts and decrypts; disadvantage: the difficulty of exchanging the key. Asymmetric: two related keys produced in pairs, one encrypts and the other decrypts (and vice versa); disadvantage: it consumes more time and processing.",
+   "master": [
+    "Symmetric: one key encrypts and decrypts; disadvantage: hard to exchange the key.",
+    "Asymmetric: two related keys (one encrypts, the other decrypts); disadvantage: more time and processing."
+   ],
    "variants": [
     {
      "exam": "X3",
@@ -2545,7 +2616,11 @@
    "key": "essay-cia",
    "topic": "security",
    "type": "essay",
-   "master": "Confidentiality: data confidentiality (private information is not disclosed to unauthorised people) and privacy (individuals control what is collected about them and who sees it). Integrity: data integrity (information and programs change only in a specified, authorised way) and system integrity (the system does its intended function unimpaired). Availability: systems work promptly and service is not denied to authorised users.",
+   "master": [
+    "Confidentiality: data confidentiality + privacy.",
+    "Integrity: data integrity + system integrity.",
+    "Availability: systems work promptly; service not denied to authorised users."
+   ],
    "variants": [
     {
      "exam": "X5",
@@ -2559,7 +2634,13 @@
    "key": "essay-openstack-arch",
    "topic": "design",
    "type": "essay",
-   "master": "OpenStack is an open-source IaaS platform. Controller node: the central management point; runs the core services (images, storage control, orchestration) and provides the APIs and the dashboard. Network node: lets VMs talk to each other and to the internet (IP addresses, routing, bridging). Compute node: hosts the VMs; loads the image, configures the VM's network interfaces, gives ephemeral storage. Image storage: VM disk images used as templates. Storage node: persistent storage (virtual disks) for VMs. Management: web dashboard and RESTful APIs.",
+   "master": [
+    "OpenStack: open-source IaaS platform.",
+    "Controller node: central management, core services, APIs and dashboard.",
+    "Network node: IP addresses, routing, bridging for VMs.",
+    "Compute node: hosts VMs; loads images; ephemeral storage.",
+    "(Any three nodes are enough.)"
+   ],
    "variants": [
     {
      "exam": "F25F",
@@ -2573,7 +2654,11 @@
    "key": "essay-aws-openstack",
    "topic": "design",
    "type": "essay",
-   "master": "Computing: AWS EC2 instances (VMs) with its own image format AMI; OpenStack Nova manages the lifecycle of compute instances. Networking: AWS Route 53 is the DNS service that registers domains and directs traffic; OpenStack Neutron gives network connectivity as a service with an API to define networks. Storage: AWS S3 object storage for static content (each object has an HTTP URL) and CloudFront edge caching; OpenStack Swift object storage over a RESTful HTTP API and Cinder persistent block storage.",
+   "master": [
+    "Computing: AWS EC2 (AMI images) | OpenStack Nova.",
+    "Networking: AWS Route 53 (DNS) | OpenStack Neutron.",
+    "Storage: AWS S3 + CloudFront | OpenStack Swift + Cinder."
+   ],
    "variants": [
     {
      "exam": "F21S",
@@ -2592,7 +2677,11 @@
    "key": "essay-infra-design",
    "topic": "design",
    "type": "essay",
-   "master": "Draw the traditional design and connect every part: the exterior firewall, the DMZ with the externally accessible services (the web servers behind the load balancer), the interior firewall protecting the intranet where the database sits, and the local DNS server. The marks: DMZ 4, database 4, local DNS server 4, connections 4.",
+   "master": [
+    "Draw: exterior firewall → DMZ (web servers) → interior firewall → intranet with the database.",
+    "Add the local DNS server.",
+    "Draw every connection (a quarter of the marks)."
+   ],
    "variants": [
     {
      "exam": "F20Su",
@@ -2606,7 +2695,11 @@
    "key": "essay-vm-containers",
    "topic": "models",
    "type": "essay",
-   "master": "VM model: each VM needs its own guest OS, even when two VMs run the same application. Container model: containers use the host OS and need no guest OS; containers running the same application can share common functionality such as the Bin/Libs middleware.",
+   "master": [
+    "VM: each VM needs its own guest OS, even for the same app.",
+    "Container: uses the host OS, no guest OS.",
+    "Containers running the same app share Bin/Libs."
+   ],
    "variants": [
     {
      "exam": "F20Su",
@@ -2625,7 +2718,11 @@
    "key": "essay-ucsb-nist",
    "topic": "models",
    "type": "essay",
-   "master": "NIST: three services (SaaS, PaaS, IaaS) in the abstraction layer over one physical layer (server, storage and network). UCSB+IBM: five layers, two more than NIST, and five services: cloud applications (SaaS), cloud software environments (PaaS), cloud software infrastructure (IaaS, DaaS, CaaS), then software kernels and middleware, and firmware/hardware (HaaS); the physical layer is split to separate the software that manages the hardware from the hardware.",
+   "master": [
+    "NIST: 3 services (SaaS, PaaS, IaaS) over one physical layer.",
+    "UCSB+IBM: 5 layers and 5 services (SaaS, PaaS, IaaS, DaaS, CaaS).",
+    "UCSB+IBM splits the physical layer: software kernels + firmware/hardware (HaaS)."
+   ],
    "variants": [
     {
      "exam": "X4",
@@ -2639,7 +2736,11 @@
    "key": "essay-rwd-techniques",
    "topic": "mobweb",
    "type": "essay",
-   "master": "Fluid design: widths in percentages of the viewport instead of pixels. Flexible images: the whole image shrinks as the viewport narrows instead of being cropped. CSS media queries: the same HTML with different CSS for different screen widths; the widths where the display changes are the breakpoints.",
+   "master": [
+    "Fluid design: widths in percentages, not pixels.",
+    "Flexible images: the whole image shrinks, not cropped.",
+    "CSS media queries: different CSS per screen width (at breakpoints)."
+   ],
    "variants": [
     {
      "exam": "F20Su",
@@ -2658,7 +2759,11 @@
    "key": "essay-screen-size",
    "topic": "mobweb",
    "type": "essay",
-   "master": "Do nothing; maintain separate websites for desktop and mobile devices; have one website that works for both desktop and mobile devices.",
+   "master": [
+    "Do nothing.",
+    "Separate websites for desktop and mobile.",
+    "One website for both desktop and mobile."
+   ],
    "variants": [
     {
      "exam": "F25F",
@@ -2677,7 +2782,11 @@
    "key": "to-json",
    "topic": "practical",
    "type": "essay",
-   "master": "Build the JSON from the outside in: the root becomes an object, a repeated element becomes an array, attributes become normal name/value pairs, and a composed name (Trip_driver_name) becomes a nested object.",
+   "master": [
+    "Root → object; repeated element → array.",
+    "Attribute (category=\"…\") → normal pair.",
+    "Trip_driver_name → \"driver\": { \"name\": … }."
+   ],
    "variants": [
     {
      "exam": "F20Su",
@@ -2696,7 +2805,11 @@
    "key": "html-page",
    "topic": "practical",
    "type": "essay",
-   "master": "A complete page: <html><head><title>…</title></head><body> with one <form method=\"POST\" action=\"…/service\">, one labelled text input per value, and a submit button.",
+   "master": [
+    "<html><head><title>BorrowingPage</title></head><body>",
+    "<form method=\"post\" action=\"./borrow\">",
+    "One <label> + <input> per value; a submit button."
+   ],
    "variants": [
     {
      "exam": "F20Su",
@@ -2710,7 +2823,11 @@
    "key": "rest-pathparam",
    "topic": "practical",
    "type": "essay",
-   "master": "@GET + @Path(\"calculateDiff/{latitude1}/{longitude1}/{latitude2}/{longitude2}\") + @Produces(MediaType.TEXT_HTML); each value is read with @PathParam; the example URL is the class path followed by the four values.",
+   "master": [
+    "@GET + @Path(\"calculateDiff/{latitude1}/{longitude1}/{latitude2}/{longitude2}\") + @Produces(TEXT_HTML).",
+    "Read each value with @PathParam, parse to double, call calculateHaversine.",
+    "Example URL: class path + calculateDiff/24.71/46.67/24.77/46.73."
+   ],
    "variants": [
     {
      "exam": "F20Su",

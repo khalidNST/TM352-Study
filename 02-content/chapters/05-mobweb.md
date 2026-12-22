@@ -27,7 +27,7 @@ block: Block 3 · Part 1
 والسبب اللي يخلي المصمم يفكر بهذا كله: لازم [[t-audience|يعرف جمهوره]]، وجزء كبير منه على الجوال. هذي الجملة جت صح/خطأ وجوابها صح.
 
 ::: q essay-screen-size
-جا مرتين بخمس درجات: درجة لـ [[t-donothing|do nothing]]، ودرجتين لـ [[t-separate|الموقع المنفصل]]، ودرجتين لـ [[t-onesite|الموقع الواحد]]. اكتب الاسم مع جملة توضيح لكل وحدة.
+ثلاث حلول، واكتب جنب كل واحد جملة توضيح قصيرة.
 :::
 
 ## التصميم المتجاوب · Responsive web design {#mw-rwd old="s6-3,s6-3-1" keys="essay-rwd-techniques" src="B3P1:p6-p11; Review:q43,q60-63; 3in1:p5; part2-examples:p2; part1-examples:p1"}
@@ -61,7 +61,7 @@ A: False. These widths are called breakpoints. Media queries are the CSS rules u
 :::
 
 ::: q essay-rwd-techniques
-مرة «List» بثلاث درجات (الأسماء تكفي)، ومرة «Describe» بست درجات (درجة للاسم ودرجة للشرح). الثلاثة: [[t-fluid|Fluid design]]، و[[t-flexible|Flexible images]]، و[[t-mq|CSS media queries]]. وفي الشرح الثالث اذكر [[t-breakpoint|الـ breakpoints]].
+«List» الأسماء تكفي، و«Describe» اسم + جملة لكل وحدة.
 :::
 
 ## البداية: WAP 2.0 · The first mobile web {#mw-wap old="s6-1" src="B3P1:p2; Review:q56"}

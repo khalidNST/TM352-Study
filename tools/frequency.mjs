@@ -77,7 +77,7 @@ for (const t of order) {
   md += `\n### ${bank.topics[t].en}\n\n| Key | × | Variants | Master answer |\n|---|---|---|---|\n`;
   for (const k of keys) {
     const vs = nonChoice(k).map((v) => `${ex(v.exam)} (P${v.part}) — “${v.q.replace(/\|/g, "/")}”`).join("<br>");
-    md += `| \`${k.key}\`${k.fix ? " ⚠" : ""} | ${nonChoice(k).length} | ${vs} | ${k.master.replace(/\|/g, "/")} |\n`;
+    md += `| \`${k.key}\`${k.fix ? " ⚠" : ""} | ${nonChoice(k).length} | ${vs} | ${[k.master].flat().join(" ").replace(/\|/g, "/")} |\n`;
   }
 }
 

@@ -56,11 +56,11 @@ block1: true
 :::
 
 ::: q essay-ds-steps
-هذا أكثر سؤال مقالي تكرر في الأمن، وجا بأسماء مختلفة: علي وحسام، وعلياء ودينا، وبدون أسماء («steps for applying digital signature»). التوزيع في نموذج الإجابة: ثلاث خطوات عند المرسل، وثلاث عند المستقبل، ودرجة لجملة الختام: أي اختلاف يعني إن الرسالة [[t-hash|تعدّلت]] أو إنها مو من المرسل. واكتب «المرسل» و«المستقبل» كعناوين واضحة.
+ثلاث خطوات للمرسل وثلاث للمستقبل وجملة الختام، واكتب «Sender» و«Receiver» كعناوين.
 :::
 
 ::: q essay-pk-ds
-جزئين: أول شي [[t-asymmetric|زوج المفاتيح]] (العام يشفّر والخاص يفك، أو العكس). بعدين [[t-signature|التوقيع]]: المرسل يشفّر بمفتاحه الخاص، وأي أحد يفك بمفتاحه العام، فنعرف مين كتب الرسالة مثل التوقيع بالقلم.
+جزئين: [[t-asymmetric|زوج المفاتيح]]، وبعدين [[t-signature|التوقيع]] بالمفتاح الخاص.
 :::
 
 ::: trick
@@ -99,11 +99,11 @@ A: False. Username and password is "what you know".
 في [[t-basic|Basic]] كلمة المرور تمشي على الشبكة بترميز Base64، وأي أحد يلتقطها يقدر يفكها. في [[t-digest|Digest]] السيرفر يرسل [[t-nonce|nonce]]، والعميل يرد بـ [[t-md5|MD5 hash]]، فكلمة المرور نفسها ما تمشي أبداً، والـ nonce يمنع إعادة استخدام رد قديم.
 
 ::: q essay-basic-digest
-الجواب ثلاث نقاط: كيف يشتغل كل واحد، ومين يستخدم [[t-md5|MD5]] (الـ [[t-digest|Digest]])، وليش هو أأمن: كلمة المرور ما تمشي على الشبكة، والـ [[t-nonce|nonce]] يمنع الـ replay.
+ثلاث نقاط: كيف يشتغل [[t-basic|Basic]]، وكيف يشتغل [[t-digest|Digest]]، وليش Digest أأمن.
 :::
 
 ::: q essay-digest-steps
-نفس بداية Basic: السيرفر يرد «unauthorised»، بس هنا يرسل معه [[t-nonce|nonce]]. العميل يرسل اسم المستخدم بدون كلمة المرور، مع [[t-md5|MD5 hash]] للبيانات والـ nonce. السيرفر يحسب نفس الهاش ويقارن. واختم بالجملة اللي تجيب الدرجة: كلمة المرور ما تنرسل أبداً.
+مثل Basic، بس السيرفر يرسل [[t-nonce|nonce]]، والعميل يرسل [[t-md5|هاش]] بدل كلمة المرور.
 :::
 
 وفي سؤال اختيار من Summer 2020/2021: «السيرفر يتحقق من العميل عن طريق...» والخيارات Digest و Basic و [[t-clientcert|Client certificate]]. الجواب **All of the choices**.
@@ -113,7 +113,7 @@ A: False. Username and password is "what you know".
 العميل يطلب رابط محمي، والسيرفر يرد [[t-401|401]]، والمستخدم يدخل بياناته، والعميل يعيد الطلب مع الهيدر، والسيرفر يتحقق.
 
 ::: q essay-basic-steps
-اكتب الخطوات الخمس بالترتيب. أهم نقطتين: رد [[t-401|401]] قبل إدخال البيانات، وإن البيانات تنرسل بـ Base64 في الهيدر.
+خمس خطوات بالترتيب، وأهمها رد [[t-401|401]] قبل إدخال البيانات.
 :::
 
 ## الشهادات الرقمية · Certificates & CA {#s-ca old="s1-8" keys="essay-ca-steps" src="Mock24-25-Solved:p5; Mock25-26-Solved:p3; Review:q71,q75,q79"}
@@ -131,7 +131,7 @@ A: False. Username and password is "what you know".
 والشهادة نفسها [[t-certdef|وثيقة موقّعة]] تربط المفتاح العام بهوية الشركة. والـ CA طرف ثالث موثوق، يتأكد من الشركة من سجلاتها أو وكالات الائتمان، وبعدين يوقّع بمفتاحه الخاص. ولما تتركّب الشهادة، المستخدم يطمّن إن الموقع فعلاً للشركة وإن الاتصال مشفّر.
 
 ::: q essay-ca-steps
-جا مرتين بنفس النص. احفظ ست خطوات بالترتيب، وأهم كلمتين لازم يطلعون في جوابك: [[t-csr|CSR]] و[[t-ca|CA]].
+ست خطوات، ولازم تطلع فيها كلمتين: [[t-csr|CSR]] و[[t-ca|CA]].
 :::
 
 ## المفتاح المتماثل وغير المتماثل · Symmetric vs asymmetric {#s-keys old="s1-4,s1-4-1,s1-4-2" keys="essay-sym-confidentiality,essay-sym-vs-asym" src="FQA-Answers:p2-p3; T/F:p3-p4; Review:q10; 3in1:p18; part2-examples:p3"}
@@ -155,11 +155,11 @@ A: False. Username and password is "what you know".
 انتبه: نفس قصة عمر وأحمد جت في Summer 2021/2022 بس **بالمفتاح المتماثل**. هنا ما فيه عام وخاص: [[t-sym-steps|مفتاح سري واحد]] يشفّر عند عمر ويفك عند أحمد.
 
 ::: q essay-sym-confidentiality
-خطوتين بس: عند المرسل النص الأصلي (plaintext) + خوارزمية تشفير + المفتاح السري المشترك ← ciphertext. وعند المستقبل نفس المفتاح + خوارزمية فك ← يرجع النص الأصلي. لا تذكر مفتاح عام أو خاص هنا.
+خطوتين بمفتاح سري واحد، وما فيه مفتاح عام أو خاص هنا.
 :::
 
 ::: q essay-sym-vs-asym
-سوّها جدول بعمودين: المتماثل وغير المتماثل. في كل عمود سطر لطريقة الشغل وسطر [[t-key-cons|للعيب]]: المتماثل صعوبة تبادل المفتاح، وغير المتماثل يستهلك وقت ومعالجة أكثر.
+جدول بعمودين: لكل واحد طريقة الشغل و[[t-key-cons|العيب]].
 :::
 
 ## ديفي هيلمان · Diffie–Hellman {#s-dh old="s1-5,s1-5-1" keys="essay-caesar-dh" src="T/F:p1,p8; Mock25-26-Solved:p4"}
@@ -179,7 +179,7 @@ A: False. Diffie–Hellman is used for key exchange, not for encrypting the mess
 :::
 
 ::: q essay-caesar-dh
-المفتاح هنا إن الأبجدية كل حروف Unicode، يعني N = 144697 بدل 26. الطرفين يحسبون نفس المفتاح K بـ [[t-dh|Diffie–Hellman]]، وبعدين يطبّقون [[t-caesar-formula|معادلة Caesar]] بـ mod 144697.
+نفس [[t-caesar-formula|معادلة Caesar]]، بس الـ mod هو 144697 بدل 26، والمفتاح K من [[t-dh|Diffie–Hellman]].
 :::
 
 ::: fix
@@ -216,7 +216,7 @@ A: False. That is Integrity. Authenticity verifies the identity of the sender.
 :::
 
 ::: q essay-cia
-السؤال جا بثمان درجات: ثلاث للسرية، وثلاث للسلامة، وثنتين للتوفر. يعني لازم تكتب [[t-cia-sub|المفهومين]] تحت كل من السرية والسلامة، مو تعريف واحد بس.
+السرية والسلامة كل وحدة لها [[t-cia-sub|مفهومين]]، اكتبهم الاثنين مع تعريف قصير.
 :::
 
 ## أصناف التهديدات · Threat classes {#s-threats old="s1-2" src="T/F:p1-p4"}
@@ -327,7 +327,7 @@ A: Plug-ins belong to hybrid (Cordova) apps. A web app reaches the hardware only
 العيوب: ياخذ وقت في التطوير، و[[t-port|نقله لمنصة ثانية]] صعب، ويحتاج مهارات متخصصة لكل منصة.
 
 ::: q essay-native-web
-السؤال يبيك تقارن بين نوعين، فاكتب خمس نقاط لكل واحد. خذها من [[t-native|Native]] (منصة وحدة، متاجر، تقييمات، كفاءة وهاردوير كامل، وقت ومهارات) ومن [[t-webapp|Web]] (متصفح، كل المنصات، مهارات أقل، أبطأ وهاردوير محدود، يكشف الكود).
+سطر لكل نوع فيه خمس كلمات: المنصة، والكفاءة، والهاردوير، والمهارات، والعيب.
 :::
 
 ## تطبيقات الويب · Web apps {#m-web old="s3-3" src="B3P2:p3-p5,p8; Review:q49,q52,q55,q64-65; part1-examples:p2"}
@@ -455,11 +455,11 @@ block: Block 2 · Part 2
 الـ [[t-compute|Compute node]] هو البيت حق الـ VMs، والـ [[t-netnode|Network node]] مسؤول عن العناوين والتوجيه.
 
 ::: q essay-openstack-nodes
-السؤال يبي رسم + دور عقدتين. ارسم كل العقد والشبكتين، وبعدين اشرح [[t-compute|Compute]] (يحمّل الصورة، ويجهّز الشبكة، وتخزين مؤقت) و[[t-netnode|Network]] (عناوين IP وتوجيه).
+رسم + دور عقدتين: [[t-compute|Compute]] بيت الـ VMs، و[[t-netnode|Network]] للعناوين والتوجيه.
 :::
 
 ::: q essay-openstack-arch
-نسخة أكبر من نفس السؤال في Fall 2025/2026 (10 درجات): درجتين ونص للمقدمة ([[t-openstack|OpenStack]] منصة IaaS مفتوحة المصدر)، ودرجتين ونص لكل عقدة، **وأي ثلاث عقد تكفي**. أسهل ثلاث: [[t-ctrlnode|Controller]] و[[t-netnode|Network]] و[[t-compute|Compute]].
+مقدمة + أي ثلاث عقد. أسهلها [[t-ctrlnode|Controller]] و[[t-netnode|Network]] و[[t-compute|Compute]].
 :::
 
 وفي سؤال اختيار من Summer 2020/2021: «OpenStack basically intended to offer...» والجواب IaaS.
@@ -491,11 +491,11 @@ A: False. The images block is managed by a service running on the controller nod
 :::
 
 ::: q essay-dmz
-لا تكتفي بالرسم: التصحيح يعطي درجتين بس لو رسمت بدون شرح. اذكر الجدارين ([[t-dmz|الخارجي والداخلي]]) ومين ينحط في المنطقة اللي بينهم.
+الرسم لحاله درجتين بس، فاكتب الجدارين ومين ينحط [[t-dmz|بينهم]].
 :::
 
 ::: q essay-infra-design
-هنا السؤال رسم بس (سيناريو باص المدرسة، 15 درجة). نموذج الإجابة يوزّع الدرجات أربع أربع: [[t-dmz|DMZ]]، وقاعدة البيانات، و[[t-dns|سيرفر DNS محلي]]، والخطوط اللي تربطهم. يعني لو رسمت العناصر ونسيت الأسهم بينها، تخسر ربع الدرجة.
+رسم بس: [[t-dmz|DMZ]] وقاعدة البيانات و[[t-dns|DNS]] والأسهم بينهم، كل واحد أربع درجات.
 :::
 
 ## سحابة Amazon · AWS {#d-aws old="s4-3,s4-3-1" keys="essay-aws-openstack" src="B2P2:p18-p29; Review:q14,q73,q78; T/F:p2-p6; 3in1:p10-p11; part2-examples:p6-p7"}
@@ -526,7 +526,7 @@ A: False. Static content is stored in Amazon S3; EC2 is the compute service.
 :::
 
 ::: q essay-aws-openstack
-مرة جا سؤال مقالي، ومرة جدول تعبّيه (درجتين لكل خانة، 12 درجة). اكتب لكل خانة الخدمة ووش تسوي بجملة: الحوسبة [[t-ec2|EC2]] (و AMI) مقابل [[t-nova|Nova]]، والشبكة [[t-route53|Route 53]] مقابل [[t-neutron|Neutron]]، والتخزين [[t-s3|S3]] و [[t-cloudfront|CloudFront]] مقابل Swift و [[t-cinder|Cinder]].
+اسم الخدمة + جملة قصيرة وش تسوي، لكل خانة في الجدول.
 :::
 
 ## خدمات OpenStack · OpenStack services {#d-services old="s4-2-2,s4-2-3" src="Review:q15-17,q39; T/F:p2,p5,p6; FQA-Answers:p2; part1-examples:p2; 3in1:p2"}
@@ -617,7 +617,7 @@ A: False. Each VM needs its own guest OS; sharing libraries is a feature of cont
 :::
 
 ::: q essay-vm-containers
-جا مرتين (5 و 10 درجات) ونموذج الإجابة نقطتين بس: في الـ VM كل وحدة تحتاج guest OS حتى لو تشغّل نفس التطبيق، والحاوية تستخدم [[t-container|نظام المضيف]] بدون guest OS، والحاويات اللي تشغّل نفس التطبيق [[t-sharelibs|تتشارك Bin/Libs]]. ارسم الشكلين جنب بعض لو تقدر.
+ثلاث نقاط تكفي، والفرق كله في [[t-container|نظام التشغيل]] و[[t-sharelibs|المكتبات]].
 :::
 
 ## نماذج الخدمة · SaaS / PaaS / IaaS {#c-service old="s5-2,s5-2-1" keys="essay-service-models" src="B2P1:p10-p14; Review:q29-32,q36-38,q44; Mock25-26-Solved:p3"}
@@ -640,7 +640,7 @@ A: False. Each VM needs its own guest OS; sharing libraries is a feature of cont
 :::
 
 ::: q essay-service-models
-قارن الثلاثة بنفس الترتيب لكل واحد: وش يقدّم، ومين يدير وش، ومثال. الأمثلة من الحل: Gmail للـ [[t-saas|SaaS]]، و Google App Engine للـ [[t-paas|PaaS]]، و Amazon EC2 للـ [[t-iaas|IaaS]].
+لكل نموذج: وش يقدّم، ومين يدير، ومثال.
 :::
 
 ::: fix
@@ -674,7 +674,7 @@ A: False. Deploying your own app with the provider's tools is PaaS.
 | الطبقة الفيزيائية | Server و Storage و Network | Software kernels + Firmware/Hardware (HaaS) |
 
 ::: q essay-ucsb-nist
-السؤال بخمس درجات، ونموذج الإجابة جدول برسمتين: [[t-ucsb-vs-nist|خمس خدمات مقابل ثلاث]]. ارسم الطبقتين لكل نموذج واكتب اسم كل خدمة جنبها.
+ارسم الطبقات لكل نموذج: [[t-ucsb-vs-nist|خمس خدمات مقابل ثلاث]].
 :::
 
 ::: trick
@@ -773,7 +773,7 @@ block: Block 3 · Part 1
 والسبب اللي يخلي المصمم يفكر بهذا كله: لازم [[t-audience|يعرف جمهوره]]، وجزء كبير منه على الجوال. هذي الجملة جت صح/خطأ وجوابها صح.
 
 ::: q essay-screen-size
-جا مرتين بخمس درجات: درجة لـ [[t-donothing|do nothing]]، ودرجتين لـ [[t-separate|الموقع المنفصل]]، ودرجتين لـ [[t-onesite|الموقع الواحد]]. اكتب الاسم مع جملة توضيح لكل وحدة.
+ثلاث حلول، واكتب جنب كل واحد جملة توضيح قصيرة.
 :::
 
 ## التصميم المتجاوب · Responsive web design {#mw-rwd old="s6-3,s6-3-1" keys="essay-rwd-techniques" src="B3P1:p6-p11; Review:q43,q60-63; 3in1:p5; part2-examples:p2; part1-examples:p1"}
@@ -807,7 +807,7 @@ A: False. These widths are called breakpoints. Media queries are the CSS rules u
 :::
 
 ::: q essay-rwd-techniques
-مرة «List» بثلاث درجات (الأسماء تكفي)، ومرة «Describe» بست درجات (درجة للاسم ودرجة للشرح). الثلاثة: [[t-fluid|Fluid design]]، و[[t-flexible|Flexible images]]، و[[t-mq|CSS media queries]]. وفي الشرح الثالث اذكر [[t-breakpoint|الـ breakpoints]].
+«List» الأسماء تكفي، و«Describe» اسم + جملة لكل وحدة.
 :::
 
 ## البداية: WAP 2.0 · The first mobile web {#mw-wap old="s6-1" src="B3P1:p2; Review:q56"}
@@ -1213,7 +1213,7 @@ Task 4 جا في كل ورقة عملي عندنا، بس كل مرة بزاوي
 وفي Summer 2020/2021 جا بشكل أكبر (15 درجة): تطبيق تسجيل لقاح COVID-19، وقارن **web app مقابل mobile app** في جدول بأربع نقاط. هذي [[t-angle-ux|الزاوية الخامسة]]: كل خانة درجة ونص، والقرار في الآخر ثلاث درجات. نموذج الإجابة قبل اختيار hybrid عشان يرسل الموقع بتعديل بسيط، وقال إن أي اختيار مبرّر ياخذ الدرجة.
 
 ::: q task4
-الدرجة على شيئين: المقارنة الصحيحة حسب الزاوية المطلوبة، واقتراح هاردوير يناسب القصة. لا تكتب إن تطبيق الويب يستخدم plug-ins، لأنها حق الـ hybrid.
+اختار الزاوية اللي يطلبها السؤال، وما تكتب إن تطبيق الويب يستخدم plug-ins لأنها حق الـ hybrid.
 :::
 
 | السيناريو | اقتراح هاردوير |
@@ -1618,7 +1618,7 @@ Task 4: زاوية الهاردوير، مع اقتراح GPS. مثال المل
 القواعد ثلاث: [[t-root|عنصر جذر]] واحد، و[[t-item|عنصر لكل عنصر في المصفوفة]] وداخله عنصر لكل حقل، و[[t-nospace|بدون مسافات]] في الأسماء.
 
 ::: q json-to-xml
-من أكثر أسئلة المادة تكرار، والـ Premier League لحاله جا ثلاث مرات. أكثر خطأ يسقط الدرجة هو المسافة في اسم العنصر: Premier League تصير PremierLeague، و Matches played تصير MatchesPlayed. حتى نماذج الإجابة الرسمية كتبت `< Premier League >` بمسافات، وهذا XML غير صحيح.
+أكثر خطأ يسقط الدرجة [[t-nospace|المسافة في اسم العنصر]]، حتى النماذج الرسمية وقعت فيه.
 :::
 
 التوزيع في Fall 2025/2026: درجتين لكل كائن، ودرجة للجذر، ودرجة لإن الـ XML صحيح (well-formed). وفيه ثلاث أشكال جت في الأوراق: مصفوفة كائنات (Premier League و employees)، و[[t-named|كائنات لها أسماء]] (Laptop specs و Trips)، و[[t-nested|كائن داخل كائن]] (السائق والراكب في Trips).
@@ -1756,7 +1756,7 @@ Task 4: زاوية الهاردوير، مع اقتراح GPS. مثال المل
 السؤال جا بالعكس مرتين: من XML إلى JSON (bookstore)، ومن جدول إلى JSON (Trips). القواعد ثلاث: [[t-tj-repeat|العنصر المتكرر يصير مصفوفة]]، و[[t-tj-attr|الـ attribute يصير زوج عادي]]، و[[t-tj-compose|الشرطة السفلية تعني كائن داخل كائن]].
 
 ::: q to-json
-توزيع bookstore: درجة للجذر، ودرجة لمصفوفة book، ودرجتين لكل كتاب (نص درجة منها لـ category)، ودرجة زيادة لمصفوفة المؤلفين في الكتاب الثالث. يعني الدرجة الزيادة على [[t-tj-repeat|المتكرر]].
+الدرجة الزيادة على [[t-tj-repeat|العنصر المتكرر]]: المؤلفين في الكتاب الثالث مصفوفة.
 :::
 
 :::: reveal أظهر الحل: bookstore (XML → JSON)
@@ -2085,7 +2085,7 @@ Example URL: http://School_site/BusMonitoring/BusLocation/calculateDiff/24.71/46
 ::::
 
 ::: q rest-pathparam
-التوزيع من نموذج الإجابة: @GET درجتين، و@Path بالقوالب أربع، و@Produces درجة، ورأس الدالة درجتين ونص، والـ return درجتين ونص، ومثال الرابط ثلاث. انتبه لترتيب الدالة الجاهزة: longitude قبل latitude، عكس ترتيب الرابط. ونموذج الإجابة أرسل النصوص للدالة مباشرة وهي تاخذ double، فحوّلها بـ Double.parseDouble.
+ما فيه فورم، فالقيم في الرابط، وانتبه إن الدالة تاخذ longitude قبل latitude.
 :::
 
 ## إكمال رسالة SOAP · SOAP completion {#p-soap old="s7-7" keys="soap-complete" src="TM352-Mock_Exam.docx p.4"}
@@ -2098,7 +2098,7 @@ Example URL: http://School_site/BusMonitoring/BusLocation/calculateDiff/24.71/46
 خدمة areaOfCircle (المساحة = 3.14 × r²) ونصف القطر 2.0. الـ response اسمه [[t-soapresp|اسم العملية + Response]]، والقيمة داخل return. وفي الـ request غلطة لازم تصلّحها: [[t-closetag|الوسم يقفل باسم ثاني]].
 
 ::: q soap-complete
-الحل نقطتين: صلّح الإغلاق في الـ request ليصير areaOfCircle، واكتب الـ response باسم areaOfCircleResponse وداخله return بالقيمة 12.56.
+مثال الورقة: صلّح الإغلاق إلى areaOfCircle، والرد areaOfCircleResponse وداخله return = 12.56.
 :::
 
 ```xml
@@ -2276,7 +2276,7 @@ Responsive: fluid و صور مرنة و media queries. المنفذ 80 للـ HT
 - [[t-c-submit|submit]]: زر الإرسال.
 
 ::: q html-page
-سؤال الجزء الثاني في Summer 2020/2021 كان فورم بس، بدون خدمة (10 درجات): الهيكل درجتين، والعنوان درجة، والفورم سبع (الوسم، والـ method، والـ action اللي ينتهي بـ /borrow، وثلاث حقول، وزر الإرسال). نموذج الإجابة كتب `<label/>` بالغلط، والصحيح `</label>`.
+الفورم لحاله سبع درجات: الوسم، والـ method، والـ action، والحقول، وزر الإرسال.
 :::
 
 :::: reveal أظهر الحل: BorrowingPage
