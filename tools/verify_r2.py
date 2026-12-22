@@ -1,7 +1,7 @@
 """Revision-2 checks with Playwright (uses the locally installed Chrome).
 Run with the site served on http://127.0.0.1:8352 :  python tools/verify_r2.py
 Writes screenshots to verify/r2/ and prints a PASS/FAIL report."""
-import json, sys, time
+import json, re, sys, time
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 
@@ -116,7 +116,9 @@ with sync_playwright() as p:
         # final bank: all choice questions by exam + short theory answers
         go(page, "#/f/exams/x-choices"); clear_toasts(page)
         n_cards = page.locator("#x-choices .qcard.choice").count()
-        check(f"{size}: final bank has all 90 choice questions (9 papers)", n_cards == 90 and page.locator("#x-choices .exam-paper").count() == 9, str(n_cards))
+        bank_m = re.search(r"(\d+) اختبار، (\d+) سؤال", (Path(__file__).resolve().parent.parent / "03-site" / "data" / "content.json").read_text(encoding="utf-8"))
+        n_papers, n_q = int(bank_m.group(1)), int(bank_m.group(2))
+        check(f"{size}: final bank has all {n_q} choice questions ({n_papers} papers)", n_cards == n_q and page.locator("#x-choices .exam-paper").count() == n_papers, str(n_cards))
         bc = page.locator("#x-choices .qcard.choice").first
         bc.locator(".opt").nth(0).click(); bc.locator(".submit").click(); page.wait_for_timeout(200)
         bc.evaluate("c=>{c.scrollIntoView({block:'start'});window.scrollBy(0,-110)}"); page.wait_for_timeout(200)

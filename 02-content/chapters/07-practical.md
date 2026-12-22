@@ -89,14 +89,14 @@ A: Native: full use. Web: limited. Hybrid: some, through Cordova plug-ins. Sugge
 ### قواعد القرار · Decision rules {#p-build-rules src="Model answers of all Part III papers"}
 
 ::: terms
-- {#t-rule-method} **POST or GET**: default to POST with @FormParam (every model answer uses it). Use GET with @QueryParam only if the question says the values are sent in the URL. The four pieces must match: @POST/@GET, @FormParam/@QueryParam, @Consumes (POST only), and the form's method.
+- {#t-rule-method} **POST or GET**: default to POST with @FormParam (every form-based model answer uses it). Use GET only when the values are part of the URL: with @PathParam when the paper asks for "an example of the URL" (the School bus paper), with @QueryParam only if it says the values come after a ?. The four pieces must match: @POST/@GET, @FormParam/@PathParam/@QueryParam, @Consumes (POST only), and the form's method.
 - {#t-rule-type} **String or double parameter**: both are valid Java, because JAX-RS converts a @FormParam to double by itself. The model answers use String + Double.parseDouble, so prefer that. A number you compute with must become double; an ID, name or type you compare stays a String and is compared with .equals().
 - {#t-rule-throws} **throws**: reading a file → throws FileNotFoundException. Writing a file → throws IOException (it covers both). No file → no throws.
 - {#t-rule-template} **Missing JSON template**: invent an example file, write it as a comment above the code, and make the code match it.
 - {#t-rule-getobj} **getJsonObject(i) or getJsonObject("name")**: on a JsonArray it takes an index and returns one element (one card of the list). On a JsonObject it takes a key.
 :::
 
-[[t-rule-method|POST أو GET]]: كل حلول الاختبارات استخدمت POST مع @FormParam، فخلّه الافتراضي. GET مع @QueryParam ما جا في أي اختبار، تستخدمه بس لو السؤال قال صراحة إن القيم تنرسل في الرابط. والمهم إن القطع الأربع تتطابق.
+[[t-rule-method|POST أو GET]]: كل حلول الاختبارات اللي فيها فورم استخدمت POST مع @FormParam، فخلّه الافتراضي. الاستثناء الوحيد جا في Summer 2020/2021 (باص المدرسة): ما فيه فورم، والقيم جزء من الرابط نفسه، والسؤال طلب «example of the URL». هناك الحل @GET مع @PathParam، وشرحه في [[t-pp-path|قسم الـ @PathParam]]. أما @QueryParam فما جا في أي اختبار. والمهم إن القطع الأربع تتطابق.
 
 ```java
 // default (every model answer)                 // only if the paper sends values in the URL
@@ -226,9 +226,12 @@ A: readObject(), then getJsonArray("SAR2Any"). The file is an object that holds 
 - {#t-angle-skills} **Angle 2 — development skills**: Native needs a specialised skillset for each platform and is time-consuming to develop and port. Web needs less skill and experience (HTML5, CSS3, JavaScript). Hybrid needs no native skills; web skills allow quick deployment to many platforms without knowing device-specific APIs.
 - {#t-angle-native} **Angle 3 — native pros and cons**: Pros: better performance, full hardware use, distribution and quality control through app stores. Cons: time-consuming and hard to develop, hard to port to another platform, needs specialised skills.
 - {#t-angle-resp} **Angle 4 — responsiveness**: Native apps are the most efficient and responsive. Web apps are slower to load and less responsive, but responsive design adapts their layout to any screen. Hybrid apps run web code in a native web view and use plug-ins for device features.
+- {#t-angle-ux} **Angle 5 — web app vs mobile app (user experience and cost)**: Installation: a native app must be installed (somehow easy); a web app needs no installation. Access time: native is fast and can work offline; web is slower because it needs an internet connection. Development and update cost: native must be built and updated on each of the most popular OSs; web is built and updated once. Technologies: native libraries (iOS Objective-C/Swift, Android Java) against HTML, CSS and JavaScript. Device resources: native makes full use of the hardware (GPS for the user's location, microphone, accelerometer); web uses it less efficiently.
 :::
 
-Task 4 جا في الأوراق التسع كلها، بس كل مرة بزاوية: [[t-angle-hw|الهاردوير]]، أو [[t-angle-skills|المهارات]]، أو [[t-angle-native|مميزات وعيوب الـ native]]، أو [[t-angle-resp|الاستجابة]]. اقرأ السؤال، واختر الزاوية، واكتب ثلاث نقاط (native و web و hybrid)، وأضف اقتراح هاردوير لو طُلب.
+Task 4 جا في كل ورقة عملي عندنا، بس كل مرة بزاوية: [[t-angle-hw|الهاردوير]] (وهي الأكثر)، أو [[t-angle-skills|المهارات]]، أو [[t-angle-native|مميزات وعيوب الـ native]]، أو [[t-angle-resp|الاستجابة]]. اقرأ السؤال، واختر الزاوية، واكتب ثلاث نقاط (native و web و hybrid)، وأضف اقتراح هاردوير لو طُلب.
+
+وفي Summer 2020/2021 جا بشكل أكبر (15 درجة): تطبيق تسجيل لقاح COVID-19، وقارن **web app مقابل mobile app** في جدول بأربع نقاط. هذي [[t-angle-ux|الزاوية الخامسة]]: كل خانة درجة ونص، والقرار في الآخر ثلاث درجات. نموذج الإجابة قبل اختيار hybrid عشان يرسل الموقع بتعديل بسيط، وقال إن أي اختيار مبرّر ياخذ الدرجة.
 
 ::: q task4
 الدرجة على شيئين: المقارنة الصحيحة حسب الزاوية المطلوبة، واقتراح هاردوير يناسب القصة. لا تكتب إن تطبيق الويب يستخدم plug-ins، لأنها حق الـ hybrid.
@@ -244,17 +247,21 @@ Task 4 جا في الأوراق التسع كلها، بس كل مرة بزاو�
 | Weight و Metric | Camera أو microphone للإدخال |
 | Premier League | vibration و notifications للنتائج |
 | GPA | notifications عند صدور الدرجات |
+| Hydration | notifications تذكير بالشرب |
+| Electricity | Camera لقراءة العداد |
+| Discount | GPS لموقع العميل والمسافة (من ملف التدريب) |
+| COVID-19 | GPS لموقع المستخدم (من الإجابة النموذجية) |
 
-اقتراح TravelFare من الإجابة النموذجية، والباقي اقتراحات منّا مبنية على قائمة الـ plug-ins في الكتاب، وأي اقتراح منطقي يناسب القصة ينقبل.
+اقتراح TravelFare و COVID-19 من الإجابة النموذجية، و Discount من ملف التدريب، والباقي اقتراحات منّا مبنية على قائمة الـ plug-ins في الكتاب، وأي اقتراح منطقي يناسب القصة ينقبل.
 
-## النمط A: بحث وضرب · Pattern A — lookup & multiply {#p-pattern-a old="s7-3,s7-3-1,s7-4" keys="scenario-a" src="TM352-Mock_Exam.docx; FQA-Answers:p6-p8; Fianl-1; Fianl-3; Fianl-4"}
+## النمط A: بحث وضرب · Pattern A — lookup & multiply {#p-pattern-a old="s7-3,s7-3-1,s7-4" keys="scenario-a" src="TM352-Mock_Exam.docx; FQA-Answers:p6-p8; Fianl-1; Fianl-3; Fianl-4; Fall2025-26-KSA; 3in1:p11-p15; TM352-PART.docx"}
 
 ::: terms
 - {#t-pattern-a} **Pattern A**: loop the array, find the element whose key matches the user's choice, read its value, and put it in the formula.
 - {#t-parse} **Double.parseDouble()**: values in these files are strings like "0.50", so parse them before you calculate.
 :::
 
-النمط هذا خمس سيناريوهات، وكلها نفس [[t-pattern-a|الخطوات]]: لف، ولاقي، واقرأ، واحسب. والقيم في الملفات نصوص، فلازم [[t-parse|تحوّلها لرقم]].
+النمط هذا ثمان سيناريوهات، وكلها نفس [[t-pattern-a|الخطوات]]: لف، ولاقي، واقرأ، واحسب. والقيم في الملفات نصوص، فلازم [[t-parse|تحوّلها لرقم]].
 
 ### TravelFare: أجرة التنقل {#p-travelfare old="s7-4-2" src="FQA-Answers:p6-p8"}
 
@@ -364,6 +371,8 @@ Task 3: form parameters (@FormParam) and POST.
 Task 4: زاوية المهارات.
 ::::
 
+وفي ملف تدريب الجزء الثالث جات نفس المعادلة لتطبيق توصيل أكل: الملف customer.json فيه custID و discount، بس الخصم محفوظ كنسبة جاهزة (0.10). هنا ما تقسم على 100: 2 × 100 × (1 − 0.10) = 180. اقرأ القالب قبل لا تقرر.
+
 ### Restaurant: فاتورة المطعم {#p-restaurant old="s7-4-4" src="Fianl-3:p1"}
 
 الملف `food.json` يبدأ بـ `"Foods": [` وفيه foodname و price. والمعادلة: Amount = price × quantity.
@@ -463,19 +472,177 @@ Task 3: form parameters (@FormParam) and POST.
 Task 4: زاوية المهارات والهاردوير، مع اقتراح Camera و accelerometer.
 ::::
 
-## تحويل JSON إلى XML · JSON → XML {#p-xml old="s7-6" keys="json-to-xml" src="FQA-Answers:p8; Mock24-25-Solved:p4; Mock25-26-Solved:p9"}
+### Hydration: كمية الماء {#p-hydration src="TM352_Final_Fall 2025-2026_KSA_AK.docx"}
+
+::: terms
+- {#t-hy-number} **A number without quotes**: in Hydration.json "servingUnit": 250 has no quotes, so it is a JSON number. Read it with getInt("servingUnit") (or getJsonNumber), not getString.
+:::
+
+هذا سيناريو الجزء الثالث في **فاينل Fall 2025/2026 KSA**. الملف `Hydration.json` يبدأ بـ `{` وفيه مصفوفة اسمها `"hydration"`، وكل عنصر فيه beverageType و servingUnit. المستخدم يدخل اسم المشروب وعدد الحصص، والمعادلة: total = servingUnit × servings. والجديد هنا إن [[t-hy-number|servingUnit رقم بدون علامات تنصيص]]، فتقراه بـ getInt.
+
+:::: reveal أظهر الحل: Hydration
+```java
+@POST
+@Path("/water")
+@Consumes(MediaType.APPLICATION_FORM_URLENCODED)
+@Produces(MediaType.TEXT_HTML)
+public String water(@FormParam("beverage") String beverage,
+                    @FormParam("servings") String servings)
+                    throws FileNotFoundException {
+    JsonReader reader = Json.createReader(new FileReader("Hydration.json"));
+    JsonObject file = reader.readObject();            // { "hydration": [ ... ] } -> object
+    reader.close();
+    JsonArray drinks = file.getJsonArray("hydration");
+    double total = 0;
+    for (int i = 0; i < drinks.size(); i++) {
+        JsonObject d = drinks.getJsonObject(i);
+        if (d.getString("beverageType").equals(beverage)) {
+            total = d.getInt("servingUnit") * Double.parseDouble(servings); // 250 is a number
+            break;
+        }
+    }
+    return "<p>Total water intake: " + total + " ml</p>";
+}
+```
+```html
+<form action="./water" method="post">
+  <label>Beverage:</label>
+  <select name="beverage" id="beverage">
+    <option value="Water">Water</option>
+    <option value="Green Tea">Green Tea</option>
+    <option value="Coffee">Coffee</option>
+    <option value="Soda">Soda</option>
+  </select>
+  <label>Number of servings:</label>
+  <input type="number" min="1" name="servings" id="servings" />
+  <input type="submit" value="Calculate" />
+</form>
+```
+Task 3: form parameters (@FormParam) and POST.
+
+Task 4: زاوية الهاردوير. مثال: Water و 3 حصص = 750 ml.
+::::
+
+::: fix
+Q: The model answer reads Hydration.json with reader.readArray() and loops with hydrationArray.getJSONObject(i).
+A: The file starts with {, so it needs readObject() then getJsonArray("hydration"). JSONObject, getJSONObject and hydrationArray do not exist in this code.
+
+نموذج الإجابة الرسمي فيه أخطاء ما تمشي: [[t-rule-getobj|readArray]] على ملف يبدأ بـ `{`، وأسماء كلاسات غلط، ومسافات داخل أسماء الحقول ("beverage "). التوزيع: annotations خمس درجات، رأس الدالة مع throws درجتين، قراءة الملف ثلاث، اللوب والقراءة خمس، الحساب درجتين، وتطابق الكود مع الفورم ثلاث.
+:::
+
+### Electricity: فاتورة الكهرباء {#p-electricity src="3 in 1.pdf p.11-p15"}
+
+الجزء الثالث في **Spring 2021/2022**. الملف `electricity.json` فيه لكل مشترك رقمه وكمية الكهرباء المستهلكة، والورقة ما أعطت قالب. المستخدم يدخل رقم الاشتراك وسعر الطاقة، والمعادلة: cost = power consumed × energy price. وبما إن القالب ناقص، طبّق [[t-rule-template|القاعدة]]: اكتب مثال للملف كتعليق، وخلّ الكود يمشي عليه.
+
+:::: reveal أظهر الحل: Electricity
+```java
+// electricity.json (assumed; the paper gives no template):
+// [ {"subscriberID":"S100","consumed":"350"}, {"subscriberID":"S101","consumed":"420"} ]
+@POST
+@Path("/cost")
+@Consumes(MediaType.APPLICATION_FORM_URLENCODED)
+@Produces(MediaType.TEXT_HTML)
+public String cost(@FormParam("subscriberID") String subscriberID,
+                   @FormParam("price") String price)
+                   throws FileNotFoundException {
+    JsonReader reader = Json.createReader(new FileReader("electricity.json"));
+    JsonArray subscribers = reader.readArray();       // file starts with [ -> array
+    reader.close();
+    double cost = 0;
+    for (int i = 0; i < subscribers.size(); i++) {
+        JsonObject s = subscribers.getJsonObject(i);
+        if (s.getString("subscriberID").equals(subscriberID)) {
+            cost = Double.parseDouble(s.getString("consumed"))
+                 * Double.parseDouble(price);
+            break;
+        }
+    }
+    return "<p>Cost: " + cost + "</p>";
+}
+```
+```html
+<form action="./cost" method="post">
+  <label>Subscriber ID:</label>
+  <input type="text" name="subscriberID" id="subscriberID" />
+  <label>Energy price:</label>
+  <input type="number" step="any" name="price" id="price" />
+  <input type="submit" value="Calculate cost" />
+</form>
+```
+Task 3: form parameters (@FormParam) and POST.
+
+Task 4: زاوية الهاردوير.
+::::
+
+::: fix
+Q: The model answer reads the consumption with ob.getJsonObject("consumed ") and priceObject.getInt(consumed).
+A: The consumption is a plain value inside each subscriber, not an object: read it with getString("consumed") (or getInt) on the same element.
+
+نفس خطأ Uber و Restaurant في نماذج الإجابة: يطلّعون القيمة كأنها كائن. القيمة داخل العنصر نفسه، تقراها مباشرة.
+:::
+
+### Discount: المبلغ بعد الخصم {#p-discount src="TM352 PART (1).docx (Part III workbook)"}
+
+من ملف تدريب الجزء الثالث: تطبيق سوبرماركت يحسب المبلغ بعد الخصم. الملف `customer.json` مصفوفة، كل عنصر فيه custID و discount (رقم مثل 10 يعني 10%). والمعادلة من الورقة: TAAD = total_purchase − (total_purchase × discountPercent / 100).
+
+:::: reveal أظهر الحل: Discount
+```java
+// customer.json (from the workbook):
+// [ {"custID":"C001","discount":10}, {"custID":"C002","discount":15}, {"custID":"C003","discount":0} ]
+@POST
+@Path("/discount")
+@Consumes(MediaType.APPLICATION_FORM_URLENCODED)
+@Produces(MediaType.TEXT_HTML)
+public String discount(@FormParam("custID") String custID,
+                       @FormParam("total_purchase") String totalPurchase)
+                       throws FileNotFoundException {
+    JsonReader reader = Json.createReader(new FileReader("customer.json"));
+    JsonArray customers = reader.readArray();         // file starts with [ -> array
+    reader.close();
+    double total = Double.parseDouble(totalPurchase);
+    double taad = total;
+    for (int i = 0; i < customers.size(); i++) {
+        JsonObject c = customers.getJsonObject(i);
+        if (c.getString("custID").equals(custID)) {
+            double percent = c.getJsonNumber("discount").doubleValue();
+            taad = total - (total * percent / 100);
+            break;
+        }
+    }
+    return "<p>Total after discount: " + taad + "</p>";
+}
+```
+```html
+<form action="./discount" method="post">
+  <label>Customer ID:</label>
+  <input type="text" name="custID" id="custID" />
+  <label>Total purchase:</label>
+  <input type="number" step="any" name="total_purchase" id="total_purchase" />
+  <input type="submit" value="Calculate" />
+</form>
+```
+Task 3: form parameters (@FormParam) and POST.
+
+Task 4: زاوية الهاردوير، مع اقتراح GPS. مثال الملف: 200 مع خصم 10% = 180.
+::::
+
+## تحويل JSON إلى XML · JSON → XML {#p-xml old="s7-6" keys="json-to-xml,to-json" src="FQA-Answers:p8; Mock24-25-Solved:p4; Mock25-26-Solved:p9; Fall2025-26-KSA; 3in1:p3-p4,p9,p17-p18; part2-examples:p1,p3,p5-p6"}
 
 ::: terms
 - {#t-root} **Root element**: one element that wraps everything, named after the array.
 - {#t-item} **Item element**: one element for each array item, with a singular name (Club, employee).
 - {#t-nospace} **No spaces in names**: XML element names cannot contain spaces, so "Matches played" becomes MatchesPlayed.
+- {#t-nested} **Nested object**: a JSON object inside an object becomes an element inside an element (driver → <driver><name>…</name></driver>).
+- {#t-named} **Named objects**: when each object has its own name ("HPVictus16": {…}), that name becomes the element name.
 :::
 
 القواعد ثلاث: [[t-root|عنصر جذر]] واحد، و[[t-item|عنصر لكل عنصر في المصفوفة]] وداخله عنصر لكل حقل، و[[t-nospace|بدون مسافات]] في الأسماء.
 
 ::: q json-to-xml
-جا ثلاث مرات. أكثر خطأ يسقط الدرجة هو المسافة في اسم العنصر: Premier League تصير PremierLeague، و Matches played تصير MatchesPlayed.
+من أكثر أسئلة المادة تكرار، والـ Premier League لحاله جا ثلاث مرات. أكثر خطأ يسقط الدرجة هو المسافة في اسم العنصر: Premier League تصير PremierLeague، و Matches played تصير MatchesPlayed. حتى نماذج الإجابة الرسمية كتبت `< Premier League >` بمسافات، وهذا XML غير صحيح.
 :::
+
+التوزيع في Fall 2025/2026: درجتين لكل كائن، ودرجة للجذر، ودرجة لإن الـ XML صحيح (well-formed). وفيه ثلاث أشكال جت في الأوراق: مصفوفة كائنات (Premier League و employees)، و[[t-named|كائنات لها أسماء]] (Laptop specs و Trips)، و[[t-nested|كائن داخل كائن]] (السائق والراكب في Trips).
 
 ```xml
 <PremierLeague>
@@ -526,6 +693,136 @@ Task 4: زاوية المهارات والهاردوير، مع اقتراح Cam
     </employee>
 </employees>
 ```
+::::
+
+:::: reveal أظهر الحل: Laptop specs (كائنات لها أسماء)
+```xml
+<LaptopSpecs>
+    <HPVictus16>
+        <Storage>1TB SSD</Storage>
+        <Processor>AMD Ryzen7</Processor>
+        <Performance>Nvidia GeForce RTX 3060</Performance>
+        <Ram>32GB</Ram>
+    </HPVictus16>
+    <AsusROGZephyrus>
+        <Storage>2TB SSD</Storage>
+        <Processor>11th gen Intel Core i9</Processor>
+        <Performance>GeForce RTX 3070</Performance>
+        <Ram>48GB</Ram>
+    </AsusROGZephyrus>
+    <SamsungGalaxyBook2NP750XED>
+        <Storage>512GB SSD</Storage>
+        <Processor>12th Intel Core i5</Processor>
+        <Performance>Intel Iris Xe</Performance>
+        <Ram>8GB</Ram>
+    </SamsungGalaxyBook2NP750XED>
+</LaptopSpecs>
+```
+التوزيع: درجة للجذر، وثلاث لكل لابتوب. "Laptop specs" فيها مسافة، فتصير LaptopSpecs.
+::::
+
+:::: reveal أظهر الحل: Trips (كائن داخل كائن)
+```xml
+<Trips>
+    <trip1>
+        <distanceTravelled>285</distanceTravelled>
+        <driver><name>Hassan</name><rating>5</rating></driver>
+        <rider><name>Ahmed</name><rating>5</rating></rider>
+    </trip1>
+    <trip2>
+        <distanceTravelled>1029</distanceTravelled>
+        <driver><name>Amgad</name><rating>4</rating></driver>
+        <rider><name>Ali</name><rating>54</rating></rider>
+    </trip2>
+    <trip3>
+        <distanceTravelled>8459</distanceTravelled>
+        <driver><name>Osama</name><rating>1</rating></driver>
+        <rider><name>Amany</name><rating>5</rating></rider>
+    </trip3>
+    <trip4>
+        <distanceTravelled>443</distanceTravelled>
+        <driver><name>Kamal</name><rating>5</rating></driver>
+        <rider><name>Magdi</name><rating>5</rating></rider>
+    </trip4>
+</Trips>
+```
+انسخ القيم زي ما هي في السؤال. نموذج الإجابة غيّر بعضها بالغلط (8459 صارت 8495، و Amany صارت Aimen).
+::::
+
+:::: reveal أظهر الحل: cars (مصفوفة داخل كائن)
+```xml
+<cars>
+    <Nissan>
+        <car><model>Sentra</model><doors>4</doors></car>
+        <car><model>Maxima</model><doors>4</doors></car>
+        <car><model>Skyline</model><doors>2</doors></car>
+    </Nissan>
+    <Ford>
+        <car><model>Taurus</model><doors>4</doors></car>
+        <car><model>Escort</model><doors>4</doors></car>
+    </Ford>
+</cars>
+```
+نموذج الإجابة سمّى كل عنصر `<element>` وحط فوق الكل `<root>`، والاثنين مقبولين. المهم: Nissan و Ford مصفوفات، فكل سيارة عنصر لحالها.
+::::
+
+### العكس: من XML أو جدول إلى JSON · XML or table → JSON {#p-tojson}
+
+::: terms
+- {#t-tj-repeat} **Repeated element → array**: a tag that appears many times (book, author) becomes a JSON array.
+- {#t-tj-attr} **Attribute → pair**: an attribute such as category="COOKING" becomes a normal name/value pair inside the object.
+- {#t-tj-compose} **Composition with _**: in a table, a column called Trip_driver_name means a driver object inside the trip, holding name.
+:::
+
+السؤال جا بالعكس مرتين: من XML إلى JSON (bookstore)، ومن جدول إلى JSON (Trips). القواعد ثلاث: [[t-tj-repeat|العنصر المتكرر يصير مصفوفة]]، و[[t-tj-attr|الـ attribute يصير زوج عادي]]، و[[t-tj-compose|الشرطة السفلية تعني كائن داخل كائن]].
+
+::: q to-json
+توزيع bookstore: درجة للجذر، ودرجة لمصفوفة book، ودرجتين لكل كتاب (نص درجة منها لـ category)، ودرجة زيادة لمصفوفة المؤلفين في الكتاب الثالث. يعني الدرجة الزيادة على [[t-tj-repeat|المتكرر]].
+:::
+
+:::: reveal أظهر الحل: bookstore (XML → JSON)
+```json
+{
+  "bookstore": {
+    "book": [
+      { "category": "COOKING", "title": "The Boston Cooking-School Cookbook",
+        "author": "Fannie Merrit Farmer", "year": "1896", "price": "49.99" },
+      { "category": "CHILDREN", "title": "The Wonderful Wizard of Oz",
+        "author": "L. Frank Baum", "year": "1900", "price": "39.95" },
+      { "category": "CHILDREN", "title": "Alice's Adventures in Wonderland",
+        "author": [ "Charles "Lewis Carroll" Dodgeson", "Charles Dodgeson", "Lewis Carroll" ],
+        "year": "1865", "price": "29.99" }
+    ]
+  }
+}
+```
+انتبه للتنصيص داخل النص: "Lewis Carroll" داخل الاسم تنكتب `"`.
+::::
+
+:::: reveal أظهر الحل: Trips table (جدول → JSON)
+```json
+{
+  "Trips": {
+    "trip1": { "distanceTravelled": 285,
+               "driver": { "name": "Hassan", "rating": 5 },
+               "rider":  { "name": "Ahmed",  "rating": 5 },
+               "car": { "color": "Black", "make": "Cadillac", "model": "XTS", "productionYear": 2013 } },
+    "trip2": { "distanceTravelled": 1029,
+               "driver": { "name": "Amgad", "rating": 4 },
+               "rider":  { "name": "Ali",   "rating": 5 },
+               "car": { "color": "Black", "make": "Cadillac", "model": "XTS", "productionYear": 2013 } },
+    "trip3": { "distanceTravelled": 8459,
+               "driver": { "name": "Osama", "rating": 1 },
+               "rider":  { "name": "Amany", "rating": 5 },
+               "car": { "color": "Gray", "make": "Bentley", "model": "Continental GT", "productionYear": 2013 } },
+    "trip4": { "distanceTravelled": 443,
+               "driver": { "name": "Kamal", "rating": 5 },
+               "rider":  { "name": "Magdi", "rating": 5 },
+               "car": { "color": "Gray", "make": "Bentley", "model": "Continental GT", "productionYear": 2013 } }
+  }
+}
+```
+كل عمود Trip_driver_… صار داخل "driver"، وكل Trip_car_… صار داخل "car". والأرقام بدون تنصيص.
 ::::
 
 ## النمط C: تجميع · Pattern C — aggregate {#p-pattern-c old="s7-3-3,s7-4-7" keys="scenario-c" src="Fianl-5:p1; Mock25-26-Solved:p5-p8"}
@@ -779,6 +1076,39 @@ Task 3: form parameters (@FormParam) and POST.
 Task 4: زاوية الهاردوير، مع اقتراح Camera أو microphone.
 ::::
 
+## بدون فورم: @GET و @PathParam · Path parameters {#p-pathparam keys="rest-pathparam" src="3 in 1.pdf p.5-p6"}
+
+::: terms
+- {#t-pp-path} **@Path with {templates}**: @Path("calculateDiff/{latitude1}/{longitude1}/{latitude2}/{longitude2}") puts each value in the URL itself, between slashes.
+- {#t-pp-param} **@PathParam("latitude1")**: reads the value that sits in the {latitude1} place of the URL.
+- {#t-pp-get} **@GET without @Consumes**: nothing is posted from a form, so there is no @Consumes.
+- {#t-pp-url} **Example URL**: the class path followed by the method path and real values, e.g. http://School_site/BusMonitoring/BusLocation/calculateDiff/24.71/46.67/24.77/46.73
+:::
+
+سؤال باص المدرسة في **Summer 2020/2021** هو الوحيد اللي ما فيه فورم. الخدمة تحسب المسافة بين الباص وأهل الطالب بدالة جاهزة اسمها calculateHaversine، والقيم الأربع تجي [[t-pp-path|داخل الرابط]]. فالحل [[t-pp-get|@GET]]، وكل قيمة تنقرا بـ [[t-pp-param|@PathParam]]، والسؤال طلب كمان [[t-pp-url|مثال للرابط]].
+
+:::: reveal أظهر الحل: School bus
+```java
+// the class is reached at http://School_site/BusMonitoring/BusLocation/
+@GET
+@Path("calculateDiff/{latitude1}/{longitude1}/{latitude2}/{longitude2}")
+@Produces(MediaType.TEXT_HTML)
+public String calculateDiff(@PathParam("latitude1") String latitude1,
+                            @PathParam("longitude1") String longitude1,
+                            @PathParam("latitude2") String latitude2,
+                            @PathParam("longitude2") String longitude2) {
+    double d = calculateHaversine(Double.parseDouble(longitude1), Double.parseDouble(latitude1),
+                                  Double.parseDouble(longitude2), Double.parseDouble(latitude2));
+    return "<p>Distance: " + d + "</p>";
+}
+```
+Example URL: http://School_site/BusMonitoring/BusLocation/calculateDiff/24.71/46.67/24.77/46.73
+::::
+
+::: q rest-pathparam
+التوزيع من نموذج الإجابة: @GET درجتين، و@Path بالقوالب أربع، و@Produces درجة، ورأس الدالة درجتين ونص، والـ return درجتين ونص، ومثال الرابط ثلاث. انتبه لترتيب الدالة الجاهزة: longitude قبل latitude، عكس ترتيب الرابط. ونموذج الإجابة أرسل النصوص للدالة مباشرة وهي تاخذ double، فحوّلها بـ Double.parseDouble.
+:::
+
 ## إكمال رسالة SOAP · SOAP completion {#p-soap old="s7-7" keys="soap-complete" src="TM352-Mock_Exam.docx p.4"}
 
 ::: terms
@@ -965,6 +1295,28 @@ Responsive: fluid و صور مرنة و media queries. المنفذ 80 للـ HT
 - [[t-c-input|input]]: للأرقام نكتب type="number" step="any". والـ name هو اللي يربط الحقل بالـ @FormParam.
 - [[t-c-select|select]]: نستخدمه لما الخيارات ثابتة، مثل العملات أو أنواع التحويل أو الأكل. المصحح يحب يشوفه بدل حقل نص حر.
 - [[t-c-submit|submit]]: زر الإرسال.
+
+::: q html-page
+سؤال الجزء الثاني في Summer 2020/2021 كان فورم بس، بدون خدمة (10 درجات): الهيكل درجتين، والعنوان درجة، والفورم سبع (الوسم، والـ method، والـ action اللي ينتهي بـ /borrow، وثلاث حقول، وزر الإرسال). نموذج الإجابة كتب `<label/>` بالغلط، والصحيح `</label>`.
+:::
+
+:::: reveal أظهر الحل: BorrowingPage
+```html
+<html>
+  <head>
+    <title>BorrowingPage</title>
+  </head>
+  <body>
+    <form method="post" action="./borrow">
+      <label>Book ID:</label> <input type="text" name="bookID" />
+      <label>Book name:</label> <input type="text" name="bookName" />
+      <label>Number of days:</label> <input type="number" name="days" />
+      <input type="submit" value="Borrow" />
+    </form>
+  </body>
+</html>
+```
+::::
 
 ### الصورة الكاملة: من الفورم إلى الناتج · The whole flow {#p-code-flow}
 

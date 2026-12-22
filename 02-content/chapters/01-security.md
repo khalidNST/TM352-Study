@@ -1,5 +1,5 @@
 ---
-num: 2
+num: 1
 old: 1
 slug: security
 topic: security
@@ -10,7 +10,38 @@ block: Block 1 · Part 5
 block1: true
 ---
 
-## التحقق من الهوية · Authentication {#s-auth old="s1-7,s1-7-1,s1-7-2,s1-7-3,s1-7-4" keys="essay-basic-digest,essay-basic-steps" src="T/F:p1-p2; FQA-Answers:p2,p4; Mock24-25-Solved:p5; Review:q77"}
+## الهاش والتوقيع الرقمي · Hashing & digital signature {#s-hash old="s1-6,s1-6-1" keys="essay-ds-steps,essay-pk-ds" src="T/F:p2,p6,p10; Review:q8,q72,q76; 3in1:p4,p10; Fall2025-26-KSA; part2-examples:p4"}
+
+::: terms
+- {#t-hash} **Hash function**: makes a short message digest from a message. Any tiny change in the message gives a different hash.
+- {#t-signature} **Digital signature**: the sender encrypts the message hash with the sender's private key. It proves integrity and the sender's identity.
+- {#t-alice} **Alice example**: Alice signs "I am Alice" with her private key. Anyone with her public key can read it, and only Alice could have made it, because only she has the matching private key.
+- {#t-verify} **Verifying a signature**: the receiver decrypts the hash with the sender's public key and compares it with a new hash of the message.
+:::
+
+[[t-hash|الهاش]] يكشف أي تلاعب، لأن أي تغيير بسيط يغيّر القيمة. و[[t-signature|التوقيع الرقمي]] هو هاش مشفّر بالمفتاح الخاص حق المرسل. والمستقبل [[t-verify|يتحقق]] بالمفتاح العام حق المرسل.
+
+::: ex
+المرسلة (علياء): تطلع الهاش، وتشفّره بمفتاحها الخاص، وترسل الرسالة مع الهاش المشفّر.
+المستقبلة (دينا): تفك الهاش بمفتاح علياء العام، وتحسب هاش جديد، وتقارن. متطابقين يعني الرسالة سليمة ومن علياء.
+:::
+
+::: q essay-ds-steps
+هذا أكثر سؤال مقالي تكرر في الأمن، وجا بأسماء مختلفة: علي وحسام، وعلياء ودينا، وبدون أسماء («steps for applying digital signature»). التوزيع في نموذج الإجابة: ثلاث خطوات عند المرسل، وثلاث عند المستقبل، ودرجة لجملة الختام: أي اختلاف يعني إن الرسالة [[t-hash|تعدّلت]] أو إنها مو من المرسل. واكتب «المرسل» و«المستقبل» كعناوين واضحة.
+:::
+
+::: q essay-pk-ds
+جزئين: أول شي [[t-asymmetric|زوج المفاتيح]] (العام يشفّر والخاص يفك، أو العكس). بعدين [[t-signature|التوقيع]]: المرسل يشفّر بمفتاحه الخاص، وأي أحد يفك بمفتاحه العام، فنعرف مين كتب الرسالة مثل التوقيع بالقلم.
+:::
+
+::: trick
+Q: Symmetric key cryptography is used to achieve digital signature.
+A: False. A digital signature uses asymmetric keys: the sender's private key signs, the sender's public key verifies.
+
+نفس الفكرة جت بثلاث صيغ كلها خطأ: «symmetric»، و«receiver's private key»، و«public encrypts / private decrypts». القاعدة: [[t-signature|يوقّع بخاصّه]]، و[[t-verify|يتحقق بعامّه]].
+:::
+
+## التحقق من الهوية · Authentication {#s-auth old="s1-7,s1-7-1,s1-7-2,s1-7-3,s1-7-4" keys="essay-basic-digest,essay-basic-steps,essay-digest-steps" src="T/F:p1-p2; FQA-Answers:p2,p4; Mock24-25-Solved:p5; Review:q77; 3in1:p1,p10; part2-examples:p2-p3"}
 
 ::: terms
 - {#t-know} **What you know**: a secret you remember, like a username and password.
@@ -20,6 +51,7 @@ block1: true
 - {#t-nonce} **Nonce**: a random value the server sends once. It stops an attacker from replaying an old captured reply.
 - {#t-md5} **MD5**: a hash function: it turns data into a fixed "fingerprint" value.
 - {#t-401} **401 Unauthorized**: the server's reply that means "send your credentials first".
+- {#t-clientcert} **Client certificate**: a third way for a web server to authenticate a client, next to Basic and Digest authentication.
 :::
 
 ### عوامل التحقق {#s-auth-factors}
@@ -40,6 +72,12 @@ A: False. Username and password is "what you know".
 ::: q essay-basic-digest
 الجواب ثلاث نقاط: كيف يشتغل كل واحد، ومين يستخدم [[t-md5|MD5]] (الـ [[t-digest|Digest]])، وليش هو أأمن: كلمة المرور ما تمشي على الشبكة، والـ [[t-nonce|nonce]] يمنع الـ replay.
 :::
+
+::: q essay-digest-steps
+نفس بداية Basic: السيرفر يرد «unauthorised»، بس هنا يرسل معه [[t-nonce|nonce]]. العميل يرسل اسم المستخدم بدون كلمة المرور، مع [[t-md5|MD5 hash]] للبيانات والـ nonce. السيرفر يحسب نفس الهاش ويقارن. واختم بالجملة اللي تجيب الدرجة: كلمة المرور ما تنرسل أبداً.
+:::
+
+وفي سؤال اختيار من Summer 2020/2021: «السيرفر يتحقق من العميل عن طريق...» والخيارات Digest و Basic و [[t-clientcert|Client certificate]]. الجواب **All of the choices**.
 
 ### خطوات Basic authentication {#s-auth-steps}
 
@@ -65,6 +103,34 @@ A: False. Username and password is "what you know".
 
 ::: q essay-ca-steps
 جا مرتين بنفس النص. احفظ ست خطوات بالترتيب، وأهم كلمتين لازم يطلعون في جوابك: [[t-csr|CSR]] و[[t-ca|CA]].
+:::
+
+## المفتاح المتماثل وغير المتماثل · Symmetric vs asymmetric {#s-keys old="s1-4,s1-4-1,s1-4-2" keys="essay-sym-confidentiality,essay-sym-vs-asym" src="FQA-Answers:p2-p3; T/F:p3-p4; Review:q10; 3in1:p18; part2-examples:p3"}
+
+::: terms
+- {#t-symmetric} **Symmetric key**: the same key encrypts and decrypts. It is fast, but both sides must share the key.
+- {#t-asymmetric} **Asymmetric key**: two related keys made as a pair, public and private; what one encrypts, the other decrypts.
+- {#t-conf-steps} **Confidentiality with asymmetric keys**: encrypt with the receiver's public key; only the receiver's private key can decrypt.
+- {#t-decrypt} **Encryption / decryption**: encryption turns readable plaintext into ciphertext; decryption turns ciphertext back into readable text.
+- {#t-hybrid-enc} **Hybrid encryption**: a symmetric method encrypts the message first (fast), and a public-key system protects the key.
+- {#t-sym-steps} **Confidentiality with a symmetric key**: the sender encrypts the plaintext with an encryption algorithm and the common secret key into ciphertext; the receiver decrypts it with the same key.
+- {#t-key-cons} **Disadvantages**: symmetric keys are hard to exchange safely; asymmetric keys consume more time and processing.
+:::
+
+في [[t-symmetric|المتماثل]] مفتاح واحد للطرفين. في [[t-asymmetric|غير المتماثل]] مفتاحين: عام وخاص. عشان السرية، المرسل يشفّر بـ[[t-conf-steps|المفتاح العام حق المستقبل]]، والمستقبل وحده يفك. و[[t-hybrid-enc|التشفير الهجين]] يبدأ بالمتماثل لأنه أسرع. و[[t-decrypt|فك التشفير]] هو رجوع النص المشفّر لنص مقروء.
+
+::: ex
+عمر يرسل لأحمد: عمر يشفّر بمفتاح أحمد العام، وأحمد يفك بمفتاحه الخاص.
+:::
+
+انتبه: نفس قصة عمر وأحمد جت في Summer 2021/2022 بس **بالمفتاح المتماثل**. هنا ما فيه عام وخاص: [[t-sym-steps|مفتاح سري واحد]] يشفّر عند عمر ويفك عند أحمد.
+
+::: q essay-sym-confidentiality
+خطوتين بس: عند المرسل النص الأصلي (plaintext) + خوارزمية تشفير + المفتاح السري المشترك ← ciphertext. وعند المستقبل نفس المفتاح + خوارزمية فك ← يرجع النص الأصلي. لا تذكر مفتاح عام أو خاص هنا.
+:::
+
+::: q essay-sym-vs-asym
+سوّها جدول بعمودين: المتماثل وغير المتماثل. في كل عمود سطر لطريقة الشغل وسطر [[t-key-cons|للعيب]]: المتماثل صعوبة تبادل المفتاح، وغير المتماثل يستهلك وقت ومعالجة أكثر.
 :::
 
 ## ديفي هيلمان · Diffie–Hellman {#s-dh old="s1-5,s1-5-1" keys="essay-caesar-dh" src="T/F:p1,p8; Mock25-26-Solved:p4"}
@@ -94,7 +160,7 @@ A: Wrong modulus. With Unicode the modulus must be 144697: c = (p + K) mod 14469
 الحل المنشور كتب mod 26، وهذا غلط لأن السؤال نفسه يقول عدد الحروف 144697. والحل ما حسب أي رقم. معادلة DH الحسابية مو موجودة في أي ملف من المصادر، فما حسبنا قيمة K عشان ما نخترع.
 :::
 
-## مثلث الأمن · CIA triad {#s-cia old="s1-1" src="Review:q70,q74"}
+## مثلث الأمن · CIA triad {#s-cia old="s1-1" keys="essay-cia" src="Review:q70,q74; part2-examples:p7"}
 
 ::: terms
 - {#t-confidentiality} **Confidentiality**: private information is seen only by people who are allowed to see it.
@@ -120,6 +186,10 @@ A: False. That is Integrity. Authenticity verifies the identity of the sender.
 «ما تعدّلت في الطريق» = [[t-integrity|Integrity]] دايماً. جاء نفس المعنى كسؤال اختيار: الجواب Integrity.
 :::
 
+::: q essay-cia
+السؤال جا بثمان درجات: ثلاث للسرية، وثلاث للسلامة، وثنتين للتوفر. يعني لازم تكتب [[t-cia-sub|المفهومين]] تحت كل من السرية والسلامة، مو تعريف واحد بس.
+:::
+
 ## أصناف التهديدات · Threat classes {#s-threats old="s1-2" src="T/F:p1-p4"}
 
 ::: terms
@@ -136,6 +206,13 @@ Q: Modification is the threat that happens when a client cannot access the onlin
 A: False. That is denial-of-service (DoS).
 
 أي جملة فيها «ما يقدر يوصل» أو «يمنع من الوصول» جوابها [[t-dos|DoS]]، مهما كان اسم التهديد المكتوب. نفس الفخ جا مع Interception والـ bulk-mailers.
+:::
+
+::: trick
+Q: Interruption is the security class threat that happens when a student receives an email appearing to be from his tutor, but his tutor did not send the email.
+A: False. A message that seems to come from someone who never sent it is fabrication.
+
+قصة الإيميل المزوّر باسم الدكتور جت مرتين: مرة بكلمة Fabrication وكانت صح، ومرة بكلمة Interruption وكانت خطأ. الإيميل المزوّر دايماً [[t-fabrication|Fabrication]].
 :::
 
 ## الشفرات الكلاسيكية · Substitution & Caesar {#s-classic old="s1-3" src="T/F:p1,p2,p5,p6,p8; Mock24-25:p2"}
@@ -155,65 +232,8 @@ A: False. That is denial-of-service (DoS).
 
 وفي سؤال اختيار من مفتاح الإجابة: التشفير اللي **يعتمد على حالة الشفرة** هو [[t-stream|Stream cipher]]. هالمعلومة ما جات في الكتب.
 
-## المفتاح المتماثل وغير المتماثل · Symmetric vs asymmetric {#s-keys old="s1-4,s1-4-1,s1-4-2" src="FQA-Answers:p2-p3; T/F:p3-p4; Review:q10"}
-
-::: terms
-- {#t-symmetric} **Symmetric key**: the same key encrypts and decrypts. It is fast, but both sides must share the key.
-- {#t-asymmetric} **Asymmetric key**: two related keys made as a pair, public and private; what one encrypts, the other decrypts.
-- {#t-conf-steps} **Confidentiality with asymmetric keys**: encrypt with the receiver's public key; only the receiver's private key can decrypt.
-- {#t-decrypt} **Encryption / decryption**: encryption turns readable plaintext into ciphertext; decryption turns ciphertext back into readable text.
-- {#t-hybrid-enc} **Hybrid encryption**: a symmetric method encrypts the message first (fast), and a public-key system protects the key.
-:::
-
-في [[t-symmetric|المتماثل]] مفتاح واحد للطرفين. في [[t-asymmetric|غير المتماثل]] مفتاحين: عام وخاص. عشان السرية، المرسل يشفّر بـ[[t-conf-steps|المفتاح العام حق المستقبل]]، والمستقبل وحده يفك. و[[t-hybrid-enc|التشفير الهجين]] يبدأ بالمتماثل لأنه أسرع. و[[t-decrypt|فك التشفير]] هو رجوع النص المشفّر لنص مقروء.
-
-::: ex
-عمر يرسل لأحمد: عمر يشفّر بمفتاح أحمد العام، وأحمد يفك بمفتاحه الخاص.
-:::
-
-## الهاش والتوقيع الرقمي · Hashing & digital signature {#s-hash old="s1-6,s1-6-1" src="T/F:p2,p6,p10; Review:q8,q72,q76"}
-
-::: terms
-- {#t-hash} **Hash function**: makes a short message digest from a message. Any tiny change in the message gives a different hash.
-- {#t-signature} **Digital signature**: the sender encrypts the message hash with the sender's private key. It proves integrity and the sender's identity.
-- {#t-alice} **Alice example**: Alice signs "I am Alice" with her private key. Anyone with her public key can read it, and only Alice could have made it, because only she has the matching private key.
-- {#t-verify} **Verifying a signature**: the receiver decrypts the hash with the sender's public key and compares it with a new hash of the message.
-:::
-
-[[t-hash|الهاش]] يكشف أي تلاعب، لأن أي تغيير بسيط يغيّر القيمة. و[[t-signature|التوقيع الرقمي]] هو هاش مشفّر بالمفتاح الخاص حق المرسل. والمستقبل [[t-verify|يتحقق]] بالمفتاح العام حق المرسل.
-
-::: ex
-المرسلة (علياء): تطلع الهاش، وتشفّره بمفتاحها الخاص، وترسل الرسالة مع الهاش المشفّر.
-المستقبلة (دينا): تفك الهاش بمفتاح علياء العام، وتحسب هاش جديد، وتقارن. متطابقين يعني الرسالة سليمة ومن علياء.
-:::
-
-::: trick
-Q: Symmetric key cryptography is used to achieve digital signature.
-A: False. A digital signature uses asymmetric keys: the sender's private key signs, the sender's public key verifies.
-
-نفس الفكرة جت بثلاث صيغ كلها خطأ: «symmetric»، و«receiver's private key»، و«public encrypts / private decrypts». القاعدة: [[t-signature|يوقّع بخاصّه]]، و[[t-verify|يتحقق بعامّه]].
-:::
-
-::: essay Review q70, q74 @s-cia | What is the CIA triad in computer security? Discuss C – I – A.
-A: Confidentiality: private information is not disclosed to unauthorised people. Integrity: data is changed only by authorised methods and changes are detectable. Availability: systems and services are accessible to authorised users when needed.
-
-عرّف الثلاثة بجملة لكل واحد.
-:::
-
-::: essay Review q8, q72, q76 @s-hash | Demonstrate the steps to confirm the integrity and sender's identity of a message sent from Ali to Hossam, separating sender and receiver steps.
-A: Sender (Ali): hashes the message, encrypts the hash with his private key, sends the message with the encrypted hash. Receiver (Hossam): decrypts the hash with Ali's public key, hashes the received message, compares the two; if they match, the message is intact and from Ali.
-
-افصل خطوات المرسل عن خطوات المستقبل، وانتبه لمين مفتاحه في كل خطوة.
-:::
-
 ::: essay Review q10 @s-keys | Demonstrate the steps at sender and receiver to preserve the confidentiality of a message sent from Omar to Ahmed using an asymmetric key method.
 A: Sender (Omar): encrypts the message with Ahmed's public key. Receiver (Ahmed): decrypts it with his own private key.
 
 السرية دايماً بمفاتيح المستقبل: عامّه للتشفير وخاصّه للفك.
-:::
-
-::: essay Review q77 @s-auth | Demonstrate the steps for digest authentication.
-A: The client requests a protected resource; the server sends a challenge with a nonce; the client hashes the credentials with the nonce and sends the hash; the server compares it with its own hash; access is granted if they match, otherwise denied.
-
-خمس خطوات، والـ nonce يجي في الخطوة الثانية.
 :::

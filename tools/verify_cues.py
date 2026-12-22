@@ -1,6 +1,7 @@
 """tools/verify_cues.py — check that every exam cue comes from a real exam line.
 
-Reads 02-content/cues.json and the local, git-ignored sources (sources/_extracted/*.txt, sources/new3/*.txt).
+Reads 02-content/cues.json and the local, git-ignored sources (sources/_extracted/*.txt, sources/new3/*.txt,
+sources/new4/*.txt).
 For every cue and every variant it finds the line in the exam files (quotes, dashes, case and line breaks
 are normalised; "…" in a cue matches any short gap). With --write it stores the places as `src`
 ("file:page") in cues.json, which the build shows as data-src.
@@ -15,6 +16,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 EX = ROOT / "sources" / "_extracted"
 NEW = ROOT / "sources" / "new3"
+NEW4 = ROOT / "sources" / "new4"
 # extracted text -> the name shown on the site (no personal names)
 FILES = {
     EX / "Fianl - TM352 - 1.txt": "Fianl_-_TM352_-_1.pdf",
@@ -30,6 +32,11 @@ FILES = {
     "_extracted/True & False*.txt": "True-False-compilation.pdf",
     NEW / "fall23.pdf.txt": "TM352_Final_Fall23_Part1.pdf",
     NEW / "final-mock.docx.txt": "TM352_Final_Mock.docx",
+    NEW4 / "TM352_Final_Fall 2025-2026_KSA_AK.docx.txt": "TM352_Final_Fall_2025-2026_KSA_AK.docx",
+    NEW4 / "zip" / "3 in 1.pdf.txt": "3_in_1.pdf",
+    NEW4 / "part1 TM352 final exams examples.pdf.txt": "part1_final_exams_examples.pdf",
+    NEW4 / "part2 TM352 final exams examples.pdf.txt": "part2_final_exams_examples.pdf",
+    NEW4 / "part3 TM352 final exams examples.pdf.txt": "part3_final_exams_examples.pdf",
 }
 
 

@@ -13,65 +13,66 @@ Ties are broken by the number of Theory-Review essay questions on the topic.
 
 | Order | Chapter | Block | Non-choice appearances | Review essays (tie-break) | Choice questions (not counted) | Exams |
 |---|---|---|---|---|---|---|
-| 1 | Mobile apps: native / web / hybrid | B3P2 | **10** | 4 | 8 | Final (Questions/Answers set) ×2; Mock 2024 First Semester; Final 2021/2022 Summer KSA (Uber); Final 2021/2022 Summer KSA (Metric); Final paper 3 (Restaurant); Final paper 4 (Calories); Final paper 5 (Premier League); Mock 24-25 Spring; Mock 25-26 Fall |
-| 2 | Web security & encryption | B1P5 | **5** | 4 | 36 | Final (Questions/Answers set); Mock 24-25 Spring ×2; Mock 25-26 Fall ×2 |
-| 3 | Designing a cloud: OpenStack & AWS | B2P2 | **2** | 4 | 16 | Final (Questions/Answers set); Mock 24-25 Spring |
-| 4 | Cloud models & virtualization | B2P1 | **1** | 3 | 14 | Mock 25-26 Fall |
-| 5 | Mobile web & responsive design | B3P1 | **0** | 2 | 9 | — |
-| 6 | Web foundations & services | B1P1-P4 | **0** | 1 | 27 | — |
-| 7 | Practical: RESTful scenarios, JSON→XML, SOAP | Part III | **13** | 0 | 0 | Mock 2024 First Semester ×2; Final (Questions/Answers set) ×2; Final 2021/2022 Summer KSA (Uber); Final paper 3 (Restaurant); Final paper 4 (Calories); Final 2021/2022 Summer KSA (Metric); Final paper 5 (Premier League); Mock 25-26 Fall ×2; Mock 24-25 Spring ×2 |
+| 1 | Web security & encryption | B1P5 | **15** | 1 | 44 | Final (Questions/Answers set); Mock 24-25 Spring ×2; Final examples · Part II (Laptop specs) ×2; Mock 25-26 Fall ×2; Final 2020/2021 Summer; Final 2021/2022 Spring ×2; Final 2025/2026 Fall KSA ×2; Final examples · Part II (Premier League); Final 2021/2022 Summer; Final examples · Part II (Trips) |
+| 2 | Mobile apps: native / web / hybrid | B3P2 | **14** | 4 | 13 | Final (Questions/Answers set) ×2; Mock 2024 First Semester; Final 2021/2022 Summer KSA (Uber); Final 2021/2022 Summer KSA (Metric); Final paper 3 (Restaurant); Final paper 4 (Calories); Final paper 5 (Premier League); Mock 24-25 Spring; Mock 25-26 Fall; Final 2020/2021 Summer; Final 2021/2022 Spring; Final 2025/2026 Fall KSA; Part III workbook (Discount) |
+| 3 | Designing a cloud: OpenStack & AWS | B2P2 | **7** | 4 | 22 | Final (Questions/Answers set); Final examples · Part II (Laptop specs); Mock 24-25 Spring; Final 2025/2026 Fall KSA; Final 2021/2022 Spring; Final examples · Part II (Trips); Final 2020/2021 Summer |
+| 4 | Cloud models & virtualization | B2P1 | **4** | 2 | 19 | Mock 25-26 Fall; Final 2020/2021 Summer; Final 2021/2022 Summer; Final examples · Part II (Premier League) |
+| 5 | Mobile web & responsive design | B3P1 | **4** | 2 | 14 | Final 2020/2021 Summer; Final examples · Part II (Laptop specs); Final 2025/2026 Fall KSA; Final examples · Part II (Premier League) |
+| 6 | Web foundations & services | B1P1-P4 | **0** | 1 | 38 | — |
+| 7 | Practical: RESTful scenarios, JSON→XML, SOAP | Part III | **25** | 0 | 0 | Mock 2024 First Semester ×2; Final (Questions/Answers set) ×2; Final 2021/2022 Summer KSA (Uber); Final paper 3 (Restaurant); Final paper 4 (Calories); Final 2021/2022 Spring ×2; Final 2025/2026 Fall KSA ×2; Part III workbook (Discount); Final 2021/2022 Summer KSA (Metric); Final paper 5 (Premier League); Mock 25-26 Fall ×2; Mock 24-25 Spring ×2; Final 2021/2022 Summer; Final examples · Part II (Laptop specs); Final examples · Part II (Premier League); Final examples · Part II (Trips); Final 2020/2021 Summer ×3 |
 
 ## 2. Section order inside each chapter (by non-choice count; ties keep reading order)
-
-**Mobile apps: native / web / hybrid**
-
-| Section | Count |
-|---|---|
-| المقارنة بين الثلاثة · Native vs web vs hybrid | 9 |
-| التطبيقات الأصلية · Native apps | 1 |
-| تطبيقات الويب · Web apps | 0 |
-| التطبيقات الهجينة · Hybrid apps | 0 |
 
 **Web security & encryption**
 
 | Section | Count |
 |---|---|
-| التحقق من الهوية · Authentication | 2 |
+| الهاش والتوقيع الرقمي · Hashing & digital signature | 5 |
+| التحقق من الهوية · Authentication | 4 |
 | الشهادات الرقمية · Certificates & CA | 2 |
+| المفتاح المتماثل وغير المتماثل · Symmetric vs asymmetric | 2 |
 | ديفي هيلمان · Diffie–Hellman | 1 |
-| مثلث الأمن · CIA triad | 0 |
+| مثلث الأمن · CIA triad | 1 |
 | أصناف التهديدات · Threat classes | 0 |
 | الشفرات الكلاسيكية · Substitution & Caesar | 0 |
-| المفتاح المتماثل وغير المتماثل · Symmetric vs asymmetric | 0 |
-| الهاش والتوقيع الرقمي · Hashing & digital signature | 0 |
+
+**Mobile apps: native / web / hybrid**
+
+| Section | Count |
+|---|---|
+| المقارنة بين الثلاثة · Native vs web vs hybrid | 13 |
+| التطبيقات الأصلية · Native apps | 1 |
+| تطبيقات الويب · Web apps | 0 |
+| التطبيقات الهجينة · Hybrid apps | 0 |
 
 **Designing a cloud: OpenStack & AWS**
 
 | Section | Count |
 |---|---|
-| البنية التقليدية و DMZ · Traditional infrastructure | 1 |
-| عُقد OpenStack · OpenStack nodes | 1 |
+| عُقد OpenStack · OpenStack nodes | 3 |
+| البنية التقليدية و DMZ · Traditional infrastructure | 2 |
+| سحابة Amazon · AWS | 2 |
 | خدمات OpenStack · OpenStack services | 0 |
-| سحابة Amazon · AWS | 0 |
 
 **Cloud models & virtualization**
 
 | Section | Count |
 |---|---|
+| الحاويات · Containers | 2 |
 | نماذج الخدمة · SaaS / PaaS / IaaS | 1 |
+| نموذج UCSB+IBM · The UCSB+IBM model | 1 |
 | تعريف السحابة · NIST definition | 0 |
 | نماذج النشر · Deployment models | 0 |
 | الافتراضية · Virtualization | 0 |
-| الحاويات · Containers | 0 |
 | التوسّع · Scaling & flavors | 0 |
 
 **Mobile web & responsive design**
 
 | Section | Count |
 |---|---|
+| ثلاث استراتيجيات لحجم الشاشة · Screen-size strategies | 2 |
+| التصميم المتجاوب · Responsive web design | 2 |
 | البداية: WAP 2.0 · The first mobile web | 0 |
-| ثلاث استراتيجيات لحجم الشاشة · Screen-size strategies | 0 |
-| التصميم المتجاوب · Responsive web design | 0 |
 | تطبيقات الويب و SPA · Web apps & SPA | 0 |
 
 **Web foundations & services**
@@ -88,13 +89,15 @@ Ties are broken by the number of Theory-Review essay questions on the topic.
 
 | Section | Count |
 |---|---|
-| القالب الثابت · The Part III template | 9 |
-| بنك إجابات Task 4 · Task 4 answer bank | 9 |
-| النمط A: بحث وضرب · Pattern A — lookup & multiply | 5 |
-| تحويل JSON إلى XML · JSON → XML | 3 |
+| كيف تنبني أسئلة الفاينل · How final questions are built | 0 |
+| القالب الثابت · The Part III template | 12 |
+| بنك إجابات Task 4 · Task 4 answer bank | 13 |
+| النمط A: بحث وضرب · Pattern A — lookup & multiply | 8 |
+| تحويل JSON إلى XML · JSON → XML | 10 |
 | النمط C: تجميع · Pattern C — aggregate | 2 |
 | النمط B: إضافة للملف · Pattern B — append to file | 1 |
 | بدون ملف: Weight converter | 1 |
+| بدون فورم: @GET و @PathParam · Path parameters | 1 |
 | إكمال رسالة SOAP · SOAP completion | 1 |
 | أخطاء شائعة (من حلّك) · Common mistakes | 0 |
 | ورقة المراجعة السريعة · Cheat sheet | 0 |
@@ -102,54 +105,75 @@ Ties are broken by the number of Theory-Review essay questions on the topic.
 
 ## 3. Canonical non-choice questions → variants → master answer
 
-### Mobile apps: native / web / hybrid
-
-| Key | × | Variants | Master answer |
-|---|---|---|---|
-| `task4` | 9 | Mock 2024 First Semester (PIII) — “Task 4 (Money2Home): compare web/native/hybrid regarding use of mobile hardware; suggest hardware.”<br>Final (Questions/Answers set) (PIII) — “Task 4 (TravelFare): compare web/native/hybrid regarding use of mobile hardware; suggest hardware.”<br>Final 2021/2022 Summer KSA (Uber) (PIII) — “Task 4 (Uber): compare web/native/hybrid regarding the development skills required.”<br>Final 2021/2022 Summer KSA (Metric) (PIII) — “Task 4 (Metric): advantages and disadvantages of developing as a native application.”<br>Final paper 3 (Restaurant) (PIII) — “Task 4 (Restaurant): compare web/native/hybrid regarding use of mobile hardware; suggest hardware.”<br>Final paper 4 (Calories) (PIII) — “Task 4 (Calories): compare web/native/hybrid regarding development skills and use of hardware resources.”<br>Final paper 5 (Premier League) (PIII) — “Task 4 (Premier League): compare web/native/hybrid regarding development skills and use of hardware resources.”<br>Mock 24-25 Spring (PIII) — “Task 4 (Weight converter): compare web/native/hybrid regarding use of mobile hardware; suggest hardware.”<br>Mock 25-26 Fall (PIII) — “Task 4 (GPA): compare web/native/hybrid regarding responsiveness and use of hardware resources.” | See the Task 4 answer bank in the practical chapter. |
-| `essay-native-web` | 1 | Final (Questions/Answers set) (PII) — “A company is considering a native mobile application or a web application. a) Explain the characteristics of a Native Application. [5] b) Explain the characteristics of a Web Application. [5]” | Native app: built for and deployed to one platform/OS; downloaded from app stores and runs only on a compatible platform; quality control through user ratings; works more efficiently and makes full use of the hardware (GPS, microphone, accelerometer); time-consuming to develop and port, needs a specialised skillset. Web app: runs inside a browser, built with HTML5, CSS3 and JavaScript; cross-platform; needs less skill; slower and less responsive with limited hardware access; security issue: reveals its source code. |
-
 ### Web security & encryption
 
 | Key | × | Variants | Master answer |
 |---|---|---|---|
+| `essay-ds-steps` | 4 | Final 2020/2021 Summer (PII) — “Demonstrate the steps required to confirm the integrity and sender's identity of a message that should be sent by Ali to Hossam, separating the steps that should be done at the sender and receiver. [7]”<br>Final 2021/2022 Spring (PII) — “Demonstrate the steps for applying digital signature. [10]”<br>Final 2025/2026 Fall KSA (PII) — “Demonstrate the steps required to confirm the integrity and sender's identity of a message that should be sent by Alia to Dina, separating the steps that should be done at the sender and receiver. [10]”<br>Final examples · Part II (Premier League) (PII) — “Demonstrate the steps required to confirm the integrity and sender's identity of a message that should be sent by Alia to Dina, separating the steps that should be done at the sender and receiver. [10]” | Sender: (1) writes the message and hashes it; (2) encrypts the message digest with the sender's private key; (3) sends the plaintext message and the encrypted digest. Receiver: (1) decrypts the digest with the sender's public key; (2) re-computes the digest by hashing the plaintext; (3) compares the two digests: any difference means the message was tampered with or did not come from the sender. |
+| `essay-basic-steps` | 2 | Mock 24-25 Spring (PII) — “Demonstrate the steps of basic authentication applied when user attempts to access a restricted URI. [5]”<br>Final examples · Part II (Laptop specs) (PII) — “Demonstrate the steps of basic authentication applied when user attempts to access a restricted URI. [5]” | 1) Client requests the restricted URI. 2) Server responds 401 Unauthorized. 3) User enters username/password. 4) Client re-sends the request with 'Authorization: Basic' + Base64 credentials. 5) Server verifies and returns 200 OK, or 401 again. |
 | `essay-ca-steps` | 2 | Mock 24-25 Spring (PII) — “Demonstrate the steps required to obtain a certificate for a web server signed by a Certificate Authority (CA).”<br>Mock 25-26 Fall (PII) — “Demonstrate the steps required to obtain a certificate for a web server signed by a Certificate Authority (CA). [10]” | 1) Generate a key pair (private + public key). 2) Create a Certificate Signing Request (CSR) with the public key and company/domain details. 3) Submit the CSR to a Certificate Authority (CA). 4) Prove identity / domain ownership; the CA verifies it. 5) The CA signs and issues the certificate. 6) Install the certificate on the server and enable HTTPS. |
 | `essay-basic-digest` | 1 | Final (Questions/Answers set) (PII) — “Discuss Basic authentication and Digest authentication. Identify which method uses the MD5 hash function and briefly explain why it is more secure than the other. [10]” | Basic: the client sends username:password encoded in Base64 in the Authorization header; Base64 is easily decoded, so it is effectively plain text. Digest: the server sends a random nonce; the client replies with an MD5 hash of username, password, nonce and URI; the server compares it with its own hash. Digest uses MD5 and is more secure because the password never travels across the network and the nonce stops replay of a captured response. |
-| `essay-basic-steps` | 1 | Mock 24-25 Spring (PII) — “Demonstrate the steps of basic authentication applied when user attempts to access a restricted URI. [5]” | 1) Client requests the restricted URI. 2) Server responds 401 Unauthorized. 3) User enters username/password. 4) Client re-sends the request with 'Authorization: Basic' + Base64 credentials. 5) Server verifies and returns 200 OK, or 401 again. |
 | `essay-caesar-dh` ⚠ | 1 | Mock 25-26 Fall (PII) — “Show the equations and steps applied by both sender and receivers for encrypting messages written in Unicode characters using Caesar encryption. The encryption should use a key generated by Diffie–Hellman algorithm with sender's secret key 3, shared plaintext 2, receiver's secret key 5. Hint: the number of Unicode characters is 144697. [10]” | Sender and receiver first agree a shared key K with Diffie–Hellman (sender secret = 3, receiver secret = 5, shared public value = 2). Each side computes its public value from its secret, exchanges it, then both compute the same K. Encryption at the sender: c = (p + K) mod 144697 for every Unicode character p. Decryption at the receiver: p = (c − K) mod 144697. The modulus is 144697 because the alphabet is all Unicode characters, not 26 letters. |
+| `essay-pk-ds` | 1 | Final 2025/2026 Fall KSA (PII) — “Explain the keys used in public key encryption method. Discuss how digital signature is achieved using public key system. [5]” | Public key encryption uses a pair of related keys: the public key encrypts and the private key decrypts (or the other way round). A digital signature is achieved by encrypting with the sender's private key, so anyone can decrypt with the related public key; this identifies the author, like a written signature. |
+| `essay-digest-steps` | 1 | Final 2021/2022 Spring (PII) — “Demonstrate the steps for digest authentication. [10]” | Digest authentication protects the credentials with the MD5 hash. (1) The user requests a restricted resource and the server answers 'unauthorised' together with a unique nonce. (2) The client sends the user name (not the password) with the MD5 hash of the credentials and the nonce. (3) The server looks up the user's password and computes the same MD5 hash with its copy of the nonce. (4) Equal hashes: access granted; otherwise denied. The password is never transmitted. |
+| `essay-sym-confidentiality` | 1 | Final 2021/2022 Summer (PII) — “Demonstrate the steps that should occur at sender and receiver to preserve the confidentiality of a message sent from Omar to Ahmed using the symmetric key method. [10]” | Sender: encrypts the plaintext with an encryption algorithm and the common secret key, producing the ciphertext. Receiver: restores the plaintext from the ciphertext with the decryption algorithm and the same secret key. |
+| `essay-sym-vs-asym` | 1 | Final examples · Part II (Laptop specs) (PII) — “Compare between two different methods of key encryption regarding their process and disadvantages. [5]” | Symmetric: the same key encrypts and decrypts; disadvantage: the difficulty of exchanging the key. Asymmetric: two related keys produced in pairs, one encrypts and the other decrypts (and vice versa); disadvantage: it consumes more time and processing. |
+| `essay-cia` | 1 | Final examples · Part II (Trips) (PII) — “According to Stallings (2014) … these three objectives form the CIA triad. Discuss C – I – A in CIA triad. [8]” | Confidentiality: data confidentiality (private information is not disclosed to unauthorised people) and privacy (individuals control what is collected about them and who sees it). Integrity: data integrity (information and programs change only in a specified, authorised way) and system integrity (the system does its intended function unimpaired). Availability: systems work promptly and service is not denied to authorised users. |
+
+### Mobile apps: native / web / hybrid
+
+| Key | × | Variants | Master answer |
+|---|---|---|---|
+| `task4` | 13 | Mock 2024 First Semester (PIII) — “Task 4 (Money2Home): compare web/native/hybrid regarding use of mobile hardware; suggest hardware.”<br>Final (Questions/Answers set) (PIII) — “Task 4 (TravelFare): compare web/native/hybrid regarding use of mobile hardware; suggest hardware.”<br>Final 2021/2022 Summer KSA (Uber) (PIII) — “Task 4 (Uber): compare web/native/hybrid regarding the development skills required.”<br>Final 2021/2022 Summer KSA (Metric) (PIII) — “Task 4 (Metric): advantages and disadvantages of developing as a native application.”<br>Final paper 3 (Restaurant) (PIII) — “Task 4 (Restaurant): compare web/native/hybrid regarding use of mobile hardware; suggest hardware.”<br>Final paper 4 (Calories) (PIII) — “Task 4 (Calories): compare web/native/hybrid regarding development skills and use of hardware resources.”<br>Final paper 5 (Premier League) (PIII) — “Task 4 (Premier League): compare web/native/hybrid regarding development skills and use of hardware resources.”<br>Mock 24-25 Spring (PIII) — “Task 4 (Weight converter): compare web/native/hybrid regarding use of mobile hardware; suggest hardware.”<br>Mock 25-26 Fall (PIII) — “Task 4 (GPA): compare web/native/hybrid regarding responsiveness and use of hardware resources.”<br>Final 2020/2021 Summer (PIII) — “Question 2 (COVID-19 vaccination): compare a web app and a mobile app regarding user experience (installation, access time), development and update costs, technologies, and efficiency of device resources.”<br>Final 2021/2022 Spring (PIII) — “Task 4 (Electricity): compare web/native/hybrid regarding use of mobile hardware; suggest hardware.”<br>Final 2025/2026 Fall KSA (PIII) — “Task 4 (Hydration): compare web/native/hybrid regarding use of mobile hardware; suggest hardware.”<br>Part III workbook (Discount) (PIII) — “Task 4 (Discount): compare web/native/hybrid regarding use of mobile hardware; suggest hardware.” | See the Task 4 answer bank in the practical chapter. |
+| `essay-native-web` | 1 | Final (Questions/Answers set) (PII) — “A company is considering a native mobile application or a web application. a) Explain the characteristics of a Native Application. [5] b) Explain the characteristics of a Web Application. [5]” | Native app: built for and deployed to one platform/OS; downloaded from app stores and runs only on a compatible platform; quality control through user ratings; works more efficiently and makes full use of the hardware (GPS, microphone, accelerometer); time-consuming to develop and port, needs a specialised skillset. Web app: runs inside a browser, built with HTML5, CSS3 and JavaScript; cross-platform; needs less skill; slower and less responsive with limited hardware access; security issue: reveals its source code. |
 
 ### Designing a cloud: OpenStack & AWS
 
 | Key | × | Variants | Master answer |
 |---|---|---|---|
-| `essay-openstack-nodes` | 1 | Final (Questions/Answers set) (PII) — “Draw a well-labeled OpenStack cloud architecture diagram showing the major components and nodes. Explain the role of the Compute Node and the Network Node. [10]” | Compute node: the host computer for the guest VMs. When a VM is launched, the controller node posts a message to the chosen compute node, which loads the image from image storage. It also runs a network service that configures the interfaces and bridges the VM uses, and gives each VM ephemeral storage. Network node: manages the network elements VMs use to reach the internet: assigning IP addresses to VMs and routing traffic among VMs and between VMs and the internet. |
+| `essay-openstack-nodes` | 2 | Final (Questions/Answers set) (PII) — “Draw a well-labeled OpenStack cloud architecture diagram showing the major components and nodes. Explain the role of the Compute Node and the Network Node. [10]”<br>Final examples · Part II (Laptop specs) (PII) — “Explain the roles of compute node and network node in OpenStack cloud project. [4]” | Compute node: the host computer for the guest VMs. When a VM is launched, the controller node posts a message to the chosen compute node, which loads the image from image storage. It also runs a network service that configures the interfaces and bridges the VM uses, and gives each VM ephemeral storage. Network node: manages the network elements VMs use to reach the internet: assigning IP addresses to VMs and routing traffic among VMs and between VMs and the internet. |
+| `essay-aws-openstack` | 2 | Final 2021/2022 Spring (PII) — “Compare between Openstack and AWS services regarding computing, networking, and storage services. [10]”<br>Final examples · Part II (Trips) (PII) — “Fill in the table comparing AWS and OpenStack with regards to Computing, Networking and Storage services. [12]” | Computing: AWS EC2 instances (VMs) with its own image format AMI; OpenStack Nova manages the lifecycle of compute instances. Networking: AWS Route 53 is the DNS service that registers domains and directs traffic; OpenStack Neutron gives network connectivity as a service with an API to define networks. Storage: AWS S3 object storage for static content (each object has an HTTP URL) and CloudFront edge caching; OpenStack Swift object storage over a RESTful HTTP API and Cinder persistent block storage. |
 | `essay-dmz` | 1 | Mock 24-25 Spring (PII) — “Explain Demilitarized Zone (DMZ) in network security, securing the cloud architecture. [5]” | A DMZ is a network region between two firewalls: an exterior firewall protecting the whole network and an interior firewall protecting the intranet. Externally accessible services (e.g. web servers) are placed in the DMZ. |
+| `essay-openstack-arch` | 1 | Final 2025/2026 Fall KSA (PII) — “Explain the key components and management structure of the OpenStack cloud architecture. Discuss the roles of its major nodes and how they collectively support cloud operations. [10]” | OpenStack is an open-source IaaS platform. Controller node: the central management point; runs the core services (images, storage control, orchestration) and provides the APIs and the dashboard. Network node: lets VMs talk to each other and to the internet (IP addresses, routing, bridging). Compute node: hosts the VMs; loads the image, configures the VM's network interfaces, gives ephemeral storage. Image storage: VM disk images used as templates. Storage node: persistent storage (virtual disks) for VMs. Management: web dashboard and RESTful APIs. |
+| `essay-infra-design` | 1 | Final 2020/2021 Summer (PIII) — “Suggest a traditional infrastructure design for the complete system that supports DMZ, database and local DNS server and show the connections between components. [15]” | Draw the traditional design and connect every part: the exterior firewall, the DMZ with the externally accessible services (the web servers behind the load balancer), the interior firewall protecting the intranet where the database sits, and the local DNS server. The marks: DMZ 4, database 4, local DNS server 4, connections 4. |
 
 ### Cloud models & virtualization
 
 | Key | × | Variants | Master answer |
 |---|---|---|---|
+| `essay-vm-containers` | 2 | Final 2020/2021 Summer (PII) — “Compare between using virtual machines and container in applying virtualizations. [5]”<br>Final 2021/2022 Summer (PII) — “Compare between containers and virtual machines. [10]” | VM model: each VM needs its own guest OS, even when two VMs run the same application. Container model: containers use the host OS and need no guest OS; containers running the same application can share common functionality such as the Bin/Libs middleware. |
 | `essay-service-models` | 1 | Mock 25-26 Fall (PII) — “Compare between cloud service models. [10]” | SaaS: ready applications used over the internet (e.g. Gmail); the user manages no servers or systems. PaaS: a platform to develop and run applications (e.g. Google App Engine); the provider manages the infrastructure, the user manages the application. IaaS: provides servers, storage and networks (e.g. Amazon EC2); the user installs and manages the OS and applications. |
+| `essay-ucsb-nist` | 1 | Final examples · Part II (Premier League) (PII) — “Compare the UCSB+IBM and NIST models regarding the available services and layers. [5]” | NIST: three services (SaaS, PaaS, IaaS) in the abstraction layer over one physical layer (server, storage and network). UCSB+IBM: five layers, two more than NIST, and five services: cloud applications (SaaS), cloud software environments (PaaS), cloud software infrastructure (IaaS, DaaS, CaaS), then software kernels and middleware, and firmware/hardware (HaaS); the physical layer is split to separate the software that manages the hardware from the hardware. |
+
+### Mobile web & responsive design
+
+| Key | × | Variants | Master answer |
+|---|---|---|---|
+| `essay-rwd-techniques` | 2 | Final 2020/2021 Summer (PII) — “List three main techniques used for responsive design, that helps in creating sites for mobile environments. [3]”<br>Final examples · Part II (Laptop specs) (PII) — “Describe three main techniques used for responsive design, that helps in creating sites for mobile environments. [6]” | Fluid design: widths in percentages of the viewport instead of pixels. Flexible images: the whole image shrinks as the viewport narrows instead of being cropped. CSS media queries: the same HTML with different CSS for different screen widths; the widths where the display changes are the breakpoints. |
+| `essay-screen-size` | 2 | Final 2025/2026 Fall KSA (PII) — “Describe any three solutions from which mobile web designers can choose to address the screen size issue. [5]”<br>Final examples · Part II (Premier League) (PII) — “Describe the three solutions from which mobile web designers can choose to address the screen size issue. [5]” | Do nothing; maintain separate websites for desktop and mobile devices; have one website that works for both desktop and mobile devices. |
 
 ### Practical: RESTful scenarios, JSON→XML, SOAP
 
 | Key | × | Variants | Master answer |
 |---|---|---|---|
-| `scenario-a` | 5 | Mock 2024 First Semester (PIII) — “Money2Home (SAR2Any.json)”<br>Final (Questions/Answers set) (PIII) — “TravelFare (FareRates.json)”<br>Final 2021/2022 Summer KSA (Uber) (PIII) — “Uber (riders.json)”<br>Final paper 3 (Restaurant) (PIII) — “Restaurant (food.json)”<br>Final paper 4 (Calories) (PIII) — “Calories (Calories.json)” | Part III RESTful scenario, Pattern A — lookup & multiply (Tasks 1–3). |
-| `json-to-xml` | 3 | Final (Questions/Answers set) (PIII) — “Provide the XML representation of the Premier League JSON. [8]”<br>Mock 24-25 Spring (PII) — “Provide the XML representation of the employees JSON. [10]”<br>Mock 25-26 Fall (PII) — “Provide the XML representation of the employees JSON. [10]” | Add one root element, one child element per array item, and one element per field; element names cannot contain spaces. |
+| `scenario-a` | 8 | Mock 2024 First Semester (PIII) — “Money2Home (SAR2Any.json)”<br>Final (Questions/Answers set) (PIII) — “TravelFare (FareRates.json)”<br>Final 2021/2022 Summer KSA (Uber) (PIII) — “Uber (riders.json)”<br>Final paper 3 (Restaurant) (PIII) — “Restaurant (food.json)”<br>Final paper 4 (Calories) (PIII) — “Calories (Calories.json)”<br>Final 2021/2022 Spring (PIII) — “Electricity cost (electricity.json)”<br>Final 2025/2026 Fall KSA (PIII) — “Hydration tracker (Hydration.json)”<br>Part III workbook (Discount) (PIII) — “Discount / TAAD (customer.json)” | Part III RESTful scenario, Pattern A — lookup & multiply (Tasks 1–3). |
+| `json-to-xml` | 8 | Final (Questions/Answers set) (PIII) — “Provide the XML representation of the Premier League JSON. [8]”<br>Mock 24-25 Spring (PII) — “Provide the XML representation of the employees JSON. [10]”<br>Mock 25-26 Fall (PII) — “Provide the XML representation of the employees JSON. [10]”<br>Final 2021/2022 Summer (PII) — “Provide the XML representation of the cars JSON (Nissan / Ford). [10]”<br>Final 2025/2026 Fall KSA (PIII) — “Provide the XML representation of the Premier League JSON. [8]”<br>Final examples · Part II (Laptop specs) (PII) — “Provide the XML representation of the Laptop specs JSON. [10]”<br>Final examples · Part II (Premier League) (PII) — “Provide the XML representation of the Premier League JSON. [10]”<br>Final examples · Part II (Trips) (PII) — “Convert the Trips JSON into well-formed XML. [10]” | Add one root element, one child element per array item, and one element per field; element names cannot contain spaces. |
 | `scenario-c` | 2 | Final paper 5 (Premier League) (PIII) — “Premier League points (results.json)”<br>Mock 25-26 Fall (PIII) — “GPA calculator (course files)” | Part III RESTful scenario, Pattern C — aggregate (Tasks 1–3). |
+| `to-json` | 2 | Final 2020/2021 Summer (PII) — “Provide a JSON object corresponding to the bookstore XML description. [10]”<br>Final 2021/2022 Spring (PII) — “Provide the JSON representation of the Trips data, considering '_' as a composition relationship. [10]” | Build the JSON from the outside in: the root becomes an object, a repeated element becomes an array, attributes become normal name/value pairs, and a composed name (Trip_driver_name) becomes a nested object. |
 | `scenario-b` | 1 | Final 2021/2022 Summer KSA (Metric) (PIII) — “Metric converter + transactions.json” | Part III RESTful scenario, Pattern B — append to file (Tasks 1–3). |
 | `scenario-none` | 1 | Mock 24-25 Spring (PIII) — “Weight converter (no file)” | Part III RESTful scenario, No-file converter (Tasks 1–3). |
 | `soap-complete` | 1 | Mock 2024 First Semester (PII) — “Complete the missing XML elements in the SOAP request and response (areaOfCircle). [6]” | Response element is <ns2:opNameResponse> containing <return>; fix mismatched open/close tags. |
+| `html-page` | 1 | Final 2020/2021 Summer (PII) — “Provide a complete HTML page that sends an HTTP 'post' request to a REST service named 'borrow' using a form; the title is 'BorrowingPage'; the librarian sends the bookID, book name and number of borrowing days. [10]” | A complete page: <html><head><title>…</title></head><body> with one <form method="POST" action="…/service">, one labelled text input per value, and a submit button. |
+| `rest-pathparam` | 1 | Final 2020/2021 Summer (PIII) — “Implement a REST Web Service with appropriate annotations to calculate the distance to the parents' position using the 'haversine' formula … Provide an example of the URL that could be used to call the service. [15]” | @GET + @Path("calculateDiff/{latitude1}/{longitude1}/{latitude2}/{longitude2}") + @Produces(MediaType.TEXT_HTML); each value is read with @PathParam; the example URL is the class path followed by the four values. |
 
 ## 4. Practical chapter items by count
 
 | Item | Count |
 |---|---|
-| Part III template (every scenario) | 9 |
-| Task 4 angles | 9 |
-| Pattern A — lookup & multiply | 5 |
-| JSON → XML | 3 |
+| Part III template (every scenario) | 12 |
+| Task 4 angles | 13 |
+| Pattern A — lookup & multiply | 8 |
+| JSON → XML | 8 |
 | Pattern C — aggregate | 2 |
 | Pattern B — append to file | 1 |
 | No-file converter | 1 |
