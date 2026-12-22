@@ -13,11 +13,17 @@ block: Block 3 · Part 1
 
 ::: terms
 - {#t-donothing} **Do nothing**: keep the desktop site. No extra work or cost, but mobile users must zoom and may leave.
+  ع: ما تسوي شي: تخلي موقع الكمبيوتر مثل ما هو. ما فيه شغل ولا تكلفة زيادة، بس مستخدم الجوال لازم يكبّر الصفحة، وممكن يطلع.
 - {#t-separate} **Separate mobile site**: a second site for phones; mobile visitors are redirected to it.
+  ع: موقع منفصل للجوال: موقع ثاني للجوالات، وزوار الجوال يتحوّلون له.
 - {#t-onesite} **One site for all devices**: a single site that adapts to every screen. This is responsive design, the recommended way.
+  ع: موقع واحد لكل الأجهزة: موقع واحد يتكيّف مع كل شاشة. هذا هو التصميم المتجاوب، والطريقة المُوصى بها.
 - {#t-sniffing} **Browser sniffing**: reading the user agent string sent with each request to detect a mobile browser and redirect it.
+  ع: Browser sniffing: قراءة الـ user agent string اللي ينرسل مع كل طلب، عشان نكشف متصفح الجوال ونحوّله.
 - {#t-useragent} **User agent string**: text the browser sends with every page request, saying which browser and platform it is.
+  ع: الـ user agent string: نص يرسله المتصفح مع كل طلب صفحة، يقول أي متصفح وأي منصة.
 - {#t-audience} **Know your audience**: as a website designer it is crucial to know your audience, because a growing part of it is likely to use a mobile device.
+  ع: اعرف جمهورك: كمصمم مواقع لازم تعرف جمهورك، لأن جزء كبير ومتزايد منه غالباً يستخدم الجوال.
 :::
 
 ثلاث طرق: [[t-donothing|ما تسوي شي]] (بدون تكلفة بس المستخدم ممكن يطلع)، أو [[t-separate|موقع منفصل للجوال]]، أو [[t-onesite|موقع واحد لكل الأجهزة]] وهو المُوصى به.
@@ -27,17 +33,24 @@ block: Block 3 · Part 1
 والسبب اللي يخلي المصمم يفكر بهذا كله: لازم [[t-audience|يعرف جمهوره]]، وجزء كبير منه على الجوال. هذي الجملة جت صح/خطأ وجوابها صح.
 
 ::: q essay-screen-size
-جا مرتين بخمس درجات: درجة لـ [[t-donothing|do nothing]]، ودرجتين لـ [[t-separate|الموقع المنفصل]]، ودرجتين لـ [[t-onesite|الموقع الواحد]]. اكتب الاسم مع جملة توضيح لكل وحدة.
+- ما تسوي شي: تخلي موقع الكمبيوتر، بدون تكلفة، بس مستخدم الجوال يتعب ويطلع.
+- موقع منفصل للجوال، وزوار الجوال يتحوّلون له.
+- موقع واحد يتكيّف مع كل الأجهزة، وهو التصميم المتجاوب والمُوصى به.
 :::
 
 ## التصميم المتجاوب · Responsive web design {#mw-rwd old="s6-3,s6-3-1" keys="essay-rwd-techniques" src="B3P1:p6-p11; Review:q43,q60-63; 3in1:p5; part2-examples:p2; part1-examples:p1"}
 
 ::: terms
 - {#t-rwd} **Responsive web design**: one design that gives the best experience on any device, screen size or resolution; the user does nothing.
+  ع: التصميم المتجاوب: تصميم واحد يعطي أفضل تجربة على أي جهاز أو حجم شاشة أو دقة، والمستخدم ما يسوي شي.
 - {#t-fluid} **Fluid design**: the opposite of fixed-width; widths are percentages of the viewport instead of pixels.
+  ع: Fluid design: عكس التصميم بعرض ثابت، فالعروض نسب مئوية من الشاشة بدل البكسل.
 - {#t-flexible} **Flexible images**: the whole image shrinks with the screen instead of being cropped.
+  ع: الصور المرنة: الصورة كلها تصغر مع الشاشة بدل ما تنقص أطرافها.
 - {#t-mq} **CSS media queries**: the same HTML with different CSS depending on screen width.
+  ع: CSS media queries: نفس الـ HTML، بس CSS مختلف حسب عرض الشاشة.
 - {#t-breakpoint} **Breakpoints**: the widths at which the layout changes when you narrow the browser window.
+  ع: الـ breakpoints: العروض اللي يتغيّر عندها شكل الصفحة لما تضيّق نافذة المتصفح.
 :::
 
 الـ [[t-rwd|Responsive design]] يعتمد على ثلاث تقنيات بس: [[t-fluid|Fluid design]] بالنسب المئوية، و[[t-flexible|صور مرنة]] تصغر كلها، و[[t-mq|Media queries]] تغيّر الـ CSS حسب العرض. و[[t-breakpoint|الـ breakpoints]] هي العروض اللي يتغيّر عندها الشكل، والمصمم يحطها لما التصميم «ينكسر».
@@ -61,14 +74,19 @@ A: False. These widths are called breakpoints. Media queries are the CSS rules u
 :::
 
 ::: q essay-rwd-techniques
-مرة «List» بثلاث درجات (الأسماء تكفي)، ومرة «Describe» بست درجات (درجة للاسم ودرجة للشرح). الثلاثة: [[t-fluid|Fluid design]]، و[[t-flexible|Flexible images]]، و[[t-mq|CSS media queries]]. وفي الشرح الثالث اذكر [[t-breakpoint|الـ breakpoints]].
+- Fluid design: العروض بالنسب المئوية، مو بالبكسل.
+- Flexible images: الصورة كلها تصغر مع الشاشة بدل ما تنقص.
+- CSS media queries: نفس الـ HTML بس CSS مختلف حسب عرض الشاشة، والعروض اللي يتغيّر عندها الشكل اسمها breakpoints.
+- لو السؤال «List» الأسماء تكفي، ولو «Describe» اكتب جملة لكل وحدة.
 :::
 
 ## البداية: WAP 2.0 · The first mobile web {#mw-wap old="s6-1" src="B3P1:p2; Review:q56"}
 
 ::: terms
 - {#t-wap} **WAP 2.0**: the mobile web standard from about 2002, for small, low-resolution phone screens.
+  ع: `WAP 2.0`: معيار ويب الجوال من حوالي سنة 2002، لشاشات صغيرة ودقة منخفضة.
 - {#t-wml} **WML (Wireless Markup Language)**: the markup language used to build mobile web pages at that time.
+  ع: WML: لغة الوسوم اللي كانت تنبني فيها صفحات ويب الجوال وقتها.
 :::
 
 أول ويب للجوال كان [[t-wap|WAP 2.0]] تقريباً سنة 2002، لشاشات صغيرة ودقة منخفضة، والصفحات تنكتب بـ [[t-wml|WML]].
@@ -81,12 +99,19 @@ A: False. These widths are called breakpoints. Media queries are the CSS rules u
 
 ::: terms
 - {#t-ajax} **AJAX**: sends and receives data between client and server in the background, without reloading the page.
+  ع: AJAX: يرسل ويستقبل البيانات بين العميل والسيرفر في الخلفية، بدون ما تنعاد تحميل الصفحة.
 - {#t-spa} **Single-page application (SPA)**: the whole app lives in one page; JavaScript fetches data and changes the DOM to show a new view without a reload.
+  ع: تطبيق الصفحة الواحدة (SPA): التطبيق كله في صفحة وحدة. الـ JavaScript يجيب البيانات ويغيّر الـ DOM ويعرض شاشة جديدة بدون إعادة تحميل.
 - {#t-appcache} **AppCache**: an HTML5 feature that stores the app's files so it can work offline.
+  ع: AppCache: ميزة في HTML5 تخزّن ملفات التطبيق عشان يشتغل بدون إنترنت.
 - {#t-urlscheme} **URL scheme**: the prefix before the colon in a link (like tel:) that opens a built-in app.
+  ع: الـ URL scheme: البادئة قبل النقطتين في الرابط (مثل tel:)، وتفتح تطبيق مدمج في الجوال.
 - {#t-pages-apps} **Web pages vs web apps**: web pages offer information; web apps focus on interaction and let the user 'get things done' (Gmail: check and send email).
+  ع: صفحات الويب وتطبيقات الويب: الصفحة تعطي معلومة، والتطبيق يركّز على التفاعل ويخليك «تنجز شي» (مثل Gmail: تشيّك وترسل إيميل).
 - {#t-dom} **DOM (Document Object Model)**: the page as objects; the document object lets JavaScript change the page.
+  ع: الـ DOM: الصفحة على شكل كائنات، والـ document object يخلي الـ JavaScript يغيّر الصفحة.
 - {#t-alert} **alert()**: a JavaScript method that shows a message in a dialog box (from an exam key).
+  ع: `alert()`: دالة JavaScript تعرض رسالة في مربع حوار. المعلومة من مفتاح إجابة.
 :::
 
 [[t-ajax|AJAX]] حل جزء من عيوب تطبيقات الويب، لأنه يجيب البيانات في الخلفية. وبعدها جا [[t-spa|SPA]]: صفحة وحدة، و JavaScript يغيّر المحتوى بدون إعادة تحميل، وتقدر تشتغل بدون إنترنت عن طريق [[t-appcache|AppCache]].

@@ -14,8 +14,11 @@ practical: true
 
 ::: terms
 - {#t-cue} **Exam cue**: a phrase that keeps coming back in past finals and tells you what is expected: which code to write, which definition to give, or which True/False answer is right.
+  ع: إشارة السؤال: جملة تتكرر في الفاينلات وتقول لك وش المتوقع: أي كود تكتب، أو أي تعريف تعطي، أو وش الجواب الصح في صح/خطأ.
 - {#t-trig} **Trigger words**: the few words inside a cue that decide the answer. They are underlined on this site.
+  ع: كلمات الإشارة: الكلمات القليلة داخل الإشارة اللي تحدد الجواب، وعليها خط تحت في الموقع.
 - {#t-angle} **Angle**: the word after "regarding" in Task 4. It names the only point of view the marker wants.
+  ع: الزاوية: الكلمة اللي بعد «regarding» في Task 4، وهي وجهة النظر الوحيدة اللي يبيها المصحح.
 :::
 
 أسئلة الفاينل تتكرر بنفس الجمل تقريباً. كل [[t-cue|إشارة]] جملة من اختبار حقيقي، وتحتها اللي المصحح يبيه بالضبط. ركّز على [[t-trig|الكلمات المسطّرة]]: هي اللي تحدد الجواب.
@@ -90,10 +93,15 @@ A: Native: full use. Web: limited. Hybrid: some, through Cordova plug-ins. Sugge
 
 ::: terms
 - {#t-rule-method} **POST or GET**: default to POST with @FormParam (every form-based model answer uses it). Use GET only when the values are part of the URL: with @PathParam when the paper asks for "an example of the URL" (the School bus paper), with @QueryParam only if it says the values come after a ?. The four pieces must match: @POST/@GET, @FormParam/@PathParam/@QueryParam, @Consumes (POST only), and the form's method.
+  ع: POST أو GET: الأساس POST مع @FormParam (كل الحلول اللي فيها فورم استخدمته). تستخدم GET بس لو القيم جزء من الرابط: مع @PathParam لو الورقة طلبت «مثال للرابط» (سؤال باص المدرسة)، ومع @QueryParam بس لو قالت إن القيم تجي بعد علامة ?. والقطع الأربع لازم تتطابق: @POST أو @GET، و@FormParam أو @PathParam أو @QueryParam، و@Consumes (مع POST بس)، والـ method في الفورم.
 - {#t-rule-type} **String or double parameter**: both are valid Java, because JAX-RS converts a @FormParam to double by itself. The model answers use String + Double.parseDouble, so prefer that. A number you compute with must become double; an ID, name or type you compare stays a String and is compared with .equals().
+  ع: بارامتر String أو double: الاثنين Java صحيح، لأن JAX-RS يحوّل @FormParam لـ double بنفسه. بس الحلول النموذجية تستخدم String و Double.parseDouble، فامشِ عليها. الرقم اللي تحسب فيه يصير double، والـ ID أو الاسم أو النوع اللي تقارنه يبقى String وتقارنه بـ .equals().
 - {#t-rule-throws} **throws**: reading a file → throws FileNotFoundException. Writing a file → throws IOException (it covers both). No file → no throws.
+  ع: throws: تقرأ ملف ← throws FileNotFoundException. تكتب في ملف ← throws IOException (تغطي الاثنين). ما فيه ملف ← ما تكتب throws.
 - {#t-rule-template} **Missing JSON template**: invent an example file, write it as a comment above the code, and make the code match it.
+  ع: قالب JSON ناقص: اخترع مثال للملف، واكتبه تعليق فوق الكود، وخلّ الكود يطابقه.
 - {#t-rule-getobj} **getJsonObject(i) or getJsonObject("name")**: on a JsonArray it takes an index and returns one element (one card of the list). On a JsonObject it takes a key.
+  ع: getJsonObject(i) أو getJsonObject("name"): على JsonArray تعطيه رقم ويرجّع عنصر واحد من القائمة، وعلى JsonObject تعطيه اسم مفتاح.
 :::
 
 [[t-rule-method|POST أو GET]]: كل حلول الاختبارات اللي فيها فورم استخدمت POST مع @FormParam، فخلّه الافتراضي. الاستثناء الوحيد جا في Summer 2020/2021 (باص المدرسة): ما فيه فورم، والقيم جزء من الرابط نفسه، والسؤال طلب «example of the URL». هناك الحل @GET مع @PathParam، وشرحه في [[t-pp-path|قسم الـ @PathParam]]. أما @QueryParam فما جا في أي اختبار. والمهم إن القطع الأربع تتطابق.
@@ -141,15 +149,25 @@ file.getJsonObject("settings") → JsonObject + key → the object stored under 
 
 ::: terms
 - {#t-task1} **Task 1 (20–25 marks)**: write the RESTful service with its annotations and read the JSON file with Json, JsonObject and JsonArray.
+  ع: Task 1 (20 إلى 25 درجة): تكتب خدمة RESTful بالـ annotations، وتقرأ ملف JSON بـ Json و JsonObject و JsonArray.
 - {#t-task2} **Task 2 (14–15)**: write the HTML page whose form calls the service.
+  ع: Task 2 (14 إلى 15): تكتب صفحة HTML فيها فورم يستدعي الخدمة.
 - {#t-task3} **Task 3 (4)**: name the parameter type and the HTTP method. The answer is always: form parameters (@FormParam) and POST.
+  ع: `Task 3 (4)`: تذكر نوع البارامتر وطريقة HTTP، والجواب دايماً form parameters (@FormParam) و POST.
 - {#t-task4} **Task 4 (4–6)**: compare web, native and hybrid apps from one angle, and suggest hardware.
+  ع: Task 4 (4 إلى 6): تقارن web و native و hybrid من زاوية وحدة، وتقترح هاردوير.
 - {#t-path} **@Path**: the service address. It must match the form's action.
+  ع: `@Path`: عنوان الخدمة، ولازم يطابق الـ action في الفورم.
 - {#t-consumes} **@Consumes(MediaType.APPLICATION_FORM_URLENCODED)**: the input comes from an HTML form.
+  ع: `@Consumes(MediaType.APPLICATION_FORM_URLENCODED)`: المدخلات جاية من فورم HTML.
 - {#t-produces} **@Produces(MediaType.TEXT_HTML)**: the result is returned as HTML.
+  ع: `@Produces(MediaType.TEXT_HTML)`: النتيجة ترجع كـ HTML.
 - {#t-formparam} **@FormParam("name")**: reads one form field; the name must equal the input's name attribute.
+  ع: `@FormParam("name")`: يقرأ حقل واحد من الفورم، والاسم لازم يساوي الـ name حق الـ input.
 - {#t-readobject} **readObject() + getJsonArray("Name")**: use when the file starts with { "Name": [ ... ] }: the file is an object holding a named array.
+  ع: readObject() ثم getJsonArray("Name"): تستخدمها لما الملف يبدأ بـ { "Name": [ ... ] }، يعني الملف كائن فيه مصفوفة لها اسم.
 - {#t-readarray} **readArray()**: use only when the file is a bare array [ ... ].
+  ع: `readArray()`: بس لما الملف مصفوفة عارية [ ... ].
 :::
 
 كل ورقة عملي فيها نفس القالب: قصة، وملف JSON، ومعادلة، وأربع مهام: [[t-task1|Task 1]] الخدمة، و[[t-task2|Task 2]] صفحة HTML، و[[t-task3|Task 3]] نوع البارامتر والطريقة، و[[t-task4|Task 4]] المقارنة.
@@ -223,10 +241,15 @@ A: readObject(), then getJsonArray("SAR2Any"). The file is an object that holds 
 
 ::: terms
 - {#t-angle-hw} **Angle 1 — hardware**: Native makes full use of the device hardware (GPS, camera, microphone, accelerometer) and works most efficiently. Web runs in the browser, so its hardware access is limited and less efficient. Hybrid reaches some device functions through Cordova plug-ins from one HTML/CSS/JavaScript code base.
+  ع: الزاوية 1، الهاردوير: الـ Native يستغل هاردوير الجهاز كامل (GPS والكاميرا والمايك ومقياس التسارع) وهو الأكفأ. الـ Web يشتغل في المتصفح، فوصوله للهاردوير محدود وأقل كفاءة. الـ Hybrid يوصل لبعض وظائف الجهاز عن طريق Cordova plug-ins من كود HTML و CSS و JavaScript واحد.
 - {#t-angle-skills} **Angle 2 — development skills**: Native needs a specialised skillset for each platform and is time-consuming to develop and port. Web needs less skill and experience (HTML5, CSS3, JavaScript). Hybrid needs no native skills; web skills allow quick deployment to many platforms without knowing device-specific APIs.
+  ع: الزاوية 2، مهارات التطوير: الـ Native يحتاج مهارات متخصصة لكل منصة، وتطويره ونقله ياخذ وقت. الـ Web يحتاج مهارة وخبرة أقل (HTML5 و CSS3 و JavaScript). الـ Hybrid ما يحتاج مهارات native، ومهارات الويب تكفي للنشر السريع على منصات كثيرة بدون ما تعرف APIs كل جهاز.
 - {#t-angle-native} **Angle 3 — native pros and cons**: Pros: better performance, full hardware use, distribution and quality control through app stores. Cons: time-consuming and hard to develop, hard to port to another platform, needs specialised skills.
+  ع: الزاوية 3، مميزات وعيوب الـ native: المميزات: أداء أفضل، واستغلال كامل للهاردوير، وتوزيع ورقابة جودة عن طريق المتاجر. العيوب: تطويره ياخذ وقت وصعب، ونقله لمنصة ثانية صعب، ويحتاج مهارات متخصصة.
 - {#t-angle-resp} **Angle 4 — responsiveness**: Native apps are the most efficient and responsive. Web apps are slower to load and less responsive, but responsive design adapts their layout to any screen. Hybrid apps run web code in a native web view and use plug-ins for device features.
+  ع: الزاوية 4، الاستجابة: الـ Native الأكفأ والأسرع استجابة. الـ Web أبطأ في التحميل وأقل استجابة، بس التصميم المتجاوب يكيّف شكله مع أي شاشة. الـ Hybrid يشغّل كود ويب داخل web view أصلي، ويستخدم plug-ins لمزايا الجهاز.
 - {#t-angle-ux} **Angle 5 — web app vs mobile app (user experience and cost)**: Installation: a native app must be installed (somehow easy); a web app needs no installation. Access time: native is fast and can work offline; web is slower because it needs an internet connection. Development and update cost: native must be built and updated on each of the most popular OSs; web is built and updated once. Technologies: native libraries (iOS Objective-C/Swift, Android Java) against HTML, CSS and JavaScript. Device resources: native makes full use of the hardware (GPS for the user's location, microphone, accelerometer); web uses it less efficiently.
+  ع: الزاوية 5، تطبيق ويب مقابل تطبيق جوال (التجربة والتكلفة): التثبيت: الـ native لازم يتثبّت (سهل نوعاً ما)، والويب ما يحتاج تثبيت. وقت الوصول: الـ native سريع ويشتغل بدون إنترنت، والويب أبطأ لأنه يحتاج إنترنت. تكلفة التطوير والتحديث: الـ native ينبني ويتحدّث على كل نظام من الأنظمة المشهورة، والويب مرة وحدة. التقنيات: مكتبات native (iOS بـ Objective-C أو Swift، و Android بـ Java) مقابل HTML و CSS و JavaScript. موارد الجهاز: الـ native يستغل الهاردوير كامل (GPS لموقع المستخدم، والمايك، ومقياس التسارع)، والويب أقل كفاءة.
 :::
 
 Task 4 جا في كل ورقة عملي عندنا، بس كل مرة بزاوية: [[t-angle-hw|الهاردوير]] (وهي الأكثر)، أو [[t-angle-skills|المهارات]]، أو [[t-angle-native|مميزات وعيوب الـ native]]، أو [[t-angle-resp|الاستجابة]]. اقرأ السؤال، واختر الزاوية، واكتب ثلاث نقاط (native و web و hybrid)، وأضف اقتراح هاردوير لو طُلب.
@@ -234,7 +257,11 @@ Task 4 جا في كل ورقة عملي عندنا، بس كل مرة بزاوي
 وفي Summer 2020/2021 جا بشكل أكبر (15 درجة): تطبيق تسجيل لقاح COVID-19، وقارن **web app مقابل mobile app** في جدول بأربع نقاط. هذي [[t-angle-ux|الزاوية الخامسة]]: كل خانة درجة ونص، والقرار في الآخر ثلاث درجات. نموذج الإجابة قبل اختيار hybrid عشان يرسل الموقع بتعديل بسيط، وقال إن أي اختيار مبرّر ياخذ الدرجة.
 
 ::: q task4
-الدرجة على شيئين: المقارنة الصحيحة حسب الزاوية المطلوبة، واقتراح هاردوير يناسب القصة. لا تكتب إن تطبيق الويب يستخدم plug-ins، لأنها حق الـ hybrid.
+- الـ Native يستغل كل هاردوير الجهاز وهو الأكفأ، بس يحتاج مهارات خاصة لكل منصة.
+- الـ Web يشتغل داخل المتصفح، فوصوله للهاردوير محدود، بس مهاراته الأسهل.
+- الـ Hybrid كود ويب واحد لكل المنصات، ويوصل لبعض الهاردوير عن طريق Cordova plug-ins.
+- اقترح هاردوير يناسب القصة، مثل GPS للموقع والمسافة أو الكاميرا.
+- اختار الزاوية اللي بعد كلمة regarding، ولا تكتب إن تطبيق الويب يستخدم plug-ins لأنها حق الـ hybrid.
 :::
 
 | السيناريو | اقتراح هاردوير |
@@ -258,7 +285,9 @@ Task 4 جا في كل ورقة عملي عندنا، بس كل مرة بزاوي
 
 ::: terms
 - {#t-pattern-a} **Pattern A**: loop the array, find the element whose key matches the user's choice, read its value, and put it in the formula.
+  ع: النمط A: تلف على المصفوفة، وتلاقي العنصر اللي مفتاحه يطابق اختيار المستخدم، وتقرأ قيمته، وتحطها في المعادلة.
 - {#t-parse} **Double.parseDouble()**: values in these files are strings like "0.50", so parse them before you calculate.
+  ع: `Double.parseDouble()`: القيم في هذي الملفات نصوص مثل "0.50"، فحوّلها لرقم قبل الحساب.
 :::
 
 النمط هذا ثمان سيناريوهات، وكلها نفس [[t-pattern-a|الخطوات]]: لف، ولاقي، واقرأ، واحسب. والقيم في الملفات نصوص، فلازم [[t-parse|تحوّلها لرقم]].
@@ -476,6 +505,7 @@ Task 4: زاوية المهارات والهاردوير، مع اقتراح Cam
 
 ::: terms
 - {#t-hy-number} **A number without quotes**: in Hydration.json "servingUnit": 250 has no quotes, so it is a JSON number. Read it with getInt("servingUnit") (or getJsonNumber), not getString.
+  ع: رقم بدون تنصيص: في Hydration.json القيمة "servingUnit": 250 ما عليها علامات تنصيص، فهي رقم JSON. تقراها بـ getInt("servingUnit") (أو getJsonNumber)، مو getString.
 :::
 
 هذا سيناريو الجزء الثالث في **فاينل Fall 2025/2026 KSA**. الملف `Hydration.json` يبدأ بـ `{` وفيه مصفوفة اسمها `"hydration"`، وكل عنصر فيه beverageType و servingUnit. المستخدم يدخل اسم المشروب وعدد الحصص، والمعادلة: total = servingUnit × servings. والجديد هنا إن [[t-hy-number|servingUnit رقم بدون علامات تنصيص]]، فتقراه بـ getInt.
@@ -630,16 +660,23 @@ Task 4: زاوية الهاردوير، مع اقتراح GPS. مثال المل
 
 ::: terms
 - {#t-root} **Root element**: one element that wraps everything, named after the array.
+  ع: عنصر الجذر: عنصر واحد يلف كل شي، واسمه اسم المصفوفة.
 - {#t-item} **Item element**: one element for each array item, with a singular name (Club, employee).
+  ع: عنصر لكل عنصر: عنصر لكل عنصر في المصفوفة، باسم مفرد (Club و employee).
 - {#t-nospace} **No spaces in names**: XML element names cannot contain spaces, so "Matches played" becomes MatchesPlayed.
+  ع: بدون مسافات في الأسماء: أسماء عناصر XML ما فيها مسافات، فـ "Matches played" تصير MatchesPlayed.
 - {#t-nested} **Nested object**: a JSON object inside an object becomes an element inside an element (driver → <driver><name>…</name></driver>).
+  ع: كائن داخل كائن: كائن JSON داخل كائن يصير عنصر داخل عنصر (driver يصير <driver><name>…</name></driver>).
 - {#t-named} **Named objects**: when each object has its own name ("HPVictus16": {…}), that name becomes the element name.
+  ع: كائنات لها أسماء: لما كل كائن له اسم ("HPVictus16": {…})، هذا الاسم يصير اسم العنصر.
 :::
 
 القواعد ثلاث: [[t-root|عنصر جذر]] واحد، و[[t-item|عنصر لكل عنصر في المصفوفة]] وداخله عنصر لكل حقل، و[[t-nospace|بدون مسافات]] في الأسماء.
 
 ::: q json-to-xml
-من أكثر أسئلة المادة تكرار، والـ Premier League لحاله جا ثلاث مرات. أكثر خطأ يسقط الدرجة هو المسافة في اسم العنصر: Premier League تصير PremierLeague، و Matches played تصير MatchesPlayed. حتى نماذج الإجابة الرسمية كتبت `< Premier League >` بمسافات، وهذا XML غير صحيح.
+- عنصر جذر واحد يلف كل شي، وتسمّيه باسم المصفوفة.
+- لكل عنصر في المصفوفة عنصر XML، وداخله عنصر لكل حقل.
+- ما فيه مسافات في أسماء العناصر: Premier League تصير PremierLeague، و Matches played تصير MatchesPlayed. هذا أكثر خطأ يسقط الدرجة، حتى النماذج الرسمية وقعت فيه.
 :::
 
 التوزيع في Fall 2025/2026: درجتين لكل كائن، ودرجة للجذر، ودرجة لإن الـ XML صحيح (well-formed). وفيه ثلاث أشكال جت في الأوراق: مصفوفة كائنات (Premier League و employees)، و[[t-named|كائنات لها أسماء]] (Laptop specs و Trips)، و[[t-nested|كائن داخل كائن]] (السائق والراكب في Trips).
@@ -770,14 +807,20 @@ Task 4: زاوية الهاردوير، مع اقتراح GPS. مثال المل
 
 ::: terms
 - {#t-tj-repeat} **Repeated element → array**: a tag that appears many times (book, author) becomes a JSON array.
+  ع: العنصر المتكرر يصير مصفوفة: الوسم اللي يتكرر كثير (book و author) يصير مصفوفة JSON.
 - {#t-tj-attr} **Attribute → pair**: an attribute such as category="COOKING" becomes a normal name/value pair inside the object.
+  ع: الـ attribute يصير زوج: مثل category="COOKING"، يصير زوج اسم/قيمة عادي داخل الكائن.
 - {#t-tj-compose} **Composition with _**: in a table, a column called Trip_driver_name means a driver object inside the trip, holding name.
+  ع: التركيب بالشرطة السفلية: في الجدول، عمود اسمه Trip_driver_name يعني كائن driver داخل الرحلة، وفيه name.
 :::
 
 السؤال جا بالعكس مرتين: من XML إلى JSON (bookstore)، ومن جدول إلى JSON (Trips). القواعد ثلاث: [[t-tj-repeat|العنصر المتكرر يصير مصفوفة]]، و[[t-tj-attr|الـ attribute يصير زوج عادي]]، و[[t-tj-compose|الشرطة السفلية تعني كائن داخل كائن]].
 
 ::: q to-json
-توزيع bookstore: درجة للجذر، ودرجة لمصفوفة book، ودرجتين لكل كتاب (نص درجة منها لـ category)، ودرجة زيادة لمصفوفة المؤلفين في الكتاب الثالث. يعني الدرجة الزيادة على [[t-tj-repeat|المتكرر]].
+- الجذر يصير كائن، والعنصر اللي يتكرر (مثل book و author) يصير مصفوفة.
+- الـ attribute مثل `category="COOKING"` يصير زوج عادي داخل الكائن.
+- عمود مثل Trip_driver_name يعني كائن driver داخل الرحلة، وفيه name.
+- الدرجة الزيادة على المؤلفين في الكتاب الثالث، لأنهم مصفوفة.
 :::
 
 :::: reveal أظهر الحل: bookstore (XML → JSON)
@@ -829,7 +872,9 @@ Task 4: زاوية الهاردوير، مع اقتراح GPS. مثال المل
 
 ::: terms
 - {#t-pattern-c} **Pattern C**: loop over every element (or every file) and add up or average the values.
+  ع: النمط C: تلف على كل عنصر (أو كل ملف) وتجمع القيم أو تطلع متوسطها.
 - {#t-trim} **trim()**: removes spaces at the start and end of a string. Needed when the file has values like "Manchester City ".
+  ع: `trim()`: يشيل المسافات من بداية ونهاية النص. نحتاجه لما الملف فيه قيم مثل "Manchester City ".
 :::
 
 هنا ما تدوّر على عنصر واحد، [[t-pattern-c|تلف على الكل]] وتجمع. والقيم ممكن يكون فيها مسافات زايدة، فاستخدم [[t-trim|trim()]].
@@ -947,7 +992,9 @@ Task 4: زاوية الاستجابة والهاردوير.
 
 ::: terms
 - {#t-immutable} **JsonArray is immutable**: you cannot add to it. Copy it into Json.createArrayBuilder(), add the new Json.createObjectBuilder()...build(), then write the result.
+  ع: الـ JsonArray ما يتعدّل: ما تقدر تضيف عليه. انسخه في Json.createArrayBuilder()، وأضف الكائن الجديد من Json.createObjectBuilder()...build()، وبعدين اكتب النتيجة.
 - {#t-writer} **Json.createWriter(new FileWriter(...))**: opens the file for writing; call writeArray(...) then close().
+  ع: `Json.createWriter(new FileWriter(...))`: يفتح الملف للكتابة، وبعدها تستدعي writeArray(...) ثم close().
 :::
 
 السيناريو تحويل وحدات (المعادلات من الورقة): الطول ft = m × 3.2808، والحرارة °C = K − 273.15، والوزن lb = kg × 2.2046. وفوق الحساب، لازم تضيف العملية لملف `transactions.json`.
@@ -1014,6 +1061,7 @@ Task 4 في هذي الورقة: مميزات وعيوب الـ native.
 
 ::: terms
 - {#t-paperformula} **Use the paper's formula**: even when it is physically wrong (kg → mg × 100000), write the formula exactly as the paper gives it.
+  ع: استخدم معادلة الورقة: حتى لو غلط علمياً (kg إلى mg × 100000)، اكتب المعادلة زي ما هي في الورقة.
 :::
 
 تحويل بين g و kg و mg بـ if و else بس. مثال الورقة: 100 جرام تصير «the value is 0.1 KG».
@@ -1080,9 +1128,13 @@ Task 4: زاوية الهاردوير، مع اقتراح Camera أو microphone
 
 ::: terms
 - {#t-pp-path} **@Path with {templates}**: @Path("calculateDiff/{latitude1}/{longitude1}/{latitude2}/{longitude2}") puts each value in the URL itself, between slashes.
+  ع: @Path بقوالب {}: @Path("calculateDiff/{latitude1}/{longitude1}/{latitude2}/{longitude2}") يحط كل قيمة داخل الرابط نفسه بين الشرطات.
 - {#t-pp-param} **@PathParam("latitude1")**: reads the value that sits in the {latitude1} place of the URL.
+  ع: `@PathParam("latitude1")`: يقرأ القيمة اللي في مكان {latitude1} في الرابط.
 - {#t-pp-get} **@GET without @Consumes**: nothing is posted from a form, so there is no @Consumes.
+  ع: @GET بدون @Consumes: ما فيه فورم يرسل بيانات، فما فيه @Consumes.
 - {#t-pp-url} **Example URL**: the class path followed by the method path and real values, e.g. http://School_site/BusMonitoring/BusLocation/calculateDiff/24.71/46.67/24.77/46.73
+  ع: مثال الرابط: مسار الكلاس، ثم مسار الدالة، ثم القيم الحقيقية، مثل http://School_site/BusMonitoring/BusLocation/calculateDiff/24.71/46.67/24.77/46.73
 :::
 
 سؤال باص المدرسة في **Summer 2020/2021** هو الوحيد اللي ما فيه فورم. الخدمة تحسب المسافة بين الباص وأهل الطالب بدالة جاهزة اسمها calculateHaversine، والقيم الأربع تجي [[t-pp-path|داخل الرابط]]. فالحل [[t-pp-get|@GET]]، وكل قيمة تنقرا بـ [[t-pp-param|@PathParam]]، والسؤال طلب كمان [[t-pp-url|مثال للرابط]].
@@ -1106,20 +1158,25 @@ Example URL: http://School_site/BusMonitoring/BusLocation/calculateDiff/24.71/46
 ::::
 
 ::: q rest-pathparam
-التوزيع من نموذج الإجابة: @GET درجتين، و@Path بالقوالب أربع، و@Produces درجة، ورأس الدالة درجتين ونص، والـ return درجتين ونص، ومثال الرابط ثلاث. انتبه لترتيب الدالة الجاهزة: longitude قبل latitude، عكس ترتيب الرابط. ونموذج الإجابة أرسل النصوص للدالة مباشرة وهي تاخذ double، فحوّلها بـ Double.parseDouble.
+- القيم الأربع تجي داخل الرابط، فتكتب @GET و @Path بالقوالب {} و @Produces(TEXT_HTML)، وبدون @Consumes.
+- كل قيمة تقراها بـ @PathParam، تحوّلها لـ double، وتستدعي calculateHaversine. وانتبه إن الدالة تاخذ longitude قبل latitude.
+- مثال الرابط: مسار الكلاس، ثم calculateDiff، ثم القيم الأربع، مثل calculateDiff/24.71/46.67/24.77/46.73.
 :::
 
 ## إكمال رسالة SOAP · SOAP completion {#p-soap old="s7-7" keys="soap-complete" src="TM352-Mock_Exam.docx p.4"}
 
 ::: terms
 - {#t-soapresp} **SOAP response element**: the operation name followed by "Response" (ns2:areaOfCircleResponse); the result goes inside a return element.
+  ع: عنصر رد SOAP: اسم العملية وبعده Response (ns2:areaOfCircleResponse)، والنتيجة داخل عنصر return.
 - {#t-closetag} **Matching tags**: every opening tag must close with exactly the same name.
+  ع: تطابق الوسوم: كل وسم يفتح لازم يتقفل بنفس الاسم بالضبط.
 :::
 
 خدمة areaOfCircle (المساحة = 3.14 × r²) ونصف القطر 2.0. الـ response اسمه [[t-soapresp|اسم العملية + Response]]، والقيمة داخل return. وفي الـ request غلطة لازم تصلّحها: [[t-closetag|الوسم يقفل باسم ثاني]].
 
 ::: q soap-complete
-الحل نقطتين: صلّح الإغلاق في الـ request ليصير areaOfCircle، واكتب الـ response باسم areaOfCircleResponse وداخله return بالقيمة 12.56.
+- صلّح وسم الإغلاق في الطلب عشان يطابق وسم الفتح بالضبط (مثال الورقة: areaOfCircle).
+- الرد يكون اسم العملية وبعده Response، وداخله عنصر return فيه النتيجة (مثال الورقة: areaOfCircleResponse و return = 12.56).
 :::
 
 ```xml
@@ -1188,12 +1245,19 @@ Responsive: fluid و صور مرنة و media queries. المنفذ 80 للـ HT
 
 ::: terms
 - {#t-c-post} **@POST**: the method runs when the client sends an HTTP POST request (a form submit).
+  ع: `@POST`: الدالة تشتغل لما العميل يرسل طلب HTTP POST (يعني يضغط submit في الفورم).
 - {#t-c-path} **@Path("/convert")**: the address of the service. The form's action must point to the same name.
+  ع: `@Path("/convert")`: عنوان الخدمة، والـ action في الفورم لازم يأشّر لنفس الاسم.
 - {#t-c-consumes} **@Consumes(MediaType.APPLICATION_FORM_URLENCODED)**: the service accepts data sent by an HTML form.
+  ع: `@Consumes(MediaType.APPLICATION_FORM_URLENCODED)`: الخدمة تقبل البيانات اللي يرسلها فورم HTML.
 - {#t-c-produces} **@Produces(MediaType.TEXT_HTML)**: the service sends back HTML text.
+  ع: `@Produces(MediaType.TEXT_HTML)`: الخدمة ترجّع نص HTML.
 - {#t-c-method} **public String convert(...)**: the Java method itself. It is public and returns a String, which is the HTML answer.
+  ع: `public String convert(...)`: دالة الجافا نفسها، public وترجّع String، وهذا النص هو جواب الـ HTML.
 - {#t-c-formparam} **@FormParam("type") String type**: takes the form field whose name is "type" and puts its value in the variable type. The value always arrives as a String.
+  ع: `@FormParam("type") String type`: ياخذ حقل الفورم اللي اسمه "type" ويحط قيمته في المتغير type، والقيمة توصل دايماً String.
 - {#t-c-throws} **throws FileNotFoundException / IOException**: tells Java the method may fail when it opens or writes a file.
+  ع: throws FileNotFoundException / IOException: تقول للجافا إن الدالة ممكن تفشل وهي تفتح ملف أو تكتب فيه.
 :::
 
 - [[t-c-post|@POST]]: يقول إن الخدمة تشتغل لما الفورم ينرسل بطريقة POST، وهو نفسه جواب Task 3.
@@ -1208,10 +1272,15 @@ Responsive: fluid و صور مرنة و media queries. المنفذ 80 للـ HT
 
 ::: terms
 - {#t-c-reader} **JsonReader reader = Json.createReader(new FileReader("file.json"))**: opens the JSON file for reading.
+  ع: `JsonReader reader = Json.createReader(new FileReader("file.json"))`: يفتح ملف JSON للقراءة.
 - {#t-c-readobject} **JsonObject file = reader.readObject()**: reads the whole file as one object. Use it when the file starts with { "Name": [ ... ] }.
+  ع: `JsonObject file = reader.readObject()`: يقرأ الملف كله ككائن واحد، تستخدمه لما الملف يبدأ بـ { "Name": [ ... ] }.
 - {#t-c-readarray} **JsonArray arr = reader.readArray()**: reads the whole file as an array. Use it only when the file is [ ... ] with no name.
+  ع: `JsonArray arr = reader.readArray()`: يقرأ الملف كله كمصفوفة، بس لما الملف [ ... ] بدون اسم.
 - {#t-c-close} **reader.close()**: closes the file after reading.
+  ع: `reader.close()`: يقفل الملف بعد القراءة.
 - {#t-c-getjsonarray} **file.getJsonArray("Name")**: takes the named array out of the object.
+  ع: `file.getJsonArray("Name")`: يطلّع المصفوفة اللي لها اسم من الكائن.
 :::
 
 - [[t-c-reader|Json.createReader]]: يفتح الملف. اسم الملف بين علامتي التنصيص لازم يكون نفس الاسم في السؤال.
@@ -1224,11 +1293,17 @@ Responsive: fluid و صور مرنة و media queries. المنفذ 80 للـ HT
 
 ::: terms
 - {#t-c-for} **for (int i = 0; i < arr.size(); i++)**: repeats once for every element of the array.
+  ع: `for (int i = 0; i < arr.size(); i++)`: يتكرر مرة لكل عنصر في المصفوفة.
 - {#t-c-getjsonobject} **JsonObject item = arr.getJsonObject(i)**: takes element number i as an object.
+  ع: `JsonObject item = arr.getJsonObject(i)`: ياخذ العنصر رقم i ككائن.
 - {#t-c-getstring} **item.getString("rate")**: reads the text value of the field "rate".
+  ع: `item.getString("rate")`: يقرأ القيمة النصية للحقل "rate".
 - {#t-c-equals} **a.equals(b)**: compares two Strings by their text. == compares something else and gives wrong results.
+  ع: `a.equals(b)`: يقارن نصين بمحتواهم، و == يقارن شي ثاني ويطلع نتايج غلط.
 - {#t-c-break} **break**: stops the loop as soon as the match is found.
+  ع: break: يوقف اللوب أول ما يلاقي المطابق.
 - {#t-c-getnumber} **item.getJsonNumber("gradePoints").doubleValue()**: reads a field whose value is a number, not text.
+  ع: `item.getJsonNumber("gradePoints").doubleValue()`: يقرأ حقل قيمته رقم، مو نص.
 :::
 
 - [[t-c-for|for]]: يلف على كل عناصر المصفوفة. والـ size() يعطيك عددها.
@@ -1242,10 +1317,15 @@ Responsive: fluid و صور مرنة و media queries. المنفذ 80 للـ HT
 
 ::: terms
 - {#t-c-parsedouble} **Double.parseDouble("0.50")**: turns text into a decimal number so you can calculate with it.
+  ع: `Double.parseDouble("0.50")`: يحوّل النص لرقم عشري عشان تحسب فيه.
 - {#t-c-parseint} **Integer.parseInt("3")**: turns text into a whole number (e.g. a quantity).
+  ع: `Integer.parseInt("3")`: يحوّل النص لرقم صحيح (مثل الكمية).
 - {#t-c-trim} **s.trim()**: removes spaces at the start and end of a String.
+  ع: `s.trim()`: يشيل المسافات من بداية ونهاية النص.
 - {#t-c-split} **s.split("-")**: cuts a String into parts at every "-" (e.g. "3-1" becomes "3" and "1").
+  ع: `s.split("-")`: يقطع النص لأجزاء عند كل "-" (مثلاً "3-1" يصير "3" و "1").
 - {#t-c-tokenizer} **StringTokenizer st = new StringTokenizer(courses, ",")**: cuts a String into pieces at every comma; hasMoreTokens() asks if a piece is left, nextToken() gives the next piece.
+  ع: `StringTokenizer st = new StringTokenizer(courses, ",")`: يقطع النص لقطع عند كل فاصلة. hasMoreTokens() يسأل هل باقي قطعة، و nextToken() يعطيك القطعة الجاية.
 :::
 
 - [[t-c-parsedouble|Double.parseDouble]]: الـ @FormParam والـ getString يعطونك نصوص، وما تقدر تضرب نص. فتحوّله لرقم قبل المعادلة.
@@ -1258,6 +1338,7 @@ Responsive: fluid و صور مرنة و media queries. المنفذ 80 للـ HT
 
 ::: terms
 - {#t-c-return} **return "<p>Total: " + result + "</p>"**: sends the result back to the browser as a small piece of HTML.
+  ع: `return "<p>Total: " + result + "</p>"`: يرجّع النتيجة للمتصفح كقطعة HTML صغيرة.
 :::
 
 [[t-c-return|return]] هو آخر سطر في الدالة. نرجّع الناتج داخل HTML لأن الـ @Produces يقول TEXT_HTML. ولو كتبت "" + result بس، الجواب برضو ينقبل.
@@ -1266,10 +1347,15 @@ Responsive: fluid و صور مرنة و media queries. المنفذ 80 للـ HT
 
 ::: terms
 - {#t-c-arraybuilder} **JsonArrayBuilder builder = Json.createArrayBuilder()**: makes an empty, editable array.
+  ع: `JsonArrayBuilder builder = Json.createArrayBuilder()`: يسوي مصفوفة فاضية تقدر تعدّل عليها.
 - {#t-c-builderadd} **builder.add(old.getJsonObject(i))**: copies one old element into the new array.
+  ع: `builder.add(old.getJsonObject(i))`: ينسخ عنصر قديم للمصفوفة الجديدة.
 - {#t-c-objectbuilder} **Json.createObjectBuilder().add("type", type).add("result", "" + result).build()**: builds one new JSON object field by field; build() finishes it.
+  ع: `Json.createObjectBuilder().add("type", type).add("result", "" + result).build()`: يبني كائن JSON جديد حقل حقل، و build() يقفله.
 - {#t-c-writer} **JsonWriter writer = Json.createWriter(new FileWriter("transactions.json"))**: opens the file for writing.
+  ع: `JsonWriter writer = Json.createWriter(new FileWriter("transactions.json"))`: يفتح الملف للكتابة.
 - {#t-c-writearray} **writer.writeArray(builder.build())**: writes the finished array into the file; then writer.close() saves and closes it.
+  ع: `writer.writeArray(builder.build())`: يكتب المصفوفة الجاهزة في الملف، وبعدها writer.close() يحفظ ويقفل.
 :::
 
 ليش كل هالخطوات؟ لأن الـ JsonArray **ما ينعدّل**، فالإضافة على الملف تصير كذا:
@@ -1284,10 +1370,15 @@ Responsive: fluid و صور مرنة و media queries. المنفذ 80 للـ HT
 
 ::: terms
 - {#t-c-form} **<form action="./convert" method="post">**: the form sends its fields to the service at ./convert using POST.
+  ع: `<form action="./convert" method="post">`: الفورم يرسل حقوله للخدمة في ./convert بطريقة POST.
 - {#t-c-label} **<label>Amount:</label>**: the text the user sees next to a field.
+  ع: `<label>Amount:</label>`: النص اللي يشوفه المستخدم جنب الحقل.
 - {#t-c-input} **<input type="number" step="any" name="sourceAmount" id="sourceAmount" />**: a box for a number; step="any" allows decimals; name must match @FormParam.
+  ع: `<input type="number" step="any" name="sourceAmount" id="sourceAmount" />`: خانة لرقم، و step="any" يسمح بالكسور، والـ name لازم يطابق @FormParam.
 - {#t-c-select} **<select name="type"><option value="USD">USD</option></select>**: a drop-down list for fixed choices; the chosen value is sent under the select's name.
+  ع: `<select name="type"><option value="USD">USD</option></select>`: قائمة منسدلة للخيارات الثابتة، والقيمة المختارة تنرسل باسم الـ select.
 - {#t-c-submit} **<input type="submit" value="Convert" />**: the button that sends the form.
+  ع: `<input type="submit" value="Convert" />`: الزر اللي يرسل الفورم.
 :::
 
 - [[t-c-form|form]]: الـ action لازم يطابق الـ @Path، والـ method لازم يكون post.
@@ -1297,7 +1388,9 @@ Responsive: fluid و صور مرنة و media queries. المنفذ 80 للـ HT
 - [[t-c-submit|submit]]: زر الإرسال.
 
 ::: q html-page
-سؤال الجزء الثاني في Summer 2020/2021 كان فورم بس، بدون خدمة (10 درجات): الهيكل درجتين، والعنوان درجة، والفورم سبع (الوسم، والـ method، والـ action اللي ينتهي بـ /borrow، وثلاث حقول، وزر الإرسال). نموذج الإجابة كتب `<label/>` بالغلط، والصحيح `</label>`.
+- الهيكل: html ثم head وفيه title اسمه BorrowingPage، ثم body.
+- فورم `method="post"` و `action="./borrow"`، لأن الخدمة اسمها borrow.
+- لكل قيمة (رقم الكتاب، واسمه، وعدد الأيام) label و input، وفي الآخر زر الإرسال. الفورم لحاله عليه سبع درجات.
 :::
 
 :::: reveal أظهر الحل: BorrowingPage

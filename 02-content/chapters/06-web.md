@@ -14,8 +14,11 @@ block1: true
 
 ::: terms
 - {#t-openstd} **Open standards**: public rules that let different applications on different platforms work together (interoperate). Web services depend on them.
+  ع: المعايير المفتوحة: قواعد عامة تخلي تطبيقات مختلفة على منصات مختلفة تشتغل مع بعض (interoperate)، وخدمات الويب تعتمد عليها.
 - {#t-ietf} **IETF**: an open standards body that publishes Requests for Comments (RFCs) for internet standards, with no formal membership.
+  ع: IETF: جهة معايير مفتوحة تنشر وثائق RFC لمعايير الإنترنت، وما فيها عضوية رسمية.
 - {#t-rfc} **RFC (Request for Comments)**: a document that describes an internet standard.
+  ع: الـ RFC: وثيقة تشرح معيار من معايير الإنترنت.
 :::
 
 خدمات الويب تعتمد على [[t-openstd|المعايير المفتوحة]] عشان تطبيقات مختلفة تتفاهم. والجهة اللي تنسأل عنها هي [[t-ietf|IETF]]: تنشر [[t-rfc|RFCs]] وبدون شروط عضوية رسمية.
@@ -24,12 +27,19 @@ block1: true
 
 ::: terms
 - {#t-get} **GET**: asks the server to send back a resource. The data goes in the URL.
+  ع: GET: يطلب من السيرفر يرجّع مورد، والبيانات تنحط في الرابط.
 - {#t-post} **POST**: sends data to the server inside the request body, like a form. It is safer than GET because the data is not in the URL.
+  ع: POST: يرسل البيانات للسيرفر داخل جسم الطلب، مثل الفورم. أأمن من GET لأن البيانات ما تطلع في الرابط.
 - {#t-head} **HEAD**: like GET, but the server returns only the headers, no body. It does not change anything.
+  ع: HEAD: مثل GET، بس السيرفر يرجّع الهيدرز بس بدون المحتوى، وما يغيّر أي شي.
 - {#t-tcpport} **Port number**: the IP address finds the computer; the TCP port number finds the application on it.
+  ع: رقم المنفذ: عنوان IP يلاقي الجهاز، ورقم منفذ TCP يلاقي التطبيق اللي عليه.
 - {#t-port80} **Port 80**: HTTP. **Port 53**: DNS.
+  ع: المنفذ 80 للـ HTTP، والمنفذ 53 للـ DNS.
 - {#t-formaction} **Form action and method**: in an HTML form, action is the destination URL that receives the submitted data; method says GET or POST.
+  ع: action و method في الفورم: الـ action هو الرابط اللي يستقبل البيانات المرسلة، والـ method يحدد GET أو POST.
 - {#t-transport} **Transport layer (OSI)**: the layer that carries data reliably between points on a network; TCP and UDP are its protocols.
+  ع: طبقة النقل (OSI): الطبقة اللي تنقل البيانات بشكل موثوق بين نقاط الشبكة، وبروتوكولاتها TCP و UDP.
 :::
 
 [[t-get|GET]] يحط البيانات في الرابط، و[[t-post|POST]] يحطها في جسم الطلب، فهو أأمن. و[[t-head|HEAD]] يجيب الهيدرز بس وما يعدّل شي.
@@ -49,8 +59,11 @@ A: False. HEAD only requests the headers of a resource, without the body.
 
 ::: terms
 - {#t-model} **Model**: the data and the business logic.
+  ع: الـ Model: البيانات ومنطق العمل (business logic).
 - {#t-view} **View**: shows the content to the user.
+  ع: الـ View: يعرض المحتوى للمستخدم.
 - {#t-controller} **Controller**: takes the user's input and controls the interaction between the Model and the View.
+  ع: الـ Controller: يستقبل مدخلات المستخدم وينظّم التفاعل بين الـ Model والـ View.
 :::
 
 تصميم الويب عادةً يتبع MVC: [[t-model|Model]] للبيانات، و[[t-view|View]] للعرض، و[[t-controller|Controller]] يستقبل المدخلات وينظّم التفاعل بينهم.
@@ -73,10 +86,15 @@ A: False by the book: the Model holds the data and the business logic. One answe
 
 ::: terms
 - {#t-soap} **SOAP**: a web service whose messages are XML documents (Envelope, Header, Body). Not JSON, and not sent in the URI.
+  ع: SOAP: خدمة ويب رسائلها ملفات XML (Envelope و Header و Body)، مو JSON وما تنرسل في الرابط.
 - {#t-rest} **REST**: a web service where each request is sent as a URI (every resource has its own URL); the data is often JSON.
+  ع: REST: خدمة ويب كل طلب فيها ينرسل كرابط URI (كل مورد له رابطه)، والبيانات غالباً JSON.
 - {#t-reststd} **REST standards**: REST uses the normal web standards HTTP, URL, XML and HTML, so its data is usable by machines and humans.
+  ع: معايير REST: يستخدم معايير الويب العادية HTTP و URL و XML و HTML، فبياناته يقدر يستخدمها الإنسان والآلة.
 - {#t-soapnode} **SOAP node**: any software agent that sends and receives SOAP messages.
+  ع: SOAP node: أي برنامج يرسل ويستقبل رسائل SOAP.
 - {#t-restname} **REST**: stands for Representational State Transfer.
+  ع: REST: اختصار Representational State Transfer.
 :::
 
 الفرق بجملة: [[t-soap|SOAP]] رسائله XML، و[[t-rest|REST]] طلبه URI وبياناته غالباً JSON. واسمه الكامل [[t-restname|Representational State Transfer]].
@@ -106,6 +124,7 @@ A: False. SOAP requests are XML messages; the URI belongs to REST.
 
 ::: terms
 - {#t-json} **Valid JSON name/value pair**: the name is in double quotes; the value is a string, number, true/false, null, an object or an array. Examples: {"key":"123"} and "Name":null.
+  ع: زوج JSON صحيح: الاسم بين علامتي تنصيص، والقيمة نص أو رقم أو true/false أو null أو كائن أو مصفوفة. مثالين: {"key":"123"} و "Name":null.
 :::
 
 القاعدة: الاسم دايماً بين علامتي تنصيص، والقيمة ممكن تكون null. فالمثالين في [[t-json|الـ terms]] صحيحين. وتحويل JSON إلى XML موجود في الملف العملي.

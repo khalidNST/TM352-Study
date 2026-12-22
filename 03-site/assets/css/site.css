@@ -108,6 +108,7 @@ code{font:.86em var(--mono);background:var(--surface-2);border-radius:5px;paddin
 .term,.nq,.na,.qtext,ul.short{overflow-wrap:anywhere}
 .term{margin:0 0 8px;padding:2px 6px;margin-left:-6px;border-radius:6px;transition:background .3s}
 .term dfn{font-style:normal;font-weight:600;color:#F3EEE6}
+.term-ar{display:block;margin-top:3px;font:400 15.5px/1.8 var(--ar,inherit);color:#D9D1C4;text-align:right}
 .term.hl{background:var(--hl)}
 .term.pulse{animation:pulse 2s ease-out}
 .term.pulse,.term.pulse *{color:var(--linen)}
@@ -192,6 +193,8 @@ figure.code code{background:none;padding:0;font-size:inherit}
 .also{color:var(--sage);font-size:15px}
 ul.short{margin:4px 0 10px;padding-left:1.3em;font:400 16px/1.65 var(--sans);color:#F3EEE6}
 ul.short li{margin:3px 0}
+ul.ar-pts{margin:6px 0 10px;padding-right:1.3em;padding-left:0;font:400 16px/1.85 var(--ar);color:#EAE3D8}
+ul.ar-pts li{margin:4px 0}
 .tip{color:var(--muted);font-size:15px}
 
 /* ---------- glossary ---------- */

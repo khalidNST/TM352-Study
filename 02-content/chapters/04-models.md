@@ -13,8 +13,11 @@ block: Block 2 · Part 1
 
 ::: terms
 - {#t-container} **Application container**: a file with an application and its libraries, but no separate OS. It is megabytes instead of gigabytes.
+  ع: حاوية التطبيق: ملف فيه التطبيق ومكتباته بدون نظام تشغيل منفصل، فحجمها ميغابايت بدل غيغابايت.
 - {#t-overhead} **VM overhead**: every VM must load a full guest OS, which uses memory and takes time to boot.
+  ع: عبء الـ VM: كل VM لازم تحمّل نظام تشغيل ضيف كامل، وهذا ياكل ذاكرة وياخذ وقت في التشغيل.
 - {#t-sharelibs} **Shared libraries**: containers running the same app can share common Bin/Libs; VMs cannot.
+  ع: المكتبات المشتركة: الحاويات اللي تشغّل نفس التطبيق تتشارك مكتبات Bin/Libs، والـ VMs ما تقدر.
 :::
 
 مشكلة الـ VM هي [[t-overhead|الـ overhead]]، والحل [[t-container|الحاوية]]: ما فيها نظام تشغيل منفصل، فحجمها أصغر بكثير. والحاويات اللي تشغّل نفس التطبيق [[t-sharelibs|تتشارك المكتبات]]، أما الـ VMs فلا.
@@ -33,17 +36,24 @@ A: False. Each VM needs its own guest OS; sharing libraries is a feature of cont
 :::
 
 ::: q essay-vm-containers
-جا مرتين (5 و 10 درجات) ونموذج الإجابة نقطتين بس: في الـ VM كل وحدة تحتاج guest OS حتى لو تشغّل نفس التطبيق، والحاوية تستخدم [[t-container|نظام المضيف]] بدون guest OS، والحاويات اللي تشغّل نفس التطبيق [[t-sharelibs|تتشارك Bin/Libs]]. ارسم الشكلين جنب بعض لو تقدر.
+- الـ VM: كل وحدة تحتاج نظام تشغيل ضيف خاص فيها، حتى لو ثنتين يشغّلون نفس التطبيق.
+- الحاوية: تستخدم نظام تشغيل المضيف، وما تحتاج نظام ضيف.
+- الحاويات اللي تشغّل نفس التطبيق تتشارك مكتبات Bin/Libs، والـ VMs ما تقدر.
 :::
 
 ## نماذج الخدمة · SaaS / PaaS / IaaS {#c-service old="s5-2,s5-2-1" keys="essay-service-models" src="B2P1:p10-p14; Review:q29-32,q36-38,q44; Mock25-26-Solved:p3"}
 
 ::: terms
 - {#t-saas} **SaaS (Software as a Service)**: you use a ready application from the provider in your browser, e.g. Gmail. You control no servers, OS or storage, and you don't deploy apps.
+  ع: SaaS: تستخدم تطبيق جاهز من المزوّد في المتصفح، مثل Gmail. ما تتحكم بسيرفرات ولا نظام تشغيل ولا تخزين، وما تنشر تطبيقات.
 - {#t-paas} **PaaS (Platform as a Service)**: you deploy your own application, built with the provider's languages and tools, e.g. Google App Engine. The provider manages the infrastructure and the OS.
+  ع: PaaS: تنشر تطبيقك أنت، مبني بلغات وأدوات المزوّد، مثل Google App Engine. والمزوّد يدير البنية ونظام التشغيل.
 - {#t-iaas} **IaaS (Infrastructure as a Service)**: you get processing, storage and networks and can run any software, even the OS, e.g. Amazon EC2. You control the OS, storage and deployed apps, but not the physical hardware.
+  ع: IaaS: تاخذ معالجة وتخزين وشبكات وتشغّل أي برنامج حتى نظام التشغيل، مثل Amazon EC2. تتحكم بنظام التشغيل والتخزين والتطبيقات، بس مو بالهاردوير نفسه.
 - {#t-tenant} **Tenant**: a person, group or organisation that rents space, resources or services from a cloud provider.
+  ع: المستأجر (tenant): شخص أو مجموعة أو شركة تستأجر مساحة أو موارد أو خدمات من مزوّد السحابة.
 - {#t-layers} **NIST layers**: a physical layer (server, storage, network) under an abstraction layer where IaaS, PaaS and SaaS sit on top of each other.
+  ع: طبقات NIST: طبقة فيزيائية (سيرفر وتخزين وشبكة)، وفوقها طبقة abstraction فيها IaaS ثم PaaS ثم SaaS فوق بعض.
 :::
 
 السؤال الأساسي في نماذج الخدمة (SaaS / PaaS / IaaS) هو: **من يتحكّم بإيش؟** والـ [[t-tenant|tenant]] هو المستأجر، يعني العميل اللي يستأجر الموارد من مزوّد السحابة. في [[t-saas|SaaS]] أنت بس تستخدم تطبيق جاهز. في [[t-paas|PaaS]] تنشر تطبيقك بأدوات المزوّد. في [[t-iaas|IaaS]] تتحكم حتى بنظام التشغيل والتخزين.
@@ -56,7 +66,9 @@ A: False. Each VM needs its own guest OS; sharing libraries is a feature of cont
 :::
 
 ::: q essay-service-models
-قارن الثلاثة بنفس الترتيب لكل واحد: وش يقدّم، ومين يدير وش، ومثال. الأمثلة من الحل: Gmail للـ [[t-saas|SaaS]]، و Google App Engine للـ [[t-paas|PaaS]]، و Amazon EC2 للـ [[t-iaas|IaaS]].
+- SaaS: تطبيق جاهز تستخدمه من الإنترنت، وما تدير أي شي، مثل Gmail.
+- PaaS: منصة تبني وتشغّل عليها تطبيقك، والمزوّد يدير البنية تحتها، مثل Google App Engine.
+- IaaS: سيرفرات وتخزين وشبكات، وأنت تدير نظام التشغيل والتطبيقات، مثل Amazon EC2.
 :::
 
 ::: fix
@@ -77,8 +89,11 @@ A: False. Deploying your own app with the provider's tools is PaaS.
 
 ::: terms
 - {#t-ucsb} **UCSB+IBM model**: a layered cloud model from the University of California Santa Barbara and IBM, built on SOA for teaching cloud computing. It has five layers, two more than NIST, because the physical layer is split: the software that manages the hardware is separated from the hardware itself.
+  ع: نموذج UCSB+IBM: نموذج سحابة بطبقات من جامعة كاليفورنيا سانتا باربرا و IBM، مبني على SOA لتدريس الحوسبة السحابية. فيه خمس طبقات، يعني ثنتين أكثر من NIST، لأن الطبقة الفيزيائية انقسمت: البرامج اللي تدير الهاردوير صارت منفصلة عن الهاردوير نفسه.
 - {#t-ucsb-layers} **Its layers, top to bottom**: cloud applications (SaaS); cloud software environments (PaaS); cloud software infrastructure (computational resources IaaS, storage DaaS, communications CaaS); software kernels and middleware; firmware/hardware (HaaS).
+  ع: طبقاته من فوق لتحت: تطبيقات السحابة (SaaS)، ثم بيئات البرمجيات (PaaS)، ثم البنية البرمجية وفيها ثلاث خدمات (موارد حوسبة IaaS، وتخزين DaaS، واتصالات CaaS)، ثم software kernels و middleware، ثم الفيرموير والهاردوير (HaaS).
 - {#t-ucsb-vs-nist} **Against NIST**: NIST has three services (SaaS, PaaS, IaaS) over one physical layer (server, storage and network). UCSB+IBM has five services in its abstraction layer: SaaS, PaaS, IaaS, DaaS and CaaS.
+  ع: مقارنته مع NIST: الـ NIST فيه ثلاث خدمات (SaaS و PaaS و IaaS) فوق طبقة فيزيائية وحدة. والـ UCSB+IBM فيه خمس خدمات في طبقة الـ abstraction: SaaS و PaaS و IaaS و DaaS و CaaS.
 :::
 
 [[t-ucsb|نموذج UCSB+IBM]] نسخة أكبر من NIST: خمس طبقات بدل ثلاث. الفرق الأول إن الطبقة الفيزيائية انقسمت لقسمين: البرامج اللي تدير الهاردوير، والهاردوير نفسه (HaaS). والفرق الثاني إن طبقة البنية فيها [[t-ucsb-layers|ثلاث خدمات]] مو وحدة: IaaS للحوسبة، و DaaS للتخزين، و CaaS للاتصالات.
@@ -90,7 +105,9 @@ A: False. Deploying your own app with the provider's tools is PaaS.
 | الطبقة الفيزيائية | Server و Storage و Network | Software kernels + Firmware/Hardware (HaaS) |
 
 ::: q essay-ucsb-nist
-السؤال بخمس درجات، ونموذج الإجابة جدول برسمتين: [[t-ucsb-vs-nist|خمس خدمات مقابل ثلاث]]. ارسم الطبقتين لكل نموذج واكتب اسم كل خدمة جنبها.
+- NIST: ثلاث خدمات (SaaS و PaaS و IaaS) فوق طبقة فيزيائية وحدة.
+- UCSB+IBM: خمس طبقات وخمس خدمات (SaaS و PaaS و IaaS و DaaS و CaaS).
+- الفرق إن UCSB+IBM قسم الطبقة الفيزيائية لقسمين: software kernels، والفيرموير والهاردوير (HaaS). ارسم الطبقات لكل نموذج.
 :::
 
 ::: trick
@@ -104,11 +121,17 @@ A: False, according to the answer key. IaaS is one service inside the cloud soft
 
 ::: terms
 - {#t-cloud} **Cloud computing (NIST)**: on-demand network access to a shared pool of configurable resources (networks, servers, storage, apps) that can be provisioned and released quickly with little management effort.
+  ع: تعريف الحوسبة السحابية (NIST): وصول عبر الشبكة حسب الطلب لمجموعة موارد مشتركة قابلة للضبط (شبكات وسيرفرات وتخزين وتطبيقات)، تنحجز وتنفك بسرعة وبأقل جهد إدارة.
 - {#t-ondemand} **On-demand self-service**: you get resources yourself, automatically, without talking to a person at the provider.
+  ع: خدمة ذاتية حسب الطلب: تاخذ الموارد بنفسك وبشكل تلقائي، بدون ما تكلّم أحد عند المزوّد.
 - {#t-broad} **Broad network access**: available over the network from any device.
+  ع: وصول واسع عبر الشبكة: الخدمة متاحة على الشبكة من أي جهاز.
 - {#t-pooling} **Resource pooling**: the provider shares its resources between many customers (multi-tenant); you don't know their exact location.
+  ع: تجميع الموارد: المزوّد يشارك موارده بين عملاء كثير (multi-tenant)، وأنت ما تعرف مكانها بالضبط.
 - {#t-elastic} **Rapid elasticity**: resources grow and shrink quickly with demand and seem unlimited.
+  ع: المرونة السريعة: الموارد تكبر وتصغر بسرعة حسب الطلب، وتبان كأنها بلا حدود.
 - {#t-measured} **Measured service**: usage is measured, monitored and reported.
+  ع: الخدمة المقاسة: الاستهلاك ينقاس ويتراقب وينكتب فيه تقرير.
 :::
 
 [[t-cloud|تعريف NIST]] فيه خمس خصائص وثلاث نماذج خدمة وأربع نماذج نشر. الخصائص الخمس: [[t-ondemand|خدمة ذاتية]]، و[[t-broad|وصول من أي جهاز]]، و[[t-pooling|موارد مشتركة]]، و[[t-elastic|مرونة سريعة]]، و[[t-measured|استهلاك مقاس]].
@@ -117,9 +140,13 @@ A: False, according to the answer key. IaaS is one service inside the cloud soft
 
 ::: terms
 - {#t-private} **Private cloud**: used by one organisation only.
+  ع: السحابة الخاصة: لمنظمة وحدة بس.
 - {#t-community} **Community cloud**: shared by organisations with a common concern, such as security.
+  ع: السحابة المجتمعية: تتشاركها منظمات عندها اهتمام مشترك، مثل الأمن.
 - {#t-public} **Public cloud**: open to the public, run by a third party on its premises.
+  ع: السحابة العامة: مفتوحة للناس، ويشغّلها طرف ثالث في مقرّه.
 - {#t-hybridcloud} **Hybrid cloud**: a mix of two or more of the others.
+  ع: السحابة الهجينة: خليط من نوعين أو أكثر من الباقين.
 :::
 
 أربع نماذج: [[t-private|خاصة]] لمنظمة وحدة، و[[t-community|مجتمعية]] لمنظمات عندها اهتمام مشترك، و[[t-public|عامة]] للكل، و[[t-hybridcloud|هجينة]] تجمعهم.
@@ -128,8 +155,11 @@ A: False, according to the answer key. IaaS is one service inside the cloud soft
 
 ::: terms
 - {#t-vm} **Virtual machine (VM)**: shares one physical host's CPUs, memory and I/O between several guests. Each guest looks like an independent computer with its own OS.
+  ع: الجهاز الافتراضي (VM): يتقاسم معالجات وذاكرة ومدخلات/مخرجات جهاز فيزيائي واحد مع ضيوف ثانيين، وكل ضيف يبان كأنه جهاز مستقل بنظام تشغيله.
 - {#t-hypervisor} **Hypervisor**: the virtualization software. It creates each VM, protects each VM's memory from the others, schedules the processors, and cleans up when a VM is deleted.
+  ع: الـ Hypervisor: برنامج الافتراضية. ينشئ كل VM، ويحمي ذاكرة كل وحدة من الباقين، ويجدول المعالجات، وينظّف لما تنحذف VM.
 - {#t-guestos} **Guest OS**: the operating system inside a VM; its drivers are virtual drivers.
+  ع: نظام التشغيل الضيف: نظام التشغيل اللي داخل الـ VM، وتعريفاته (drivers) افتراضية.
 :::
 
 الافتراضية هي التقنية الأساسية للسحابة. كل [[t-vm|VM]] تبان كأنها جهاز مستقل. والـ [[t-hypervisor|Hypervisor]] يعزل كل VM عن الثانية، ويجدول المعالج، وينظّف بعد الحذف. وداخل كل VM فيه [[t-guestos|guest OS]].
@@ -138,9 +168,13 @@ A: False, according to the answer key. IaaS is one service inside the cloud soft
 
 ::: terms
 - {#t-roundrobin} **Round robin**: the first load-balancing method: request 1 to server 1, request 2 to server 2, and so on in a circle.
+  ع: Round robin: أول طريقة لتوزيع الأحمال: الطلب الأول للسيرفر الأول، والثاني للثاني، وهكذا بالدور.
 - {#t-scaleout} **Scaling out**: adding more server instances (e.g. from two load-balanced web servers to three).
+  ع: Scaling out: تزيد عدد السيرفرات (مثلاً من سيرفرين ويب خلف موزّع أحمال إلى ثلاثة).
 - {#t-scaleup} **Scaling up**: adding more resources (CPU, memory) to one machine.
+  ع: Scaling up: تزيد موارد جهاز واحد (معالج وذاكرة).
 - {#t-flavor} **Flavor**: one of a limited set of guest configurations (processors, memory, disk) that providers offer so guests pack into a host efficiently.
+  ع: الـ flavor: إعداد من مجموعة إعدادات محدودة للضيف (معالجات وذاكرة وقرص)، يعطيها المزوّد عشان الضيوف يتعبّون في الجهاز المضيف بكفاءة.
 :::
 
 موزّع الأحمال الأول استخدم [[t-roundrobin|round robin]]. و[[t-scaleout|Scaling out]] يزيد عدد السيرفرات، وهو اللي يحقق المرونة. و[[t-scaleup|Scaling up]] يكبّر جهاز واحد، ونادر إلا مع الافتراضية. و[[t-flavor|الـ flavors]] عددها محدود عشان يتعبّى الجهاز المضيف بكفاءة.
