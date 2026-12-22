@@ -1,0 +1,2100 @@
+{
+ "about": "Exam cues: a phrase from a real past-exam line and what it asks for. Source of truth for CUES.md (generated) and the site. `exams` lists one id per appearance (count = its length). `trig` = the words to underline inside `cue`. `src` is filled by tools/verify_cues.py from the local sources (file:page).",
+ "extraExams": {
+  "F23": "Final Fall 2023 notes (essay questions)"
+ },
+ "types": {
+  "code": "كود",
+  "definition": "تعريف",
+  "tf-trigger": "صح/خطأ",
+  "task4-angle": "زاوية Task 4",
+  "question-shape": "شكل السؤال"
+ },
+ "unconfirmed": [
+  {
+   "seed": "query-string / URL parameters wording → @GET + @QueryParam",
+   "why": "No past exam sends the values in the URL. Kept only as a decision rule, not as a cue."
+  },
+  {
+   "seed": "\"cannot access … fake requests\" → Interruption",
+   "why": "The sources call it denial-of-service (DoS). The word \"Interruption\" does not appear in any source, so the cue says DoS only."
+  }
+ ],
+ "cues": [
+  {
+   "id": "cue-restful",
+   "type": "code",
+   "at": "p-code-ann",
+   "cue": "Implement the service as RESTful service with the required annotations",
+   "trig": [
+    "RESTful service",
+    "required annotations"
+   ],
+   "variants": [
+    "Implement the service as a RESTful web service with the required annotations"
+   ],
+   "expect": "`@Path` + `@POST` + `@Consumes(MediaType.APPLICATION_FORM_URLENCODED)` + `@Produces(MediaType.TEXT_HTML)` + one `@FormParam` per input",
+   "why": "«required annotations» تعني الأربع فوق الميثود: [[t-c-path|@Path]] و[[t-c-post|@POST]] و[[t-c-consumes|@Consumes]] و[[t-c-produces|@Produces]]، وبعدها [[t-c-formparam|@FormParam]] لكل قيمة.",
+   "exams": [
+    "M24D",
+    "FQA",
+    "P1",
+    "P2",
+    "P3",
+    "P4",
+    "P5",
+    "M2425",
+    "M2526"
+   ],
+   "src": [
+    "Fianl_-_TM352_-_1.pdf:p1",
+    "Fianl_-_TM352_-_2.pdf:p1",
+    "Fianl_-_TM352_-_3.pdf:p1",
+    "Fianl_-_TM352_-_4.pdf:p1",
+    "Fianl_-_TM352_-_5.pdf:p1",
+    "TM352-MOCK-24-25-Solved.pdf:p6",
+    "TM352-MOCK-25-26-Solved.pdf:p5",
+    "TM352-Mock_Exam.docx",
+    "TM352_Final_Mock.docx",
+    "TM352_-_Final_-_Questions.pdf:p7",
+    "TM352_-_Final_-_Answers.pdf:p7"
+   ]
+  },
+  {
+   "id": "cue-accept",
+   "type": "code",
+   "at": "p-code-ann",
+   "cue": "The service should accept …",
+   "trig": [
+    "should accept"
+   ],
+   "variants": [
+    "Write Web service that accept the sourceAmount and the currency type",
+    "Write a web service that accepts the distance and transportation type"
+   ],
+   "expect": "One `@FormParam(\"x\") String x` for every value listed after \"accept\", and an `<input name=\"x\">` with the same name in the form",
+   "why": "اللي بعد «accept» هي بالضبط قائمة البارامترات. كل قيمة = [[t-c-formparam|@FormParam]] واحد، ونفس الاسم لازم يكون في الـ name حق الحقل.",
+   "exams": [
+    "M24D",
+    "FQA",
+    "P1",
+    "P2",
+    "P3",
+    "P4",
+    "P5",
+    "M2425",
+    "M2526"
+   ],
+   "src": [
+    "Fianl_-_TM352_-_1.pdf:p1",
+    "Fianl_-_TM352_-_2.pdf:p1",
+    "Fianl_-_TM352_-_3.pdf:p1",
+    "Fianl_-_TM352_-_4.pdf:p1",
+    "Fianl_-_TM352_-_5.pdf:p1",
+    "TM352-MOCK-24-25-Solved.pdf:p6",
+    "TM352-MOCK-25-26-Solved.pdf:p5",
+    "TM352_Final_Mock.docx",
+    "TM352-Mock_Exam.docx",
+    "TM352_-_Final_-_Questions.pdf:p7",
+    "TM352_-_Final_-_Answers.pdf:p6"
+   ]
+  },
+  {
+   "id": "cue-html-return",
+   "type": "code",
+   "at": "p-code-return",
+   "cue": "should return the result as HTML",
+   "trig": [
+    "as HTML"
+   ],
+   "variants": [
+    "return the targetAmount in HTML format",
+    "returns the totalFare in HTML format",
+    "should return the amount for the food ordered as HTML",
+    "should return the sum of calories gained as HTML",
+    "should return the total points gained as HTML",
+    "return the resulted value as HTML text",
+    "should return the resultant value to be displayed as HTML"
+   ],
+   "expect": "`@Produces(MediaType.TEXT_HTML)` and the method returns a `String` (e.g. `return \"<p>Total: \" + result + \"</p>\";`)",
+   "why": "كلمة HTML في الناتج تعني [[t-c-produces|@Produces(TEXT_HTML)]]، والميثود ترجع نص فيه النتيجة ([[t-c-return|return]]).",
+   "exams": [
+    "M24D",
+    "FQA",
+    "P1",
+    "P2",
+    "P3",
+    "P4",
+    "P5",
+    "M2425",
+    "M2526"
+   ],
+   "src": [
+    "Fianl_-_TM352_-_1.pdf:p1",
+    "TM352-MOCK-25-26-Solved.pdf:p5",
+    "TM352_Final_Mock.docx",
+    "TM352-Mock_Exam.docx",
+    "TM352_-_Final_-_Questions.pdf:p7",
+    "TM352_-_Final_-_Answers.pdf:p6",
+    "Fianl_-_TM352_-_3.pdf:p1",
+    "Fianl_-_TM352_-_4.pdf:p1",
+    "Fianl_-_TM352_-_5.pdf:p1",
+    "TM352-MOCK-24-25-Solved.pdf:p6",
+    "Fianl_-_TM352_-_2.pdf:p1"
+   ]
+  },
+  {
+   "id": "cue-form-user",
+   "type": "code",
+   "at": "p-code-ann",
+   "cue": "read the from unit, to unit and the value from the html form(values entered by user)",
+   "trig": [
+    "html form",
+    "values entered by user"
+   ],
+   "variants": [],
+   "expect": "`@POST` + `@FormParam` + `@Consumes(MediaType.APPLICATION_FORM_URLENCODED)` + `<form method=\"post\">`",
+   "why": "القيم جاية من فورم المستخدم، يعني [[t-c-formparam|@FormParam]] مع [[t-c-post|POST]]. والأربع قطع لازم تتطابق: @POST و@FormParam و@Consumes، والفورم نفسه يكون `method=\"post\"`.",
+   "exams": [
+    "M2425"
+   ],
+   "src": [
+    "TM352-MOCK-24-25-Solved.pdf:p6"
+   ]
+  },
+  {
+   "id": "cue-consume",
+   "type": "code",
+   "at": "p-code-html",
+   "cue": "Design the HTML page and write the HTML code that would consume or call the service",
+   "trig": [
+    "consume or call the service"
+   ],
+   "variants": [
+    "Design and write the HTML code the HTML page that would consume or call the service",
+    "Design an HTML page and write the HTML code required to consume (call) the web service"
+   ],
+   "expect": "`<form action=\"./path\" method=\"post\">` + one `<input name=\"…\">` per `@FormParam` + `<input type=\"submit\">`",
+   "why": "«consume or call» يعني فورم يرسل للخدمة: الـ action يطابق [[t-path|@Path]]، والـ method هو post، وكل name يطابق [[t-formparam|@FormParam]].",
+   "exams": [
+    "M24D",
+    "FQA",
+    "P1",
+    "P2",
+    "P3",
+    "P4",
+    "P5",
+    "M2425",
+    "M2526"
+   ],
+   "src": [
+    "Fianl_-_TM352_-_1.pdf:p1",
+    "Fianl_-_TM352_-_3.pdf:p1",
+    "Fianl_-_TM352_-_4.pdf:p1",
+    "Fianl_-_TM352_-_5.pdf:p1",
+    "TM352-MOCK-24-25-Solved.pdf:p6",
+    "TM352-MOCK-25-26-Solved.pdf:p5",
+    "TM352-Mock_Exam.docx",
+    "TM352_Final_Mock.docx",
+    "Fianl_-_TM352_-_2.pdf:p1",
+    "TM352_-_Final_-_Questions.pdf:p7",
+    "TM352_-_Final_-_Answers.pdf:p7"
+   ]
+  },
+  {
+   "id": "cue-select",
+   "type": "code",
+   "at": "p-code-html",
+   "cue": "selects a transportation type",
+   "trig": [
+    "selects"
+   ],
+   "variants": [
+    "user select from unit grams, to unit as kilogram"
+   ],
+   "expect": "`<select name=\"type\">` with one `<option value=\"…\">` per value in the file or the paper",
+   "why": "لما الورقة تقول «يختار» من قائمة محددة، استخدم [[t-c-select|select]] بدل حقل كتابة، وقيم الـ option نفس القيم اللي في الملف.",
+   "exams": [
+    "FQA",
+    "M2425"
+   ],
+   "src": [
+    "TM352_-_Final_-_Questions.pdf:p7",
+    "TM352_-_Final_-_Answers.pdf:p6",
+    "TM352-MOCK-24-25-Solved.pdf:p6"
+   ]
+  },
+  {
+   "id": "cue-param-type",
+   "type": "code",
+   "at": "p-template",
+   "cue": "Specify the parameter type you have used in your implementation and the HTTP method used to call the service",
+   "trig": [
+    "parameter type",
+    "HTTP method"
+   ],
+   "variants": [
+    "Specify the parameter type you have used in your implementation and the HTTP method used."
+   ],
+   "expect": "Parameter type: form parameters (`@FormParam`). HTTP method: POST. (Must match what you wrote in Task 1.)",
+   "why": "هذا [[t-task3|Task 3]]، و4 درجات سهلة. كل حلول الاختبارات جاوبت @FormParam و POST، وجوابك لازم يطابق كودك.",
+   "exams": [
+    "M24D",
+    "FQA",
+    "P1",
+    "P2",
+    "P3",
+    "P4",
+    "P5",
+    "M2425",
+    "M2526"
+   ],
+   "src": [
+    "Fianl_-_TM352_-_1.pdf:p1",
+    "Fianl_-_TM352_-_3.pdf:p1",
+    "Fianl_-_TM352_-_4.pdf:p1",
+    "Fianl_-_TM352_-_5.pdf:p1",
+    "TM352_-_Final_-_Questions.pdf:p7",
+    "TM352_-_Final_-_Answers.pdf:p7",
+    "TM352-MOCK-24-25-Solved.pdf:p6",
+    "TM352-MOCK-25-26-Solved.pdf:p5",
+    "TM352-Mock_Exam.docx",
+    "TM352_Final_Mock.docx",
+    "Fianl_-_TM352_-_2.pdf:p1"
+   ]
+  },
+  {
+   "id": "cue-read-file",
+   "type": "code",
+   "at": "p-code-read",
+   "cue": "from the JSON file called",
+   "trig": [
+    "JSON file called"
+   ],
+   "variants": [
+    "from a JSON file called",
+    "the service reads the Calories.json file",
+    "the service reads the results.json file",
+    "the service reads the files of the courses"
+   ],
+   "expect": "`JsonReader reader = Json.createReader(new FileReader(\"X.json\"));` … `reader.close();` and `throws FileNotFoundException` on the method",
+   "why": "قراءة ملف = [[t-c-reader|Json.createReader]] على FileReader بنفس اسم الملف، وتقفله بـ [[t-c-close|close()]]، وتكتب [[t-c-throws|throws FileNotFoundException]].",
+   "exams": [
+    "M24D",
+    "FQA",
+    "P1",
+    "P3",
+    "P4",
+    "P5",
+    "M2526"
+   ],
+   "src": [
+    "Fianl_-_TM352_-_3.pdf:p1",
+    "TM352-Mock_Exam.docx",
+    "Fianl_-_TM352_-_1.pdf:p1",
+    "Fianl_-_TM352_-_4.pdf:p1",
+    "Fianl_-_TM352_-_5.pdf:p1",
+    "TM352-MOCK-25-26-Solved.pdf:p5",
+    "TM352_Final_Mock.docx"
+   ]
+  },
+  {
+   "id": "cue-template-name",
+   "type": "code",
+   "at": "p-code-read",
+   "cue": "{ \"FareRates\": [",
+   "trig": [
+    "\"FareRates\": ["
+   ],
+   "variants": [
+    "\"SAR2Any\" : [",
+    "\"Foods\" : [",
+    "\"LeagueTable\": [",
+    "\"TM352\": ["
+   ],
+   "expect": "`JsonObject file = reader.readObject();` then `JsonArray arr = file.getJsonArray(\"FareRates\");`",
+   "why": "القالب يبدأ باسم ثم مصفوفة، يعني الملف كائن فيه مصفوفة باسم: [[t-c-readobject|readObject()]] ثم [[t-c-getjsonarray|getJsonArray]]. حلول منشورة استخدمت readArray هنا، وهذا غلط.",
+   "exams": [
+    "FQA",
+    "M24D",
+    "P3",
+    "P5",
+    "M2526"
+   ],
+   "src": [
+    "TM352_-_Final_-_Questions.pdf:p7",
+    "TM352_-_Final_-_Answers.pdf:p6",
+    "TM352-Mock_Exam.docx",
+    "Fianl_-_TM352_-_3.pdf:p1",
+    "Fianl_-_TM352_-_5.pdf:p1",
+    "TM352-MOCK-25-26-Solved.pdf:p5",
+    "TM352_Final_Mock.docx"
+   ]
+  },
+  {
+   "id": "cue-array-of",
+   "type": "code",
+   "at": "p-uber",
+   "cue": "The file contains an array of …",
+   "trig": [
+    "contains an array of"
+   ],
+   "variants": [
+    "The file contains an array of riders",
+    "The file contains an array of transportation modes"
+   ],
+   "expect": "If a template is printed, follow its shape. If none is given (riders.json): assume a bare array, use `readArray()`, and write the assumed file shape as a comment above the code",
+   "why": "الجملة لحالها ما تحدد شكل الملف. إذا القالب موجود امشِ عليه، وإذا مو موجود افترض شكل واكتبه تعليق، وخلّ الكود يطابقه ([[t-c-readarray|readArray()]] للمصفوفة العارية).",
+   "exams": [
+    "P1",
+    "P3",
+    "M24D",
+    "FQA"
+   ],
+   "src": [
+    "Fianl_-_TM352_-_1.pdf:p1",
+    "Fianl_-_TM352_-_3.pdf:p1",
+    "TM352_-_Final_-_Questions.pdf:p7",
+    "TM352_-_Final_-_Answers.pdf:p7",
+    "TM352-Mock_Exam.docx"
+   ]
+  },
+  {
+   "id": "cue-each-element",
+   "type": "code",
+   "at": "p-code-loop",
+   "cue": "each array element contains",
+   "trig": [
+    "each array element contains"
+   ],
+   "variants": [
+    "where each element contains the transportation type and its rate"
+   ],
+   "expect": "`for (int i = 0; i < arr.size(); i++)` → `JsonObject item = arr.getJsonObject(i);` → `if (item.getString(\"A\").equals(a)) { … break; }`",
+   "why": "كل عنصر فيه حقلين: واحد تدوّر به (A) وواحد تاخذه (B). تلف على المصفوفة بـ [[t-c-for|for]]، تاخذ العنصر بـ [[t-c-getjsonobject|getJsonObject(i)]]، تقارن بـ [[t-c-equals|equals]]، وتوقف بـ [[t-c-break|break]].",
+   "exams": [
+    "P1",
+    "P3",
+    "M24D",
+    "FQA"
+   ],
+   "src": [
+    "Fianl_-_TM352_-_1.pdf:p1",
+    "Fianl_-_TM352_-_3.pdf:p1",
+    "TM352-Mock_Exam.docx",
+    "TM352_-_Final_-_Questions.pdf:p7",
+    "TM352_-_Final_-_Answers.pdf:p7"
+   ]
+  },
+  {
+   "id": "cue-quoted-number",
+   "type": "code",
+   "at": "p-code-convert",
+   "cue": "\"rate\": \"2.50\"",
+   "trig": [
+    "\"2.50\""
+   ],
+   "variants": [
+    "\"rate\" : \"21.78\"",
+    "\"price\" : \"25.25\""
+   ],
+   "expect": "`Double.parseDouble(item.getString(\"rate\"))`",
+   "why": "الرقم بين علامتي تنصيص يعني نص، فتقرأه بـ [[t-c-getstring|getString]] وتحوله بـ [[t-c-parsedouble|Double.parseDouble]] قبل الحساب.",
+   "exams": [
+    "FQA",
+    "M24D",
+    "P3"
+   ],
+   "src": [
+    "TM352_-_Final_-_Questions.pdf:p7",
+    "TM352_-_Final_-_Answers.pdf:p6",
+    "TM352-Mock_Exam.docx",
+    "Fianl_-_TM352_-_3.pdf:p1"
+   ]
+  },
+  {
+   "id": "cue-bare-number",
+   "type": "code",
+   "at": "p-code-convert",
+   "cue": "\"grade\":59",
+   "trig": [
+    "59"
+   ],
+   "variants": [
+    "\"gradePoints\":2.5"
+   ],
+   "expect": "`item.getInt(\"grade\")` for a whole number, `item.getJsonNumber(\"gradePoints\").doubleValue()` for a decimal",
+   "why": "الرقم بدون تنصيص رقم JSON حقيقي، فلا تستخدم getString. للكسور استخدم [[t-c-getnumber|getJsonNumber().doubleValue()]].",
+   "exams": [
+    "M2526"
+   ],
+   "src": [
+    "TM352-MOCK-25-26-Solved.pdf:p5",
+    "TM352_Final_Mock.docx"
+   ]
+  },
+  {
+   "id": "cue-discount",
+   "type": "code",
+   "at": "p-uber",
+   "cue": "discount percentage",
+   "trig": [
+    "percentage"
+   ],
+   "variants": [],
+   "expect": "If stored like \"10\", divide by 100 first: `discount = Double.parseDouble(r.getString(\"discount\")) / 100;` and state the assumption",
+   "why": "النسبة المئوية لو انحفظت 10 وحطيتها في (1 − discount) تطلع أجرة سالبة. اقسم على 100 واكتب افتراضك تعليق.",
+   "exams": [
+    "P1"
+   ],
+   "src": [
+    "Fianl_-_TM352_-_1.pdf:p1"
+   ]
+  },
+  {
+   "id": "cue-append",
+   "type": "code",
+   "at": "p-code-write",
+   "cue": "append the transactions' parameters to a JSON file",
+   "trig": [
+    "append"
+   ],
+   "variants": [],
+   "expect": "`createArrayBuilder()` (copy the old items) + `createObjectBuilder()` (new item) + `Json.createWriter(new FileWriter(…))` + `writeArray(builder.build())` + `close()` + `throws IOException`",
+   "why": "«append» تعني إضافة للملف، والـ JsonArray ما يتعدّل، فتنسخ القديم في [[t-c-arraybuilder|ArrayBuilder]] وتضيف الجديد وتكتب الكل بـ [[t-c-writer|JsonWriter]]. الكتابة تحتاج IOException.",
+   "exams": [
+    "P2"
+   ],
+   "src": [
+    "Fianl_-_TM352_-_2.pdf:p1"
+   ]
+  },
+  {
+   "id": "cue-commas",
+   "type": "code",
+   "at": "p-code-convert",
+   "cue": "a string of course names separated by commas",
+   "trig": [
+    "separated by commas"
+   ],
+   "variants": [],
+   "expect": "`String[] list = courses.split(\",\");` or `new StringTokenizer(courses, \",\")`, then `trim()` each piece",
+   "why": "نص واحد فيه أسماء مفصولة بفواصل، فتقسمه بـ [[t-c-split|split]] أو [[t-c-tokenizer|StringTokenizer]] (الورقة تعطيك دواله)، و[[t-c-trim|trim]] يشيل المسافات.",
+   "exams": [
+    "M2526"
+   ],
+   "src": [
+    "TM352-MOCK-25-26-Solved.pdf:p5",
+    "TM352_Final_Mock.docx"
+   ]
+  },
+  {
+   "id": "cue-course-files",
+   "type": "code",
+   "at": "p-gpa",
+   "cue": "the service reads the files of the courses taken by the student",
+   "trig": [
+    "files of the courses"
+   ],
+   "variants": [],
+   "expect": "Open one file per course name: `Json.createReader(new FileReader(course + \".json\"))` inside the loop over the courses",
+   "why": "كل مادة لها ملف باسمها، فاسم الملف يتركّب من اسم المادة داخل اللفة.",
+   "exams": [
+    "M2526"
+   ],
+   "src": [
+    "TM352-MOCK-25-26-Solved.pdf:p5",
+    "TM352_Final_Mock.docx"
+   ]
+  },
+  {
+   "id": "cue-no-file",
+   "type": "code",
+   "at": "p-nofile",
+   "cue": "using the following conversion formulas",
+   "trig": [
+    "conversion formulas"
+   ],
+   "variants": [],
+   "expect": "No JSON file: no `JsonReader`, no `throws`. Compute with `if`/`else if` on the units and use the paper's formulas exactly",
+   "why": "ما فيه ملف في السيناريو، فلا تكتب قراءة ملف ولا throws. استخدم معادلات الورقة نفسها حتى لو فيها رقم غريب.",
+   "exams": [
+    "M2425"
+   ],
+   "src": [
+    "TM352-MOCK-24-25-Solved.pdf:p6"
+   ]
+  },
+  {
+   "id": "cue-example-output",
+   "type": "code",
+   "at": "p-nofile",
+   "cue": "The service will return the result as \"the value is 0.1 KG\"",
+   "trig": [
+    "the value is 0.1 KG"
+   ],
+   "variants": [],
+   "expect": "Return the same sentence shape: `return \"the value is \" + result + \" \" + to;`",
+   "why": "لما الورقة تعطيك مثال للناتج، خلّ الـ return يطلع نفس الجملة.",
+   "exams": [
+    "M2425"
+   ],
+   "src": [
+    "TM352-MOCK-24-25-Solved.pdf:p6"
+   ]
+  },
+  {
+   "id": "cue-named-service",
+   "type": "code",
+   "at": "p-league",
+   "cue": "Develop a pointCalculator RESTful service",
+   "trig": [
+    "pointCalculator"
+   ],
+   "variants": [],
+   "expect": "Use the given name: `@Path(\"/pointCalculator\")`, `public String pointCalculator(…)`, and `action=\"./pointCalculator\"`",
+   "why": "إذا الورقة سمّت الخدمة، استخدم نفس الاسم في [[t-c-path|@Path]] وفي الـ action حق الفورم.",
+   "exams": [
+    "P5"
+   ],
+   "src": [
+    "Fianl_-_TM352_-_5.pdf:p1"
+   ]
+  },
+  {
+   "id": "cue-t4-frame",
+   "type": "question-shape",
+   "at": "p-task4",
+   "cue": "compare the development of the application as web, native, or hybrid application regarding",
+   "trig": [
+    "web, native, or hybrid",
+    "regarding"
+   ],
+   "variants": [
+    "compare the application features as web, native, or hybrid application regarding"
+   ],
+   "expect": "Answer all three (native, web, hybrid) from the ONE angle named after \"regarding\" only",
+   "why": "الكلمة بعد «regarding» هي الزاوية. جاوب الثلاثة من هذي الزاوية بس، والدرجة على المقارنة.",
+   "exams": [
+    "P1",
+    "P3",
+    "P4",
+    "P5",
+    "M24D",
+    "M2425",
+    "M2526",
+    "FQA"
+   ],
+   "src": [
+    "Fianl_-_TM352_-_1.pdf:p1",
+    "Fianl_-_TM352_-_3.pdf:p1",
+    "TM352_-_Final_-_Questions.pdf:p7",
+    "TM352_-_Final_-_Answers.pdf:p8",
+    "TM352-MOCK-24-25-Solved.pdf:p6",
+    "TM352-Mock_Exam.docx",
+    "Fianl_-_TM352_-_4.pdf:p1",
+    "Fianl_-_TM352_-_5.pdf:p1",
+    "TM352-MOCK-25-26-Solved.pdf:p5",
+    "TM352_Final_Mock.docx"
+   ]
+  },
+  {
+   "id": "cue-t4-hardware",
+   "type": "task4-angle",
+   "at": "p-task4",
+   "cue": "regarding the use of mobile hardware capabilities. Suggest the hardware capabilities that could be used for this application",
+   "trig": [
+    "mobile hardware capabilities",
+    "Suggest the hardware"
+   ],
+   "variants": [],
+   "expect": "Native: full use of the hardware. Web: limited (runs in the browser). Hybrid: some functions through Cordova plug-ins. Then suggest hardware for this scenario (e.g. GPS for distance, camera)",
+   "why": "هذي [[t-angle-hw|زاوية الهاردوير]]. و«Suggest» يبي جهاز مرتبط بالقصة نفسها، مو قائمة عامة.",
+   "exams": [
+    "P3",
+    "M24D",
+    "M2425",
+    "FQA"
+   ],
+   "src": [
+    "Fianl_-_TM352_-_3.pdf:p1",
+    "TM352_-_Final_-_Questions.pdf:p7",
+    "TM352_-_Final_-_Answers.pdf:p8",
+    "TM352-MOCK-24-25-Solved.pdf:p6",
+    "TM352-Mock_Exam.docx"
+   ]
+  },
+  {
+   "id": "cue-t4-skills",
+   "type": "task4-angle",
+   "at": "p-task4",
+   "cue": "regarding the development skills required",
+   "trig": [
+    "development skills"
+   ],
+   "variants": [
+    "regarding the needed development skills and the use of hardware resources"
+   ],
+   "expect": "Native: specialised skills per platform (Objective-C/Swift, Java). Web: HTML5, CSS3, JavaScript; less skill. Hybrid: web skills + Cordova, one code base for all platforms",
+   "why": "هذي [[t-angle-skills|زاوية المهارات]]. لو جت مع «hardware resources» جاوب الزاويتين.",
+   "exams": [
+    "P1",
+    "P4",
+    "P5"
+   ],
+   "src": [
+    "Fianl_-_TM352_-_1.pdf:p1",
+    "Fianl_-_TM352_-_4.pdf:p1",
+    "Fianl_-_TM352_-_5.pdf:p1"
+   ]
+  },
+  {
+   "id": "cue-t4-resp",
+   "type": "task4-angle",
+   "at": "p-task4",
+   "cue": "regarding the responsiveness and use of hardware resources",
+   "trig": [
+    "responsiveness"
+   ],
+   "variants": [],
+   "expect": "Native: most efficient and responsive. Web: slower to load and less responsive. Hybrid: in between (web code in a native container). Add the hardware angle too",
+   "why": "هذي [[t-angle-resp|زاوية الاستجابة]]، والسؤال جمعها مع الهاردوير، فجاوب الاثنين.",
+   "exams": [
+    "M2526"
+   ],
+   "src": [
+    "TM352-MOCK-25-26-Solved.pdf:p5",
+    "TM352_Final_Mock.docx"
+   ]
+  },
+  {
+   "id": "cue-t4-native",
+   "type": "task4-angle",
+   "at": "p-task4",
+   "cue": "Discuss are the advantages and disadvantages of developing the application as a native application",
+   "trig": [
+    "advantages and disadvantages",
+    "native application"
+   ],
+   "variants": [],
+   "expect": "Pros: efficient, full hardware use, app stores, quality through ratings. Cons: costly, time-consuming, specialised skills, one platform at a time",
+   "why": "هذي [[t-angle-native|زاوية مزايا وعيوب الـ native]] بس، بدون مقارنة بالويب أو الهجين.",
+   "exams": [
+    "P2"
+   ],
+   "src": [
+    "Fianl_-_TM352_-_2.pdf:p1"
+   ]
+  },
+  {
+   "id": "cue-integrity",
+   "type": "tf-trigger",
+   "at": "s-cia",
+   "cue": "ensure data has not been modified on the way to its destination",
+   "trig": [
+    "not been modified"
+   ],
+   "variants": [
+    "infeasible for its contents to be changed in transit"
+   ],
+   "expect": "Integrity. A statement that names Authenticity here is False",
+   "why": "«ما تغيّرت في الطريق» = [[t-integrity|Integrity]]. و[[t-authenticity|Authenticity]] عن هوية المرسل، وهي الفخ.",
+   "exams": [
+    "F21SuO",
+    "M2425",
+    "M2526",
+    "FQA"
+   ],
+   "src": [
+    "TM352-MOCK-24-25-Solved.pdf:p2",
+    "TM352-MOCK-25-26-Solved.pdf:p2",
+    "True-False-compilation.pdf:p3",
+    "TM352_-_Final_-_Questions.pdf:p2",
+    "TM352_-_Final_-_Answers.pdf:p2"
+   ]
+  },
+  {
+   "id": "cue-confidentiality",
+   "type": "definition",
+   "at": "s-cia",
+   "cue": "only accessible for reading by authorized parties",
+   "trig": [
+    "accessible for reading"
+   ],
+   "variants": [],
+   "expect": "Confidentiality",
+   "why": "«يقرأها المصرّح لهم بس» = [[t-confidentiality|Confidentiality]].",
+   "exams": [
+    "FM"
+   ],
+   "src": [
+    "TM352_Final_Mock.docx"
+   ]
+  },
+  {
+   "id": "cue-dos",
+   "type": "tf-trigger",
+   "at": "s-threats",
+   "cue": "cannot access the online shop of a vendor's company due to an intensive number of fake shopping requests",
+   "trig": [
+    "cannot access",
+    "fake shopping requests"
+   ],
+   "variants": [],
+   "expect": "Denial-of-service (DoS). A statement that calls it Modification is False",
+   "why": "منع الوصول بطلبات وهمية = [[t-dos|DoS]]، مهما كان اسم التهديد المكتوب في الجملة.",
+   "exams": [
+    "F21SuO",
+    "M2425",
+    "M2526"
+   ],
+   "src": [
+    "TM352-MOCK-24-25-Solved.pdf:p2",
+    "TM352-MOCK-25-26-Solved.pdf:p2",
+    "True-False-compilation.pdf:p3"
+   ]
+  },
+  {
+   "id": "cue-bulk",
+   "type": "tf-trigger",
+   "at": "s-threats",
+   "cue": "the bulk-mailers could prevent users from accessing their resources",
+   "trig": [
+    "prevent users from accessing"
+   ],
+   "variants": [],
+   "expect": "Denial-of-service (DoS). Calling it an interception attack is False",
+   "why": "نفس الفكرة: «يمنع الوصول» = [[t-dos|DoS]]، و[[t-interception|Interception]] تجسس بس.",
+   "exams": [
+    "F21S",
+    "O1"
+   ],
+   "src": [
+    "True-False-compilation.pdf:p1",
+    "True-False-compilation.pdf:p8"
+   ]
+  },
+  {
+   "id": "cue-fabrication",
+   "type": "tf-trigger",
+   "at": "s-threats",
+   "cue": "receives an email appearing to be from his tutor, but his tutor did not send the email",
+   "trig": [
+    "appearing to be from",
+    "did not send"
+   ],
+   "variants": [],
+   "expect": "Fabrication (True)",
+   "why": "رسالة باسم شخص ما أرسلها = [[t-fabrication|Fabrication]].",
+   "exams": [
+    "F21Su"
+   ],
+   "src": [
+    "True-False-compilation.pdf:p2"
+   ]
+  },
+  {
+   "id": "cue-substitution",
+   "type": "tf-trigger",
+   "at": "s-classic",
+   "cue": "Letters of the plaintext messages are replaced with other letters",
+   "trig": [
+    "replaced with other letters"
+   ],
+   "variants": [
+    "Caesar cipher is an example of a Substitution cipher",
+    "The Caesar cipher is a substitution cipher"
+   ],
+   "expect": "Substitution cipher. Caesar is a substitution cipher (True)",
+   "why": "استبدال حرف بحرف = [[t-substitution|Substitution]]، و[[t-caesar|Caesar]] أشهر مثال له.",
+   "exams": [
+    "F21Su",
+    "F21S",
+    "F22F",
+    "M24D",
+    "O1"
+   ],
+   "src": [
+    "True-False-compilation.pdf:p2",
+    "TM352-Mock_Exam.docx",
+    "True-False-compilation.pdf:p7",
+    "True-False-compilation.pdf:p1",
+    "True-False-compilation.pdf:p8"
+   ]
+  },
+  {
+   "id": "cue-block-caesar",
+   "type": "tf-trigger",
+   "at": "s-classic",
+   "cue": "Block cipher is better than Caesar cipher in hiding the language statistical properties",
+   "trig": [
+    "statistical properties"
+   ],
+   "variants": [],
+   "expect": "True",
+   "why": "[[t-block|Block cipher]] يشفّر مجموعة حروف مع بعض فيخفي تكرار الحروف، و[[t-caesar|Caesar]] ما يخفيه.",
+   "exams": [
+    "F21SuO",
+    "M2425",
+    "M2526"
+   ],
+   "src": [
+    "TM352-MOCK-24-25-Solved.pdf:p2",
+    "TM352-MOCK-25-26-Solved.pdf:p2",
+    "True-False-compilation.pdf:p3"
+   ]
+  },
+  {
+   "id": "cue-stream",
+   "type": "definition",
+   "at": "s-classic",
+   "cue": "the encryption depends on the cipher's state",
+   "trig": [
+    "cipher's state"
+   ],
+   "variants": [],
+   "expect": "Stream cipher",
+   "why": "«يعتمد على حالة الشفرة» = [[t-stream|Stream cipher]].",
+   "exams": [
+    "FM"
+   ],
+   "src": [
+    "TM352_Final_Mock.docx"
+   ]
+  },
+  {
+   "id": "cue-dh",
+   "type": "tf-trigger",
+   "at": "s-dh",
+   "cue": "Diffie–Hellman algorithm is used for Asymmetric key encryption",
+   "trig": [
+    "Diffie–Hellman",
+    "used for"
+   ],
+   "variants": [
+    "Diffie-Hellman algorithm is used for Asymmetric key encryption"
+   ],
+   "expect": "False. Diffie–Hellman is for key exchange, not for encryption",
+   "why": "[[t-dh|Diffie–Hellman]] يخلّي الطرفين يتفقون على مفتاح، وما يشفّر الرسالة نفسها.",
+   "exams": [
+    "F21S",
+    "O1"
+   ],
+   "src": [
+    "True-False-compilation.pdf:p1",
+    "True-False-compilation.pdf:p8"
+   ]
+  },
+  {
+   "id": "cue-dh-caesar",
+   "type": "question-shape",
+   "at": "s-dh",
+   "cue": "Show the equations and steps applied by both sender and receivers",
+   "trig": [
+    "equations and steps",
+    "both sender and receivers"
+   ],
+   "variants": [
+    "Hint: the number of Unicode characters is 144697"
+   ],
+   "expect": "DH: A = g^a mod p, B = g^b mod p, K = B^a = A^b. Then Caesar: c = (p + K) mod 144697, p = (c − K) mod 144697. Show the sender's and the receiver's side",
+   "why": "«equations and steps» يبي المعادلات مكتوبة لكل طرف. والـ Hint يعطيك الـ mod: 144697 مو 26 ([[t-caesar-formula|Caesar بمفتاح]]).",
+   "exams": [
+    "M2526"
+   ],
+   "src": [
+    "TM352-MOCK-25-26-Solved.pdf:p4",
+    "TM352_Final_Mock.docx"
+   ]
+  },
+  {
+   "id": "cue-two-keys",
+   "type": "definition",
+   "at": "s-keys",
+   "cue": "two related keys, produced in pairs",
+   "trig": [
+    "two related keys",
+    "in pairs"
+   ],
+   "variants": [],
+   "expect": "Asymmetric key methods",
+   "why": "مفتاحين مرتبطين يطلعون زوج = [[t-asymmetric|Asymmetric]].",
+   "exams": [
+    "FQA"
+   ],
+   "src": [
+    "TM352_-_Final_-_Questions.pdf:p2",
+    "TM352_-_Final_-_Answers.pdf:p2"
+   ]
+  },
+  {
+   "id": "cue-hybrid-enc",
+   "type": "definition",
+   "at": "s-keys",
+   "cue": "used first for efficient message encryption before being paired with a public key system",
+   "trig": [
+    "efficient message encryption",
+    "paired with a public key system"
+   ],
+   "variants": [],
+   "expect": "Symmetric key method (hybrid encryption)",
+   "why": "السريع يشفّر الرسالة أول = [[t-symmetric|Symmetric]]، وبعدها المفتاح العام يحمي مفتاحه ([[t-hybrid-enc|hybrid encryption]]).",
+   "exams": [
+    "FQA"
+   ],
+   "src": [
+    "TM352_-_Final_-_Questions.pdf:p3",
+    "TM352_-_Final_-_Answers.pdf:p3"
+   ]
+  },
+  {
+   "id": "cue-receiver-public",
+   "type": "tf-trigger",
+   "at": "s-keys",
+   "cue": "To ensure data confidentiality in asymmetric key encryption, we use the receiver's public key for encryption",
+   "trig": [
+    "confidentiality",
+    "receiver's public key"
+   ],
+   "variants": [],
+   "expect": "True (encrypt with the receiver's public key, decrypt with the receiver's private key)",
+   "why": "للسرية تشفّر بمفتاح المستلم العام، وما يفكها إلا مفتاحه الخاص ([[t-conf-steps|السرية بالمفتاحين]]).",
+   "exams": [
+    "F21SuO",
+    "M2425",
+    "M2526"
+   ],
+   "src": [
+    "TM352-MOCK-24-25-Solved.pdf:p2",
+    "TM352-MOCK-25-26-Solved.pdf:p2",
+    "True-False-compilation.pdf:p4"
+   ]
+  },
+  {
+   "id": "cue-decryption",
+   "type": "definition",
+   "at": "s-keys",
+   "cue": "a process of making cipher text into readable form",
+   "trig": [
+    "cipher text into readable form"
+   ],
+   "variants": [],
+   "expect": "Decryption",
+   "why": "من نص مشفّر لنص مقروء = [[t-decrypt|Decryption]].",
+   "exams": [
+    "FM"
+   ],
+   "src": [
+    "TM352_Final_Mock.docx"
+   ]
+  },
+  {
+   "id": "cue-signature",
+   "type": "tf-trigger",
+   "at": "s-hash",
+   "cue": "To verify a digital signature we need the receiver's private key",
+   "trig": [
+    "verify a digital signature"
+   ],
+   "variants": [
+    "Symmetric key cryptography is used to achieve digital signature",
+    "To verify digital signature, we need",
+    "Digital signature is achieved by using public key encryption method"
+   ],
+   "expect": "Digital signature = asymmetric: the sender's private key signs, the sender's public key verifies. \"Receiver's private key\" and \"symmetric\" are False",
+   "why": "التوقيع يثبت مين المرسل، فيكون بمفتاح المرسل الخاص ويتحقق منه أي أحد بمفتاحه العام ([[t-verify|التحقق]]).",
+   "exams": [
+    "F21Su",
+    "M24D",
+    "O2",
+    "FM"
+   ],
+   "src": [
+    "True-False-compilation.pdf:p2",
+    "TM352-Mock_Exam.docx",
+    "True-False-compilation.pdf:p6",
+    "TM352_Final_Mock.docx",
+    "True-False-compilation.pdf:p10"
+   ]
+  },
+  {
+   "id": "cue-hash",
+   "type": "tf-trigger",
+   "at": "s-hash",
+   "cue": "any minor change to the original message will result in a different hash value",
+   "trig": [
+    "minor change",
+    "different hash value"
+   ],
+   "variants": [],
+   "expect": "True",
+   "why": "هذا شرط [[t-hash|دالة الهاش]]: أقل تغيير يغيّر الناتج.",
+   "exams": [
+    "M24D"
+   ],
+   "src": [
+    "TM352-Mock_Exam.docx",
+    "True-False-compilation.pdf:p6"
+   ]
+  },
+  {
+   "id": "cue-md5",
+   "type": "definition",
+   "at": "s-auth",
+   "cue": "the MD5 hash function",
+   "trig": [
+    "MD5"
+   ],
+   "variants": [],
+   "expect": "Digest authentication",
+   "why": "MD5 مع nonce = [[t-digest|Digest]]. و[[t-basic|Basic]] يرسل Base64 بس.",
+   "exams": [
+    "FQA",
+    "FQA"
+   ],
+   "src": [
+    "TM352_-_Final_-_Questions.pdf:p2",
+    "TM352_-_Final_-_Questions.pdf:p4",
+    "TM352_-_Final_-_Answers.pdf:p2",
+    "TM352_-_Final_-_Answers.pdf:p4"
+   ]
+  },
+  {
+   "id": "cue-are",
+   "type": "tf-trigger",
+   "at": "s-auth",
+   "cue": "\"something you are\"",
+   "trig": [
+    "something you are"
+   ],
+   "variants": [
+    "Username and password authentication is an example of What you are authentication"
+   ],
+   "expect": "Fingerprint = something you are (True). Username/password = what you know, so \"what you are\" is False",
+   "why": "البصمة جزء منك = [[t-are|something you are]]. كلمة السر شي تعرفه = [[t-know|what you know]].",
+   "exams": [
+    "F21S",
+    "F21Su"
+   ],
+   "src": [
+    "True-False-compilation.pdf:p1",
+    "True-False-compilation.pdf:p2"
+   ]
+  },
+  {
+   "id": "cue-iaas",
+   "type": "definition",
+   "at": "c-service",
+   "cue": "provision processing, storage, networks, and run arbitrary software",
+   "trig": [
+    "provision",
+    "run arbitrary software"
+   ],
+   "variants": [
+    "the tenant can provision any computing resources where the consumer is able to deploy and run arbitrary software"
+   ],
+   "expect": "IaaS",
+   "why": "توفّر موارد وتشغّل أي برنامج = [[t-iaas|IaaS]].",
+   "exams": [
+    "FQA",
+    "F21Su"
+   ],
+   "src": [
+    "TM352_-_Final_-_Questions.pdf:p2",
+    "TM352_-_Final_-_Answers.pdf:p2",
+    "True-False-compilation.pdf:p2"
+   ]
+  },
+  {
+   "id": "cue-control-os",
+   "type": "tf-trigger",
+   "at": "c-service",
+   "cue": "has control over operating systems, storage, and deployed applications",
+   "trig": [
+    "control over operating systems"
+   ],
+   "variants": [],
+   "expect": "This is IaaS. With \"In IaaS\" it is True; with \"In SaaS\" it is False",
+   "why": "التحكم في نظام التشغيل والتخزين يكون في [[t-iaas|IaaS]] بس. شوف اسم النموذج اللي في أول الجملة.",
+   "exams": [
+    "M24D",
+    "O2"
+   ],
+   "src": [
+    "TM352-Mock_Exam.docx",
+    "True-False-compilation.pdf:p6",
+    "True-False-compilation.pdf:p10"
+   ]
+  },
+  {
+   "id": "cue-paas",
+   "type": "tf-trigger",
+   "at": "c-service",
+   "cue": "deploy applications onto the cloud infrastructure that are created using programming languages, libraries, services, and tools supported by the provider",
+   "trig": [
+    "programming languages, libraries, services, and tools"
+   ],
+   "variants": [],
+   "expect": "This is the PaaS definition. \"In SaaS …\" with these words is False",
+   "why": "تنشر تطبيقك بأدوات المزوّد = [[t-paas|PaaS]]. في [[t-saas|SaaS]] أنت تستخدم تطبيقهم بس.",
+   "exams": [
+    "O1",
+    "F22F"
+   ],
+   "src": [
+    "True-False-compilation.pdf:p5",
+    "True-False-compilation.pdf:p8"
+   ]
+  },
+  {
+   "id": "cue-own-words",
+   "type": "question-shape",
+   "at": "c-nist",
+   "cue": "Define cloud computing using your own word",
+   "trig": [
+    "your own word"
+   ],
+   "variants": [],
+   "expect": "The NIST idea in your words: on-demand network access to a shared pool of configurable resources, provisioned and released quickly with little management effort",
+   "why": "«بكلماتك» يعني ما تحتاج النص حرفياً، بس لازم الأفكار كلها: عند الطلب، عبر الشبكة، موارد مشتركة، وتنطلب وتنرجع بسرعة ([[t-cloud|NIST]]).",
+   "exams": [
+    "F23"
+   ],
+   "src": [
+    "TM352_Final_Fall23_Part1.pdf:p2"
+   ]
+  },
+  {
+   "id": "cue-compare",
+   "type": "question-shape",
+   "at": "c-service",
+   "cue": "Compare between cloud service models",
+   "trig": [
+    "Compare between"
+   ],
+   "variants": [],
+   "expect": "Same points for each model side by side: what it gives, who manages what, an example (SaaS: Gmail; PaaS: Google App Engine; IaaS: Amazon EC2)",
+   "why": "«Compare» يبي نفس المعايير لكل واحد، عشان المصحح يشوف الفرق مباشرة.",
+   "exams": [
+    "M2526"
+   ],
+   "src": [
+    "TM352-MOCK-25-26-Solved.pdf:p3",
+    "TM352_Final_Mock.docx"
+   ]
+  },
+  {
+   "id": "cue-vm-share",
+   "type": "tf-trigger",
+   "at": "c-containers",
+   "cue": "if two VMs run the same application they can share any common functionalities or libraries",
+   "trig": [
+    "two VMs",
+    "share"
+   ],
+   "variants": [
+    "if two VMs run the same application, they can share any common functionalities or libraries"
+   ],
+   "expect": "False (each VM has its own guest OS; sharing libraries is what containers do)",
+   "why": "كل [[t-vm|VM]] معزولة بنظامها، والمشاركة ميزة [[t-container|الحاويات]].",
+   "exams": [
+    "F21SuO",
+    "M2425",
+    "M2526"
+   ],
+   "src": [
+    "TM352-MOCK-24-25-Solved.pdf:p2",
+    "TM352-MOCK-25-26-Solved.pdf:p2",
+    "True-False-compilation.pdf:p4"
+   ]
+  },
+  {
+   "id": "cue-container-hw",
+   "type": "tf-trigger",
+   "at": "c-containers",
+   "cue": "the contained application communicates directly with hardware",
+   "trig": [
+    "directly with hardware"
+   ],
+   "variants": [],
+   "expect": "False (a container runs on top of the host OS)",
+   "why": "[[t-container|الحاوية]] فوق نظام التشغيل، ما تكلم الهاردوير مباشرة.",
+   "exams": [
+    "F21S"
+   ],
+   "src": [
+    "True-False-compilation.pdf:p1"
+   ]
+  },
+  {
+   "id": "cue-guest",
+   "type": "tf-trigger",
+   "at": "c-virt",
+   "cue": "each guest appears to be an independent, self-contained computer",
+   "trig": [
+    "independent, self-contained computer"
+   ],
+   "variants": [],
+   "expect": "True",
+   "why": "هذا تعريف [[t-vm|الـ VM]]: كل ضيف يبان كأنه جهاز مستقل.",
+   "exams": [
+    "O1",
+    "O2"
+   ],
+   "src": [
+    "True-False-compilation.pdf:p8",
+    "True-False-compilation.pdf:p10",
+    "TM352_Final_Fall23_Part1.pdf:p2"
+   ]
+  },
+  {
+   "id": "cue-scaleout",
+   "type": "tf-trigger",
+   "at": "c-scaling",
+   "cue": "going from two load-balanced web server instances to three instances",
+   "trig": [
+    "two",
+    "to three instances"
+   ],
+   "variants": [],
+   "expect": "Scaling out (True)",
+   "why": "زيادة عدد السيرفرات = [[t-scaleout|Scaling out]]. تكبير نفس السيرفر = scaling up.",
+   "exams": [
+    "F21S"
+   ],
+   "src": [
+    "True-False-compilation.pdf:p1"
+   ]
+  },
+  {
+   "id": "cue-flavors",
+   "type": "tf-trigger",
+   "at": "c-scaling",
+   "cue": "limit the number of guest configurations to maximize the use of a single host",
+   "trig": [
+    "guest configurations"
+   ],
+   "variants": [],
+   "expect": "Flavors (True)",
+   "why": "عدد محدود من المقاسات الجاهزة = [[t-flavor|Flavors]].",
+   "exams": [
+    "M24D"
+   ],
+   "src": [
+    "TM352-Mock_Exam.docx",
+    "True-False-compilation.pdf:p6"
+   ]
+  },
+  {
+   "id": "cue-horizon",
+   "type": "definition",
+   "at": "d-services",
+   "cue": "web-page-based dashboard",
+   "trig": [
+    "dashboard"
+   ],
+   "variants": [
+    "serves as a dashboard for users to manage OpenStack compute, storage, and networking services"
+   ],
+   "expect": "Horizon",
+   "why": "أي «dashboard» في OpenStack = [[t-horizon|Horizon]].",
+   "exams": [
+    "FQA",
+    "F21Su"
+   ],
+   "src": [
+    "TM352_-_Final_-_Questions.pdf:p2",
+    "TM352_-_Final_-_Answers.pdf:p2",
+    "True-False-compilation.pdf:p2"
+   ]
+  },
+  {
+   "id": "cue-glance",
+   "type": "tf-trigger",
+   "at": "d-services",
+   "cue": "Glance service is an OpenStack service for storing VM images",
+   "trig": [
+    "storing VM images"
+   ],
+   "variants": [],
+   "expect": "True (Glance = image service)",
+   "why": "صور الأجهزة الافتراضية = [[t-glance|Glance]].",
+   "exams": [
+    "F21SuO",
+    "M2425",
+    "M2526"
+   ],
+   "src": [
+    "TM352-MOCK-24-25-Solved.pdf:p2",
+    "TM352-MOCK-25-26-Solved.pdf:p2",
+    "True-False-compilation.pdf:p4"
+   ]
+  },
+  {
+   "id": "cue-images-block",
+   "type": "tf-trigger",
+   "at": "d-openstack",
+   "cue": "the images block represents the disk storage used for VM images and it is not managed by one of the services",
+   "trig": [
+    "is not managed"
+   ],
+   "variants": [],
+   "expect": "False (the images block IS managed by a service on the controller node)",
+   "why": "الجملة صحيحة لين كلمة «not». [[t-images|Images block]] تديره خدمة على الـ controller.",
+   "exams": [
+    "M24D"
+   ],
+   "src": [
+    "TM352-Mock_Exam.docx",
+    "True-False-compilation.pdf:p6"
+   ]
+  },
+  {
+   "id": "cue-access",
+   "type": "tf-trigger",
+   "at": "d-services",
+   "cue": "There are only two approaches to access each service in OpenStack",
+   "trig": [
+    "only two approaches"
+   ],
+   "variants": [],
+   "expect": "False (four approaches: dashboard, command line, SDK, REST API)",
+   "why": "عددها أربع ([[t-access|طرق الوصول]]).",
+   "exams": [
+    "F22F"
+   ],
+   "src": [
+    "True-False-compilation.pdf:p5"
+   ]
+  },
+  {
+   "id": "cue-cloudfront",
+   "type": "tf-trigger",
+   "at": "d-aws",
+   "cue": "content caching is provided using CloudFront service from the network edge",
+   "trig": [
+    "content caching",
+    "network edge"
+   ],
+   "variants": [
+    "content caching is provided using Cloud Front service from the network edge"
+   ],
+   "expect": "True (CloudFront = edge caching)",
+   "why": "كاش من طرف الشبكة = [[t-cloudfront|CloudFront]].",
+   "exams": [
+    "F21SuO",
+    "M2425",
+    "M2526"
+   ],
+   "src": [
+    "True-False-compilation.pdf:p3",
+    "TM352-MOCK-24-25-Solved.pdf:p2",
+    "TM352-MOCK-25-26-Solved.pdf:p2"
+   ]
+  },
+  {
+   "id": "cue-s3-dns",
+   "type": "tf-trigger",
+   "at": "d-aws",
+   "cue": "'Amazon S3' is a DNS service by Amazon",
+   "trig": [
+    "DNS service"
+   ],
+   "variants": [],
+   "expect": "False (S3 = storage; DNS = Route 53)",
+   "why": "[[t-s3|S3]] تخزين، والـ DNS هو [[t-route53|Route 53]].",
+   "exams": [
+    "M24D"
+   ],
+   "src": [
+    "TM352-Mock_Exam.docx",
+    "True-False-compilation.pdf:p6"
+   ]
+  },
+  {
+   "id": "cue-static",
+   "type": "tf-trigger",
+   "at": "d-aws",
+   "cue": "EC2 service is used for storing static content in AWS for VPC",
+   "trig": [
+    "storing static content"
+   ],
+   "variants": [
+    "Cinder service is used for storing static content in AWS for VPC"
+   ],
+   "expect": "False (static content goes in S3; EC2 is compute; Cinder is OpenStack)",
+   "why": "المحتوى الثابت دايماً [[t-s3|S3]]. [[t-ec2|EC2]] حوسبة.",
+   "exams": [
+    "F21Su",
+    "O1",
+    "O2",
+    "F22F"
+   ],
+   "src": [
+    "True-False-compilation.pdf:p2",
+    "True-False-compilation.pdf:p9",
+    "True-False-compilation.pdf:p10",
+    "True-False-compilation.pdf:p5"
+   ]
+  },
+  {
+   "id": "cue-aws",
+   "type": "tf-trigger",
+   "at": "d-aws",
+   "cue": "AWS is Cloud Platform by Amazon",
+   "trig": [
+    "Cloud Platform by Amazon"
+   ],
+   "variants": [],
+   "expect": "True",
+   "why": "AWS هي منصة Amazon السحابية.",
+   "exams": [
+    "F22F"
+   ],
+   "src": [
+    "True-False-compilation.pdf:p5"
+   ]
+  },
+  {
+   "id": "cue-port53",
+   "type": "tf-trigger",
+   "at": "wb-http",
+   "cue": "Port 53 is the port used for Hypertext Transfer Protocol (HTTP)",
+   "trig": [
+    "Port 53"
+   ],
+   "variants": [],
+   "expect": "False (53 = DNS; HTTP = 80)",
+   "why": "53 للـ [[t-dns|DNS]]، و[[t-port80|80]] للـ HTTP.",
+   "exams": [
+    "F21SuO",
+    "M2425",
+    "M2526"
+   ],
+   "src": [
+    "TM352-MOCK-24-25-Solved.pdf:p2",
+    "TM352-MOCK-25-26-Solved.pdf:p2",
+    "True-False-compilation.pdf:p4"
+   ]
+  },
+  {
+   "id": "cue-tcpport",
+   "type": "tf-trigger",
+   "at": "wb-http",
+   "cue": "distinguishes between different applications running on any one computer",
+   "trig": [
+    "different applications"
+   ],
+   "variants": [
+    "distinguish between different applications running on any one computer"
+   ],
+   "expect": "TCP port number (True)",
+   "why": "الـ [[t-tcpport|port]] يفرّق بين البرامج على نفس الجهاز.",
+   "exams": [
+    "F22F",
+    "O1"
+   ],
+   "src": [
+    "True-False-compilation.pdf:p5",
+    "True-False-compilation.pdf:p8"
+   ]
+  },
+  {
+   "id": "cue-head",
+   "type": "tf-trigger",
+   "at": "wb-http",
+   "cue": "HEAD is an HTTP method used for modifying files on the server",
+   "trig": [
+    "HEAD",
+    "modifying files"
+   ],
+   "variants": [
+    "HEAD HTTP method used for modifying files on the server"
+   ],
+   "expect": "False (HEAD asks for the headers only)",
+   "why": "[[t-head|HEAD]] زي GET بس بدون المحتوى، ما يعدّل شي.",
+   "exams": [
+    "F21Su",
+    "F22F"
+   ],
+   "src": [
+    "True-False-compilation.pdf:p2",
+    "True-False-compilation.pdf:p5"
+   ]
+  },
+  {
+   "id": "cue-post-get",
+   "type": "tf-trigger",
+   "at": "wb-http",
+   "cue": "The POST method of HTML form element is considered as most secure than GET method",
+   "trig": [
+    "most secure"
+   ],
+   "variants": [
+    "The POST method of HTML form element is considered as most insecure than GET method"
+   ],
+   "expect": "POST is more secure than GET (data not in the URL): \"most secure\" True, \"most insecure\" False",
+   "why": "[[t-post|POST]] يرسل البيانات في الجسم، و[[t-get|GET]] يحطها في الرابط.",
+   "exams": [
+    "O1",
+    "O2"
+   ],
+   "src": [
+    "True-False-compilation.pdf:p8",
+    "True-False-compilation.pdf:p10"
+   ]
+  },
+  {
+   "id": "cue-form-action",
+   "type": "definition",
+   "at": "wb-http",
+   "cue": "identify the destination of submitted data",
+   "trig": [
+    "destination of submitted data"
+   ],
+   "variants": [],
+   "expect": "The action attribute",
+   "why": "وين تروح بيانات الفورم = [[t-formaction|action]].",
+   "exams": [
+    "FM"
+   ],
+   "src": [
+    "TM352_Final_Mock.docx"
+   ]
+  },
+  {
+   "id": "cue-transport",
+   "type": "definition",
+   "at": "wb-http",
+   "cue": "performs reliable transmission of data between points on a network, and UDP is one of its protocol",
+   "trig": [
+    "reliable transmission",
+    "UDP"
+   ],
+   "variants": [],
+   "expect": "Transport layer",
+   "why": "TCP و UDP في [[t-transport|Transport layer]].",
+   "exams": [
+    "FM"
+   ],
+   "src": [
+    "TM352_Final_Mock.docx"
+   ]
+  },
+  {
+   "id": "cue-ietf",
+   "type": "definition",
+   "at": "wb-standards",
+   "cue": "open standards body that publishes Requests for Comments (RFCs)",
+   "trig": [
+    "Requests for Comments (RFCs)"
+   ],
+   "variants": [],
+   "expect": "IETF",
+   "why": "الـ RFCs ينشرها [[t-ietf|IETF]].",
+   "exams": [
+    "FQA"
+   ],
+   "src": [
+    "TM352_-_Final_-_Questions.pdf:p2",
+    "TM352_-_Final_-_Answers.pdf:p2"
+   ]
+  },
+  {
+   "id": "cue-openstd",
+   "type": "definition",
+   "at": "wb-standards",
+   "cue": "standard means of interoperating between different software applications",
+   "trig": [
+    "interoperating"
+   ],
+   "variants": [],
+   "expect": "Open standards",
+   "why": "التوافق بين أنظمة مختلفة يجي من [[t-openstd|Open standards]].",
+   "exams": [
+    "FQA"
+   ],
+   "src": [
+    "TM352_-_Final_-_Questions.pdf:p3",
+    "TM352_-_Final_-_Answers.pdf:p3"
+   ]
+  },
+  {
+   "id": "cue-mvc",
+   "type": "tf-trigger",
+   "at": "wb-mvc",
+   "cue": "controller module of MVC pattern is responsible for viewing content to the user",
+   "trig": [
+    "controller",
+    "viewing content"
+   ],
+   "variants": [
+    "Controller in MVC is a software code that controls the interactions between the Model and View"
+   ],
+   "expect": "Showing content = View (so this is False). Controlling Model ↔ View = Controller (True)",
+   "why": "العرض شغل [[t-view|View]]، و[[t-controller|Controller]] يربط بين Model و View.",
+   "exams": [
+    "F21S",
+    "F21Su"
+   ],
+   "src": [
+    "True-False-compilation.pdf:p1",
+    "True-False-compilation.pdf:p2"
+   ]
+  },
+  {
+   "id": "cue-soap-xml",
+   "type": "tf-trigger",
+   "at": "wb-soap",
+   "cue": "In a SOAP web service the request is transported as URI",
+   "trig": [
+    "SOAP",
+    "transported as URI"
+   ],
+   "variants": [
+    "SOAP is a W3C recommendation that uses JSON as its message format",
+    "SOAP messages contain XML document",
+    "In a SOAP web service, the request is transported as URI"
+   ],
+   "expect": "SOAP = XML in the message body. \"as URI\" and \"uses JSON\" are False; \"contain XML document\" is True",
+   "why": "[[t-soap|SOAP]] كله XML. الـ URI صفة [[t-rest|REST]].",
+   "exams": [
+    "M24D",
+    "O1",
+    "F21S",
+    "F22F"
+   ],
+   "src": [
+    "TM352-Mock_Exam.docx",
+    "True-False-compilation.pdf:p1",
+    "True-False-compilation.pdf:p5",
+    "True-False-compilation.pdf:p7",
+    "True-False-compilation.pdf:p8"
+   ]
+  },
+  {
+   "id": "cue-rest-uri",
+   "type": "tf-trigger",
+   "at": "wb-soap",
+   "cue": "In a RESTful web service, the request is transported as URI",
+   "trig": [
+    "RESTful",
+    "transported as URI"
+   ],
+   "variants": [
+    "In a RESTful web service, the request is transported as JSON",
+    "When using REST web services, requests are sent as"
+   ],
+   "expect": "\"as URI\" is True (the request is the resource address + the HTTP method). The F22F key also marked \"as JSON\" True. When the choices were only Html / XML / JSON, the answer was \"None of the choices\"",
+   "why": "في [[t-rest|REST]] الطلب نفسه عنوان المورد.",
+   "exams": [
+    "O2",
+    "F22F",
+    "FM"
+   ],
+   "src": [
+    "True-False-compilation.pdf:p10",
+    "True-False-compilation.pdf:p5",
+    "TM352_Final_Mock.docx"
+   ]
+  },
+  {
+   "id": "cue-soapnode",
+   "type": "definition",
+   "at": "wb-soap",
+   "cue": "Any software agent that send and receive SOAP messages",
+   "trig": [
+    "send and receive SOAP messages"
+   ],
+   "variants": [],
+   "expect": "SOAP node",
+   "why": "أي برنامج يرسل ويستقبل SOAP = [[t-soapnode|SOAP node]].",
+   "exams": [
+    "FM"
+   ],
+   "src": [
+    "TM352_Final_Mock.docx"
+   ]
+  },
+  {
+   "id": "cue-reststd",
+   "type": "definition",
+   "at": "wb-soap",
+   "cue": "to make data available for both machine as well as humans",
+   "trig": [
+    "both machine as well as humans"
+   ],
+   "variants": [],
+   "expect": "HTTP, XML, URL, HTML (the REST standards)",
+   "why": "REST يستخدم معايير الويب العادية ([[t-reststd|REST standards]]).",
+   "exams": [
+    "FM"
+   ],
+   "src": [
+    "TM352_Final_Mock.docx"
+   ]
+  },
+  {
+   "id": "cue-json-valid",
+   "type": "tf-trigger",
+   "at": "wb-json",
+   "cue": "is a valid JavaScript Object",
+   "trig": [
+    "valid JavaScript Object"
+   ],
+   "variants": [
+    "Which of these is correct format of JSON name-value pair"
+   ],
+   "expect": "True for {\"key\":\"123\"} and \"Name\":null. Format: \"Name\" : \"value\"",
+   "why": "الاسم بين علامتي تنصيص، والقيمة نص أو رقم أو null ([[t-json|JSON صحيح]]).",
+   "exams": [
+    "F22F",
+    "M24D",
+    "FM"
+   ],
+   "src": [
+    "True-False-compilation.pdf:p5",
+    "True-False-compilation.pdf:p6",
+    "TM352_Final_Mock.docx"
+   ]
+  },
+  {
+   "id": "cue-cordova",
+   "type": "tf-trigger",
+   "at": "m-cordova",
+   "cue": "Cordova enables developers to access native mobile APIs using Objective-C",
+   "trig": [
+    "Cordova",
+    "using Objective-C"
+   ],
+   "variants": [
+    "Cordova enable developers to access native mobile APIs using Objective-C"
+   ],
+   "expect": "False (Cordova uses JavaScript APIs and plug-ins)",
+   "why": "[[t-jsapi|Cordova]] يعطيك JavaScript API، و[[t-plugin|الـ plug-in]] يوصل للجهاز. Objective-C للـ native.",
+   "exams": [
+    "F21Su",
+    "F21SuO",
+    "M2425",
+    "M2526",
+    "O2"
+   ],
+   "src": [
+    "True-False-compilation.pdf:p2",
+    "True-False-compilation.pdf:p3",
+    "True-False-compilation.pdf:p11",
+    "TM352-MOCK-24-25-Solved.pdf:p2",
+    "TM352-MOCK-25-26-Solved.pdf:p2"
+   ]
+  },
+  {
+   "id": "cue-native-hw",
+   "type": "definition",
+   "at": "m-native",
+   "cue": "capable of making full use of the device's hardware capabilities",
+   "trig": [
+    "full use"
+   ],
+   "variants": [],
+   "expect": "Native applications",
+   "why": "«full use» للهاردوير دايماً [[t-native|Native]].",
+   "exams": [
+    "FQA"
+   ],
+   "src": [
+    "TM352_-_Final_-_Questions.pdf:p2",
+    "TM352_-_Final_-_Answers.pdf:p2",
+    "TM352-MOCK-24-25-Solved.pdf:p8",
+    "TM352-MOCK-25-26-Solved.pdf:p8"
+   ]
+  },
+  {
+   "id": "cue-characteristics",
+   "type": "question-shape",
+   "at": "m-native",
+   "cue": "Explain the characteristics of a Native Application",
+   "trig": [
+    "characteristics"
+   ],
+   "variants": [
+    "Explain the characteristics of a Web Application"
+   ],
+   "expect": "4–5 short points each: platform, distribution (app store / browser), efficiency and hardware, skills and cost",
+   "why": "«characteristics» يبي نقاط قصيرة لكل نوع، 5 درجات لكل واحد.",
+   "exams": [
+    "FQA"
+   ],
+   "src": [
+    "TM352_-_Final_-_Questions.pdf:p6",
+    "TM352_-_Final_-_Answers.pdf:p5"
+   ]
+  },
+  {
+   "id": "cue-node",
+   "type": "tf-trigger",
+   "at": "m-node",
+   "cue": "Node.js allows the execution of JavaScript without the need of a web browser",
+   "trig": [
+    "without the need of a web browser"
+   ],
+   "variants": [
+    "Node.js allows JavaScript to execute in the web browser"
+   ],
+   "expect": "Without a browser: True. In the browser: False",
+   "why": "[[t-node|Node.js]] يشغّل JavaScript في السيرفر.",
+   "exams": [
+    "O1",
+    "O2"
+   ],
+   "src": [
+    "True-False-compilation.pdf:p9",
+    "True-False-compilation.pdf:p11"
+   ]
+  },
+  {
+   "id": "cue-fixed",
+   "type": "tf-trigger",
+   "at": "mw-rwd",
+   "cue": "fixed-width design is one of the main techniques used in responsive web design",
+   "trig": [
+    "fixed-width"
+   ],
+   "variants": [
+    "Which of the following is NOT one of the three principles of responsive web design?"
+   ],
+   "expect": "False. The three are fluid design, flexible images, CSS media queries",
+   "why": "[[t-rwd|التصميم المتجاوب]] ثلاث تقنيات بس: [[t-fluid|fluid]] و[[t-flexible|flexible images]] و[[t-mq|media queries]].",
+   "exams": [
+    "F21SuO",
+    "M2425",
+    "M2526",
+    "FQA"
+   ],
+   "src": [
+    "TM352-MOCK-24-25-Solved.pdf:p2",
+    "TM352-MOCK-25-26-Solved.pdf:p2",
+    "True-False-compilation.pdf:p3",
+    "TM352_-_Final_-_Questions.pdf:p3",
+    "TM352_-_Final_-_Answers.pdf:p3"
+   ]
+  },
+  {
+   "id": "cue-fluid",
+   "type": "tf-trigger",
+   "at": "mw-rwd",
+   "cue": "Fluid design technique is used for solving screen size issues that face websites that are initially and basically developed for mobile users",
+   "trig": [
+    "initially and basically developed for mobile users"
+   ],
+   "variants": [],
+   "expect": "False",
+   "why": "[[t-fluid|Fluid design]] يحل مشكلة مواقع الكمبيوتر على الشاشات الصغيرة، مو العكس.",
+   "exams": [
+    "F21S"
+   ],
+   "src": [
+    "True-False-compilation.pdf:p1"
+   ]
+  },
+  {
+   "id": "cue-breakpoints",
+   "type": "definition",
+   "at": "mw-rwd",
+   "cue": "certain widths at which the display contents change",
+   "trig": [
+    "certain widths"
+   ],
+   "variants": [],
+   "expect": "Breakpoints (True)",
+   "why": "العرض اللي يتغير عنده الشكل = [[t-breakpoint|breakpoint]].",
+   "exams": [
+    "M24D"
+   ],
+   "src": [
+    "TM352-Mock_Exam.docx",
+    "True-False-compilation.pdf:p7"
+   ]
+  },
+  {
+   "id": "cue-useragent",
+   "type": "tf-trigger",
+   "at": "mw-strategies",
+   "cue": "User agent string is sent in page requests for performing browser sniffing",
+   "trig": [
+    "User agent string",
+    "browser sniffing"
+   ],
+   "variants": [],
+   "expect": "True",
+   "why": "[[t-sniffing|Browser sniffing]] يقرأ [[t-useragent|user agent]] من كل طلب.",
+   "exams": [
+    "F21S"
+   ],
+   "src": [
+    "True-False-compilation.pdf:p1"
+   ]
+  },
+  {
+   "id": "cue-ajax",
+   "type": "tf-trigger",
+   "at": "mw-spa",
+   "cue": "Some of the weaknesses of web apps were solved with the introduction of Asynchronous JavaScript and XML (AJAX)",
+   "trig": [
+    "AJAX"
+   ],
+   "variants": [],
+   "expect": "True",
+   "why": "[[t-ajax|AJAX]] يرسل ويستقبل بدون ما تتحمّل الصفحة من جديد.",
+   "exams": [
+    "O2"
+   ],
+   "src": [
+    "True-False-compilation.pdf:p10"
+   ]
+  },
+  {
+   "id": "cue-spa",
+   "type": "tf-trigger",
+   "at": "mw-spa",
+   "cue": "the JavaScript fetches the data behind the scenes and then manipulates the Document Object Model (DOM)",
+   "trig": [
+    "behind the scenes",
+    "DOM"
+   ],
+   "variants": [],
+   "expect": "True (single-page application)",
+   "why": "هذا وصف [[t-spa|SPA]].",
+   "exams": [
+    "O2"
+   ],
+   "src": [
+    "True-False-compilation.pdf:p11"
+   ]
+  },
+  {
+   "id": "cue-demonstrate",
+   "type": "question-shape",
+   "at": "s-ca",
+   "cue": "Demonstrate the steps required to obtain a certificate for a web server signed by a Certificate Authority (CA)",
+   "trig": [
+    "Demonstrate the steps"
+   ],
+   "variants": [
+    "Demonstrate the steps of basic authentication applied when user attempts to access a restricted URI"
+   ],
+   "expect": "A numbered list of steps. CA: key pair → CSR → submit to CA → CA verifies → receive signed certificate → install on the server",
+   "why": "«Demonstrate the steps» يبي خطوات مرقّمة بالترتيب، كل خطوة سطر ([[t-csr|CSR]] و[[t-ca|CA]]).",
+   "exams": [
+    "M2425",
+    "M2425",
+    "M2526"
+   ],
+   "src": [
+    "TM352-MOCK-24-25-Solved.pdf:p5",
+    "TM352-MOCK-25-26-Solved.pdf:p3",
+    "TM352_Final_Mock.docx"
+   ]
+  },
+  {
+   "id": "cue-basic-digest",
+   "type": "question-shape",
+   "at": "s-auth-compare",
+   "cue": "Discuss Basic authentication and Digest authentication. Identify which method uses the MD5",
+   "trig": [
+    "Discuss",
+    "Identify which method"
+   ],
+   "variants": [],
+   "expect": "Three parts: how Basic works (Base64), how Digest works (nonce + MD5 hash), then name Digest and say why it is safer (password never sent, nonce stops replay)",
+   "why": "السؤال فيه ثلاث طلبات: Discuss و Identify و explain why. جاوب كل وحدة بسطر واضح.",
+   "exams": [
+    "FQA"
+   ],
+   "src": [
+    "TM352_-_Final_-_Questions.pdf:p4",
+    "TM352_-_Final_-_Answers.pdf:p4"
+   ]
+  },
+  {
+   "id": "cue-dmz",
+   "type": "question-shape",
+   "at": "d-infra",
+   "cue": "Explain Demilitarized Zone(DMZ) in network security",
+   "trig": [
+    "Explain"
+   ],
+   "variants": [],
+   "expect": "Write the explanation (it carries the 5 marks). A figure alone gets 2 of 5",
+   "why": "مفتاح الحل يقول الرسم لحاله يجيب درجتين بس. اكتب التعريف: منطقة بين جدارين ناريين فيها الخدمات المفتوحة ([[t-dmz|DMZ]]).",
+   "exams": [
+    "M2425"
+   ],
+   "src": [
+    "TM352-MOCK-24-25-Solved.pdf:p3"
+   ]
+  },
+  {
+   "id": "cue-draw",
+   "type": "question-shape",
+   "at": "d-openstack",
+   "cue": "Draw a well-labeled OpenStack cloud architecture diagram",
+   "trig": [
+    "Draw a well-labeled"
+   ],
+   "variants": [
+    "Explain the role and responsibilities of the following nodes/components"
+   ],
+   "expect": "A labelled diagram (controller, compute, network, storage nodes) + one paragraph per node the question names",
+   "why": "الرسم لازم بأسماء واضحة، وبعده فقرة لكل عقدة مطلوبة بالاسم ([[t-compute|Compute]] و[[t-netnode|Network]]).",
+   "exams": [
+    "FQA"
+   ],
+   "src": [
+    "TM352_-_Final_-_Questions.pdf:p5",
+    "TM352_-_Final_-_Answers.pdf:p4"
+   ]
+  },
+  {
+   "id": "cue-xml",
+   "type": "question-shape",
+   "at": "p-xml",
+   "cue": "Provide the XML representation corresponding to the following JSON",
+   "trig": [
+    "XML representation"
+   ],
+   "variants": [],
+   "expect": "One root element, one element per array item, one element per field; no spaces in element names (\"Matches played\" → <MatchesPlayed>)",
+   "why": "[[t-root|عنصر جذر]]، وعنصر لكل عنصر في المصفوفة، و[[t-nospace|بدون مسافات]] في الأسماء.",
+   "exams": [
+    "M2425",
+    "M2526",
+    "FQA"
+   ],
+   "src": [
+    "TM352_-_Final_-_Questions.pdf:p10",
+    "TM352_-_Final_-_Answers.pdf:p8",
+    "TM352-MOCK-24-25-Solved.pdf:p4",
+    "TM352-MOCK-25-26-Solved.pdf:p9",
+    "TM352_Final_Mock.docx"
+   ]
+  },
+  {
+   "id": "cue-soap-complete",
+   "type": "question-shape",
+   "at": "p-soap",
+   "cue": "Complete the missing xml elements given in the below SOAP Request and Response messages",
+   "trig": [
+    "Complete the missing xml elements"
+   ],
+   "variants": [],
+   "expect": "Response element = <ns2:operationNameResponse> holding <return>; fix any open/close tag that does not match (e.g. </ns2:perimeter> → </ns2:areaOfCircle>)",
+   "why": "اسم الرد = اسم العملية + Response ([[t-soapresp|عنصر الرد]])، وكل وسم يفتح لازم يتقفل بنفس الاسم ([[t-closetag|تطابق الوسوم]]).",
+   "exams": [
+    "M24D"
+   ],
+   "src": [
+    "TM352-Mock_Exam.docx"
+   ]
+  }
+ ]
+}

@@ -156,6 +156,47 @@ with sync_playwright() as p:
                 el.scroll_into_view_if_needed(); page.wait_for_timeout(150)
                 shot(page, size, f"bidi-{name}", el)
                 check(f"{size}: bidi line '{name}' found", el.count() == 1)
+
+        # exam cues (إشارة سؤال)
+        go(page, "#/"); clear_toasts(page)
+        check(f"{size}: home links to «كيف تنبني أسئلة الفاينل»", page.locator("a.cover-link[href='#/f/practical/p-build']").is_visible())
+        n_cues = len(json.loads((Path(__file__).resolve().parent.parent / "02-content" / "cues.json").read_text(encoding="utf-8"))["cues"])
+        go(page, "#/f/practical/cue-form-user"); clear_toasts(page); page.wait_for_timeout(400)
+        cue = page.locator("#cue-form-user")
+        in_view = page.evaluate("(()=>{const b=document.getElementById('cue-form-user').getBoundingClientRect();return b.top>=0&&b.top<innerHeight})()")
+        check(f"{size}: cue deep link scrolls to the cue", in_view)
+        check(f"{size}: every cue is shown once in the reader", page.evaluate("document.querySelectorAll('.note.cue').length") == n_cues)
+        check(f"{size}: cue shows label, count, exam phrase with underlined trigger, Expected", "إشارة سؤال" in cue.inner_text() and cue.locator(".badge").inner_text() == "×1"
+              and cue.locator(".trig", has_text="values entered by user").count() == 1 and "Expected" in cue.inner_text())
+        shot(page, size, "13-cue-in-section")
+        shot(page, size, "bidi-cue-form-user", cue)
+        shot(page, size, "bidi-cue-integrity", page.locator("#cue-integrity"))
+        cue.locator(".badge").click(); page.wait_for_timeout(150)
+        check(f"{size}: cue count opens the exam list", "Mock 24-25 Spring" in cue.locator(".pop").inner_text())
+        page.mouse.click(5, 300)
+        bidi = page.evaluate("""(()=>{const bad=[];document.querySelectorAll('.note.cue').forEach(c=>{
+            c.querySelectorAll('.cue-q,.cue-a').forEach(p=>{if(getComputedStyle(p).direction!=='ltr')bad.push(c.id+' en-line not ltr')});
+            const ar=c.querySelector(':scope > p[dir=rtl]'); if(!ar||getComputedStyle(ar).direction!=='rtl'){bad.push(c.id+' ar-line not rtl');return}
+            const w=document.createTreeWalker(ar,NodeFilter.SHOW_TEXT);let n;while((n=w.nextNode())){if(n.parentElement.closest('bdi,a.ref,code'))continue;if(/[A-Za-z]/.test(n.textContent))bad.push(c.id+': '+n.textContent.trim())}});return bad})()""")
+        check(f"{size}: bidi in every cue (English lines ltr, Arabic line rtl, Latin isolated)", not bidi, "; ".join(bidi[:5]))
+        go(page, "#/f/practical/p-build"); clear_toasts(page); page.wait_for_timeout(300)
+        check(f"{size}: «كيف تنبني أسئلة الفاينل» has the skeleton and the rules", page.locator("#p-build-skeleton .note.say").count() >= 10 and page.locator("#p-build-rules").count() == 1)
+        shot(page, size, "14-build-page")
+        page.locator("#p-build-skeleton").scroll_into_view_if_needed(); page.evaluate("document.getElementById('p-build-skeleton').scrollIntoView()"); page.wait_for_timeout(200)
+        shot(page, size, "14b-skeleton")
+        go(page, "#/f/practical/p-build-index"); clear_toasts(page); page.wait_for_timeout(300)
+        rows = page.locator(".ci-row").count()
+        check(f"{size}: cue index lists every cue", rows == n_cues, f"{rows}/{n_cues}")
+        shot(page, size, "15-cue-index")
+        page.fill(".ci-filter", "two related keys"); page.wait_for_timeout(150)
+        check(f"{size}: cue index filter", page.locator(".ci-row:not([hidden])").count() == 1)
+        page.fill(".ci-filter", "")
+        for q, want in [("values entered by user", "cue-form-user"), ("MD5", "cue-md5"), ("two related keys", "cue-two-keys")]:
+            page.evaluate("document.querySelector('#btn-search').click()"); page.fill("#search-input", q); page.wait_for_timeout(350)
+            first = page.locator("#search-results .sr-item").first.get_attribute("href") or ""
+            check(f"{size}: search '{q}' returns the cue first", first.endswith("/" + want), first)
+            if q == "MD5": shot(page, size, "16-search-cue")
+            page.keyboard.press("Escape"); page.evaluate("document.querySelector('#search').hidden=true")
         ctx.close()
     browser.close()
 

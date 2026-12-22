@@ -50,6 +50,7 @@
       <h1 class="cover-title" dir="ltr">TM352 <em>Review</em></h1>
       <p class="cover-sub">مراجعة النهائي: كل المادة في سبعة ملفات</p>
       <p class="cover-note">الملفات مرتبة حسب تكرار الأسئلة المقالية والعملية في الاختبارات السابقة (أسئلة الخيارات ما تنحسب)، والعملي دايماً آخر ملف. كل مفهوم: مصطلحات بالإنجليزي أول، بعدها شرح بالعربي.</p>
+      <a class="cover-link" href="#/f/practical/p-build"><span>كيف تنبني أسئلة الفاينل</span><span class="cl-sub">إشارات السؤال: إذا انقال كذا ← تكتب كذا</span></a>
       <p class="legend">الرقم على كل ملف = كم مرة جا موضوعه سؤال مقالي أو عملي. اضغط عليه تشوف الاختبارات.</p>
       <ol class="folders">${DATA.chapters.map((c, i) => `<li class="folder ${color(c.num)}${c.practical ? " practical" : ""}${c.exams ? " exams" : ""}" style="--f:${offs[i % offs.length]};--off-m:${(i % 3) * 14}px">
           <div class="tab">${tabInner(c, true)}</div><div class="body"></div>
@@ -194,7 +195,7 @@
     const s = map[pos], e = map[Math.min(pos + len - 1, map.length - 1)] + 1, from = Math.max(0, s - 60), to = Math.min(text.length, e + 80);
     return `<bdi>${from ? "…" : ""}${escH(text.slice(from, s))}<mark>${escH(text.slice(s, e))}</mark>${escH(text.slice(e, to))}${to < text.length ? "…" : ""}</bdi>`;
   }
-  const TYPE = { term: "مصطلح", q: "سؤال متكرر", choice: "خيارات", essay: "مقالي", trick: "تريك", fix: "تصحيح" };
+  const TYPE = { cue: "إشارة سؤال", say: "هيكل السؤال", term: "مصطلح", q: "سؤال متكرر", choice: "خيارات", essay: "مقالي", trick: "تريك", fix: "تصحيح" };
   function runSearch(q) {
     const box = $("#search-results");
     if (!q.trim()) { box.innerHTML = `<p class="sr-empty">اكتب كلمة بالعربي أو الإنجليزي. أمثلة: Glance، ديفي، readObject، هايبرد، breakpoints.</p>`; return; }
@@ -208,11 +209,15 @@
     });
     if (!hits.length) { box.innerHTML = `<p class="sr-empty">ما لقينا «${escH(q)}». جرّب كلمة أقصر أو المصطلح بالإنجليزي.</p>`; return; }
     hits.sort((a, b) => a.e.ch - b.e.ch || b.score - a.score);
+    // exam cues first (the phrase as it appears in the exam), then the explanations
+    const cueHits = hits.filter((h) => h.e.type === "cue").sort((a, b) => (norm(b.e.text).includes(al[0]) - norm(a.e.text).includes(al[0])) || a.e.text.length - b.e.text.length).slice(0, 8); // exact phrase, then the shortest (most specific) cue
+    const item = (e) => `<a class="sr-item" href="#/f/${e.slug}/${e.id}">${TYPE[e.type] ? `<span class="sr-type">${TYPE[e.type]}</span>` : ""}${snippet(e.text, al)}</a>`;
+    const cueHtml = cueHits.length ? `<div class="sr-ch sr-cues">إشارات السؤال</div>` + cueHits.map((h) => item(h.e)).join("") : "";
     const byCh = new Map();
-    for (const h of hits.slice(0, 140)) { if (!byCh.has(h.e.ch)) byCh.set(h.e.ch, new Map()); const m = byCh.get(h.e.ch); if (!m.has(h.e.sec)) m.set(h.e.sec, []); m.get(h.e.sec).push(h.e); }
-    box.innerHTML = `<p class="sr-count">${arNum(hits.length)} نتيجة</p>` + [...byCh].map(([ch, secs]) => { const c = byNum(ch);
+    for (const h of hits.filter((h) => h.e.type !== "cue").slice(0, 140)) { if (!byCh.has(h.e.ch)) byCh.set(h.e.ch, new Map()); const m = byCh.get(h.e.ch); if (!m.has(h.e.sec)) m.set(h.e.sec, []); m.get(h.e.sec).push(h.e); }
+    box.innerHTML = `<p class="sr-count">${arNum(hits.length)} نتيجة</p>` + cueHtml + [...byCh].map(([ch, secs]) => { const c = byNum(ch);
       return `<div class="sr-ch" dir="ltr">( ${String(ch).padStart(2, "0")} · ${escH(c.label)} )</div>` + [...secs].map(([, es]) =>
-        `<div class="sr-sec">${escH(es[0].title ?? "")}</div>` + es.slice(0, 6).map((e) => `<a class="sr-item" href="#/f/${e.slug}/${e.id}">${TYPE[e.type] ? `<span class="sr-type">${TYPE[e.type]}</span>` : ""}${snippet(e.text, al)}</a>`).join("")).join(""); }).join("");
+        `<div class="sr-sec">${escH(es[0].title ?? "")}</div>` + es.slice(0, 6).map(item).join("")).join(""); }).join("");
   }
   const openSearch = () => { $("#search").hidden = false; const i = $("#search-input"); i.focus(); i.select(); runSearch(i.value); };
   const closeSearch = () => { $("#search").hidden = true; };
@@ -322,6 +327,15 @@
   let st; $("#search-input").addEventListener("input", (e) => { clearTimeout(st); st = setTimeout(() => runSearch(e.target.value), 120); });
   $("#btn-find").onclick = openFind; $("#find-close").onclick = closeFind;
   $("#find-prev").onclick = () => stepFind(-1); $("#find-next").onclick = () => stepFind(1);
+  // cue index filter (inside «كيف تنبني أسئلة الفاينل»)
+  document.addEventListener("input", (e) => {
+    const f = e.target.closest?.(".ci-filter"); if (!f) return;
+    const box = f.closest(".cue-index"), words = norm(f.value).trim().split(/\s+/).filter(Boolean);
+    let shown = 0;
+    $$(".ci-row", box).forEach((r) => { const ok = words.every((w) => norm(r.dataset.text).includes(w)); r.hidden = !ok; shown += ok; });
+    $$(".ci-group", box).forEach((g) => { g.hidden = !$$(".ci-row:not([hidden])", g).length; });
+    $(".ci-empty", box).hidden = shown > 0;
+  });
   let ft; $("#find-input").addEventListener("input", (e) => { clearTimeout(ft); ft = setTimeout(() => doFind(e.target.value), 160); });
   $("#find-input").addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); stepFind(e.shiftKey ? -1 : 1); } });
   document.addEventListener("keydown", (e) => {

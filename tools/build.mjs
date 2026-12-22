@@ -8,14 +8,16 @@
 //  - an exam question is not placed exactly once (choices in «قسم الخيارات», essays as ::: q blocks)
 //  - the theory chapter order doesn't follow the non-choice counts (practical must be last)
 //  - watermark text leaks into the output
+//  - an exam cue (cues.json) has no source line, a bad explainedAt, or is not shown exactly once
 import { readFileSync, writeFileSync, readdirSync, mkdirSync } from "node:fs";
 
 const root = new URL("..", import.meta.url);
 const rd = (p) => readFileSync(new URL(p, root), "utf8").replace(/\r\n/g, "\n");
 const bank = JSON.parse(rd("02-content/exam-bank.json"));
 const glossary = JSON.parse(rd("02-content/glossary.json"));
+const cueData = JSON.parse(rd("02-content/cues.json"));
 const keyMap = Object.fromEntries(bank.keys.map((k) => [k.key, k]));
-const examName = (id) => bank.exams[id]?.name ?? id;
+const examName = (id) => bank.exams[id]?.name ?? cueData.extraExams[id] ?? id;
 const isChoice = (k, v) => ["tf", "mcq"].includes(v.type ?? k.type);
 const nonChoice = (k) => k.variants.filter((v) => !isChoice(k, v));
 const problems = [];
@@ -256,6 +258,15 @@ function container(type, rest, buf, ctx, id) {
       return "";
     }
     case "allchoices": return allChoicesHtml(ctx);
+    case "cues": return cuesFor(ctx);
+    case "cueindex": return cueIndexHtml(ctx);
+    case "say": {
+      const { q, a, ar: arx } = qaBlock(buf);
+      if (!q || !a || !arx) problems.push(`${ctx.sec}: say needs Q:, A: and an Arabic explanation`);
+      const bid = id("say", `${q} ${a} ${arx}`);
+      return `<div class="note say" id="${bid}"><span class="note-label">في الورقة</span>
+        <p class="nq" dir="ltr" lang="en">“${inline(q)}”</p><p class="na" dir="ltr" lang="en"><b>→</b> ${inline(a)}</p><p dir="rtl">${ar(arx)}</p></div>`;
+    }
     case "exam": {
       const mm = rest.match(/^(.*?)\s+@([\w-]+)\s*\|\s*(.*)$/);
       if (!mm) { problems.push(`${ctx.sec}: exam needs "<src> @<section> | <question>"`); return ""; }
@@ -275,6 +286,58 @@ function container(type, rest, buf, ctx, id) {
     }
     default: problems.push(`${ctx.sec}: unknown container ${type}`); return "";
   }
+}
+
+// ---------------------------------------------------------------- exam cues (02-content/cues.json)
+const CUE_TYPES = ["code", "task4-angle", "question-shape", "definition", "tf-trigger"];
+const cues = cueData.cues.map((c) => ({ ...c, count: c.exams.length }));
+const cueById = Object.fromEntries(cues.map((c) => [c.id, c]));
+const placedCue = new Map();
+const examList = (ids) => { const m = new Map(); ids.forEach((e) => m.set(e, (m.get(e) ?? 0) + 1)); return [...m].map(([e, n]) => `${examName(e)}${n > 1 ? ` ×${n}` : ""}`); };
+for (const c of cues) {
+  if (!CUE_TYPES.includes(c.type)) problems.push(`CUE ${c.id}: unknown type ${c.type}`);
+  if (!c.src?.length) problems.push(`CUE ${c.id}: no source line (run tools/verify_cues.py --write)`);
+  for (const e of c.exams) if (examName(e) === e) problems.push(`CUE ${c.id}: unknown exam ${e}`);
+}
+// underline the trigger words inside the exact exam phrase
+function cuePhrase(c) {
+  let s = c.cue;
+  for (const t of c.trig ?? []) {
+    const i = s.toLowerCase().indexOf(t.toLowerCase());
+    if (i < 0) { problems.push(`CUE ${c.id}: trigger "${t}" not in cue`); continue; }
+    s = s.slice(0, i) + "\uE010" + s.slice(i, i + t.length) + "\uE011" + s.slice(i + t.length);
+  }
+  return esc(s).replace(/\uE010/g, '<span class="trig">').replace(/\uE011/g, "</span>");
+}
+function cueHtml(c) {
+  placedCue.set(c.id, (placedCue.get(c.id) ?? 0) + 1);
+  return `<div class="note cue" id="${c.id}" data-src="${esc(c.src.join("; "))}" data-type="${c.type}">
+    <span class="note-label">إشارة سؤال</span><button type="button" class="badge" aria-expanded="false" aria-label="شوهدت ${c.count} مرة، اضغط تشوف الاختبارات" data-exams="${esc(JSON.stringify(examList(c.exams)))}">×${c.count}</button><span class="cue-type">${cueData.types[c.type]}</span>
+    <p class="cue-q" dir="ltr" lang="en"><span class="cue-k">If the question says</span><q>${cuePhrase(c)}</q></p>
+    <p class="cue-a" dir="ltr" lang="en"><span class="cue-k">Expected</span><span>${inline(c.expect)}</span></p>
+    <p dir="rtl">${ar(c.why)}</p>
+    ${c.variants.length ? `<details class="variants"><summary>جا بصيغ ثانية (${c.variants.length})</summary><ul dir="ltr">${c.variants.map((v) => `<li>“${esc(v)}”</li>`).join("")}</ul></details>` : ""}</div>`;
+}
+function cuesFor(ctx) {
+  ctx.cuesDone = true;
+  const list = cues.filter((c) => c.at === ctx.sec).sort((a, b) => b.count - a.count);
+  for (const c of list) ctx.blocks.push({ id: c.id, type: "cue", text: [c.cue, ...c.variants, c.expect].join(" · ") });
+  return list.map(cueHtml).join("");
+}
+function cueIndexHtml(ctx) {
+  const groups = CUE_TYPES.map((t) => {
+    const list = cues.filter((c) => c.type === t).sort((a, b) => b.count - a.count || a.cue.localeCompare(b.cue));
+    const rows = list.map((c) => {
+      const s = secInfo[c.at];
+      return `<li class="ci-row" data-text="${esc([c.cue, ...c.variants, c.expect].join(" ").toLowerCase())}"><a href="#/f/${s.slug}/${c.id}">
+        <span class="ci-n" dir="ltr">×${c.count}</span><span class="ci-cue" dir="ltr" lang="en">${esc(c.cue)}</span>
+        <span class="ci-exp" dir="ltr" lang="en">${esc(plain(inline(c.expect)))}</span><span class="ci-at" dir="ltr">${s.num} ${esc(s.en || s.ar)}</span></a></li>`;
+    }).join("");
+    return `<div class="ci-group" data-type="${t}"><h3 class="ci-h" dir="rtl">${cueData.types[t]} <span class="ci-count">(${list.length})</span></h3><ol class="ci-list" dir="ltr">${rows}</ol></div>`;
+  }).join("");
+  return `<div class="cue-index"><label class="ci-search" dir="rtl"><span>دوّر في الإشارات</span>
+    <input type="search" class="ci-filter" dir="auto" placeholder="values entered by user, MD5, two related keys" autocomplete="off"></label>
+    <p class="ci-empty" dir="rtl" hidden>ما فيه إشارة بهذي الكلمات. جرّب كلمة إنجليزية أقصر.</p>${groups}</div>`;
 }
 
 // One choice card (used by each file's «قسم الخيارات» and by the final bank)
@@ -330,8 +393,9 @@ for (const ch of chapters) {
   let html = "";
   const ctx = { essays: ch.essays, xq: 0 };
   for (const s of ch.sections) {
-    Object.assign(ctx, { sec: s.id, n: 0, r: 0, blocks: [] });
-    const body = renderBlocks(s.lines, ctx);
+    Object.assign(ctx, { sec: s.id, n: 0, r: 0, blocks: [], cuesDone: false });
+    let body = renderBlocks(s.lines, ctx);
+    if (!ctx.cuesDone) body += cuesFor(ctx); // cues sit after the explanation unless a ::: cues marker places them
     s.freq = freqOf(s.keys);
     const tag = s.level === 2 ? "h2" : "h3";
     html += `<section class="sec lv${s.level}" id="${s.id}" data-src="${esc(s.src)}" aria-labelledby="${s.id}-t">
@@ -409,6 +473,10 @@ for (const k of bank.keys) {
   }
   if (k.key.startsWith("scenario-") && !chapters.some((c) => c.sections.some((s) => s.freq.n && rd(`02-content/chapters/${files.find((f) => f.includes(c.slug))}`).includes(k.key)))) problems.push(`AUDIT: ${k.key} not referenced`);
 }
+for (const c of cues) {
+  if (!secInfo[c.at]?.num) problems.push(`CUE ${c.id}: explainedAt "${c.at}" is not a section`);
+  else if ((placedCue.get(c.id) ?? 0) !== 1) problems.push(`CUE ${c.id}: shown ${placedCue.get(c.id) ?? 0} times (needs exactly one)`);
+}
 const theory = chapters.filter((c) => !c.practical && !c.exams);
 for (let i = 1; i < theory.length; i++) if (theory[i].freq.n > theory[i - 1].freq.n) problems.push(`ORDER: ${theory[i].slug} (${theory[i].freq.n}) should come before ${theory[i - 1].slug} (${theory[i - 1].freq.n})`);
 if (!(chapters.at(-1).exams && chapters.at(-2).practical)) problems.push("ORDER: the practical file must be followed only by the final bank");
@@ -434,6 +502,18 @@ writeFileSync(new URL("03-site/data/content.json", root), JSON.stringify({ built
 writeFileSync(new URL("03-site/data/search-index.json", root), JSON.stringify({ aliases: glossary.aliases,
   entries: index.map((e) => ({ ...e, slug: chapters.find((c) => c.num === e.ch).slug, title: titleOf(e.sec) })) }));
 writeFileSync(new URL("02-content/CONTENT.md", root), [rd("02-content/METHOD.md"), ...files.map((f) => rd(`02-content/chapters/${f}`))].join("\n\n---\n\n"));
+// CUES.md: the cue table, sorted by count (generated from cues.json; edit cues.json, not this file)
+const cell = (s) => String(s).replace(/\|/g, "\\|").replace(/\n/g, " ");
+writeFileSync(new URL("02-content/CUES.md", root), [
+  "# Exam cues — «إذا انقال كذا ← تسوي كذا»", "",
+  "Generated by `tools/build.mjs` from `02-content/cues.json`. Every cue is an exact line from a past exam; `tools/verify_cues.py` checks it against the local sources and fills `src`. Choice questions count here (they still don't count toward chapter frequency).", "",
+  `${cues.length} cues. Types: ${CUE_TYPES.map((t) => `\`${t}\` ${cues.filter((c) => c.type === t).length}`).join(", ")}.`, "",
+  "| count | cue | variants | expect | why | type | exams | explainedAt | src |",
+  "|---|---|---|---|---|---|---|---|---|",
+  ...[...cues].sort((a, b) => b.count - a.count || CUE_TYPES.indexOf(a.type) - CUE_TYPES.indexOf(b.type))
+    .map((c) => `| ${c.count} | ${cell(c.cue)} | ${cell(c.variants.join(" / ") || "—")} | ${cell(c.expect)} | ${cell(c.why)} | ${c.type} | ${cell(examList(c.exams).join(", "))} | ${c.at} | ${cell(c.src.join("; "))} |`),
+  "", "## Seeds not confirmed in the sources (not published)", "",
+  ...cueData.unconfirmed.map((u) => `- ${u.seed}: ${u.why}`), ""].join("\n"));
 
 console.log(`chapters ${chapters.length}, sections ${chapters.reduce((a, c) => a + c.sections.length, 0)}, anchors ${anchors.size}, refs ${refsUsed.length}, index ${index.length}`);
 chapters.forEach((c) => console.log(`  ${c.num}. ${c.slug} — ${c.freq.n} non-choice`));
