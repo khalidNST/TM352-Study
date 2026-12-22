@@ -1358,7 +1358,7 @@
     "only two approaches"
    ],
    "variants": [],
-   "expect": "False (four approaches: dashboard, command line, SDK, REST API)",
+   "expect": "False (four approaches: web dashboard (Horizon), command line (CLI), API, and declarative YAML scripts)",
    "why": "عددها أربع ([[t-access|طرق الوصول]]).",
    "exams": [
     "F22F"
