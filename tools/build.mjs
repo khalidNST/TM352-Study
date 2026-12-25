@@ -721,5 +721,5 @@ console.log(`chapters ${chapters.length}, sections ${chapters.reduce((a, c) => a
 chapters.forEach((c) => console.log(`  ${c.num}. ${c.slug} — ${c.freq.n} non-choice`));
 if (problems.length) { console.log(`\nBUILD FAILED (${problems.length}):\n` + problems.join("\n")); process.exitCode = 1; }
 else console.log("build OK: refs, explainedAt, placement, order, watermark all checked");
-return { id: COURSE, label: course.label, ar: course.ar, en: course.en, title: course.title, cover: course.cover, chapters: chapters.length, failed: problems.length > 0 };
+return { id: COURSE, label: course.label, ar: course.ar, en: course.en, title: course.title, cover: course.cover, progressKey: course.progressKey, chapters: chapters.length, failed: problems.length > 0 };
 }

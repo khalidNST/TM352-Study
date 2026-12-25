@@ -15,7 +15,7 @@
 | 5 | OSPF concepts | CCNA-3 M1-M2 | **16** | 0 | 1 | Fall SEP 2024/2025 ×2; May 2024 ×2; Fall 2021/2022 ×2; Training mock & expected questions ×2; May 2026 ×4; Fall SEP 2025/2026 ×3; Sep 2022-2023 |
 | 6 | Network management | CCNA-3 M10 | **15** | 0 | 3 | January 2023 ×3; Generally Enhanced 2019/2020 ×7; August 2023 ×2; Fall 2021/2022 ×2; Training mock & expected questions |
 | 7 | WAN concepts | CCNA-3 M7 (exams only) | **11** | 0 | 1 | Fall SEP 2024/2025 ×2; Generally Enhanced 2019/2020 ×3; Summer 2025 ×2; January 2025; May 2024; Training mock & expected questions; Sep 2022-2023 |
-| 8 | QoS, cloud, switching and design | CCNA-3 M9, M11-M14 | **8** | 8 | 31 | May 2024; Training mock & expected questions ×2; Fall SEP 2024/2025 ×2; Generally Enhanced 2019/2020; January 2025; Sep 2022-2023 |
+| 8 | QoS, cloud, switching and design | CCNA-3 M9, M11-M14 | **8** | 40 | 31 | May 2024; Training mock & expected questions ×2; Fall SEP 2024/2025 ×2; Generally Enhanced 2019/2020; January 2025; Sep 2022-2023 |
 | 9 | Static and default routes | CCNA-2 M15-M16 (exams only) | **4** | 0 | 0 | May 2026 ×4 |
 | 10 | Practical: OSPF, ACL, NAT, wildcard, syslog | Part 3 | **159** | 0 | 0 | January 2025 ×9; Summer 2025 ×13; Fall SEP 2025/2026 ×11; May 2023 ×10; May 2024 ×11; January 2023 ×11; SEP 2022 (updated 2025) ×9; August 2023 ×14; Sep 2022-2023 ×19; May 2026 ×13; Fall SEP 2024/2025 ×9; Generally Enhanced 2019/2020 ×11; Fall 2021/2022 ×14; Training mock & expected questions ×5 |
 
