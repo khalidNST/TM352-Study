@@ -1,6 +1,6 @@
-/* TM352 Review — revision 2. Vanilla JS, no dependencies.
-   Views: #/ (folders), #/f/<slug>[/<id>] (one continuous document of all files), #/glossary.
-   Old hashes #/ch/<oldNum>[/<oldId>] are redirected using data.redirects. */
+/* Final review site (TM352, T216B) — multi-course. Vanilla JS, no dependencies.
+   Views: #/ (course picker), #/<course> (folders), #/<course>/f/<slug>[/<id>] (one continuous document of all files), #/<course>/glossary.
+   Old TM352 hashes #/f/…, #/glossary and #/ch/<oldNum>[/<oldId>] are redirected to #/tm352/…. */
 (() => {
   "use strict";
   const $ = (s, r = document) => r.querySelector(s);
@@ -12,7 +12,7 @@
   const isPhone = () => matchMedia("(max-width: 767px)").matches;
   const noHover = () => matchMedia("(hover: none)").matches;
 
-  let DATA, INDEX, view = null, cur = null, curSec = null, readerReady = false, quietUntil = 0, chObs, secObs;
+  let COURSES = [], C = null, COURSE = null, DATA, INDEX, view = null, cur = null, curSec = null, readerReady = false, quietUntil = 0, chObs, secObs;
 
   const store = {
     get(k) { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } },
@@ -41,22 +41,44 @@
   const tabInner = (c, withBadge) => `<div class="tab-row"><span class="tab-label" dir="ltr">( ${String(c.num).padStart(2, "0")} · ${escH(c.label)} )</span>${withBadge ? badge(c.freq) : ""}${c.practical ? '<span class="practical-mark">العملي</span>' : ""}${c.exams ? '<span class="practical-mark">تدريب</span>' : ""}</div>
     <div class="tab-row"><span class="tab-ar">${escH(c.ar)}</span><span class="tab-en" dir="ltr">${c.en}</span></div>`;
 
-  // ---------- HOME ----------
+  // ---------- COURSE PICKER (first screen) ----------
+  const progKey = (id) => COURSES.find((c) => c.id === id)?.progressKey ?? `${id}.progress.v1`;
+  function renderPicker() {
+    view = "picker"; readerReady = false; cur = null; C = null; COURSE = null; chrome();
+    const offs = [0, 0.6, 0.3];
+    main.innerHTML = `<div class="cover picker">
+      <div class="cover-top"><img class="cover-mark" src="assets/icons/asterisk.svg" alt="" width="84" height="84"><div class="cover-caps" dir="ltr">FINAL<br>REVIEW<br>2026</div></div>
+      <h1 class="cover-title" dir="ltr">Final <em>Review</em></h1>
+      <p class="cover-sub">اختر المادة</p>
+      <p class="cover-note">كل مادة لها ملفاتها، مرتبة حسب تكرار الأسئلة في الاختبارات السابقة. تقدمك ينحفظ لكل مادة لحالها.</p>
+      <ol class="folders courses">${COURSES.map((c, i) => {
+        const p = store.get(progKey(c.id));
+        return `<li class="folder ${i % 2 ? "sage" : "linen"}" style="--f:${offs[i % offs.length]};--off-m:${(i % 3) * 14}px">
+          <div class="tab"><div class="tab-row"><span class="tab-label" dir="ltr">( ${escH(c.id.toUpperCase())} · ${escH(c.label)} )</span><span class="practical-mark">${arNum(c.chapters)} ملفات</span></div>
+          <div class="tab-row"><span class="tab-ar">${escH(c.ar)}</span><span class="tab-en" dir="ltr">${c.en}</span></div>
+          ${p?.slug ? `<div class="tab-row"><span class="last-pos">آخر مكان وقفت فيه: <a href="#/${c.id}/f/${p.slug}/${p.sec}">كمّل من هنا</a></span></div>` : ""}</div><div class="body"></div>
+          <a class="stretch" href="#/${c.id}" aria-label="افتح مادة ${escH(c.id.toUpperCase())}: ${escH(c.ar)}"></a></li>`; }).join("")}</ol>
+      <p class="cover-foot">ملخصات بكلماتنا. الملفات الأصلية ما تنشرت هنا.</p></div>`;
+    document.title = "Final Review · مراجعة النهائي"; window.scrollTo(0, 0);
+  }
+
+  // ---------- HOME (the course's folders index) ----------
   function renderHome() {
     view = "home"; readerReady = false; cur = null; chrome();
-    const offs = [0, 0.5, 1, 0.25, 0.75, 0.12, 0.6];
+    const cv = COURSE.cover, offs = [0, 0.5, 1, 0.25, 0.75, 0.12, 0.6];
     main.innerHTML = `<div class="cover">
-      <div class="cover-top"><img class="cover-mark" src="assets/icons/asterisk.svg" alt="" width="84" height="84"><div class="cover-caps" dir="ltr">TM352<br>FINAL REVIEW<br>2026</div></div>
-      <h1 class="cover-title" dir="ltr">TM352 <em>Review</em></h1>
-      <p class="cover-sub">مراجعة النهائي: كل المادة في سبعة ملفات</p>
-      <p class="cover-note">الملفات مرتبة حسب تكرار الأسئلة المقالية والعملية في الاختبارات السابقة (أسئلة الخيارات ما تنحسب)، والعملي دايماً آخر ملف. كل مفهوم: مصطلحات بالإنجليزي أول، بعدها شرح بالعربي.</p>
-      <a class="cover-link" href="#/f/practical/p-build"><span>كيف تنبني أسئلة الفاينل</span><span class="cl-sub">إشارات السؤال: إذا انقال كذا ← تكتب كذا</span></a>
+      <div class="cover-top"><img class="cover-mark" src="assets/icons/asterisk.svg" alt="" width="84" height="84"><div class="cover-caps" dir="ltr">${cv.caps.map(escH).join("<br>")}</div></div>
+      <h1 class="cover-title" dir="ltr">${COURSE.en}</h1>
+      <p class="cover-sub">${escH(cv.sub)}</p>
+      <p class="cover-note">${escH(cv.note)}</p>
+      ${cv.introHtml ?? ""}
+      ${cv.link ? `<a class="cover-link" href="${cv.link[0]}"><span>${escH(cv.link[1])}</span><span class="cl-sub">${escH(cv.link[2])}</span></a>` : ""}
       <p class="legend">الرقم على كل ملف = كم مرة جا موضوعه سؤال مقالي أو عملي. اضغط عليه تشوف الاختبارات.</p>
       <ol class="folders">${DATA.chapters.map((c, i) => `<li class="folder ${color(c.num)}${c.practical ? " practical" : ""}${c.exams ? " exams" : ""}" style="--f:${offs[i % offs.length]};--off-m:${(i % 3) * 14}px">
           <div class="tab">${tabInner(c, true)}</div><div class="body"></div>
-          <a class="stretch" href="#/f/${c.slug}" aria-label="افتح الملف ${c.num}: ${escH(c.ar)}"></a></li>`).join("")}</ol>
-      <p class="cover-foot">ملخص بكلماتنا لمواد TM352 (Web, Mobile and Cloud Technologies). الملفات الأصلية ما تنشرت هنا.</p></div>`;
-    document.title = "TM352 Review · مراجعة النهائي";
+          <a class="stretch" href="#/${C}/f/${c.slug}" aria-label="افتح الملف ${c.num}: ${escH(c.ar)}"></a></li>`).join("")}</ol>
+      <p class="cover-foot">${escH(cv.foot)}</p></div>`;
+    document.title = `${COURSE.title} · مراجعة النهائي`;
     window.scrollTo(0, 0);
   }
 
@@ -66,7 +88,7 @@
       <header class="ch-head ${color(c.num)}"><div class="tab">${tabInner(c, false)}</div><div class="strip"></div>
         <h1 class="ch-title" dir="ltr">${c.en}</h1><p class="ch-ar">${escH(c.ar)}</p>
         <div class="ch-meta">${badge(c.freq)}<span dir="ltr">${escH(c.block)}</span>${c.block1 ? '<span class="src-badge">مصدر: مراجعة + اختبارات</span>' : ""}</div></header>
-      ${c.html}</article>`).join("") + `<p class="end-note">خلصت كل الملفات. <a href="#/">ارجع للفهرس</a></p>`;
+      ${c.html}</article>`).join("") + `<p class="end-note">خلصت كل الملفات. <a href="#/${C}">ارجع للفهرس</a></p>`;
     readerReady = true;
     chObs?.disconnect(); secObs?.disconnect();
     // the chapter crossing the middle band of the viewport is "current"
@@ -79,14 +101,14 @@
   function setChapter(num, fromScroll) {
     if (cur && cur.num === num) return;
     cur = byNum(num); // no toast when the file changes (removed on request)
-    if (view === "reader" && fromScroll) history.replaceState(null, "", `#/f/${cur.slug}`);
+    if (view === "reader" && fromScroll) history.replaceState(null, "", `#/${C}/f/${cur.slug}`);
     document.title = `${cur.enText} · ${cur.ar} · TM352`;
     chrome(); buildRail();
   }
   function setSection(id) {
     curSec = id;
     $$("[data-sec]").forEach((a) => { const on = a.dataset.sec === id; a.classList.toggle("on", on); on ? a.setAttribute("aria-current", "location") : a.removeAttribute("aria-current"); });
-    if (cur) store.set("tm352.progress.v2", { slug: cur.slug, sec: id });
+    if (cur) store.set(progKey(C), { slug: cur.slug, sec: id, t: Date.now() });
   }
 
   function openReader(slug, id) {
@@ -109,12 +131,12 @@
   // ---------- rail (desktop + iPad) ----------
   function railItems() {
     const prev = byNum(cur.num - 1), next = byNum(cur.num + 1), items = [];
-    if (prev) items.push({ cls: "file", label: `الملف السابق: ${prev.num} · ${prev.ar}`, href: `#/f/${prev.slug}` });
-    items.push({ cls: "file cur", label: `${cur.num} · ${cur.ar}`, href: `#/f/${cur.slug}` });
-    cur.sections.filter((s) => s.level === 2).forEach((s) => items.push({ cls: "sec", label: `${s.num} ${s.ar}`, href: `#/f/${cur.slug}/${s.id}`, sec: s.id }));
-    if (cur.hasEssays) items.push({ cls: "sec", label: "أسئلة مقالية", href: `#/f/${cur.slug}/${cur.slug}-essays`, sec: `${cur.slug}-essays` });
-    if (cur.hasChoices) items.push({ cls: "sec", label: "قسم الخيارات", href: `#/f/${cur.slug}/${cur.slug}-choices`, sec: `${cur.slug}-choices` });
-    if (next) items.push({ cls: "file", label: `الملف التالي: ${next.num} · ${next.ar}`, href: `#/f/${next.slug}` });
+    if (prev) items.push({ cls: "file", label: `الملف السابق: ${prev.num} · ${prev.ar}`, href: `#/${C}/f/${prev.slug}` });
+    items.push({ cls: "file cur", label: `${cur.num} · ${cur.ar}`, href: `#/${C}/f/${cur.slug}` });
+    cur.sections.filter((s) => s.level === 2).forEach((s) => items.push({ cls: "sec", label: `${s.num} ${s.ar}`, href: `#/${C}/f/${cur.slug}/${s.id}`, sec: s.id }));
+    if (cur.hasEssays) items.push({ cls: "sec", label: "أسئلة مقالية", href: `#/${C}/f/${cur.slug}/${cur.slug}-essays`, sec: `${cur.slug}-essays` });
+    if (cur.hasChoices) items.push({ cls: "sec", label: "قسم الخيارات", href: `#/${C}/f/${cur.slug}/${cur.slug}-choices`, sec: `${cur.slug}-choices` });
+    if (next) items.push({ cls: "file", label: `الملف التالي: ${next.num} · ${next.ar}`, href: `#/${C}/f/${next.slug}` });
     return items;
   }
   function buildRail() {
@@ -123,7 +145,7 @@
     $("#rail").innerHTML = `<div class="rail-lines" aria-hidden="true">${items.map((it) => `<a class="rl ${it.cls}" href="${it.href}" tabindex="-1"${it.sec ? ` data-sec="${it.sec}"` : ""}></a>`).join("")}</div>
       <div class="rail-panel" role="menu">${items.map((it) => `<a role="menuitem" class="rp ${it.cls}" href="${it.href}"${it.sec ? ` data-sec="${it.sec}"` : ""}>${escH(it.label)}</a>`).join("")}</div>`;
     $("#rail").tabIndex = 0;
-    $("#fab-index").innerHTML = DATA.chapters.map((c) => `<a class="fi file${c.num === cur.num ? " cur" : ""}" href="#/f/${c.slug}">${c.num} · ${escH(c.ar)}</a>` +
+    $("#fab-index").innerHTML = DATA.chapters.map((c) => `<a class="fi file${c.num === cur.num ? " cur" : ""}" href="#/${C}/f/${c.slug}">${c.num} · ${escH(c.ar)}</a>` +
       (c.num === cur.num ? items.filter((it) => it.sec).map((it) => `<a class="fi sec" href="${it.href}" data-sec="${it.sec}">${escH(it.label)}</a>`).join("") : "")).join("");
     if (curSec) setSection(curSec);
   }
@@ -154,7 +176,8 @@
   $("#fm-prev").onclick = () => { closeFab(); go(-1); };
   $("#fm-next").onclick = () => { closeFab(); go(1); };
   $("#fm-search").onclick = () => { closeFab(); openSearch(); };
-  const go = (d) => { const c = cur ? byNum(cur.num + d) : DATA.chapters[0]; if (c) location.hash = `#/f/${c.slug}`; };
+  $("#fm-courses").onclick = () => closeFab();
+  const go = (d) => { if (!C) return; const c = cur ? byNum(cur.num + d) : DATA.chapters[0]; if (c) location.hash = `#/${C}/f/${c.slug}`; };
 
   function chrome() {
     const reader = view === "reader";
@@ -163,8 +186,15 @@
     fab.hidden = false;
     $("#fm-prev").disabled = !reader || !cur || !byNum(cur.num - 1);
     $("#fm-next").disabled = !reader || !cur || !byNum(cur.num + 1);
-    if (!reader) $("#fab-index").innerHTML = DATA.chapters.map((c) => `<a class="fi file" href="#/f/${c.slug}">${c.num} · ${escH(c.ar)}</a>`).join("");
+    if (!reader) $("#fab-index").innerHTML = C ? DATA.chapters.map((c) => `<a class="fi file" href="#/${C}/f/${c.slug}">${c.num} · ${escH(c.ar)}</a>`).join("")
+      : COURSES.map((c) => `<a class="fi file" href="#/${c.id}">${escH(c.id.toUpperCase())} · ${escH(c.ar)}</a>`).join("");
+    const home = C ? `#/${C}` : "#/";
+    $("#btn-folders").href = home; $("#fm-folders").href = home;
+    $("#btn-folders").hidden = !C; $("#btn-gloss").hidden = !C; $("#btn-gloss").href = C ? `#/${C}/glossary` : "#/";
     $("#btn-folders").classList.toggle("here", view === "home");
+    $("#btn-courses").classList.toggle("here", view === "picker");
+    $("#brand-t").textContent = C ? C.toUpperCase() : "Review";
+    $("#search-cur").textContent = C ? `(الحالية: ${C.toUpperCase()})` : "";
   }
 
   // ---------- GLOSSARY ----------
@@ -174,18 +204,23 @@
     const terms = [...DATA.glossary].sort((a, b) => a.term.replace(/^@/, "").localeCompare(b.term.replace(/^@/, ""), "en", { sensitivity: "base" }));
     const letters = [...new Set(terms.map(letter))];
     main.innerHTML = `<div class="gloss"><h1 dir="ltr">Glossary <em>A–Z</em></h1><p>كل مصطلح بالإنجليزي مع معناه بالعربي، والأماكن اللي ذُكر فيها.</p>
-      <nav class="az" aria-label="الحروف" dir="ltr">${letters.map((l) => `<a href="#/glossary" data-letter="${l}">${l}</a>`).join("")}</nav>
+      <nav class="az" aria-label="الحروف" dir="ltr">${letters.map((l) => `<a href="#/${C}/glossary" data-letter="${l}">${l}</a>`).join("")}</nav>
       <dl>${terms.map((t) => `<div class="gterm" data-l="${letter(t)}"><dt dir="ltr">${escH(t.term)}</dt><dd>${escH(t.ar)}<div class="gplaces">${t.places.map((p) => {
         const c = bySlug(p.slug); const s = c.sections.find((x) => x.id === p.sec);
-        return `<a href="#/f/${p.slug}/${p.id}">${s ? `${s.num} ${escH(s.ar)}` : escH(c.ar)}</a>`; }).join("") || "—"}</div></dd></div>`).join("")}</dl></div>`;
+        return `<a href="#/${C}/f/${p.slug}/${p.id}">${s ? `${s.num} ${escH(s.ar)}` : escH(c.ar)}</a>`; }).join("") || "—"}</div></dd></div>`).join("")}</dl></div>`;
     document.title = "Glossary · TM352"; window.scrollTo(0, 0);
   }
 
   // ---------- SEARCH ----------
-  let normIndex = null;
-  function alts(q) {
+  const normCache = new Map();
+  const searchAll = () => !C || $("#search-all").checked;
+  async function searchSets() { // [{course, index}] in scope
+    const ids = searchAll() ? COURSES.map((c) => c.id) : [C];
+    return Promise.all(ids.map(async (id) => ({ id, index: (await loadCourse(id)).index })));
+  }
+  function alts(q, aliases) {
     const nq = norm(q).trim(); const out = new Set([nq]);
-    for (const g of INDEX.aliases) { const ng = g.map(norm); if (ng.some((a) => a === nq || (nq.length >= 3 && (a.includes(nq) || (nq.includes(a) && a.length >= 3))))) ng.forEach((a) => out.add(a)); }
+    for (const g of aliases) { const ng = g.map(norm); if (ng.some((a) => a === nq || (nq.length >= 3 && (a.includes(nq) || (nq.includes(a) && a.length >= 3))))) ng.forEach((a) => out.add(a)); }
     return [...out].filter(Boolean);
   }
   function snippet(text, al) {
@@ -196,30 +231,36 @@
     return `<bdi>${from ? "…" : ""}${escH(text.slice(from, s))}<mark>${escH(text.slice(s, e))}</mark>${escH(text.slice(e, to))}${to < text.length ? "…" : ""}</bdi>`;
   }
   const TYPE = { fig: "رسم", cue: "إشارة سؤال", say: "هيكل السؤال", term: "مصطلح", q: "سؤال متكرر", choice: "خيارات", essay: "مقالي", trick: "تريك", fix: "تصحيح" };
-  function runSearch(q) {
+  async function runSearch(q) {
     const box = $("#search-results");
-    if (!q.trim()) { box.innerHTML = `<p class="sr-empty">اكتب كلمة بالعربي أو الإنجليزي. أمثلة: Glance، ديفي، readObject، هايبرد، breakpoints.</p>`; return; }
-    normIndex ??= INDEX.entries.map((e) => norm(e.text));
-    const al = alts(q), hits = [];
-    INDEX.entries.forEach((e, i) => {
+    if (!q.trim()) { box.innerHTML = `<p class="sr-empty">اكتب كلمة بالعربي أو الإنجليزي. أمثلة: ${C === "t216b" ? "wildcard، passive-interface، PAT، syslog" : "Glance، ديفي، readObject، هايبرد، breakpoints"}.</p>`; return; }
+    const sets = await searchSets(), many = sets.length > 1;
+    box.innerHTML = sets.map(({ id, index }) => searchOne(q, id, index, many)).join("") || `<p class="sr-empty">ما لقينا «${escH(q)}». جرّب كلمة أقصر أو المصطلح بالإنجليزي.</p>`;
+  }
+  function searchOne(q, cid, IDX, many) {
+    if (!normCache.has(cid)) normCache.set(cid, IDX.entries.map((e) => norm(e.text)));
+    const normIndex = normCache.get(cid), chs = cache[cid].data.chapters;
+    const al = alts(q, IDX.aliases), hits = [];
+    IDX.entries.forEach((e, i) => {
       const t = normIndex[i]; let score = 0;
       for (const a of al) if (t.includes(a)) score += a === al[0] ? 3 : 1;
       if (!score) { const w = al[0].split(/\s+/).filter((x) => x.length > 1); if (w.length > 1 && w.every((x) => t.includes(x))) score = 1; }
       if (score) hits.push({ e, score: score + (e.type === "term" ? 3 : e.type === "h" ? 2 : 0) });
     });
-    if (!hits.length) { box.innerHTML = `<p class="sr-empty">ما لقينا «${escH(q)}». جرّب كلمة أقصر أو المصطلح بالإنجليزي.</p>`; return; }
+    if (!hits.length) return many ? "" : `<p class="sr-empty">ما لقينا «${escH(q)}». جرّب كلمة أقصر أو المصطلح بالإنجليزي.</p>`;
     hits.sort((a, b) => a.e.ch - b.e.ch || b.score - a.score);
     // exam cues first (the phrase as it appears in the exam), then the explanations
     const cueHits = hits.filter((h) => h.e.type === "cue").sort((a, b) => (norm(b.e.text).includes(al[0]) - norm(a.e.text).includes(al[0])) || a.e.text.length - b.e.text.length).slice(0, 8); // exact phrase, then the shortest (most specific) cue
-    const item = (e) => `<a class="sr-item" href="#/f/${e.slug}/${e.id}">${TYPE[e.type] ? `<span class="sr-type">${TYPE[e.type]}</span>` : ""}${snippet(e.text, al)}</a>`;
+    const item = (e) => `<a class="sr-item" href="#/${cid}/f/${e.slug}/${e.id}">${TYPE[e.type] ? `<span class="sr-type">${TYPE[e.type]}</span>` : ""}${snippet(e.text, al)}</a>`;
     const cueHtml = cueHits.length ? `<div class="sr-ch sr-cues">إشارات السؤال</div>` + cueHits.map((h) => item(h.e)).join("") : "";
     const byCh = new Map();
     for (const h of hits.filter((h) => h.e.type !== "cue").slice(0, 140)) { if (!byCh.has(h.e.ch)) byCh.set(h.e.ch, new Map()); const m = byCh.get(h.e.ch); if (!m.has(h.e.sec)) m.set(h.e.sec, []); m.get(h.e.sec).push(h.e); }
-    box.innerHTML = `<p class="sr-count">${arNum(hits.length)} نتيجة</p>` + cueHtml + [...byCh].map(([ch, secs]) => { const c = byNum(ch);
+    return (many ? `<div class="sr-course" dir="ltr">${escH(cid.toUpperCase())}</div>` : "") + `<p class="sr-count">${arNum(hits.length)} نتيجة</p>` + cueHtml + [...byCh].map(([ch, secs]) => { const c = chs.find((x) => x.num === ch);
       return `<div class="sr-ch" dir="ltr">( ${String(ch).padStart(2, "0")} · ${escH(c.label)} )</div>` + [...secs].map(([, es]) =>
         `<div class="sr-sec">${escH(es[0].title ?? "")}</div>` + es.slice(0, 6).map(item).join("")).join(""); }).join("");
   }
-  const openSearch = () => { $("#search").hidden = false; const i = $("#search-input"); i.focus(); i.select(); runSearch(i.value); };
+  $("#search-all").addEventListener("change", () => runSearch($("#search-input").value));
+  const openSearch = () => { $("#search").hidden = false; $(".search-scope").hidden = !C; if (!C) $("#search-all").checked = true; const i = $("#search-input"); i.focus(); i.select(); runSearch(i.value); };
   const closeSearch = () => { $("#search").hidden = true; };
 
   // ---------- FIND IN PAGE ----------
@@ -466,32 +507,59 @@
     try { const d = f.contentDocument; f.style.height = `${Math.min(900, Math.ceil(d.body.getBoundingClientRect().height) + 34)}px`; } catch { /* keep default height */ }
   }, true);
 
+  // ---------- data per course ----------
+  const cache = {};
+  async function loadCourse(id) {
+    if (!cache[id]) {
+      const [data, index] = await Promise.all([fetch(`data/${id}/content.json`, { cache: "no-cache" }).then((r) => r.json()), fetch(`data/${id}/search-index.json`, { cache: "no-cache" }).then((r) => r.json())]);
+      cache[id] = { data, index };
+    }
+    return cache[id];
+  }
+  async function useCourse(id) {
+    if (C === id && DATA) return;
+    const d = await loadCourse(id);
+    C = id; COURSE = COURSES.find((c) => c.id === id); DATA = d.data; INDEX = d.index;
+    readerReady = false; cur = null; curSec = null;
+  }
+
   // ---------- router ----------
-  function route() {
+  let lastCourse = null;
+  async function route() {
     let h = decodeURIComponent(location.hash || "#/");
     closeSearch(); closeFab();
-    let m = h.match(/^#\/ch\/(\d+)(?:\/([\w-]+))?/); // old links (revision 1)
+    // old TM352 links (before courses): #/f/…, #/glossary, #/ch/…
+    if (/^#\/(f|ch)\//.test(h) || h.startsWith("#/glossary")) { history.replaceState(null, "", h.replace(/^#\//, "#/tm352/")); h = location.hash; }
+    const cm = h.match(/^#\/([a-z0-9]+)(\/.*)?$/);
+    const cid = cm && COURSES.some((c) => c.id === cm[1]) ? cm[1] : null;
+    if (!cid) { renderPicker(); closeFind(); return; }
+    await useCourse(cid);
+    const rest = cm[2] ?? "";
+    let m = rest.match(/^\/ch\/(\d+)(?:\/([\w-]+))?/); // revision-1 links
     if (m) {
+      if (!readerReady) buildReader();
       const slug = DATA.redirects.chapters[m[1]] ?? DATA.chapters[0].slug;
       let id = m[2] ?? "";
       while (id && !DATA.redirects.sections[id] && !document.getElementById(id) && id.includes("-")) id = id.replace(/-[^-]+$/, ""); // block ids → section
       id = DATA.redirects.sections[id] ?? id;
-      history.replaceState(null, "", `#/f/${slug}${id ? `/${id}` : ""}`);
-      h = location.hash;
+      history.replaceState(null, "", `#/${C}/f/${slug}${id ? `/${id}` : ""}`);
+      m = null; return route();
     }
-    if ((m = h.match(/^#\/f\/([\w-]+)(?:\/([\w-]+))?/))) openReader(m[1], m[2]);
-    else if (h.startsWith("#/glossary")) renderGlossary();
-    else renderHome();
+    if ((m = rest.match(/^\/f\/([\w-]+)(?:\/([\w-]+))?/))) openReader(m[1], m[2]);
+    else if (rest.startsWith("/glossary")) renderGlossary();
+    else {
+      renderHome();
+      const p = store.get(progKey(C));
+      if (lastCourse !== C && p && bySlug(p.slug)) { const c = C; toast("تم استرجاع تقدمك", { label: "كمّل", run: () => (location.hash = `#/${c}/f/${p.slug}/${p.sec}`) }); }
+    }
+    lastCourse = C;
     if (view !== "reader") closeFind();
   }
 
   // ---------- boot ----------
-  Promise.all([fetch("data/content.json", { cache: "no-cache" }).then((r) => r.json()), fetch("data/search-index.json", { cache: "no-cache" }).then((r) => r.json())]).then(([d, idx]) => {
-    DATA = d; INDEX = idx;
+  fetch("data/courses.json", { cache: "no-cache" }).then((r) => r.json()).then((d) => {
+    COURSES = d.courses;
     window.addEventListener("hashchange", route);
-    const fresh = !location.hash || location.hash === "#/" || location.hash === "#";
-    route();
-    const p = store.get("tm352.progress.v2");
-    if (fresh && p && bySlug(p.slug)) toast("تم استرجاع تقدمك", { label: "كمّل", run: () => (location.hash = `#/f/${p.slug}/${p.sec}`) });
+    return route();
   }).catch(() => { main.innerHTML = `<p style="padding:2rem">ما قدرنا نحمّل المحتوى. افتح الموقع من سيرفر: <code dir="ltr">python -m http.server -d 03-site</code></p>`; });
 })();

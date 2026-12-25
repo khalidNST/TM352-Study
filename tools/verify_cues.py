@@ -84,7 +84,7 @@ def find(docs, phrase):
 def main():
     write = "--write" in sys.argv
     docs = load()
-    path = ROOT / "02-content" / "cues.json"
+    path = ROOT / "02-content" / "tm352" / "cues.json"
     data = json.loads(path.read_text(encoding="utf-8"))
     bad = []
     for c in data["cues"]:

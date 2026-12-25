@@ -34,7 +34,7 @@ with sync_playwright() as p:
         page = ctx.new_page()
         page.on("console", lambda m, s=size: errors.append(f"{s} console {m.type}: {m.text}") if m.type == "error" else None)
         page.on("pageerror", lambda e, s=size: errors.append(f"{s} pageerror: {e}"))
-        page.goto(BASE + "#/"); page.wait_for_selector(".folders"); page.wait_for_timeout(400); clear_toasts(page)
+        page.goto(BASE + "#/tm352"); page.wait_for_selector(".folders"); page.wait_for_timeout(400); clear_toasts(page)
 
         # 1. home + الملفات button
         folders_visible = page.locator("#btn-folders").is_visible()
@@ -45,7 +45,7 @@ with sync_playwright() as p:
         check(f"{size}: no edge arrows or bottom bar", page.locator(".edge, .bottombar, .edge-prev, .edge-next").count() == 0)
 
         # 4. concept in English → Arabic format
-        go(page, "#/f/web/wb-http"); clear_toasts(page)
+        go(page, "#/tm352/f/web/wb-http"); clear_toasts(page)
         shot(page, size, "04-concept-format")
 
         # rail panel (desktop hover / iPad tap) with prev + next
@@ -76,7 +76,7 @@ with sync_playwright() as p:
             page.keyboard.press("Escape"); page.wait_for_timeout(200)
 
         # 5. Arabic → English reference after click (highlight visible)
-        go(page, "#/f/web/wb-http"); clear_toasts(page)
+        go(page, "#/tm352/f/web/wb-http"); clear_toasts(page)
         ref = page.locator("#wb-http a.ref[data-ref='t-head']").first
         ref.scroll_into_view_if_needed(); ref.click(); page.wait_for_timeout(450)
         pulsing = page.evaluate("document.getElementById('t-head').classList.contains('pulse')")
@@ -91,7 +91,7 @@ with sync_playwright() as p:
         shot(page, size, "06-trick")
 
         # 7. choice question after submit + location chip
-        go(page, "#/f/web/web-choices"); clear_toasts(page)
+        go(page, "#/tm352/f/web/web-choices"); clear_toasts(page)
         card = page.locator("#web-choices .qcard.choice").nth(1)
         card.scroll_into_view_if_needed()
         card.locator(".opt").nth(1).click(); card.locator(".submit").click(); page.wait_for_timeout(200)
@@ -106,7 +106,7 @@ with sync_playwright() as p:
         check(f"{size}: 'انشرح في' jumps to the section and 'ارجع للسؤال' returns", back and page.evaluate("(()=>{const r=document.querySelector('#web-choices .qcard.choice:nth-of-type(2)')||document.querySelectorAll('#web-choices .qcard')[1];const b=r.getBoundingClientRect();return b.bottom>0&&b.top<innerHeight})()"))
 
         # 8. essay revealed
-        go(page, "#/f/security/security-essays"); clear_toasts(page)
+        go(page, "#/tm352/f/security/security-essays"); clear_toasts(page)
         ess = page.locator("#security-essays .qcard.essay").first
         ess.locator(".reveal-btn").click(); page.wait_for_timeout(200)
         ess.evaluate("c=>{c.scrollIntoView({block:'start'});window.scrollBy(0,-70)}"); page.wait_for_timeout(200)
@@ -114,9 +114,9 @@ with sync_playwright() as p:
         shot(page, size, "08-essay-revealed")
 
         # final bank: all choice questions by exam + short theory answers
-        go(page, "#/f/exams/x-choices"); clear_toasts(page)
+        go(page, "#/tm352/f/exams/x-choices"); clear_toasts(page)
         n_cards = page.locator("#x-choices .qcard.choice").count()
-        bank_m = re.search(r"(\d+) اختبار، (\d+) سؤال", (Path(__file__).resolve().parent.parent / "03-site" / "data" / "content.json").read_text(encoding="utf-8"))
+        bank_m = re.search(r"(\d+) اختبار، (\d+) سؤال", (Path(__file__).resolve().parent.parent / "03-site" / "data" / "tm352" / "content.json").read_text(encoding="utf-8"))
         n_papers, n_q = int(bank_m.group(1)), int(bank_m.group(2))
         check(f"{size}: final bank has all {n_q} choice questions ({n_papers} papers)", n_cards == n_q and page.locator("#x-choices .exam-paper").count() == n_papers, str(n_cards))
         bc = page.locator("#x-choices .qcard.choice").first
@@ -124,7 +124,7 @@ with sync_playwright() as p:
         bc.evaluate("c=>{c.scrollIntoView({block:'start'});window.scrollBy(0,-110)}"); page.wait_for_timeout(200)
         check(f"{size}: final bank choice gives feedback", bc.locator(".feedback").is_visible())
         shot(page, size, "11-bank-choice")
-        go(page, "#/f/exams/x-theory-exams"); clear_toasts(page)
+        go(page, "#/tm352/f/exams/x-theory-exams"); clear_toasts(page)
         tq = page.locator("#x-theory-exams .qcard.xq").nth(1)
         tq.locator(".reveal-btn").click(); page.wait_for_timeout(200)
         tq.evaluate("c=>{c.scrollIntoView({block:'start'});window.scrollBy(0,-70)}"); page.wait_for_timeout(200)
@@ -133,7 +133,7 @@ with sync_playwright() as p:
 
         # scroll test (phone + desktop): down into the next file, then back up
         if size in ("390", "1440"):
-            go(page, "#/f/models"); clear_toasts(page); page.wait_for_timeout(1600)
+            go(page, "#/tm352/f/models"); clear_toasts(page); page.wait_for_timeout(1600)
             end_models = page.evaluate("(()=>{const a=document.getElementById('ch-models');return a.offsetTop+a.offsetHeight})()")
             page.evaluate(f"window.scrollTo(0,{end_models} - innerHeight*0.9)"); page.wait_for_timeout(500)
             page.mouse.wheel(0, int(cfg["height"] * 1.2)); page.wait_for_timeout(900)
@@ -144,15 +144,15 @@ with sync_playwright() as p:
             page.mouse.wheel(0, -int(cfg["height"] * 1.6)); page.wait_for_timeout(900)
             t_up = page.evaluate("document.querySelector('.toast')?.textContent||''"); h_up = page.evaluate("location.hash")
             shot(page, size, "10-scroll-up-toast")
-            check(f"{size}: scroll down → hash #/f/mobweb, no file toast", t_down == "" and h_down == "#/f/mobweb", f"[{t_down}] {h_down}")
-            check(f"{size}: scroll up → hash #/f/models, no file toast", t_up == "" and h_up == "#/f/models", f"[{t_up}] {h_up}")
+            check(f"{size}: scroll down → hash #/tm352/f/mobweb, no file toast", t_down == "" and h_down == "#/tm352/f/mobweb", f"[{t_down}] {h_down}")
+            check(f"{size}: scroll up → hash #/tm352/f/models, no file toast", t_up == "" and h_up == "#/tm352/f/models", f"[{t_up}] {h_up}")
             check(f"{size}: page does not jump after chapter change", abs(y_after - y_before) < 2, f"{y_before}->{y_after}")
 
         # bidi lines (desktop + phone): element screenshots + logical text check
         if size in ("1440", "390"):
             lines = {"hypervisor": "يعزل كل", "formparam": "استخدم @FormParam مع POST", "service": "نماذج الخدمة (SaaS / PaaS / IaaS)",
                      "port53": "المنفذ Port 53", "readobject": "readObject() ثم"}
-            go(page, "#/f/models"); clear_toasts(page)
+            go(page, "#/tm352/f/models"); clear_toasts(page)
             for name, needle in lines.items():
                 el = page.locator("main p", has_text=needle).first
                 el.scroll_into_view_if_needed(); page.wait_for_timeout(150)
@@ -160,10 +160,10 @@ with sync_playwright() as p:
                 check(f"{size}: bidi line '{name}' found", el.count() == 1)
 
         # exam cues (إشارة سؤال)
-        go(page, "#/"); clear_toasts(page)
-        check(f"{size}: home links to «كيف تنبني أسئلة الفاينل»", page.locator("a.cover-link[href='#/f/practical/p-build']").is_visible())
-        n_cues = len(json.loads((Path(__file__).resolve().parent.parent / "02-content" / "cues.json").read_text(encoding="utf-8"))["cues"])
-        go(page, "#/f/practical/cue-form-user"); clear_toasts(page); page.wait_for_timeout(400)
+        go(page, "#/tm352"); clear_toasts(page)
+        check(f"{size}: home links to «كيف تنبني أسئلة الفاينل»", page.locator("a.cover-link[href='#/tm352/f/practical/p-build']").is_visible())
+        n_cues = len(json.loads((Path(__file__).resolve().parent.parent / "02-content" / "tm352" / "cues.json").read_text(encoding="utf-8"))["cues"])
+        go(page, "#/tm352/f/practical/cue-form-user"); clear_toasts(page); page.wait_for_timeout(400)
         cue = page.locator("#cue-form-user")
         in_view = page.evaluate("(()=>{const b=document.getElementById('cue-form-user').getBoundingClientRect();return b.top>=0&&b.top<innerHeight})()")
         check(f"{size}: cue deep link scrolls to the cue", in_view)
@@ -181,12 +181,12 @@ with sync_playwright() as p:
             const ar=c.querySelector(':scope > p[dir=rtl]'); if(!ar||getComputedStyle(ar).direction!=='rtl'){bad.push(c.id+' ar-line not rtl');return}
             const w=document.createTreeWalker(ar,NodeFilter.SHOW_TEXT);let n;while((n=w.nextNode())){if(n.parentElement.closest('bdi,a.ref,code'))continue;if(/[A-Za-z]/.test(n.textContent))bad.push(c.id+': '+n.textContent.trim())}});return bad})()""")
         check(f"{size}: bidi in every cue (English lines ltr, Arabic line rtl, Latin isolated)", not bidi, "; ".join(bidi[:5]))
-        go(page, "#/f/practical/p-build"); clear_toasts(page); page.wait_for_timeout(300)
+        go(page, "#/tm352/f/practical/p-build"); clear_toasts(page); page.wait_for_timeout(300)
         check(f"{size}: «كيف تنبني أسئلة الفاينل» has the skeleton and the rules", page.locator("#p-build-skeleton .note.say").count() >= 10 and page.locator("#p-build-rules").count() == 1)
         shot(page, size, "14-build-page")
         page.locator("#p-build-skeleton").scroll_into_view_if_needed(); page.evaluate("document.getElementById('p-build-skeleton').scrollIntoView()"); page.wait_for_timeout(200)
         shot(page, size, "14b-skeleton")
-        go(page, "#/f/practical/p-build-index"); clear_toasts(page); page.wait_for_timeout(300)
+        go(page, "#/tm352/f/practical/p-build-index"); clear_toasts(page); page.wait_for_timeout(300)
         rows = page.locator(".ci-row").count()
         check(f"{size}: cue index lists every cue", rows == n_cues, f"{rows}/{n_cues}")
         shot(page, size, "15-cue-index")

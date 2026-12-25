@@ -12,14 +12,25 @@
 //  - a figure (figures.mjs) is missing at its explanation section or at one of its questions,
 //    a [[@part]] or step points to a missing part, or a past question asks for a drawing and has no figure
 import { readFileSync, writeFileSync, readdirSync, mkdirSync } from "node:fs";
-import { figures, reviewDrawings } from "../02-content/figures.mjs";
 import { figSvg, allPartIds, partLabel } from "./fig-svg.mjs";
 
 const root = new URL("..", import.meta.url);
 const rd = (p) => readFileSync(new URL(p, root), "utf8").replace(/\r\n/g, "\n");
-const bank = JSON.parse(rd("02-content/exam-bank.json"));
-const glossary = JSON.parse(rd("02-content/glossary.json"));
-const cueData = JSON.parse(rd("02-content/cues.json"));
+const courses = JSON.parse(rd("02-content/courses.json")).courses;
+// Text that must never reach the published site (watermarks, source authors, company and contact details)
+const BANNED = [/khalid/i, /22511493/, /Ahmed\s*Waleed/i, /do not publish/i, /Mostafa/i, /Othman/i, /ITR[- ]?Learning/i, /ITR for Communication/i, /716-817-759/, /12590/, /Mariam\s*Saad/i, /ITR Founder/i];
+const summary = [];
+for (const course of courses) summary.push(await buildCourse(course));
+writeFileSync(new URL("03-site/data/courses.json", root), JSON.stringify({ built: new Date().toISOString().slice(0, 10), courses: summary }));
+if (summary.some((c) => c.failed)) process.exitCode = 1;
+
+async function buildCourse(course) {
+const COURSE = course.id, CD = `02-content/${COURSE}`;
+console.log(`\n=== ${COURSE} ===`);
+const { figures = [], reviewDrawings = [], figNotes = [] } = await import(`../${CD}/figures.mjs`).catch(() => ({}));
+const bank = JSON.parse(rd(`${CD}/exam-bank.json`));
+const glossary = JSON.parse(rd(`${CD}/glossary.json`));
+const cueData = JSON.parse(rd(`${CD}/cues.json`));
 const keyMap = Object.fromEntries(bank.keys.map((k) => [k.key, k]));
 const examName = (id) => bank.exams[id]?.name ?? cueData.extraExams[id] ?? id;
 const isChoice = (k, v) => ["tf", "mcq"].includes(v.type ?? k.type);
@@ -96,11 +107,11 @@ const line = (s) => (hasArabic(s) ? ar(s) : inline(s));
 const plain = (html) => html.replace(/<[^>]+>/g, "").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&amp;/g, "&");
 
 // ---------------------------------------------------------------- parse chapters
-const files = readdirSync(new URL("02-content/chapters/", root)).filter((f) => f.endsWith(".md")).sort();
+const files = readdirSync(new URL(`${CD}/chapters/`, root)).filter((f) => f.endsWith(".md")).sort();
 const anchors = new Map(); // id -> {ch, sec}
 const chapters = [];
 for (const f of files) {
-  const src = rd(`02-content/chapters/${f}`);
+  const src = rd(`${CD}/chapters/${f}`);
   const m = src.match(/^---\n([\s\S]*?)\n---\n/);
   const fm = {}; m[1].split("\n").forEach((l) => { const [k, ...v] = l.split(":"); fm[k.trim()] = v.join(":").trim(); });
   const ch = { num: +fm.num, old: +fm.old, slug: fm.slug, topic: fm.topic, label: fm.label, en: inline(fm.en), enText: fm.en.replace(/\*/g, ""),
@@ -158,7 +169,7 @@ function chip(secId, fromIdx, who) {
   const s = secInfo[secId];
   if (!s || !s.num) { problems.push(`${who}: explainedAt "${secId}" is not a section`); return ""; }
   if (fromIdx !== undefined && s.idx > fromIdx) problems.push(`${who}: explainedAt ${secId} comes AFTER the question`);
-  return `<a class="where" href="#/f/${s.slug}/${secId}" data-where="${secId}">انشرح في: <bdi class="en" dir="ltr">${s.num} ${esc(s.en || s.ar)}</bdi> ←</a>`;
+  return `<a class="where" href="#/${COURSE}/f/${s.slug}/${secId}" data-where="${secId}">انشرح في: <bdi class="en" dir="ltr">${s.num} ${esc(s.en || s.ar)}</bdi> ←</a>`;
 }
 // English Q/A + Arabic explanation (trick / fix / essay)
 function qaBlock(lines) {
@@ -407,7 +418,7 @@ function cueIndexHtml(ctx) {
     const list = cues.filter((c) => c.type === t).sort((a, b) => b.count - a.count || a.cue.localeCompare(b.cue));
     const rows = list.map((c) => {
       const s = secInfo[c.at];
-      return `<li class="ci-row" data-text="${esc([c.cue, ...c.variants, c.expect].join(" ").toLowerCase())}"><a href="#/f/${s.slug}/${c.id}">
+      return `<li class="ci-row" data-text="${esc([c.cue, ...c.variants, c.expect].join(" ").toLowerCase())}"><a href="#/${COURSE}/f/${s.slug}/${c.id}">
         <span class="ci-n" dir="ltr">×${c.count}</span><span class="ci-cue" dir="ltr" lang="en">${esc(c.cue)}</span>
         <span class="ci-exp" dir="ltr" lang="en">${esc(plain(inline(c.expect)))}</span><span class="ci-at" dir="ltr">${s.num} ${esc(s.en || s.ar)}</span></a></li>`;
     }).join("");
@@ -436,7 +447,7 @@ function choiceCard({ cid, num, q, options, answer, tags, k, fromIdx, others = [
     </div></article>`;
 }
 // Final bank: every choice question, grouped by exam paper (identical papers merged)
-const EXAM_ORDER = ["F20Su", "F21S", "F21Su", "F21SuO", "M2425", "M2526", "F22F", "F25F", "M24D", "O1", "O2", "X1", "X2", "FQA", "FM"];
+const EXAM_ORDER = bank.examOrder;
 function allChoicesHtml(ctx) {
   const fromIdx = secInfo[ctx.sec].idx;
   const groups = [];
@@ -552,7 +563,7 @@ for (const k of bank.keys) {
     const n = placedEssay.get(k.key) ?? 0;
     if (n !== 1) problems.push(`AUDIT: non-choice key ${k.key} placed ${n} times (needs exactly one ::: q)`);
   }
-  if (k.key.startsWith("scenario-") && !chapters.some((c) => c.sections.some((s) => s.freq.n && rd(`02-content/chapters/${files.find((f) => f.includes(c.slug))}`).includes(k.key)))) problems.push(`AUDIT: ${k.key} not referenced`);
+  if (k.key.startsWith("scenario-") && !chapters.some((c) => c.sections.some((s) => s.freq.n && rd(`${CD}/chapters/${files.find((f) => f.includes(c.slug))}`).includes(k.key)))) problems.push(`AUDIT: ${k.key} not referenced`);
 }
 for (const c of cues) {
   if (!secInfo[c.at]?.num) problems.push(`CUE ${c.id}: explainedAt "${c.at}" is not a section`);
@@ -575,7 +586,7 @@ const theory = chapters.filter((c) => !c.practical && !c.exams);
 for (let i = 1; i < theory.length; i++) if (theory[i].freq.n > theory[i - 1].freq.n) problems.push(`ORDER: ${theory[i].slug} (${theory[i].freq.n}) should come before ${theory[i - 1].slug} (${theory[i - 1].freq.n})`);
 if (!(chapters.at(-1).exams && chapters.at(-2).practical)) problems.push("ORDER: the practical file must be followed only by the final bank");
 const all = JSON.stringify(chapters);
-for (const bad of [/khalid/i, /22511493/, /Ahmed\s*Waleed/i, /do not publish/i]) if (bad.test(all)) problems.push(`WATERMARK: ${bad}`);
+for (const bad of BANNED) if (bad.test(all)) problems.push(`WATERMARK: ${bad}`);
 
 // ---------------------------------------------------------------- glossary, redirects, write
 const norm = (s) => s.toLowerCase().replace(/[\u064B-\u065F\u0670\u0640]/g, "").replace(/[أإآ]/g, "ا").replace(/ة/g, "ه").replace(/ى/g, "ي");
@@ -588,17 +599,17 @@ for (const g of glossary.terms) {
 }
 const redirects = { chapters: {}, sections: {} };
 for (const c of chapters) redirects.chapters[c.old] = c.slug;
-for (const f of files) for (const m of rd(`02-content/chapters/${f}`).matchAll(/\{#([\w-]+)[^}]*old="([^"]*)"/g)) for (const o of m[2].split(",")) redirects.sections[o.trim()] = m[1];
+for (const f of files) for (const m of rd(`${CD}/chapters/${f}`).matchAll(/\{#([\w-]+)[^}]*old="([^"]*)"/g)) for (const o of m[2].split(",")) redirects.sections[o.trim()] = m[1];
 
-mkdirSync(new URL("03-site/data/", root), { recursive: true });
+mkdirSync(new URL(`03-site/data/${COURSE}/`, root), { recursive: true });
 const titleOf = (sec) => { const s = secInfo[sec]; return s?.num ? `${s.num} ${s.ar}` : sec.endsWith("choices") ? "قسم الخيارات" : "أسئلة مقالية"; };
-writeFileSync(new URL("03-site/data/content.json", root), JSON.stringify({ built: new Date().toISOString().slice(0, 10), chapters, glossary: glossary.terms, redirects }));
-writeFileSync(new URL("03-site/data/search-index.json", root), JSON.stringify({ aliases: glossary.aliases,
+writeFileSync(new URL(`03-site/data/${COURSE}/content.json`, root), JSON.stringify({ built: new Date().toISOString().slice(0, 10), course: COURSE, chapters, glossary: glossary.terms, redirects }));
+writeFileSync(new URL(`03-site/data/${COURSE}/search-index.json`, root), JSON.stringify({ aliases: glossary.aliases,
   entries: index.map((e) => ({ ...e, slug: chapters.find((c) => c.num === e.ch).slug, title: titleOf(e.sec) })) }));
-writeFileSync(new URL("02-content/CONTENT.md", root), [rd("02-content/METHOD.md"), ...files.map((f) => rd(`02-content/chapters/${f}`))].join("\n\n---\n\n"));
+writeFileSync(new URL(`${CD}/CONTENT.md`, root), [rd(`${CD}/METHOD.md`), ...files.map((f) => rd(`${CD}/chapters/${f}`))].join("\n\n---\n\n"));
 // CUES.md: the cue table, sorted by count (generated from cues.json; edit cues.json, not this file)
 const cell = (s) => String(s).replace(/\|/g, "\\|").replace(/\n/g, " ");
-writeFileSync(new URL("02-content/CUES.md", root), [
+writeFileSync(new URL(`${CD}/CUES.md`, root), [
   "# Exam cues — «إذا انقال كذا ← تسوي كذا»", "",
   "Generated by `tools/build.mjs` from `02-content/cues.json`. Every cue is an exact line from a past exam; `tools/verify_cues.py` checks it against the local sources and fills `src`. Choice questions count here (they still don't count toward chapter frequency).", "",
   `${cues.length} cues. Types: ${CUE_TYPES.map((t) => `\`${t}\` ${cues.filter((c) => c.type === t).length}`).join(", ")}.`, "",
@@ -611,9 +622,9 @@ writeFileSync(new URL("02-content/CUES.md", root), [
 
 // DIAGRAMS.md: one row per figure (generated from figures.mjs; edit that file, not this one)
 const secName = (id) => { const x = secInfo[id]; return x?.num ? `${x.num} ${x.en || x.ar}` : id.replace(/-(essays|choices)$/, " (end-of-file $1)"); };
-writeFileSync(new URL("02-content/DIAGRAMS.md", root), [
+writeFileSync(new URL(`${CD}/DIAGRAMS.md`, root), [
   "# Diagrams — questions answered with a figure", "",
-  "Generated by `tools/build.mjs` from `02-content/figures.mjs`. Every figure is an original SVG redrawn from the course figure (no scans are published); the page crops used to check them are in `sources/_figures/` (gitignored).", "",
+  `Generated by \`tools/build.mjs\` from \`${CD}/figures.mjs\`. Every figure is an original SVG redrawn from the course figure (no scans are published); the page crops used to check them are in \`sources/${COURSE}/_figures/\` (gitignored).`, "",
   `${figures.length} figures, ${figPlaces.length} placements, ${htmlPreviews.length} rendered HTML previews (Part III Task 2).`, "",
   "| id | question (exam wording · exams · count) | source | labels the marker looks for | explainedAt | shown at |",
   "|---|---|---|---|---|---|",
@@ -624,14 +635,12 @@ writeFileSync(new URL("02-content/DIAGRAMS.md", root), [
     return `| \`fig-${f.id}\` | ${cell([...qs, ...extra].join("<br>") || "—")} | ${cell(f.source)} | ${cell(f.labels.join(", "))} | ${f.at} | ${cell(shown.join("; "))} |`;
   }),
   "", "## Drawing questions without a figure", "", missingFig.length ? missingFig.map((m) => `- ${m}`).join("\n") : "None: every past question that asks for a drawing has a figure.", "",
-  "## Notes", "",
-  "- Figures marked “no course figure in the local sources” (security sequences, MVC, SOAP) follow the steps of the answer keys; only Block 2 and Block 3 slides are in `sources/`.",
-  "- `fig-infra` adds the DMZ and intranet labels from the DMZ slide (p.6) to the traditional design (p.2), because the exam question asks for a DMZ.",
-  "- `fig-cordova` adds the plug-in layer described on Block 3 Part 2 p.11-p.13 to the web view figure on p.10.",
-  "- `fig-dh` shows no Diffie–Hellman arithmetic: no source gives the formula, so the site does not compute K.", ""].join("\n"));
+  "## Notes", "", ...figNotes.map((n) => `- ${n}`), ""].join("\n"));
 
 console.log(`figures ${figures.length}, figure copies ${figPlaces.length}, html previews ${htmlPreviews.length}`);
 console.log(`chapters ${chapters.length}, sections ${chapters.reduce((a, c) => a + c.sections.length, 0)}, anchors ${anchors.size}, refs ${refsUsed.length}, index ${index.length}`);
 chapters.forEach((c) => console.log(`  ${c.num}. ${c.slug} — ${c.freq.n} non-choice`));
 if (problems.length) { console.log(`\nBUILD FAILED (${problems.length}):\n` + problems.join("\n")); process.exitCode = 1; }
 else console.log("build OK: refs, explainedAt, placement, order, watermark all checked");
+return { id: COURSE, label: course.label, ar: course.ar, en: course.en, title: course.title, cover: course.cover, chapters: chapters.length, failed: problems.length > 0 };
+}
