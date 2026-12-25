@@ -167,7 +167,7 @@ A: False. Username and password is "what you know".
 - تولّد زوج مفاتيح: خاص وعام.
 - تسوي طلب CSR فيه المفتاح العام وبيانات الشركة والدومين.
 - ترسل الـ CSR لجهة CA موثوقة.
-- الـ CA يتحقق من هويتك وملكيتك للدومين.
+- الـ CA يتأكد إنك فعلاً الشركة وإن الدومين لك.
 - الـ CA يوقّع الشهادة ويصدرها.
 - تركّب الشهادة على السيرفر وتفعّل HTTPS.
 :::
@@ -373,7 +373,7 @@ block: Block 3 · Part 2
 
 | | Native | Web | Hybrid |
 |---|---|---|---|
-| الهاردوير | كامل | محدود عبر المتصفح | بعضه عبر plug-ins |
+| الهاردوير | كامل | محدود (عن طريق المتصفح) | بعضه (عن طريق plug-ins) |
 | المهارات | متخصصة لكل منصة | أقل (HTML و CSS و JavaScript) | مهارات ويب تكفي |
 | الأداء | الأعلى | أبطأ وأقل استجابة | المصادر ما تحدده |
 | المنصات | منصة وحدة | أي متصفح | منصات كثيرة من كود واحد |
@@ -670,7 +670,7 @@ A: False. Static content is stored in Amazon S3; EC2 is the compute service.
   ع: Cinder: تخزين بلوكات. و Swift: تخزين كائنات.
 - {#t-access} **Four access approaches**: web dashboard (Horizon), command line (CLI), API, and declarative YAML scripts.
   ع: أربع طرق وصول: لوحة الويب (Horizon)، وسطر الأوامر (CLI)، والـ API، وسكربتات YAML.
-- {#t-ceilometer} **Ceilometer**: the OpenStack component that provides usage measurement information (from an exam key; not in the course books).
+- {#t-ceilometer} **Ceilometer**: the OpenStack part that measures how much is used and reports it (from an exam key; not in the course books).
   ع: Ceilometer: جزء في OpenStack يعطي معلومات قياس الاستخدام. المعلومة من مفتاح إجابة، مو من كتب المادة.
 :::
 
@@ -846,12 +846,12 @@ A: False, according to the answer key. IaaS is one service inside the cloud soft
 
 ::: terms
 - {#t-cloud} **Cloud computing (NIST)**: on-demand network access to a shared pool of configurable resources (networks, servers, storage, apps) that can be provisioned and released quickly with little management effort.
-  ع: تعريف الحوسبة السحابية (NIST): وصول عبر الشبكة حسب الطلب لمجموعة موارد مشتركة قابلة للضبط (شبكات وسيرفرات وتخزين وتطبيقات)، تنحجز وتنفك بسرعة وبأقل جهد إدارة.
+  ع: تعريف الحوسبة السحابية (NIST): توصل على الشبكة وقت ما تبي لمجموعة موارد مشتركة تقدر تضبطها (شبكات وسيرفرات وتخزين وتطبيقات)، تنحجز وتنفك بسرعة وبأقل جهد إدارة.
 - {#t-ondemand} **On-demand self-service**: you get resources yourself, automatically, without talking to a person at the provider.
-  ع: خدمة ذاتية حسب الطلب: تاخذ الموارد بنفسك وبشكل تلقائي، بدون ما تكلّم أحد عند المزوّد.
+  ع: خدمة ذاتية حسب الطلب: تاخذ الموارد بنفسك وتلقائياً، بدون ما تكلّم أحد عند المزوّد.
 - {#t-broad} **Broad network access**: available over the network from any device.
-  ع: وصول واسع عبر الشبكة: الخدمة متاحة على الشبكة من أي جهاز.
-- {#t-pooling} **Resource pooling**: the provider shares its resources between many customers (multi-tenant); you don't know their exact location.
+  ع: توصل لها من أي مكان: الخدمة على الشبكة وتفتحها من أي جهاز.
+- {#t-pooling} **Resource pooling**: the provider shares its resources with many customers (multi-tenant); you don't know where exactly they are.
   ع: تجميع الموارد: المزوّد يشارك موارده بين عملاء كثير (multi-tenant)، وأنت ما تعرف مكانها بالضبط.
 - {#t-elastic} **Rapid elasticity**: resources grow and shrink quickly with demand and seem unlimited.
   ع: المرونة السريعة: الموارد تكبر وتصغر بسرعة حسب الطلب، وتبان كأنها بلا حدود.
@@ -898,7 +898,7 @@ A: False, according to the answer key. IaaS is one service inside the cloud soft
   ع: Scaling out: تزيد عدد السيرفرات (مثلاً من سيرفرين ويب خلف موزّع أحمال إلى ثلاثة).
 - {#t-scaleup} **Scaling up**: adding more resources (CPU, memory) to one machine.
   ع: Scaling up: تزيد موارد جهاز واحد (معالج وذاكرة).
-- {#t-flavor} **Flavor**: one of a limited set of guest configurations (processors, memory, disk) that providers offer so guests pack into a host efficiently.
+- {#t-flavor} **Flavor**: a fixed guest size (processors, memory, disk) that the provider offers, so many guests fit well on one host.
   ع: الـ flavor: إعداد من مجموعة إعدادات محدودة للضيف (معالجات وذاكرة وقرص)، يعطيها المزوّد عشان الضيوف يتعبّون في الجهاز المضيف بكفاءة.
 :::
 
@@ -1115,7 +1115,7 @@ block1: true
 - {#t-formaction} **Form action and method**: in an HTML form, action is the destination URL that receives the submitted data; method says GET or POST.
   ع: action و method في الفورم: الـ action هو الرابط اللي يستقبل البيانات المرسلة، والـ method يحدد GET أو POST.
 - {#t-transport} **Transport layer (OSI)**: the layer that carries data reliably between points on a network; TCP and UDP are its protocols.
-  ع: طبقة النقل (OSI): الطبقة اللي تنقل البيانات بشكل موثوق بين نقاط الشبكة، وبروتوكولاتها TCP و UDP.
+  ع: طبقة النقل (OSI): الطبقة اللي توصّل البيانات بين أطراف الشبكة وتتأكد إنها وصلت، وبروتوكولاتها TCP و UDP.
 :::
 
 [[t-get|GET]] يحط البيانات في الرابط، و[[t-post|POST]] يحطها في جسم الطلب، فهو أأمن. و[[t-head|HEAD]] يجيب الهيدرز بس وما يعدّل شي.
@@ -2771,7 +2771,7 @@ exams: true
 - Client requests a restricted resource; server answers "unauthorised" with a unique nonce.
 - Client sends the user name (not the password) with an MD5 hash of the credentials and the nonce.
 - Server looks up the password and computes the same MD5 hash with its nonce.
-- Equal hashes: access granted; otherwise denied. The password is never transmitted.
+- Equal hashes: access granted; otherwise denied. The password is never sent.
 :::
 
 ::: exam Summer 21/22 fig=keys @s-keys | Demonstrate the sender and receiver steps to keep a message from Omar to Ahmed confidential using the symmetric key method.

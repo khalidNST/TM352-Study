@@ -39,7 +39,7 @@ block1: true
 - {#t-formaction} **Form action and method**: in an HTML form, action is the destination URL that receives the submitted data; method says GET or POST.
   ع: action و method في الفورم: الـ action هو الرابط اللي يستقبل البيانات المرسلة، والـ method يحدد GET أو POST.
 - {#t-transport} **Transport layer (OSI)**: the layer that carries data reliably between points on a network; TCP and UDP are its protocols.
-  ع: طبقة النقل (OSI): الطبقة اللي تنقل البيانات بشكل موثوق بين نقاط الشبكة، وبروتوكولاتها TCP و UDP.
+  ع: طبقة النقل (OSI): الطبقة اللي توصّل البيانات بين أطراف الشبكة وتتأكد إنها وصلت، وبروتوكولاتها TCP و UDP.
 :::
 
 [[t-get|GET]] يحط البيانات في الرابط، و[[t-post|POST]] يحطها في جسم الطلب، فهو أأمن. و[[t-head|HEAD]] يجيب الهيدرز بس وما يعدّل شي.

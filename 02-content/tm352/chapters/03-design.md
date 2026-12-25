@@ -147,7 +147,7 @@ A: False. Static content is stored in Amazon S3; EC2 is the compute service.
   ع: Cinder: تخزين بلوكات. و Swift: تخزين كائنات.
 - {#t-access} **Four access approaches**: web dashboard (Horizon), command line (CLI), API, and declarative YAML scripts.
   ع: أربع طرق وصول: لوحة الويب (Horizon)، وسطر الأوامر (CLI)، والـ API، وسكربتات YAML.
-- {#t-ceilometer} **Ceilometer**: the OpenStack component that provides usage measurement information (from an exam key; not in the course books).
+- {#t-ceilometer} **Ceilometer**: the OpenStack part that measures how much is used and reports it (from an exam key; not in the course books).
   ع: Ceilometer: جزء في OpenStack يعطي معلومات قياس الاستخدام. المعلومة من مفتاح إجابة، مو من كتب المادة.
 :::
 
