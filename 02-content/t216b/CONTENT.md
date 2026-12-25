@@ -12,7 +12,9 @@
 
 **T216B components:** ```` ```cli ```` blocks (prompt + mode badge per line), `::: aclb` (policy → ACE rows + apply lines), `::: wcalc` (Full / Given / Wildcard + octet subtraction), `::: wpractice` (try any mask), `::: syslog` (tap a field), and exam topologies in `figures.mjs` with an OSPF practice mode.
 
-**Sources:** CCNA-3 slides for Modules 1, 2, 4, 5, 6, 9, 10 and the exam compilation (13 finals + 1 training mock, with answer keys). **No slides** for CCNA-2 M15–M16, CCNA-3 M3, M7, M8, M11–M14: those chapters come only from the answer keys and the mock's review lists (badge «مصدر: الاختبارات فقط»). Contact details, company numbers and watermarks in the sources are never copied (the build fails if they appear).
+**Scope (exam-only):** the course explains only what appears in the exam compilation (13 finals + 1 training mock). Anything found only in the slides was removed on request; `tools/verify_exam_only_t216b.py` checks this. The one exception is the ⚠ note about the May 2024 video question, which quotes the slide because the key and the slide disagree.
+
+**Sources:** the exam compilation with its answer keys. The slides (Modules 1, 2, 4, 5, 6, 9, 10) are used only to check wording. Contact details, company numbers and watermarks are never copied (the build fails if they appear).
 
 
 ---
@@ -37,10 +39,8 @@ block: CCNA-3 · Modules 4–5
   ع: الـ Extended ACL يشوف المصدر والوجهة والبروتوكول ورقم البورت، فيشتغل في Layer 3 و Layer 4 ويعطيك تحكم أدق.
 - {#t-a-filter} **Packet filtering**: the router checks each packet against the ACL and forwards it or drops it. It works at Layer 3 and Layer 4.
   ع: فلترة الباكيتات: الراوتر يقارن كل باكيت بالقائمة ويقرر يمرره أو يرميه، وهذا يصير في Layer 3 و Layer 4.
-- {#t-a-num} **ACL numbers**: standard 1-99 and 1300-1999; extended 100-199 and 2000-2699.
-  ع: أرقام الـ ACL: الـ standard من 1 إلى 99 ومن 1300 إلى 1999، والـ extended من 100 إلى 199 ومن 2000 إلى 2699.
-- {#t-a-named} **Named ACL**: an ACL with a name instead of a number (ip access-list standard|extended NAME). It is the preferred way, because the name says what the ACL is for.
-  ع: الـ Named ACL قائمة لها اسم بدل رقم، وهي الطريقة المفضلة لأن الاسم يوضح وش شغلها.
+- {#t-a-num} **ACL numbers**: standard 1-99; extended 100-199 and 2000-2699.
+  ع: أرقام الـ ACL: الـ standard من 1 إلى 99، والـ extended من 100 إلى 199 ومن 2000 إلى 2699.
 :::
 
 الفرق كله في **وش يشوف** الراوتر. الـ [[t-a-std|standard]] يشوف المصدر بس، فهو يشتغل في Layer 3. والـ [[t-a-ext|extended]] يشوف المصدر والوجهة والبروتوكول والبورت، فهو يشتغل في Layer 3 و Layer 4. والـ [[t-a-filter|packet filtering]] بشكل عام يصير في Layer 3 و Layer 4. وتعرف النوع من [[t-a-num|الرقم]]: من 1 إلى 99 standard، ومن 100 إلى 199 extended.
@@ -63,7 +63,7 @@ access-list 110 permit tcp 192.168.1.0 0.0.0.255 host 10.1.1.5 eq www ← extend
 
 ::: q acl-ranges
 - الـ extended: من 100 إلى 199، ومن 2000 إلى 2699.
-- واحفظ معها الـ standard: من 1 إلى 99، ومن 1300 إلى 1999.
+- واحفظ معها الـ standard: من 1 إلى 99.
 :::
 
 ::: trick
@@ -84,8 +84,8 @@ A: False. A standard ACL uses the source address only; the destination is used o
   ع: من فوق لتحت وأول تطابق: الراوتر يبدأ من أول سطر، وأول سطر يطابق ينفّذه ويوقف، وما يكمل الباقي.
 - {#t-a-inout} **Inbound / outbound**: an inbound ACL filters packets as they enter the interface (before routing); an outbound ACL filters packets as they leave (after routing).
   ع: الـ inbound يفلتر الباكيت وهو داخل للمنفذ قبل التوجيه، والـ outbound يفلتره وهو طالع بعد التوجيه.
-- {#t-a-uses} **Uses of ACLs**: limit traffic to make the network faster, control traffic flow, give basic security, filter by traffic type, allow or block hosts from services, and give priority to some traffic.
-  ع: استخدامات الـ ACL: نقلل الحركة عشان الشبكة تصير أسرع، ونتحكم بمسار الحركة، ونعطي حماية بسيطة، ونفلتر حسب نوع الحركة، ونسمح أو نمنع أجهزة من خدمات، ونعطي أولوية لحركة معيّنة.
+- {#t-a-uses} **Uses of ACLs**: filter traffic, control who can reach a part of the network, and improve security and performance.
+  ع: استخدامات الـ ACL: نفلتر الحركة، ونتحكم مين يوصل لأي جزء من الشبكة، ونزيد الأمان ونحسّن الأداء.
 :::
 
 الـ [[t-a-acl|ACL]] مجرد قائمة أسطر، وكل سطر اسمه [[t-a-ace|ACE]]. الراوتر يقرا القائمة [[t-a-order|من فوق لتحت]]، وأول سطر يطابق الباكيت هو اللي يتنفّذ. عشان كذا **ترتيب الأسطر مهم**: السطر الخاص (جهاز واحد) لازم يجي قبل السطر العام (الشبكة كلها). والقائمة ما تشتغل إلا لما تربطها بمنفذ و[[t-a-inout|اتجاه]].
@@ -96,7 +96,8 @@ A: False. A standard ACL uses the source address only; the destination is used o
 :::
 
 ::: q acl-uses
-- يكفيك واحد، بس احفظ ثلاث: نقلل الحركة عشان الأداء، ونتحكم بالحركة، ونعطي حماية بسيطة (نسمح أو نمنع أجهزة أو خدمات).
+- يكفيك واحد: نتحكم مين يوصل لجزء معيّن من الشبكة، بإننا نسمح للحركة أو نمنعها.
+- أو: نفلتر الحركة عشان الأمان والأداء.
 :::
 
 ## الـ deny المخفي · The implicit deny {#a-implicit keys="acl-permit,acl-nomatch" src="m04-acl-concepts.pdf:p7; exams.pdf:p5,p36,p42,p55,p80,p89"}
@@ -141,8 +142,8 @@ A: False. A standard ACL uses the source address only; the destination is used o
 ::: terms
 - {#t-a-rules} **Three rules**: one ACL per interface, per direction, per protocol; ACEs are processed top-down and the first match wins; an implicit deny is at the end.
   ع: القواعد الثلاث: ACL وحدة لكل منفذ ولكل اتجاه ولكل بروتوكول، والأسطر تتقرا من فوق لتحت وأول تطابق يفوز، وفي الآخر deny مخفي.
-- {#t-a-max} **ACLs per interface**: a dual-stack interface can have 4 ACLs: IPv4 in, IPv4 out, IPv6 in, IPv6 out.
-  ع: المنفذ اللي يشغّل IPv4 و IPv6 ياخذ لين 4 قوائم: IPv4 داخل وطالع، و IPv6 داخل وطالع.
+- {#t-a-max} **ACLs per interface**: 2 directions (in, out) × 2 protocols (IPv4, IPv6) = 4 ACLs.
+  ع: كل منفذ ياخذ لين 4 قوائم: اتجاهين (in و out) في بروتوكولين (IPv4 و IPv6).
 :::
 
 [[t-a-rules|القاعدة الأولى]] هي اللي تحل سؤال العدد: لكل منفذ قائمة لكل اتجاه (in و out) لكل بروتوكول (IPv4 و IPv6). يعني [[t-a-max|4 قوائم لكل منفذ]]، وتضرب في عدد المنافذ.
@@ -165,8 +166,8 @@ A: False. A standard ACL uses the source address only; the destination is used o
 ## الـ wildcard و host و any · Wildcard masks {#a-wildcard src="m04-acl-concepts.pdf:p9-p14; m02-ospf-config.pdf:p12; exams.pdf:p9"}
 
 ::: terms
-- {#t-a-wild} **Wildcard mask**: 32 bits like a subnet mask, but reversed: bit 0 = match this bit, bit 1 = ignore it.
-  ع: الـ wildcard mask مثل الـ subnet mask بس بالعكس: الصفر يعني «طابق هذا البت»، والواحد يعني «تجاهله».
+- {#t-a-wild} **Wildcard mask**: the mask used in ACL lines and in OSPF network commands to say which addresses match.
+  ع: الـ wildcard mask: القناع اللي نكتبه في أسطر الـ ACL وأوامر network في OSPF، ويحدد أي عناوين تطابق.
 - {#t-a-wcalc} **Wildcard shortcut**: wildcard = 255.255.255.255 − subnet mask. For /24: 255.255.255.255 − 255.255.255.0 = 0.0.0.255.
   ع: الطريقة السريعة: اطرح الـ subnet mask من 255.255.255.255، كل خانة لحالها. مثلاً /24 يطلع 0.0.0.255.
 - {#t-a-host} **host**: the keyword for wildcard 0.0.0.0 (match one address). host 192.168.1.1 = 192.168.1.1 0.0.0.0.
@@ -175,7 +176,7 @@ A: False. A standard ACL uses the source address only; the destination is used o
   ع: كلمة any بدل 255.255.255.255، يعني كل العناوين.
 :::
 
-الـ [[t-a-wild|wildcard]] هو اللي يحدد كم عنوان يطابق السطر. ما تحتاج تحوّل للـ binary في الاختبار: استخدم [[t-a-wcalc|الطرح من 255]]. ولجهاز واحد اكتب [[t-a-host|host]]، ولكل العناوين اكتب [[t-a-any|any]]. الحساب الكامل بالخطوات وتمرين تجربه بنفسك تلقاه في الملف العملي.
+الـ [[t-a-wild|wildcard]] هو اللي يحدد كم عنوان يطابق السطر. طريقته في الاختبار: [[t-a-wcalc|الطرح من 255]]. ولجهاز واحد اكتب [[t-a-host|host]]، ولكل العناوين اكتب [[t-a-any|any]]. الحساب الكامل بالخطوات وتمرين تجربه بنفسك تلقاه في الملف العملي.
 
 ::: ex
 الـ wildcard هو 0.0.0.255 للشبكة /24
@@ -203,7 +204,6 @@ label: SECURITY
 en: Network *Security*
 ar: أمن الشبكات: الهجمات والمخاطر
 block: CCNA-3 · Module 3
-badge: مصدر: الاختبارات فقط
 ---
 
 ## أنواع الهجمات · Types of attacks {#s-attacks keys="sec-attack-match,sec-access,sec-recon,sec-dos,sec-social" src="exams.pdf:p5,p10,p17,p29,p43,p48,p63,p79,p89 (no Module 3 slides)"}
@@ -384,8 +384,8 @@ block: CCNA-3 · Module 6
 ::: terms
 - {#t-n-static} **Static NAT**: a one-to-one mapping between an inside local and an inside global address, set by the administrator; it never changes. Useful for web servers that need a fixed address reachable from the internet.
   ع: الـ Static NAT: ربط عنوان داخلي بعنوان عام واحد، ثابت ما يتغيّر، والأدمن يحدده بنفسه. نستخدمه للسيرفرات اللي لازم عنوانها ثابت ويوصل لها الناس من الإنترنت، مثل سيرفر الويب حق الشركة.
-- {#t-n-dynamic} **Dynamic NAT**: uses a pool of public addresses and gives them out first-come, first-served. Still one-to-one; it needs enough public addresses for all users at the same time.
-  ع: الـ Dynamic NAT: عندنا مجموعة (pool) عناوين عامة، واللي يطلب أول ياخذ أول. لسا واحد مقابل واحد، فيحتاج عناوين تكفي كل المستخدمين بنفس الوقت.
+- {#t-n-dynamic} **Dynamic NAT**: uses a pool of public addresses and gives them out first-come, first-served. Still one-to-one.
+  ع: الـ Dynamic NAT: عندنا مجموعة (pool) عناوين عامة، واللي يطلب أول ياخذ أول. لسا واحد مقابل واحد.
 - {#t-n-pat} **PAT (Port Address Translation), also called NAT overload**: maps many private addresses to one public address (or a few). The router uses the source port number to know which translation each packet belongs to.
   ع: الـ PAT واسمه الثاني NAT overload: أجهزة كثيرة تطلع بعنوان عام واحد (أو كم عنوان). الراوتر يفرّق بينهم برقم البورت حق المصدر.
 - {#t-n-overload} **overload keyword**: added to ip nat inside source … to turn dynamic NAT into PAT.
@@ -425,12 +425,12 @@ block: CCNA-3 · Module 6
 ## وش يسوي NAT · What NAT is for {#n-what keys="nat-use,nat-subnet" src="m06-nat.pdf:p3-p5; exams.pdf:p30,p43,p49,p80"}
 
 ::: terms
-- {#t-n-private} **Private IPv4 addresses (RFC 1918)**: addresses used inside an organization; they cannot be routed on the internet.
-  ع: العناوين الخاصة: عناوين نستخدمها داخل الشركة بس، وما تمشي على الإنترنت.
+- {#t-n-private} **Private IP addresses**: the addresses used inside the network; NAT must translate them before they can access the internet.
+  ع: العناوين الخاصة: عناوين نستخدمها داخل الشبكة، ولازم NAT يترجمها عشان توصل للإنترنت.
 - {#t-n-use} **Primary use of NAT**: to conserve (save) public IPv4 addresses. NAT translates private inside addresses to public addresses when traffic goes to the internet.
   ع: أهم استخدام لـ NAT: نوفّر العناوين العامة. NAT يحوّل العناوين الخاصة لعناوين عامة لما الحركة تطلع للإنترنت.
-- {#t-n-border} **NAT router**: usually the border router of a stub network; it changes the source address of packets going out.
-  ع: راوتر الـ NAT: عادةً راوتر الحدود بين الشبكة والإنترنت، ويغيّر عنوان المصدر للباكيتات الطالعة.
+- {#t-n-border} **NAT router**: the border router (R2 in the exam figures); it changes the private source address to a public one.
+  ع: راوتر الـ NAT: راوتر الحدود (R2 في رسومات الاختبارات)، يبدّل عنوان المصدر الخاص بعنوان عام.
 - {#t-n-subnet} **Subnet**: a smaller part of a network, made by dividing an IP address range with a subnet mask.
   ع: الـ Subnet: جزء أصغر من الشبكة، نقسمه من نطاق العناوين باستخدام الـ subnet mask.
 :::
@@ -450,17 +450,17 @@ block: CCNA-3 · Module 6
 ## مميزات وعيوب NAT · Advantages and disadvantages {#n-pros keys="nat-adv-dis" src="m06-nat.pdf:p16-p17; exams.pdf:p6,p42,p62,p89"}
 
 ::: terms
-- {#t-n-adv} **NAT advantages**: saves public addresses; more flexible connections to the internet; the inside address plan stays the same; hides inside addresses.
-  ع: مميزات NAT: يوفّر العناوين العامة، ويعطي مرونة في الاتصال بالإنترنت، ويخلي عناوين الشبكة الداخلية ثابتة، ويخفي العناوين الداخلية.
-- {#t-n-dis} **NAT disadvantages**: adds forwarding delay; end-to-end addressing and end-to-end traceability are lost; makes tunneling protocols such as IPsec harder; can break services that start connections from outside or use UDP.
-  ع: عيوب NAT: يزيد التأخير، ونخسر العنوان الأصلي من الطرف للطرف ونخسر تتبّعه، ويصعّب بروتوكولات الأنفاق مثل IPsec، وممكن يخرّب خدمات تبدأ الاتصال من برّا أو تستخدم UDP.
+- {#t-n-adv} **NAT advantages**: conserves public IP addresses (many devices share one public address) and hides the internal addresses.
+  ع: مميزات NAT: يوفّر العناوين العامة، لأن أجهزة كثيرة تتشارك عنوان واحد، ويخفي العناوين الداخلية.
+- {#t-n-dis} **NAT disadvantages**: adds forwarding delay; end-to-end addressing and traceability are lost; some applications that need end-to-end connectivity have problems.
+  ع: عيوب NAT: يزيد التأخير، ونخسر العنوان الأصلي وتتبّعه من الطرف للطرف، وبعض التطبيقات اللي تحتاج end-to-end تتأثر.
 :::
 
 [[t-n-adv|الميزة الأهم]] توفير العناوين. و[[t-n-dis|أشهر عيب]] إن العنوان يتغيّر في الطريق، فنخسر الـ end-to-end، وكل باكيت تتأخر شوي لأن الراوتر يترجمها.
 
 ::: q nat-adv-dis
 - ميزة: يوفّر عناوين IPv4 العامة (ويخفي العناوين الداخلية).
-- عيب: يزيد تأخير التمرير، ونخسر الـ end-to-end addressing والتتبّع، وبعض التطبيقات (و IPsec) تتأثر.
+- عيب: يزيد تأخير التمرير، ونخسر الـ end-to-end addressing والتتبّع، وبعض التطبيقات تتأثر.
 :::
 
 ## العناوين الأربعة · NAT address types {#n-terms keys="nat-addresses" src="m06-nat.pdf:p6-p7; exams.pdf:p36,p61,p70"}
@@ -511,7 +511,6 @@ label: VPN
 en: VPN and *IPsec*
 ar: الشبكات الافتراضية الخاصة VPN و IPsec
 block: CCNA-3 · Module 8
-badge: مصدر: الاختبارات فقط
 ---
 
 ## نوعين VPN · Site-to-site vs remote access {#v-types keys="vpn-types,vpn-identify" src="exams.pdf:p11,p18,p24,p30,p37,p42,p49,p54,p62,p90,p94-p95 (no Module 8 slides)"}
@@ -553,8 +552,8 @@ badge: مصدر: الاختبارات فقط
   ع: الأمان: التشفير والتحقق من الهوية يحمون البيانات.
 - {#t-v-scal} **Scalability**: easy to add new sites and users.
   ع: التوسّع: سهل نضيف فروع ومستخدمين جدد.
-- {#t-v-compat} **Compatibility**: works with broadband technologies (DSL, cable).
-  ع: التوافق: يشتغل مع تقنيات الإنترنت العادية مثل DSL والكيبل.
+- {#t-v-compat} **Compatibility**: works with broadband technology.
+  ع: التوافق: يشتغل مع تقنيات الإنترنت العادية (broadband).
 - {#t-v-conf} **Confidentiality / integrity**: encryption gives confidentiality (nobody can read the data); hashing gives integrity (the data was not changed).
   ع: السرية والسلامة: التشفير يعطي سرية (ما أحد يقرا البيانات)، والهاش يعطي سلامة (البيانات ما تغيّرت).
 :::
@@ -662,12 +661,12 @@ R3(config-if)# ip ospf priority 255
 ::: terms
 - {#t-o-area} **OSPF area**: a group of routers that share the same link-state information in their LSDBs.
   ع: الـ area: مجموعة راوترات عندهم نفس معلومات حالة الروابط في الـ LSDB.
-- {#t-o-single} **Single-area OSPF**: all routers are in one area; best practice is area 0.
-  ع: OSPF بمنطقة وحدة: كل الراوترات في area وحدة، والأفضل تكون area 0.
-- {#t-o-multi} **Multiarea OSPF**: many areas in a hierarchy; every area must connect to the backbone area (area 0). Routers between areas are ABRs (Area Border Routers).
-  ع: OSPF بكذا منطقة: مناطق مرتّبة بشكل هرمي، وكل منطقة لازم تتصل بالـ backbone اللي هي area 0. والراوتر اللي بين منطقتين اسمه ABR.
-- {#t-o-multi-adv} **Multiarea advantages**: smaller routing tables (routes can be summarized between areas); less link-state update overhead (less CPU and memory); fewer SPF calculations, because a change stays inside its area (LSA flooding stops at the area border).
-  ع: مميزات تعدد المناطق: جداول توجيه أصغر، وحمل أقل على المعالج والذاكرة، وحسابات SPF أقل، لأن أي تغيير يظل داخل منطقته وما ينتشر برّاها.
+- {#t-o-single} **Single-area OSPF**: all routers belong to one area.
+  ع: OSPF بمنطقة وحدة: كل الراوترات في area وحدة.
+- {#t-o-multi} **Multiarea OSPF**: the network is divided into many areas connected to the backbone, area 0.
+  ع: OSPF بكذا منطقة: الشبكة مقسومة لمناطق، وكلها متصلة بالـ backbone اللي هي area 0.
+- {#t-o-multi-adv} **Multiarea advantages**: smaller routing tables and LSDB; less CPU and memory on the routers; LSA flooding stays inside each area, so a change affects one area only; easier to scale.
+  ع: مميزات تعدد المناطق: جداول توجيه و LSDB أصغر، وحمل أقل على المعالج والذاكرة، والـ LSAs تظل داخل كل منطقة فأي تغيير يأثر على منطقته بس، والشبكة تكبر بسهولة.
 - {#t-o-internal} **Internal router**: a router that has all its interfaces in the same area.
   ع: الراوتر الداخلي (internal router): كل منافذه في نفس الـ area.
 :::
@@ -677,46 +676,45 @@ R3(config-if)# ip ospf priority 255
 ::: q ospf-multiarea
 - جداول توجيه أصغر.
 - حمل أقل من تحديثات حالة الروابط (معالج وذاكرة أقل).
-- حسابات SPF أقل، لأن التغيير يظل داخل منطقته (الإغراق يوقف عند حدود المنطقة). وحدة منها تكفي للسؤال.
+- أي تغيير يظل داخل منطقته، لأن إغراق الـ LSAs يوقف عند حدودها. وحدة منها تكفي للسؤال.
 :::
 
 ::: q ospf-single-multi
-- Single-area: كل الراوترات في منطقة وحدة (area 0).
+- Single-area: كل الراوترات في منطقة وحدة.
 - Multiarea: الشبكة مقسومة لمناطق، وكلها متصلة بالـ backbone اللي هي area 0.
 :::
 
 ## الرسائل والجداول والحالات · Packets, databases and states {#o-packets keys="ospf-lsp,ospf-db,ospf-states" src="m01-ospf-concepts.pdf:p4-p5,p12,p16-p17; exams.pdf:p4,p23,p36"}
 
 ::: terms
-- {#t-o-hello} **Hello**: discovers neighbors and builds adjacencies (and elects the DR/BDR).
-  ع: الـ Hello: يكتشف الجيران ويبني العلاقات معهم، وبه يصير انتخاب الـ DR.
+- {#t-o-hello} **Hello**: discovers neighbors and builds adjacencies between them.
+  ع: الـ Hello: يكتشف الجيران ويبني العلاقات معهم.
 - {#t-o-dbd} **DBD (Database Description)**: checks database synchronization between routers.
   ع: الـ DBD: يتأكد إن قواعد البيانات متطابقة بين الراوترات.
 - {#t-o-lsr} **LSR (Link-State Request)**: requests specific link-state records from another router.
   ع: الـ LSR: يطلب معلومات معيّنة من راوتر ثاني.
-- {#t-o-lsu} **LSU (Link-State Update)**: sends the requested link-state records (LSUs carry LSAs).
-  ع: الـ LSU: يرسل المعلومات المطلوبة، وفيه الـ LSAs.
+- {#t-o-lsu} **LSU (Link-State Update)**: in the exam list, but it is the packet that is not used in the table.
+  ع: الـ LSU: موجود في قائمة السؤال، بس هو النوع الزايد اللي ما يُستخدم في الجدول.
 - {#t-o-lsack} **LSAck**: acknowledges the other packet types.
   ع: الـ LSAck: يأكّد استلام باقي الأنواع.
-- {#t-o-db} **Three databases**: adjacency database → neighbor table; link-state database (LSDB) → topology table; forwarding database → routing table.
-  ع: القواعد الثلاث: adjacency database تصير جدول الجيران، و LSDB تصير جدول الطوبولوجيا، و forwarding database تصير جدول التوجيه.
-- {#t-o-states} **OSPF states**: Down (no Hello received) → Init (Hello received) → Two-Way (two-way talk; DR/BDR election) → ExStart → Exchange (DBD packets) → Loading (LSR/LSU) → Full (the LSDB is fully synchronized).
-  ع: الحالات بالترتيب: Down ما وصله Hello، ثم Init وصله Hello، ثم Two-Way التواصل صار بالاتجاهين وفيها الانتخاب، ثم ExStart، ثم Exchange يتبادلون DBD، ثم Loading يطلبون ويرسلون LSR و LSU، ثم Full قاعدة البيانات متطابقة.
+- {#t-o-db} **Three databases**: link-state, forwarding and adjacency. The forwarding database creates the routing table; the adjacency database creates the neighbor table.
+  ع: القواعد الثلاث: link-state و forwarding و adjacency. الـ forwarding يطلع منها جدول التوجيه، والـ adjacency يطلع منها جدول الجيران.
+- {#t-o-states} **OSPF states**: Down (no Hello received) → Init (Hello received) → Two-Way → ExStart → Exchange (routers exchange DBD packets) → Loading → Full (the link-state database is fully synchronized).
+  ع: الحالات بالترتيب: Down ما وصل Hello، ثم Init وصل Hello، ثم Two-Way، ثم ExStart، ثم Exchange يتبادلون DBD، ثم Loading، ثم Full قاعدة البيانات متطابقة. والسؤال جا عن أربع: Down و Init و Exchange و Full.
 :::
 
-الرسائل الخمس قصة وحدة: [[t-o-hello|Hello]] يتعارفون، [[t-o-dbd|DBD]] يقارنون وش عند كل واحد، [[t-o-lsr|LSR]] يطلب اللي ناقصه، [[t-o-lsu|LSU]] يرسله، [[t-o-lsack|LSAck]] يأكّد. والرسائل هذي تبني [[t-o-db|ثلاث قواعد بيانات]]، وأهم سؤال: **جدول التوجيه يجي من forwarding database**. والجيران يمرون بـ[[t-o-states|الحالات]] من Down لين Full.
+كل رسالة لها كلمة تكشفها: [[t-o-hello|Hello]] = neighbors، [[t-o-dbd|DBD]] = synchronization، [[t-o-lsr|LSR]] = requests، [[t-o-lsack|LSAck]] = acknowledges، و[[t-o-lsu|LSU]] هو الزايد. وفي [[t-o-db|قواعد البيانات]] أهم سؤال: **جدول التوجيه يجي من forwarding database**. والجيران يمرون بـ[[t-o-states|الحالات]] من Down لين Full.
 
 ::: q ospf-lsp
 - Hello: يكتشف الجيران ويبني العلاقات.
 - DBD: يتأكد من تطابق قاعدة البيانات.
-- LSR: يطلب معلومات معيّنة. LSU: يرسلها. LSAck: يأكّد الاستلام.
+- LSR: يطلب معلومات معيّنة. LSAck: يأكّد الاستلام.
 - انتبه: فيه نوع واحد ما يُستخدم في الجدول (في Fall 2024/2025 هو LSU).
 :::
 
 ::: q ospf-db
 - جدول التوجيه (routing table) ← Forwarding database.
 - جدول الجيران ← Adjacency database.
-- (والـ topology table ← LSDB.)
 :::
 
 ::: q ospf-states
@@ -729,12 +727,12 @@ R3(config-if)# ip ospf priority 255
 ## الـ Router ID {#o-rid keys="ospf-rid" src="m01-ospf-concepts.pdf:p18; m02-ospf-config.pdf:p5-p7; exams.pdf:p88,p95"}
 
 ::: terms
-- {#t-o-rid} **Router ID**: a 32-bit number written like an IPv4 address that identifies each OSPF router. It is used in the DR election.
-  ع: الـ Router ID: رقم 32 بت مكتوب مثل عنوان IPv4، يميّز كل راوتر OSPF، ويُستخدم في انتخاب الـ DR.
+- {#t-o-rid} **Router ID**: a number written like an IP address that identifies each OSPF router. It is used in the DR election.
+  ع: الـ Router ID: رقم مكتوب مثل عنوان IP، يميّز كل راوتر OSPF، ويُستخدم في انتخاب الـ DR.
 - {#t-o-rid-order} **Router ID order**: 1) the router-id command; 2) else the highest IPv4 address of any loopback interface; 3) else the highest active IPv4 address of a physical interface.
   ع: ترتيب اختيار الـ Router ID: أول شي أمر router-id لو موجود، وإذا ما فيه أعلى عنوان loopback، وإذا ما فيه loopback أعلى عنوان منفذ فعلي شغّال.
-- {#t-o-loopback} **Loopback interface**: a virtual interface that is always up. A loopback beats every physical interface when OSPF picks the router ID.
-  ع: الـ loopback: منفذ وهمي دايماً شغّال. لو موجود، عنوانه يغلب أي منفذ فعلي في اختيار الـ Router ID.
+- {#t-o-loopback} **Loopback interface**: a loopback address is chosen before any physical interface address, even if it is smaller.
+  ع: الـ loopback: عنوانه ينختار قبل أي منفذ فعلي، حتى لو كان أصغر.
 :::
 
 [[t-o-rid-order|الترتيب]] هو كل السؤال: اليدوي أول، بعدين [[t-o-loopback|الـ loopback]] (حتى لو عنوانه أصغر من عنوان منفذ فعلي)، بعدين المنفذ الفعلي الأعلى.
@@ -769,15 +767,15 @@ block: CCNA-3 · Module 10
 ## الـ CDP والـ LLDP · Device discovery {#nm-cdp keys="cdp-purpose,cdp-layer,cdp-disable,cdp-security,lldp-vs-cdp" src="m10-netmgmt.pdf:p3-p11; exams.pdf:p43,p55-p56,p62,p70,p87"}
 
 ::: terms
-- {#t-m-cdp} **CDP (Cisco Discovery Protocol)**: a Cisco-only Layer 2 protocol that finds directly connected Cisco devices and shares their details: device ID, IP address, interface, platform, capabilities. It helps troubleshooting and drawing the network map. It is on by default.
-  ع: الـ CDP بروتوكول خاص بسيسكو في Layer 2، يكتشف أجهزة سيسكو المتصلة مباشرة ويعطيك تفاصيلها: الاسم والعنوان والمنفذ والموديل وقدراتها. يساعد في حل المشاكل ورسم خريطة الشبكة، وشغّال من نفسه.
-- {#t-m-nocdp} **no cdp enable**: interface command that stops CDP advertisements on that interface (no cdp run turns CDP off on the whole device).
-  ع: no cdp enable أمر على المنفذ يوقف رسائل CDP منه بس، و no cdp run يوقفه في الجهاز كله.
+- {#t-m-cdp} **CDP (Cisco Discovery Protocol)**: a Cisco-proprietary Layer 2 protocol that discovers directly connected Cisco devices and shares their details: device ID, IP address, interface, platform, capabilities. It helps troubleshooting and network mapping.
+  ع: الـ CDP بروتوكول خاص بسيسكو في Layer 2، يكتشف أجهزة سيسكو المتصلة مباشرة ويعطيك تفاصيلها: الاسم والعنوان والمنفذ والموديل وقدراتها. يساعد في حل المشاكل ورسم خريطة الشبكة.
+- {#t-m-nocdp} **no cdp enable**: the command that disables CDP on an interface.
+  ع: no cdp enable: الأمر اللي يوقف CDP على المنفذ.
 - {#t-m-cdprisk} **CDP security risk**: CDP sends device details (IP, IOS version, platform) that an attacker can collect. Turn it off on interfaces toward untrusted networks.
   ع: خطر الـ CDP: يرسل تفاصيل الجهاز، والمهاجم يقدر يجمعها. الحل نوقفه على المنافذ اللي تطل على شبكات ما نثق فيها.
-- {#t-m-cdpdetail} **show cdp neighbors detail**: also shows the neighbor's IP address (and IOS version), which show cdp neighbors does not show.
+- {#t-m-cdpdetail} **show cdp neighbors detail**: also shows the IP address of the neighbor, which show cdp neighbors does not show.
   ع: show cdp neighbors detail يعطيك زيادة عنوان IP حق الجار، وهذا ما يطلع في show cdp neighbors العادي.
-- {#t-m-lldp} **LLDP (Link Layer Discovery Protocol)**: a vendor-neutral discovery protocol like CDP (open standard IEEE 802.1AB), so it works with devices from many vendors.
+- {#t-m-lldp} **LLDP**: an open standard (IEEE 802.1AB) like CDP that works across multiple vendors.
   ع: الـ LLDP مثل CDP بس مفتوح لكل الشركات (IEEE 802.1AB)، فيشتغل مع أجهزة من أكثر من شركة.
 :::
 
@@ -842,10 +840,10 @@ R1(config-if)# no cdp enable
 ## الـ SNMP {#nm-snmp keys="snmp" src="m10-netmgmt.pdf:p21-p27; exams.pdf:p16,p56,p87,p94"}
 
 ::: terms
-- {#t-m-snmp} **SNMP**: an application-layer protocol that lets administrators monitor and manage network devices, find problems and plan for growth.
-  ع: الـ SNMP بروتوكول في طبقة التطبيقات، يخلي الأدمن يراقب أجهزة الشبكة ويديرها، ويلقى المشاكل، ويخطط للتوسّع.
-- {#t-m-manager} **SNMP manager**: part of the NMS; collects data with get and changes settings with set.
-  ع: الـ SNMP manager: جزء من نظام إدارة الشبكة، يجمع المعلومات بـ get ويغيّر الإعدادات بـ set.
+- {#t-m-snmp} **SNMP**: monitors, manages and configures network devices by exchanging management information.
+  ع: الـ SNMP يراقب أجهزة الشبكة ويديرها ويضبطها، عن طريق تبادل معلومات الإدارة.
+- {#t-m-manager} **SNMP manager**: the central system that requests and receives information.
+  ع: الـ SNMP manager: النظام المركزي اللي يطلب المعلومات ويستقبلها.
 - {#t-m-agent} **SNMP agent**: software on the managed device that collects and stores the device's data.
   ع: الـ SNMP agent: برنامج على الجهاز نفسه يجمع معلوماته ويخزّنها.
 - {#t-m-mib} **MIB (Management Information Base)**: the database on the device that stores its data.
@@ -865,17 +863,17 @@ R1(config-if)# no cdp enable
 ## الـ Syslog {#nm-syslog keys="syslog-central" src="m10-netmgmt.pdf:p33-p38; exams.pdf:p56"}
 
 ::: terms
-- {#t-m-syslog} **Syslog**: sends event messages from devices to a syslog server (UDP port 514), so you can collect, filter and read all events in one place.
-  ع: الـ Syslog يرسل رسائل الأحداث من الأجهزة لسيرفر syslog على UDP بورت 514، فتجمع كل الأحداث وتشوفها في مكان واحد.
+- {#t-m-syslog} **Syslog**: sends the logs of all devices to one place, so you see all system events together.
+  ع: الـ Syslog يجمع رسائل كل الأجهزة في مكان واحد، فتشوف كل الأحداث مع بعض.
 - {#t-sl-seq} **Sequence number (seq no)**: an optional number at the start of the message that orders the messages.
   ع: الـ seq no: رقم اختياري في بداية الرسالة يرتّب الرسائل.
 - {#t-sl-time} **Timestamp**: the date and time of the event (only if timestamps are turned on).
   ع: الـ timestamp: وقت وتاريخ الحدث، يطلع بس لو فعّلنا الوقت.
 - {#t-sl-fac} **Facility**: the service or part of the device that made the message, for example OSPF, LINK, SYS, IP. It comes right after the %.
   ع: الـ Facility: الخدمة أو الجزء اللي طلّع الرسالة، مثل OSPF و LINK و SYS. تجي بعد علامة % مباشرة.
-- {#t-sl-sev} **Severity**: a number from 0 (emergency) to 7 (debugging); a lower number means a more serious event.
-  ع: الـ Severity: رقم من 0 (طوارئ) إلى 7 (debugging). كل ما صغر الرقم كان الحدث أخطر.
-- {#t-sl-mnem} **MNEMONIC**: a short code word for the event, for example ADJCHG, CHANGED, UPDOWN. It comes after the severity number.
+- {#t-sl-sev} **Severity**: a number from 0 to 7; a lower number means a more serious event (0-2 critical, 3-5 errors/warnings, 6-7 information/debug).
+  ع: الـ Severity: رقم من 0 إلى 7. كل ما صغر الرقم كان الحدث أخطر.
+- {#t-sl-mnem} **MNEMONIC**: a short code word for the event, for example ADJCHG, CHANGED, NBRCHANGE. It comes after the severity number.
   ع: الـ MNEMONIC: كلمة قصيرة ترمز للحدث، مثل ADJCHG و CHANGED. تجي بعد رقم الـ severity.
 - {#t-sl-desc} **Description (message)**: the text after the last colon that explains the event.
   ع: الـ Description: النص اللي بعد آخر نقطتين، يشرح وش صار.
@@ -886,22 +884,17 @@ R1(config-if)# no cdp enable
 اضغط على أي جزء من الرسالة تحت ويقول لك وش اسمه:
 
 ::: syslog
-Module 10 example | %LINK-3-UPDOWN: Interface Port-channel1, changed state to up
+January 2025 | *Mar 1 11:52:42: %LINK-5-CHANGED: Interface GigabitEthernet0/0/0, changed state to administratively down
 :::
 
-| Severity | Name | Meaning |
+| Severity | Meaning | What to do |
 |---|---|---|
-| 0 | Emergency | System unusable |
-| 1 | Alert | Immediate action needed |
-| 2 | Critical | Critical condition |
-| 3 | Error | Error condition |
-| 4 | Warning | Warning condition |
-| 5 | Notification | Normal, but significant condition |
-| 6 | Informational | Informational message |
-| 7 | Debugging | Debugging message |
+| 0-2 | Emergencies / critical faults | Act immediately |
+| 3-5 | Errors / warnings | Investigate soon |
+| 6-7 | Informational / debug | Use for analysis |
 
 ::: q syslog-central
-- كل الأجهزة ترسل رسائلها لسيرفر syslog واحد، فتشوف كل الأحداث في مكان واحد وتربطها ببعض بسرعة.
+- كل الأجهزة ترسل رسائلها لمكان واحد، فتشوف كل الأحداث في مكان واحد وتربطها ببعض بسرعة.
 - الـ severity يرتّب الشغل: 0 إلى 2 أعطال خطيرة (تصرّف فوراً)، 3 إلى 5 أخطاء وتحذيرات (شيّك قريب)، 6 و 7 معلومات و debug (للتحليل).
 :::
 
@@ -917,7 +910,6 @@ label: WAN
 en: WAN *Concepts*
 ar: مفاهيم الشبكات الواسعة WAN
 block: CCNA-3 · Module 7
-badge: مصدر: الاختبارات فقط
 ---
 
 ## خطوط وتبديل WAN · WAN links and switching {#w-links keys="leased-lines,circuit-packet,p2p-mesh" src="exams.pdf:p11,p18,p36,p54,p80,p94 (no Module 7 slides)"}
@@ -1051,24 +1043,24 @@ block: CCNA-3 · Modules 9, 11–14
   ع: الـ bandwidth: كم بت ينرسل في الثانية.
 - {#t-x-cong} **Congestion**: when the demand for bandwidth is more than what is available. Packets wait in queues; when the queues are full, packets are dropped (packet loss).
   ع: الازدحام: لما الطلب على الباندويث أكثر من المتاح. الباكيتات تنتظر في طوابير، ولما تمتلي تنرمي، وهذا الـ packet loss.
-- {#t-x-delay} **Delay types**: code delay (fixed time to compress data at the source); packetization delay (fixed time to build the packet with its headers); queuing delay (variable, waiting in the queue); serialization delay (fixed time to put the frame on the wire); propagation delay (variable time for the frame to cross the links); de-jitter delay.
-  ع: أنواع التأخير: code delay وقت ثابت لضغط البيانات، و packetization وقت ثابت لتجهيز الباكيت بالهيدرز، و queuing وقت متغيّر في الطابور، و serialization وقت ثابت لحط الفريم على السلك، و propagation وقت متغيّر لعبور الخطوط، و de-jitter.
+- {#t-x-delay} **Delay types**: code delay (fixed time to compress data at the source); packetization delay (fixed time to add all the header information); serialization delay (fixed time to put the frame on the wire); propagation delay (variable time for the frame to cross the links).
+  ع: أنواع التأخير اللي جات: code delay وقت ثابت لضغط البيانات، و packetization وقت ثابت لتجهيز الباكيت بالهيدرز، و serialization وقت ثابت لحط الفريم على السلك، و propagation وقت متغيّر لعبور الخطوط.
 - {#t-x-jitter} **Jitter**: the variation in delay of the received packets.
   ع: الـ jitter: اختلاف التأخير من باكيت لباكيت.
-- {#t-x-voice} **Voice traffic**: smooth and predictable, very sensitive to delay and drops; latency no more than 150 ms, jitter no more than 30 ms, loss no more than 1%. It gets the highest priority (LLQ priority queue).
-  ع: الصوت: ثابت ومتوقع، ويتأثر جداً بالتأخير والفقد. التأخير لازم ما يزيد عن 150 مللي ثانية، وياخذ أعلى أولوية.
-- {#t-x-video} **Video traffic**: bursty, unpredictable, greedy (uses a lot of bandwidth), delay sensitive and drop sensitive. Course slide: latency should be no more than 400 ms.
-  ع: الفيديو: متقطّع وما تتوقعه، وياكل باندويث كثير، ويتأثر بالتأخير والفقد. والسلايد يقول التأخير لازم ما يزيد عن 400 مللي ثانية.
-- {#t-x-queue} **Queuing**: FIFO = one queue, all packets treated the same; WFQ = fair share for each flow; CBWFQ = classes defined by the admin; LLQ = CBWFQ + a strict priority queue (Cisco: voice only).
-  ع: الطوابير: FIFO طابور واحد والكل سواسية، و WFQ يقسم بعدل بين التدفقات، و CBWFQ فئات يحددها الأدمن، و LLQ مثل CBWFQ ومعه طابور أولوية للصوت.
-- {#t-x-models} **QoS models**: best effort (no QoS at all, most scalable); IntServ (end-to-end guarantee with RSVP, not scalable); DiffServ (classes, scalable, no absolute guarantee).
-  ع: نماذج الـ QoS: best effort ما فيه QoS أصلاً، و IntServ يضمن من الطرف للطرف بس ما يتوسّع، و DiffServ يقسم لفئات ويتوسّع بس بدون ضمان مطلق.
+- {#t-x-voice} **Voice traffic**: sensitive to latency; it gets the most preferential treatment, and Cisco recommends it for the priority queue in LLQ.
+  ع: الصوت: يتأثر بالتأخير، وياخذ أعلى أولوية، وسيسكو تنصح تحطه في طابور الأولوية في LLQ.
+- {#t-x-video} **Video traffic**: bursty and delay sensitive; it does not consume few network resources.
+  ع: الفيديو: متقطّع (bursty)، ويتأثر بالتأخير، وياكل موارد كثيرة من الشبكة.
+- {#t-x-queue} **Queuing**: FIFO = one queue, packets go out in the order of arrival, all treated equally; LLQ = has a strict priority queue for voice.
+  ع: الطوابير اللي جا عنها سؤال: FIFO طابور واحد واللي يجي أول يطلع أول والكل سواسية، و LLQ فيه طابور أولوية للصوت.
+- {#t-x-models} **Best effort**: the QoS model that requires no special QoS mechanisms.
+  ع: الـ best effort: نموذج QoS ما يحتاج أي إعداد خاص.
 :::
 
 [[t-x-cong|الازدحام]] هو أصل المشكلة: الباكيتات تنتظر فيصير تأخير، والتأخير يتغيّر فيصير [[t-x-jitter|jitter]]، والطابور يمتلي فيصير فقد. والـ QoS يرتّب مين يطلع أول. [[t-x-voice|الصوت]] أهم شي، وبعده [[t-x-video|الفيديو]]، وطرق الترتيب هي [[t-x-queue|الطوابير]].
 
 ::: q qos-video
-- خصائص الفيديو: bursty (نعم)، يستهلك موارد قليلة (لا، هو greedy)، حساس للتأخير (نعم).
+- خصائص الفيديو: bursty (نعم)، يستهلك موارد قليلة (لا)، حساس للتأخير (نعم).
 - «يتحمّل تأخير لين 400 ms»: انظر الملاحظة تحت، المفتاح قال لا والسلايد يقول 400 هو الحد الأعلى.
 :::
 
@@ -1076,7 +1068,7 @@ block: CCNA-3 · Modules 9, 11–14
 Q: May 2024: "Video traffic: it can tolerate latency up to 400 ms" — Yes or No?
 A: ⚠ راجع. The key says No. The Module 9 slide says video "latency should be no more than 400 ms", which reads as Yes (400 ms is the limit it can tolerate).
 
-اكتب جواب المفتاح (No) في الاختبار لأن هذا اللي يصحّح عليه المصحح، بس اعرف القراءة الثانية: [[t-x-video|السلايد]] يقول إن 400 مللي ثانية هو الحد الأعلى للتأخير، يعني الفيديو يتحمّل لين 400. المفتاح غالباً قصد إن الفيديو «delay sensitive» وما يتحمّل التأخير مثل البيانات. ما نختار وحدة ونسكت: الاثنين مكتوبين هنا.
+اكتب جواب المفتاح (No) في الاختبار لأن هذا اللي يصحّح عليه المصحح، بس اعرف القراءة الثانية: السلايد يقول إن 400 مللي ثانية هو الحد الأعلى للتأخير، يعني الفيديو يتحمّل لين 400. المفتاح غالباً قصد إن الفيديو «delay sensitive» وما يتحمّل التأخير مثل البيانات. ما نختار وحدة ونسكت: الاثنين مكتوبين هنا.
 :::
 
 ::: q qos-terms
@@ -1380,7 +1372,6 @@ label: STATIC ROUTES
 en: Static *Routing*
 ar: التوجيه الثابت والـ default route
 block: CCNA-2 · Modules 15–16
-badge: مصدر: الاختبارات فقط
 ---
 
 ## التوجيه الثابت · Static and default routes {#r-static keys="static-default,static-stub,static-full,static-why" src="exams.pdf:p87-p88; m02-ospf-config.pdf:p51 (no CCNA-2 slides)"}
@@ -1597,14 +1588,14 @@ A: %FACILITY-SEVERITY-MNEMONIC: description
 ::: terms
 - {#t-p-modes} **IOS modes**: User EXEC (R1>), Privileged EXEC (R1#), Global config (R1(config)#), Router config (R1(config-router)#), Interface config (R1(config-if)#). enable goes from > to #; configure terminal goes from # to (config)#.
   ع: المودات: User EXEC علامته >، و Privileged علامته #، و Global config علامته (config)#، و Router config علامته (config-router)#، و Interface config علامته (config-if)#. أمر enable ينقلك من > إلى #، و configure terminal من # إلى (config)#.
-- {#t-p-routerospf} **router ospf process-id**: global configuration command that starts OSPF and enters router configuration mode. The process ID (1-65535) is local to the router.
-  ع: router ospf مع رقم العملية: أمر global يشغّل OSPF ويدخلك router configuration mode. ورقم العملية محلي للراوتر.
+- {#t-p-routerospf} **router ospf process-id**: global configuration command that starts OSPF and enters router configuration mode. The process ID is given in the question.
+  ع: router ospf مع رقم العملية: أمر global يشغّل OSPF ويدخلك router configuration mode. ورقم العملية تاخذه من السؤال.
 - {#t-p-network} **network address wildcard area id**: router configuration command that turns on OSPF on the interfaces in that network and advertises it.
   ع: أمر network مع العنوان والـ wildcard والـ area: يشغّل OSPF على المنافذ اللي في هذي الشبكة ويعلنها.
 - {#t-p-passive} **passive-interface**: router configuration command that stops OSPF messages (Hellos) on an interface; the network is still advertised. Used on LAN interfaces with no OSPF neighbors.
   ع: passive-interface يوقف رسائل OSPF على المنفذ، والشبكة تظل معلنة. نستخدمه على منافذ الـ LAN اللي ما فيها راوترات.
-- {#t-p-rid} **router-id a.b.c.d**: router configuration command that sets the router ID by hand (the recommended way).
-  ع: router-id يحدد الـ Router ID بيدك، وهي الطريقة المفضلة.
+- {#t-p-rid} **router-id a.b.c.d**: router configuration command that sets the router ID by hand (it has the highest priority).
+  ع: router-id يحدد الـ Router ID بيدك، وله أعلى أولوية.
 :::
 
 أول شي شيّك [[t-p-modes|المود]] في الملاحظة، وكل مود له علامة في الـ prompt. بعدين [[t-p-routerospf|router ospf]] يدخلك وضع الراوتر، وفيه تكتب [[t-p-rid|router-id]] و[[t-p-network|network]] و[[t-p-passive|passive-interface]].
@@ -2209,9 +2200,9 @@ A: ⚠ تصحيح: the number in ip access-group must match the ACL: ip access-g
 
 ::: fix
 Q: Fall 2021/2022 (3B) and Sep 2022-2023 (ACL 100): the keys apply extended ACLs on the router of the destination. Doesn't that break "extended → close to the source"?
-A: The keys are acceptable here, but say why. In both questions the sources sit on two or three different routers and the policy protects one destination, so one ACL near the destination replaces several ACLs near each source. The module's placement factors allow this ("easier to implement an ACL at the destination", "organizational control"); the cost is wasted bandwidth. The same paper's ACL 101 (one source network) follows the rule: R4 G0/0 in.
+A: The keys are acceptable here, but say why. In both questions the sources sit on two or three different routers and the policy protects one destination, so one ACL near the destination replaces several ACLs near each source. The cost is some wasted bandwidth. The same paper's ACL 101 (one source network) follows the rule: R4 G0/0 in.
 
-القاعدة [[t-a-place-ext|عند المصدر]] هي الأصل. بس السلايد يقول إن المكان يعتمد بعد على سهولة الإعداد: لو المصادر كثيرة ومتفرقة، قائمة وحدة عند الوجهة أسهل من قائمة على كل راوتر. فلو سألك «وين؟» في سؤال زي هذا، اكتب جواب المفتاح والسبب: «one ACL covers all the sources».
+القاعدة [[t-a-place-ext|عند المصدر]] هي الأصل. بس لو المصادر كثيرة ومتفرقة، قائمة وحدة عند الوجهة أسهل من قائمة على كل راوتر. فلو سألك «وين؟» في سؤال زي هذا، اكتب جواب المفتاح والسبب: «one ACL covers all the sources».
 :::
 
 ### تصحيح الـ ACL · Troubleshoot an ACL {#p-acl-trouble keys="acl-troubleshoot" src="exams.pdf:p33,p38-p40,p45-p46,p65-p66"}
@@ -2261,12 +2252,13 @@ R2(config-if)# ip access-group 105 out
 :::
 
 ```cli
-R3(config)# ip access-list extended 130
-R3(config-ext-nacl)# no 10
-R3(config-ext-nacl)# 10 permit tcp host 192.168.11.10 host 192.168.31.12 eq telnet
+R3(config)# no access-list 130
+R3(config)# access-list 130 permit tcp host 192.168.11.10 host 192.168.31.12 eq telnet
+R3(config)# access-list 130 deny tcp host 192.168.11.10 any eq telnet
+R3(config)# access-list 130 permit ip any any
 ```
 
-المفتاح كتب القائمة كاملة من جديد، وهذا بعد صح. والطريقة اللي فوق من Module 5: تمسح السطر برقمه (no 10) وتكتبه من جديد.
+نفس حل المفتاح: تكتب القائمة من جديد بالوجهة الصحيحة.
 
 **January 2023: رقم القائمة غلط.** المنفذ عليه 103، والأسطر تحت 105.
 

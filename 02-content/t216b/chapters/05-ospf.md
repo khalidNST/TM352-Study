@@ -56,12 +56,12 @@ R3(config-if)# ip ospf priority 255
 ::: terms
 - {#t-o-area} **OSPF area**: a group of routers that share the same link-state information in their LSDBs.
   ع: الـ area: مجموعة راوترات عندهم نفس معلومات حالة الروابط في الـ LSDB.
-- {#t-o-single} **Single-area OSPF**: all routers are in one area; best practice is area 0.
-  ع: OSPF بمنطقة وحدة: كل الراوترات في area وحدة، والأفضل تكون area 0.
-- {#t-o-multi} **Multiarea OSPF**: many areas in a hierarchy; every area must connect to the backbone area (area 0). Routers between areas are ABRs (Area Border Routers).
-  ع: OSPF بكذا منطقة: مناطق مرتّبة بشكل هرمي، وكل منطقة لازم تتصل بالـ backbone اللي هي area 0. والراوتر اللي بين منطقتين اسمه ABR.
-- {#t-o-multi-adv} **Multiarea advantages**: smaller routing tables (routes can be summarized between areas); less link-state update overhead (less CPU and memory); fewer SPF calculations, because a change stays inside its area (LSA flooding stops at the area border).
-  ع: مميزات تعدد المناطق: جداول توجيه أصغر، وحمل أقل على المعالج والذاكرة، وحسابات SPF أقل، لأن أي تغيير يظل داخل منطقته وما ينتشر برّاها.
+- {#t-o-single} **Single-area OSPF**: all routers belong to one area.
+  ع: OSPF بمنطقة وحدة: كل الراوترات في area وحدة.
+- {#t-o-multi} **Multiarea OSPF**: the network is divided into many areas connected to the backbone, area 0.
+  ع: OSPF بكذا منطقة: الشبكة مقسومة لمناطق، وكلها متصلة بالـ backbone اللي هي area 0.
+- {#t-o-multi-adv} **Multiarea advantages**: smaller routing tables and LSDB; less CPU and memory on the routers; LSA flooding stays inside each area, so a change affects one area only; easier to scale.
+  ع: مميزات تعدد المناطق: جداول توجيه و LSDB أصغر، وحمل أقل على المعالج والذاكرة، والـ LSAs تظل داخل كل منطقة فأي تغيير يأثر على منطقته بس، والشبكة تكبر بسهولة.
 - {#t-o-internal} **Internal router**: a router that has all its interfaces in the same area.
   ع: الراوتر الداخلي (internal router): كل منافذه في نفس الـ area.
 :::
@@ -71,46 +71,45 @@ R3(config-if)# ip ospf priority 255
 ::: q ospf-multiarea
 - جداول توجيه أصغر.
 - حمل أقل من تحديثات حالة الروابط (معالج وذاكرة أقل).
-- حسابات SPF أقل، لأن التغيير يظل داخل منطقته (الإغراق يوقف عند حدود المنطقة). وحدة منها تكفي للسؤال.
+- أي تغيير يظل داخل منطقته، لأن إغراق الـ LSAs يوقف عند حدودها. وحدة منها تكفي للسؤال.
 :::
 
 ::: q ospf-single-multi
-- Single-area: كل الراوترات في منطقة وحدة (area 0).
+- Single-area: كل الراوترات في منطقة وحدة.
 - Multiarea: الشبكة مقسومة لمناطق، وكلها متصلة بالـ backbone اللي هي area 0.
 :::
 
 ## الرسائل والجداول والحالات · Packets, databases and states {#o-packets keys="ospf-lsp,ospf-db,ospf-states" src="m01-ospf-concepts.pdf:p4-p5,p12,p16-p17; exams.pdf:p4,p23,p36"}
 
 ::: terms
-- {#t-o-hello} **Hello**: discovers neighbors and builds adjacencies (and elects the DR/BDR).
-  ع: الـ Hello: يكتشف الجيران ويبني العلاقات معهم، وبه يصير انتخاب الـ DR.
+- {#t-o-hello} **Hello**: discovers neighbors and builds adjacencies between them.
+  ع: الـ Hello: يكتشف الجيران ويبني العلاقات معهم.
 - {#t-o-dbd} **DBD (Database Description)**: checks database synchronization between routers.
   ع: الـ DBD: يتأكد إن قواعد البيانات متطابقة بين الراوترات.
 - {#t-o-lsr} **LSR (Link-State Request)**: requests specific link-state records from another router.
   ع: الـ LSR: يطلب معلومات معيّنة من راوتر ثاني.
-- {#t-o-lsu} **LSU (Link-State Update)**: sends the requested link-state records (LSUs carry LSAs).
-  ع: الـ LSU: يرسل المعلومات المطلوبة، وفيه الـ LSAs.
+- {#t-o-lsu} **LSU (Link-State Update)**: in the exam list, but it is the packet that is not used in the table.
+  ع: الـ LSU: موجود في قائمة السؤال، بس هو النوع الزايد اللي ما يُستخدم في الجدول.
 - {#t-o-lsack} **LSAck**: acknowledges the other packet types.
   ع: الـ LSAck: يأكّد استلام باقي الأنواع.
-- {#t-o-db} **Three databases**: adjacency database → neighbor table; link-state database (LSDB) → topology table; forwarding database → routing table.
-  ع: القواعد الثلاث: adjacency database تصير جدول الجيران، و LSDB تصير جدول الطوبولوجيا، و forwarding database تصير جدول التوجيه.
-- {#t-o-states} **OSPF states**: Down (no Hello received) → Init (Hello received) → Two-Way (two-way talk; DR/BDR election) → ExStart → Exchange (DBD packets) → Loading (LSR/LSU) → Full (the LSDB is fully synchronized).
-  ع: الحالات بالترتيب: Down ما وصله Hello، ثم Init وصله Hello، ثم Two-Way التواصل صار بالاتجاهين وفيها الانتخاب، ثم ExStart، ثم Exchange يتبادلون DBD، ثم Loading يطلبون ويرسلون LSR و LSU، ثم Full قاعدة البيانات متطابقة.
+- {#t-o-db} **Three databases**: link-state, forwarding and adjacency. The forwarding database creates the routing table; the adjacency database creates the neighbor table.
+  ع: القواعد الثلاث: link-state و forwarding و adjacency. الـ forwarding يطلع منها جدول التوجيه، والـ adjacency يطلع منها جدول الجيران.
+- {#t-o-states} **OSPF states**: Down (no Hello received) → Init (Hello received) → Two-Way → ExStart → Exchange (routers exchange DBD packets) → Loading → Full (the link-state database is fully synchronized).
+  ع: الحالات بالترتيب: Down ما وصل Hello، ثم Init وصل Hello، ثم Two-Way، ثم ExStart، ثم Exchange يتبادلون DBD، ثم Loading، ثم Full قاعدة البيانات متطابقة. والسؤال جا عن أربع: Down و Init و Exchange و Full.
 :::
 
-الرسائل الخمس قصة وحدة: [[t-o-hello|Hello]] يتعارفون، [[t-o-dbd|DBD]] يقارنون وش عند كل واحد، [[t-o-lsr|LSR]] يطلب اللي ناقصه، [[t-o-lsu|LSU]] يرسله، [[t-o-lsack|LSAck]] يأكّد. والرسائل هذي تبني [[t-o-db|ثلاث قواعد بيانات]]، وأهم سؤال: **جدول التوجيه يجي من forwarding database**. والجيران يمرون بـ[[t-o-states|الحالات]] من Down لين Full.
+كل رسالة لها كلمة تكشفها: [[t-o-hello|Hello]] = neighbors، [[t-o-dbd|DBD]] = synchronization، [[t-o-lsr|LSR]] = requests، [[t-o-lsack|LSAck]] = acknowledges، و[[t-o-lsu|LSU]] هو الزايد. وفي [[t-o-db|قواعد البيانات]] أهم سؤال: **جدول التوجيه يجي من forwarding database**. والجيران يمرون بـ[[t-o-states|الحالات]] من Down لين Full.
 
 ::: q ospf-lsp
 - Hello: يكتشف الجيران ويبني العلاقات.
 - DBD: يتأكد من تطابق قاعدة البيانات.
-- LSR: يطلب معلومات معيّنة. LSU: يرسلها. LSAck: يأكّد الاستلام.
+- LSR: يطلب معلومات معيّنة. LSAck: يأكّد الاستلام.
 - انتبه: فيه نوع واحد ما يُستخدم في الجدول (في Fall 2024/2025 هو LSU).
 :::
 
 ::: q ospf-db
 - جدول التوجيه (routing table) ← Forwarding database.
 - جدول الجيران ← Adjacency database.
-- (والـ topology table ← LSDB.)
 :::
 
 ::: q ospf-states
@@ -123,12 +122,12 @@ R3(config-if)# ip ospf priority 255
 ## الـ Router ID {#o-rid keys="ospf-rid" src="m01-ospf-concepts.pdf:p18; m02-ospf-config.pdf:p5-p7; exams.pdf:p88,p95"}
 
 ::: terms
-- {#t-o-rid} **Router ID**: a 32-bit number written like an IPv4 address that identifies each OSPF router. It is used in the DR election.
-  ع: الـ Router ID: رقم 32 بت مكتوب مثل عنوان IPv4، يميّز كل راوتر OSPF، ويُستخدم في انتخاب الـ DR.
+- {#t-o-rid} **Router ID**: a number written like an IP address that identifies each OSPF router. It is used in the DR election.
+  ع: الـ Router ID: رقم مكتوب مثل عنوان IP، يميّز كل راوتر OSPF، ويُستخدم في انتخاب الـ DR.
 - {#t-o-rid-order} **Router ID order**: 1) the router-id command; 2) else the highest IPv4 address of any loopback interface; 3) else the highest active IPv4 address of a physical interface.
   ع: ترتيب اختيار الـ Router ID: أول شي أمر router-id لو موجود، وإذا ما فيه أعلى عنوان loopback، وإذا ما فيه loopback أعلى عنوان منفذ فعلي شغّال.
-- {#t-o-loopback} **Loopback interface**: a virtual interface that is always up. A loopback beats every physical interface when OSPF picks the router ID.
-  ع: الـ loopback: منفذ وهمي دايماً شغّال. لو موجود، عنوانه يغلب أي منفذ فعلي في اختيار الـ Router ID.
+- {#t-o-loopback} **Loopback interface**: a loopback address is chosen before any physical interface address, even if it is smaller.
+  ع: الـ loopback: عنوانه ينختار قبل أي منفذ فعلي، حتى لو كان أصغر.
 :::
 
 [[t-o-rid-order|الترتيب]] هو كل السؤال: اليدوي أول، بعدين [[t-o-loopback|الـ loopback]] (حتى لو عنوانه أصغر من عنوان منفذ فعلي)، بعدين المنفذ الفعلي الأعلى.

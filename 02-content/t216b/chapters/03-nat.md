@@ -14,8 +14,8 @@ block: CCNA-3 · Module 6
 ::: terms
 - {#t-n-static} **Static NAT**: a one-to-one mapping between an inside local and an inside global address, set by the administrator; it never changes. Useful for web servers that need a fixed address reachable from the internet.
   ع: الـ Static NAT: ربط عنوان داخلي بعنوان عام واحد، ثابت ما يتغيّر، والأدمن يحدده بنفسه. نستخدمه للسيرفرات اللي لازم عنوانها ثابت ويوصل لها الناس من الإنترنت، مثل سيرفر الويب حق الشركة.
-- {#t-n-dynamic} **Dynamic NAT**: uses a pool of public addresses and gives them out first-come, first-served. Still one-to-one; it needs enough public addresses for all users at the same time.
-  ع: الـ Dynamic NAT: عندنا مجموعة (pool) عناوين عامة، واللي يطلب أول ياخذ أول. لسا واحد مقابل واحد، فيحتاج عناوين تكفي كل المستخدمين بنفس الوقت.
+- {#t-n-dynamic} **Dynamic NAT**: uses a pool of public addresses and gives them out first-come, first-served. Still one-to-one.
+  ع: الـ Dynamic NAT: عندنا مجموعة (pool) عناوين عامة، واللي يطلب أول ياخذ أول. لسا واحد مقابل واحد.
 - {#t-n-pat} **PAT (Port Address Translation), also called NAT overload**: maps many private addresses to one public address (or a few). The router uses the source port number to know which translation each packet belongs to.
   ع: الـ PAT واسمه الثاني NAT overload: أجهزة كثيرة تطلع بعنوان عام واحد (أو كم عنوان). الراوتر يفرّق بينهم برقم البورت حق المصدر.
 - {#t-n-overload} **overload keyword**: added to ip nat inside source … to turn dynamic NAT into PAT.
@@ -55,12 +55,12 @@ block: CCNA-3 · Module 6
 ## وش يسوي NAT · What NAT is for {#n-what keys="nat-use,nat-subnet" src="m06-nat.pdf:p3-p5; exams.pdf:p30,p43,p49,p80"}
 
 ::: terms
-- {#t-n-private} **Private IPv4 addresses (RFC 1918)**: addresses used inside an organization; they cannot be routed on the internet.
-  ع: العناوين الخاصة: عناوين نستخدمها داخل الشركة بس، وما تمشي على الإنترنت.
+- {#t-n-private} **Private IP addresses**: the addresses used inside the network; NAT must translate them before they can access the internet.
+  ع: العناوين الخاصة: عناوين نستخدمها داخل الشبكة، ولازم NAT يترجمها عشان توصل للإنترنت.
 - {#t-n-use} **Primary use of NAT**: to conserve (save) public IPv4 addresses. NAT translates private inside addresses to public addresses when traffic goes to the internet.
   ع: أهم استخدام لـ NAT: نوفّر العناوين العامة. NAT يحوّل العناوين الخاصة لعناوين عامة لما الحركة تطلع للإنترنت.
-- {#t-n-border} **NAT router**: usually the border router of a stub network; it changes the source address of packets going out.
-  ع: راوتر الـ NAT: عادةً راوتر الحدود بين الشبكة والإنترنت، ويغيّر عنوان المصدر للباكيتات الطالعة.
+- {#t-n-border} **NAT router**: the border router (R2 in the exam figures); it changes the private source address to a public one.
+  ع: راوتر الـ NAT: راوتر الحدود (R2 في رسومات الاختبارات)، يبدّل عنوان المصدر الخاص بعنوان عام.
 - {#t-n-subnet} **Subnet**: a smaller part of a network, made by dividing an IP address range with a subnet mask.
   ع: الـ Subnet: جزء أصغر من الشبكة، نقسمه من نطاق العناوين باستخدام الـ subnet mask.
 :::
@@ -80,17 +80,17 @@ block: CCNA-3 · Module 6
 ## مميزات وعيوب NAT · Advantages and disadvantages {#n-pros keys="nat-adv-dis" src="m06-nat.pdf:p16-p17; exams.pdf:p6,p42,p62,p89"}
 
 ::: terms
-- {#t-n-adv} **NAT advantages**: saves public addresses; more flexible connections to the internet; the inside address plan stays the same; hides inside addresses.
-  ع: مميزات NAT: يوفّر العناوين العامة، ويعطي مرونة في الاتصال بالإنترنت، ويخلي عناوين الشبكة الداخلية ثابتة، ويخفي العناوين الداخلية.
-- {#t-n-dis} **NAT disadvantages**: adds forwarding delay; end-to-end addressing and end-to-end traceability are lost; makes tunneling protocols such as IPsec harder; can break services that start connections from outside or use UDP.
-  ع: عيوب NAT: يزيد التأخير، ونخسر العنوان الأصلي من الطرف للطرف ونخسر تتبّعه، ويصعّب بروتوكولات الأنفاق مثل IPsec، وممكن يخرّب خدمات تبدأ الاتصال من برّا أو تستخدم UDP.
+- {#t-n-adv} **NAT advantages**: conserves public IP addresses (many devices share one public address) and hides the internal addresses.
+  ع: مميزات NAT: يوفّر العناوين العامة، لأن أجهزة كثيرة تتشارك عنوان واحد، ويخفي العناوين الداخلية.
+- {#t-n-dis} **NAT disadvantages**: adds forwarding delay; end-to-end addressing and traceability are lost; some applications that need end-to-end connectivity have problems.
+  ع: عيوب NAT: يزيد التأخير، ونخسر العنوان الأصلي وتتبّعه من الطرف للطرف، وبعض التطبيقات اللي تحتاج end-to-end تتأثر.
 :::
 
 [[t-n-adv|الميزة الأهم]] توفير العناوين. و[[t-n-dis|أشهر عيب]] إن العنوان يتغيّر في الطريق، فنخسر الـ end-to-end، وكل باكيت تتأخر شوي لأن الراوتر يترجمها.
 
 ::: q nat-adv-dis
 - ميزة: يوفّر عناوين IPv4 العامة (ويخفي العناوين الداخلية).
-- عيب: يزيد تأخير التمرير، ونخسر الـ end-to-end addressing والتتبّع، وبعض التطبيقات (و IPsec) تتأثر.
+- عيب: يزيد تأخير التمرير، ونخسر الـ end-to-end addressing والتتبّع، وبعض التطبيقات تتأثر.
 :::
 
 ## العناوين الأربعة · NAT address types {#n-terms keys="nat-addresses" src="m06-nat.pdf:p6-p7; exams.pdf:p36,p61,p70"}

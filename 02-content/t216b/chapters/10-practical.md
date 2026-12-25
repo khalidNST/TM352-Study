@@ -168,14 +168,14 @@ A: %FACILITY-SEVERITY-MNEMONIC: description
 ::: terms
 - {#t-p-modes} **IOS modes**: User EXEC (R1>), Privileged EXEC (R1#), Global config (R1(config)#), Router config (R1(config-router)#), Interface config (R1(config-if)#). enable goes from > to #; configure terminal goes from # to (config)#.
   ع: المودات: User EXEC علامته >، و Privileged علامته #، و Global config علامته (config)#، و Router config علامته (config-router)#، و Interface config علامته (config-if)#. أمر enable ينقلك من > إلى #، و configure terminal من # إلى (config)#.
-- {#t-p-routerospf} **router ospf process-id**: global configuration command that starts OSPF and enters router configuration mode. The process ID (1-65535) is local to the router.
-  ع: router ospf مع رقم العملية: أمر global يشغّل OSPF ويدخلك router configuration mode. ورقم العملية محلي للراوتر.
+- {#t-p-routerospf} **router ospf process-id**: global configuration command that starts OSPF and enters router configuration mode. The process ID is given in the question.
+  ع: router ospf مع رقم العملية: أمر global يشغّل OSPF ويدخلك router configuration mode. ورقم العملية تاخذه من السؤال.
 - {#t-p-network} **network address wildcard area id**: router configuration command that turns on OSPF on the interfaces in that network and advertises it.
   ع: أمر network مع العنوان والـ wildcard والـ area: يشغّل OSPF على المنافذ اللي في هذي الشبكة ويعلنها.
 - {#t-p-passive} **passive-interface**: router configuration command that stops OSPF messages (Hellos) on an interface; the network is still advertised. Used on LAN interfaces with no OSPF neighbors.
   ع: passive-interface يوقف رسائل OSPF على المنفذ، والشبكة تظل معلنة. نستخدمه على منافذ الـ LAN اللي ما فيها راوترات.
-- {#t-p-rid} **router-id a.b.c.d**: router configuration command that sets the router ID by hand (the recommended way).
-  ع: router-id يحدد الـ Router ID بيدك، وهي الطريقة المفضلة.
+- {#t-p-rid} **router-id a.b.c.d**: router configuration command that sets the router ID by hand (it has the highest priority).
+  ع: router-id يحدد الـ Router ID بيدك، وله أعلى أولوية.
 :::
 
 أول شي شيّك [[t-p-modes|المود]] في الملاحظة، وكل مود له علامة في الـ prompt. بعدين [[t-p-routerospf|router ospf]] يدخلك وضع الراوتر، وفيه تكتب [[t-p-rid|router-id]] و[[t-p-network|network]] و[[t-p-passive|passive-interface]].
@@ -780,9 +780,9 @@ A: ⚠ تصحيح: the number in ip access-group must match the ACL: ip access-g
 
 ::: fix
 Q: Fall 2021/2022 (3B) and Sep 2022-2023 (ACL 100): the keys apply extended ACLs on the router of the destination. Doesn't that break "extended → close to the source"?
-A: The keys are acceptable here, but say why. In both questions the sources sit on two or three different routers and the policy protects one destination, so one ACL near the destination replaces several ACLs near each source. The module's placement factors allow this ("easier to implement an ACL at the destination", "organizational control"); the cost is wasted bandwidth. The same paper's ACL 101 (one source network) follows the rule: R4 G0/0 in.
+A: The keys are acceptable here, but say why. In both questions the sources sit on two or three different routers and the policy protects one destination, so one ACL near the destination replaces several ACLs near each source. The cost is some wasted bandwidth. The same paper's ACL 101 (one source network) follows the rule: R4 G0/0 in.
 
-القاعدة [[t-a-place-ext|عند المصدر]] هي الأصل. بس السلايد يقول إن المكان يعتمد بعد على سهولة الإعداد: لو المصادر كثيرة ومتفرقة، قائمة وحدة عند الوجهة أسهل من قائمة على كل راوتر. فلو سألك «وين؟» في سؤال زي هذا، اكتب جواب المفتاح والسبب: «one ACL covers all the sources».
+القاعدة [[t-a-place-ext|عند المصدر]] هي الأصل. بس لو المصادر كثيرة ومتفرقة، قائمة وحدة عند الوجهة أسهل من قائمة على كل راوتر. فلو سألك «وين؟» في سؤال زي هذا، اكتب جواب المفتاح والسبب: «one ACL covers all the sources».
 :::
 
 ### تصحيح الـ ACL · Troubleshoot an ACL {#p-acl-trouble keys="acl-troubleshoot" src="exams.pdf:p33,p38-p40,p45-p46,p65-p66"}
@@ -832,12 +832,13 @@ R2(config-if)# ip access-group 105 out
 :::
 
 ```cli
-R3(config)# ip access-list extended 130
-R3(config-ext-nacl)# no 10
-R3(config-ext-nacl)# 10 permit tcp host 192.168.11.10 host 192.168.31.12 eq telnet
+R3(config)# no access-list 130
+R3(config)# access-list 130 permit tcp host 192.168.11.10 host 192.168.31.12 eq telnet
+R3(config)# access-list 130 deny tcp host 192.168.11.10 any eq telnet
+R3(config)# access-list 130 permit ip any any
 ```
 
-المفتاح كتب القائمة كاملة من جديد، وهذا بعد صح. والطريقة اللي فوق من Module 5: تمسح السطر برقمه (no 10) وتكتبه من جديد.
+نفس حل المفتاح: تكتب القائمة من جديد بالوجهة الصحيحة.
 
 **January 2023: رقم القائمة غلط.** المنفذ عليه 103، والأسطر تحت 105.
 

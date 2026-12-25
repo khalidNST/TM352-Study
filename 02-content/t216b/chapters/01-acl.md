@@ -18,10 +18,8 @@ block: CCNA-3 · Modules 4–5
   ع: الـ Extended ACL يشوف المصدر والوجهة والبروتوكول ورقم البورت، فيشتغل في Layer 3 و Layer 4 ويعطيك تحكم أدق.
 - {#t-a-filter} **Packet filtering**: the router checks each packet against the ACL and forwards it or drops it. It works at Layer 3 and Layer 4.
   ع: فلترة الباكيتات: الراوتر يقارن كل باكيت بالقائمة ويقرر يمرره أو يرميه، وهذا يصير في Layer 3 و Layer 4.
-- {#t-a-num} **ACL numbers**: standard 1-99 and 1300-1999; extended 100-199 and 2000-2699.
-  ع: أرقام الـ ACL: الـ standard من 1 إلى 99 ومن 1300 إلى 1999، والـ extended من 100 إلى 199 ومن 2000 إلى 2699.
-- {#t-a-named} **Named ACL**: an ACL with a name instead of a number (ip access-list standard|extended NAME). It is the preferred way, because the name says what the ACL is for.
-  ع: الـ Named ACL قائمة لها اسم بدل رقم، وهي الطريقة المفضلة لأن الاسم يوضح وش شغلها.
+- {#t-a-num} **ACL numbers**: standard 1-99; extended 100-199 and 2000-2699.
+  ع: أرقام الـ ACL: الـ standard من 1 إلى 99، والـ extended من 100 إلى 199 ومن 2000 إلى 2699.
 :::
 
 الفرق كله في **وش يشوف** الراوتر. الـ [[t-a-std|standard]] يشوف المصدر بس، فهو يشتغل في Layer 3. والـ [[t-a-ext|extended]] يشوف المصدر والوجهة والبروتوكول والبورت، فهو يشتغل في Layer 3 و Layer 4. والـ [[t-a-filter|packet filtering]] بشكل عام يصير في Layer 3 و Layer 4. وتعرف النوع من [[t-a-num|الرقم]]: من 1 إلى 99 standard، ومن 100 إلى 199 extended.
@@ -44,7 +42,7 @@ access-list 110 permit tcp 192.168.1.0 0.0.0.255 host 10.1.1.5 eq www ← extend
 
 ::: q acl-ranges
 - الـ extended: من 100 إلى 199، ومن 2000 إلى 2699.
-- واحفظ معها الـ standard: من 1 إلى 99، ومن 1300 إلى 1999.
+- واحفظ معها الـ standard: من 1 إلى 99.
 :::
 
 ::: trick
@@ -65,8 +63,8 @@ A: False. A standard ACL uses the source address only; the destination is used o
   ع: من فوق لتحت وأول تطابق: الراوتر يبدأ من أول سطر، وأول سطر يطابق ينفّذه ويوقف، وما يكمل الباقي.
 - {#t-a-inout} **Inbound / outbound**: an inbound ACL filters packets as they enter the interface (before routing); an outbound ACL filters packets as they leave (after routing).
   ع: الـ inbound يفلتر الباكيت وهو داخل للمنفذ قبل التوجيه، والـ outbound يفلتره وهو طالع بعد التوجيه.
-- {#t-a-uses} **Uses of ACLs**: limit traffic to make the network faster, control traffic flow, give basic security, filter by traffic type, allow or block hosts from services, and give priority to some traffic.
-  ع: استخدامات الـ ACL: نقلل الحركة عشان الشبكة تصير أسرع، ونتحكم بمسار الحركة، ونعطي حماية بسيطة، ونفلتر حسب نوع الحركة، ونسمح أو نمنع أجهزة من خدمات، ونعطي أولوية لحركة معيّنة.
+- {#t-a-uses} **Uses of ACLs**: filter traffic, control who can reach a part of the network, and improve security and performance.
+  ع: استخدامات الـ ACL: نفلتر الحركة، ونتحكم مين يوصل لأي جزء من الشبكة، ونزيد الأمان ونحسّن الأداء.
 :::
 
 الـ [[t-a-acl|ACL]] مجرد قائمة أسطر، وكل سطر اسمه [[t-a-ace|ACE]]. الراوتر يقرا القائمة [[t-a-order|من فوق لتحت]]، وأول سطر يطابق الباكيت هو اللي يتنفّذ. عشان كذا **ترتيب الأسطر مهم**: السطر الخاص (جهاز واحد) لازم يجي قبل السطر العام (الشبكة كلها). والقائمة ما تشتغل إلا لما تربطها بمنفذ و[[t-a-inout|اتجاه]].
@@ -77,7 +75,8 @@ A: False. A standard ACL uses the source address only; the destination is used o
 :::
 
 ::: q acl-uses
-- يكفيك واحد، بس احفظ ثلاث: نقلل الحركة عشان الأداء، ونتحكم بالحركة، ونعطي حماية بسيطة (نسمح أو نمنع أجهزة أو خدمات).
+- يكفيك واحد: نتحكم مين يوصل لجزء معيّن من الشبكة، بإننا نسمح للحركة أو نمنعها.
+- أو: نفلتر الحركة عشان الأمان والأداء.
 :::
 
 ## الـ deny المخفي · The implicit deny {#a-implicit keys="acl-permit,acl-nomatch" src="m04-acl-concepts.pdf:p7; exams.pdf:p5,p36,p42,p55,p80,p89"}
@@ -122,8 +121,8 @@ A: False. A standard ACL uses the source address only; the destination is used o
 ::: terms
 - {#t-a-rules} **Three rules**: one ACL per interface, per direction, per protocol; ACEs are processed top-down and the first match wins; an implicit deny is at the end.
   ع: القواعد الثلاث: ACL وحدة لكل منفذ ولكل اتجاه ولكل بروتوكول، والأسطر تتقرا من فوق لتحت وأول تطابق يفوز، وفي الآخر deny مخفي.
-- {#t-a-max} **ACLs per interface**: a dual-stack interface can have 4 ACLs: IPv4 in, IPv4 out, IPv6 in, IPv6 out.
-  ع: المنفذ اللي يشغّل IPv4 و IPv6 ياخذ لين 4 قوائم: IPv4 داخل وطالع، و IPv6 داخل وطالع.
+- {#t-a-max} **ACLs per interface**: 2 directions (in, out) × 2 protocols (IPv4, IPv6) = 4 ACLs.
+  ع: كل منفذ ياخذ لين 4 قوائم: اتجاهين (in و out) في بروتوكولين (IPv4 و IPv6).
 :::
 
 [[t-a-rules|القاعدة الأولى]] هي اللي تحل سؤال العدد: لكل منفذ قائمة لكل اتجاه (in و out) لكل بروتوكول (IPv4 و IPv6). يعني [[t-a-max|4 قوائم لكل منفذ]]، وتضرب في عدد المنافذ.
@@ -146,8 +145,8 @@ A: False. A standard ACL uses the source address only; the destination is used o
 ## الـ wildcard و host و any · Wildcard masks {#a-wildcard src="m04-acl-concepts.pdf:p9-p14; m02-ospf-config.pdf:p12; exams.pdf:p9"}
 
 ::: terms
-- {#t-a-wild} **Wildcard mask**: 32 bits like a subnet mask, but reversed: bit 0 = match this bit, bit 1 = ignore it.
-  ع: الـ wildcard mask مثل الـ subnet mask بس بالعكس: الصفر يعني «طابق هذا البت»، والواحد يعني «تجاهله».
+- {#t-a-wild} **Wildcard mask**: the mask used in ACL lines and in OSPF network commands to say which addresses match.
+  ع: الـ wildcard mask: القناع اللي نكتبه في أسطر الـ ACL وأوامر network في OSPF، ويحدد أي عناوين تطابق.
 - {#t-a-wcalc} **Wildcard shortcut**: wildcard = 255.255.255.255 − subnet mask. For /24: 255.255.255.255 − 255.255.255.0 = 0.0.0.255.
   ع: الطريقة السريعة: اطرح الـ subnet mask من 255.255.255.255، كل خانة لحالها. مثلاً /24 يطلع 0.0.0.255.
 - {#t-a-host} **host**: the keyword for wildcard 0.0.0.0 (match one address). host 192.168.1.1 = 192.168.1.1 0.0.0.0.
@@ -156,7 +155,7 @@ A: False. A standard ACL uses the source address only; the destination is used o
   ع: كلمة any بدل 255.255.255.255، يعني كل العناوين.
 :::
 
-الـ [[t-a-wild|wildcard]] هو اللي يحدد كم عنوان يطابق السطر. ما تحتاج تحوّل للـ binary في الاختبار: استخدم [[t-a-wcalc|الطرح من 255]]. ولجهاز واحد اكتب [[t-a-host|host]]، ولكل العناوين اكتب [[t-a-any|any]]. الحساب الكامل بالخطوات وتمرين تجربه بنفسك تلقاه في الملف العملي.
+الـ [[t-a-wild|wildcard]] هو اللي يحدد كم عنوان يطابق السطر. طريقته في الاختبار: [[t-a-wcalc|الطرح من 255]]. ولجهاز واحد اكتب [[t-a-host|host]]، ولكل العناوين اكتب [[t-a-any|any]]. الحساب الكامل بالخطوات وتمرين تجربه بنفسك تلقاه في الملف العملي.
 
 ::: ex
 الـ wildcard هو 0.0.0.255 للشبكة /24

@@ -46,24 +46,24 @@ block: CCNA-3 · Modules 9, 11–14
   ع: الـ bandwidth: كم بت ينرسل في الثانية.
 - {#t-x-cong} **Congestion**: when the demand for bandwidth is more than what is available. Packets wait in queues; when the queues are full, packets are dropped (packet loss).
   ع: الازدحام: لما الطلب على الباندويث أكثر من المتاح. الباكيتات تنتظر في طوابير، ولما تمتلي تنرمي، وهذا الـ packet loss.
-- {#t-x-delay} **Delay types**: code delay (fixed time to compress data at the source); packetization delay (fixed time to build the packet with its headers); queuing delay (variable, waiting in the queue); serialization delay (fixed time to put the frame on the wire); propagation delay (variable time for the frame to cross the links); de-jitter delay.
-  ع: أنواع التأخير: code delay وقت ثابت لضغط البيانات، و packetization وقت ثابت لتجهيز الباكيت بالهيدرز، و queuing وقت متغيّر في الطابور، و serialization وقت ثابت لحط الفريم على السلك، و propagation وقت متغيّر لعبور الخطوط، و de-jitter.
+- {#t-x-delay} **Delay types**: code delay (fixed time to compress data at the source); packetization delay (fixed time to add all the header information); serialization delay (fixed time to put the frame on the wire); propagation delay (variable time for the frame to cross the links).
+  ع: أنواع التأخير اللي جات: code delay وقت ثابت لضغط البيانات، و packetization وقت ثابت لتجهيز الباكيت بالهيدرز، و serialization وقت ثابت لحط الفريم على السلك، و propagation وقت متغيّر لعبور الخطوط.
 - {#t-x-jitter} **Jitter**: the variation in delay of the received packets.
   ع: الـ jitter: اختلاف التأخير من باكيت لباكيت.
-- {#t-x-voice} **Voice traffic**: smooth and predictable, very sensitive to delay and drops; latency no more than 150 ms, jitter no more than 30 ms, loss no more than 1%. It gets the highest priority (LLQ priority queue).
-  ع: الصوت: ثابت ومتوقع، ويتأثر جداً بالتأخير والفقد. التأخير لازم ما يزيد عن 150 مللي ثانية، وياخذ أعلى أولوية.
-- {#t-x-video} **Video traffic**: bursty, unpredictable, greedy (uses a lot of bandwidth), delay sensitive and drop sensitive. Course slide: latency should be no more than 400 ms.
-  ع: الفيديو: متقطّع وما تتوقعه، وياكل باندويث كثير، ويتأثر بالتأخير والفقد. والسلايد يقول التأخير لازم ما يزيد عن 400 مللي ثانية.
-- {#t-x-queue} **Queuing**: FIFO = one queue, all packets treated the same; WFQ = fair share for each flow; CBWFQ = classes defined by the admin; LLQ = CBWFQ + a strict priority queue (Cisco: voice only).
-  ع: الطوابير: FIFO طابور واحد والكل سواسية، و WFQ يقسم بعدل بين التدفقات، و CBWFQ فئات يحددها الأدمن، و LLQ مثل CBWFQ ومعه طابور أولوية للصوت.
-- {#t-x-models} **QoS models**: best effort (no QoS at all, most scalable); IntServ (end-to-end guarantee with RSVP, not scalable); DiffServ (classes, scalable, no absolute guarantee).
-  ع: نماذج الـ QoS: best effort ما فيه QoS أصلاً، و IntServ يضمن من الطرف للطرف بس ما يتوسّع، و DiffServ يقسم لفئات ويتوسّع بس بدون ضمان مطلق.
+- {#t-x-voice} **Voice traffic**: sensitive to latency; it gets the most preferential treatment, and Cisco recommends it for the priority queue in LLQ.
+  ع: الصوت: يتأثر بالتأخير، وياخذ أعلى أولوية، وسيسكو تنصح تحطه في طابور الأولوية في LLQ.
+- {#t-x-video} **Video traffic**: bursty and delay sensitive; it does not consume few network resources.
+  ع: الفيديو: متقطّع (bursty)، ويتأثر بالتأخير، وياكل موارد كثيرة من الشبكة.
+- {#t-x-queue} **Queuing**: FIFO = one queue, packets go out in the order of arrival, all treated equally; LLQ = has a strict priority queue for voice.
+  ع: الطوابير اللي جا عنها سؤال: FIFO طابور واحد واللي يجي أول يطلع أول والكل سواسية، و LLQ فيه طابور أولوية للصوت.
+- {#t-x-models} **Best effort**: the QoS model that requires no special QoS mechanisms.
+  ع: الـ best effort: نموذج QoS ما يحتاج أي إعداد خاص.
 :::
 
 [[t-x-cong|الازدحام]] هو أصل المشكلة: الباكيتات تنتظر فيصير تأخير، والتأخير يتغيّر فيصير [[t-x-jitter|jitter]]، والطابور يمتلي فيصير فقد. والـ QoS يرتّب مين يطلع أول. [[t-x-voice|الصوت]] أهم شي، وبعده [[t-x-video|الفيديو]]، وطرق الترتيب هي [[t-x-queue|الطوابير]].
 
 ::: q qos-video
-- خصائص الفيديو: bursty (نعم)، يستهلك موارد قليلة (لا، هو greedy)، حساس للتأخير (نعم).
+- خصائص الفيديو: bursty (نعم)، يستهلك موارد قليلة (لا)، حساس للتأخير (نعم).
 - «يتحمّل تأخير لين 400 ms»: انظر الملاحظة تحت، المفتاح قال لا والسلايد يقول 400 هو الحد الأعلى.
 :::
 
@@ -71,7 +71,7 @@ block: CCNA-3 · Modules 9, 11–14
 Q: May 2024: "Video traffic: it can tolerate latency up to 400 ms" — Yes or No?
 A: ⚠ راجع. The key says No. The Module 9 slide says video "latency should be no more than 400 ms", which reads as Yes (400 ms is the limit it can tolerate).
 
-اكتب جواب المفتاح (No) في الاختبار لأن هذا اللي يصحّح عليه المصحح، بس اعرف القراءة الثانية: [[t-x-video|السلايد]] يقول إن 400 مللي ثانية هو الحد الأعلى للتأخير، يعني الفيديو يتحمّل لين 400. المفتاح غالباً قصد إن الفيديو «delay sensitive» وما يتحمّل التأخير مثل البيانات. ما نختار وحدة ونسكت: الاثنين مكتوبين هنا.
+اكتب جواب المفتاح (No) في الاختبار لأن هذا اللي يصحّح عليه المصحح، بس اعرف القراءة الثانية: السلايد يقول إن 400 مللي ثانية هو الحد الأعلى للتأخير، يعني الفيديو يتحمّل لين 400. المفتاح غالباً قصد إن الفيديو «delay sensitive» وما يتحمّل التأخير مثل البيانات. ما نختار وحدة ونسكت: الاثنين مكتوبين هنا.
 :::
 
 ::: q qos-terms

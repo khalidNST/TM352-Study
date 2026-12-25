@@ -7,7 +7,6 @@ label: STATIC ROUTES
 en: Static *Routing*
 ar: التوجيه الثابت والـ default route
 block: CCNA-2 · Modules 15–16
-badge: مصدر: الاختبارات فقط
 ---
 
 ## التوجيه الثابت · Static and default routes {#r-static keys="static-default,static-stub,static-full,static-why" src="exams.pdf:p87-p88; m02-ospf-config.pdf:p51 (no CCNA-2 slides)"}
