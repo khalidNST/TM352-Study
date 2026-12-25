@@ -1,0 +1,1039 @@
+{
+ "about": "T216B exam cues: a phrase from a real past-exam line and what it asks for. Source of truth for CUES.md (generated). `exams` lists one id per appearance (count = its length). `trig` = the words to underline inside `cue`. `src` is filled by tools/verify_cues_t216b.py from the local exam compilation.",
+ "extraExams": {},
+ "types": {
+  "mode": "المود",
+  "code": "كود",
+  "question-shape": "شكل السؤال",
+  "definition": "تعريف"
+ },
+ "unconfirmed": [
+  {
+   "seed": "\"consistent address accessible from the internet\" / \"web server\" → Static NAT",
+   "why": "The phrase is in the answer key, not in a question; the question wording is \"Where is Static NAT useful?\" (cue-static-nat)."
+  },
+  {
+   "seed": "\"pool of public addresses, first-come first-served\" → Dynamic NAT",
+   "why": "Found only in answer keys, not in any question line."
+  }
+ ],
+ "cues": [
+  {
+   "id": "cue-userexec",
+   "type": "mode",
+   "at": "p-ospf-cmds",
+   "cue": "You are in User Exec Mode",
+   "trig": [
+    "User Exec"
+   ],
+   "variants": [],
+   "expect": "`enable` → `configure terminal` → then the command",
+   "why": "من > لازم [[t-p-modes|enable]] أول عشان توصل #، بعدين configure terminal عشان (config)#.",
+   "exams": [
+    "SUM25"
+   ],
+   "src": [
+    "exams.pdf:p19"
+   ]
+  },
+  {
+   "id": "cue-privilege",
+   "type": "mode",
+   "at": "p-ospf-cmds",
+   "cue": "you are in a privilege mode",
+   "trig": [
+    "privilege mode"
+   ],
+   "variants": [
+    "you are in privilege mode",
+    "You are in the privilege mode",
+    "you are in the privilege mode"
+   ],
+   "expect": "`configure terminal` first, then the command",
+   "why": "أنت عند # ([[t-p-modes|Privileged EXEC]])، فتبدأ بـ configure terminal.",
+   "exams": [
+    "JAN25",
+    "SEP22U",
+    "GE1920",
+    "F2122",
+    "SEP2223"
+   ],
+   "src": [
+    "exams.pdf:p12",
+    "exams.pdf:p50",
+    "exams.pdf:p71",
+    "exams.pdf:p85"
+   ]
+  },
+  {
+   "id": "cue-global",
+   "type": "mode",
+   "at": "p-ospf-cmds",
+   "cue": "you are in the global configuration mode",
+   "trig": [
+    "global configuration mode"
+   ],
+   "variants": [
+    "You are in the global configuration mode",
+    "you are in the global configuration"
+   ],
+   "expect": "the command directly: `ip route …`, `interface loopback N`, `router ospf N`",
+   "why": "أنت عند (config)#، فتكتب الأمر مباشرة بدون enable ولا configure terminal.",
+   "exams": [
+    "SUM25",
+    "MAY23",
+    "MAY23",
+    "JAN23",
+    "AUG23",
+    "SEP2223",
+    "SEP2223",
+    "SEP2223",
+    "SEP2223"
+   ],
+   "src": [
+    "exams.pdf:p20",
+    "exams.pdf:p31",
+    "exams.pdf:p32",
+    "exams.pdf:p45",
+    "exams.pdf:p64",
+    "exams.pdf:p81",
+    "exams.pdf:p82",
+    "exams.pdf:p84",
+    "exams.pdf:p85"
+   ]
+  },
+  {
+   "id": "cue-routermode",
+   "type": "mode",
+   "at": "p-ospf-cmds",
+   "cue": "you are in the router configuration mode for OSPF",
+   "trig": [
+    "router configuration mode"
+   ],
+   "variants": [
+    "you are now in the router ospf configuration mode",
+    "You are in router OSPF configuration mode"
+   ],
+   "expect": "`network …`, `passive-interface …`, `router-id …`, `default-information originate`",
+   "why": "أنت داخل (config-router)#، فهنا أوامر OSPF بس. و[[t-p-iproute|ip route]] ما ينكتب هنا.",
+   "exams": [
+    "SEP24",
+    "SEP24",
+    "MAY23",
+    "SEP22U",
+    "GE1920",
+    "GE1920",
+    "AUG23",
+    "F2122",
+    "F2122",
+    "SEP2223",
+    "SUM25",
+    "MAY24"
+   ],
+   "src": [
+    "exams.pdf:p7",
+    "exams.pdf:p20",
+    "exams.pdf:p32",
+    "exams.pdf:p38",
+    "exams.pdf:p50",
+    "exams.pdf:p57",
+    "exams.pdf:p58",
+    "exams.pdf:p64",
+    "exams.pdf:p72",
+    "exams.pdf:p82"
+   ]
+  },
+  {
+   "id": "cue-pid",
+   "type": "code",
+   "at": "p-ospf-cmds",
+   "cue": "the process ID is",
+   "trig": [
+    "process ID"
+   ],
+   "variants": [
+    "the process ID 99"
+   ],
+   "expect": "`router ospf N`",
+   "why": "رقم العملية يجي بعد [[t-p-routerospf|router ospf]].",
+   "exams": [
+    "SEP24",
+    "JAN25",
+    "SUM25",
+    "MAY23",
+    "MAY24",
+    "JAN23",
+    "SEP22U",
+    "GE1920",
+    "AUG23",
+    "F2122",
+    "SEP2223",
+    "MAY26"
+   ],
+   "src": [
+    "exams.pdf:p7",
+    "exams.pdf:p12",
+    "exams.pdf:p19",
+    "exams.pdf:p25",
+    "exams.pdf:p31",
+    "exams.pdf:p37",
+    "exams.pdf:p44",
+    "exams.pdf:p50",
+    "exams.pdf:p57",
+    "exams.pdf:p64",
+    "exams.pdf:p71",
+    "exams.pdf:p82",
+    "exams.pdf:p84",
+    "exams.pdf:p85",
+    "exams.pdf:p90"
+   ]
+  },
+  {
+   "id": "cue-rid",
+   "type": "code",
+   "at": "p-ospf-cmds",
+   "cue": "configure the router ID",
+   "trig": [
+    "router ID"
+   ],
+   "variants": [],
+   "expect": "`router-id a.b.c.d`",
+   "why": "الأمر [[t-p-rid|router-id]] داخل router mode.",
+   "exams": [
+    "SEP24",
+    "JAN25",
+    "SUM25",
+    "JAN23",
+    "GE1920",
+    "AUG23",
+    "F2122",
+    "SEP2223",
+    "MAY26"
+   ],
+   "src": [
+    "exams.pdf:p7",
+    "exams.pdf:p12",
+    "exams.pdf:p19",
+    "exams.pdf:p44",
+    "exams.pdf:p57",
+    "exams.pdf:p64",
+    "exams.pdf:p71",
+    "exams.pdf:p85",
+    "exams.pdf:p91"
+   ]
+  },
+  {
+   "id": "cue-noadv",
+   "type": "code",
+   "at": "p-ospf-cmds",
+   "cue": "do not advertise the network connected to the Internet",
+   "trig": [
+    "do not advertise"
+   ],
+   "variants": [],
+   "expect": "list it as directly connected, but no `network` command for it",
+   "why": "تكتبها في قائمة [[t-p-direct|الشبكات المباشرة]]، بس ما تكتب لها سطر network.",
+   "exams": [
+    "SEP24",
+    "F2122",
+    "SEP2223"
+   ],
+   "src": [
+    "exams.pdf:p7",
+    "exams.pdf:p72",
+    "exams.pdf:p82"
+   ]
+  },
+  {
+   "id": "cue-passive",
+   "type": "code",
+   "at": "p-ospf-cmds",
+   "cue": "Disable the advertisement of OSPF only on",
+   "trig": [
+    "Disable the advertisement"
+   ],
+   "variants": [
+    "disable OSPF on Gigabit Ethernet interfaces",
+    "disable OSPF on LAN",
+    "Disable the advertisement of OSPF on all the LAN interfaces",
+    "Disable OSPF on G0/0 and G0/1 interfaces",
+    "disable OSPF on LAN interfaces"
+   ],
+   "expect": "`passive-interface g0/x` for each LAN interface",
+   "why": "يعني [[t-p-passive|passive-interface]] لكل منفذ LAN مذكور.",
+   "exams": [
+    "SEP24",
+    "JAN25",
+    "SUM25",
+    "MAY24",
+    "JAN23",
+    "SEP22U",
+    "GE1920",
+    "AUG23",
+    "F2122",
+    "SEP2223",
+    "MAY26",
+    "SEP25"
+   ],
+   "src": [
+    "exams.pdf:p7",
+    "exams.pdf:p13",
+    "exams.pdf:p19",
+    "exams.pdf:p38",
+    "exams.pdf:p50",
+    "exams.pdf:p58",
+    "exams.pdf:p64",
+    "exams.pdf:p72",
+    "exams.pdf:p84",
+    "exams.pdf:p91"
+   ]
+  },
+  {
+   "id": "cue-propagate",
+   "type": "code",
+   "at": "p-ospf-default",
+   "cue": "propagate a default route",
+   "trig": [
+    "propagate"
+   ],
+   "variants": [
+    "Propagate the default route",
+    "advertise the default static route to all other routers",
+    "set the default static route to all other routers",
+    "propagate the default static route"
+   ],
+   "expect": "`default-information originate`",
+   "why": "«propagate» أو «advertise … to all other routers» = [[t-p-originate|default-information originate]].",
+   "exams": [
+    "SEP24",
+    "GE1920",
+    "MAY23",
+    "SEP22U",
+    "SEP2223",
+    "SEP2223",
+    "SUM25",
+    "SEP25",
+    "MAY24",
+    "MAY26",
+    "JAN23"
+   ],
+   "src": [
+    "exams.pdf:p7",
+    "exams.pdf:p20",
+    "exams.pdf:p26",
+    "exams.pdf:p32",
+    "exams.pdf:p38",
+    "exams.pdf:p45",
+    "exams.pdf:p51",
+    "exams.pdf:p58",
+    "exams.pdf:p82",
+    "exams.pdf:p85",
+    "exams.pdf:p91"
+   ]
+  },
+  {
+   "id": "cue-default",
+   "type": "code",
+   "at": "p-ospf-default",
+   "cue": "default static route via the exit interface",
+   "trig": [
+    "default static route"
+   ],
+   "variants": [
+    "default static route via interface",
+    "route all unmatched traffic via interface",
+    "via the next hop IP address",
+    "route all unwanted traffic to"
+   ],
+   "expect": "`ip route 0.0.0.0 0.0.0.0 <exit-interface>` (or `<next-hop>`)",
+   "why": "المنفذ أو الـ next hop اللي في السؤال يجي آخر أمر [[t-p-iproute|ip route]].",
+   "exams": [
+    "SUM25",
+    "MAY24",
+    "JAN23",
+    "SEP24",
+    "MAY23",
+    "F2122",
+    "MAY26",
+    "SEP22U",
+    "SEP2223",
+    "SEP25"
+   ],
+   "src": [
+    "exams.pdf:p7",
+    "exams.pdf:p20",
+    "exams.pdf:p25",
+    "exams.pdf:p32",
+    "exams.pdf:p38",
+    "exams.pdf:p45",
+    "exams.pdf:p50",
+    "exams.pdf:p72",
+    "exams.pdf:p90"
+   ]
+  },
+  {
+   "id": "cue-loopback",
+   "type": "code",
+   "at": "p-ospf-default",
+   "cue": "configure a loopback interface and assign an IP address",
+   "trig": [
+    "loopback interface"
+   ],
+   "variants": [],
+   "expect": "`interface loopback N` → `ip address <addr> <mask>`",
+   "why": "سطرين: [[t-p-loop|interface loopback]] ثم ip address.",
+   "exams": [
+    "MAY23",
+    "AUG23",
+    "F2122",
+    "SEP2223"
+   ],
+   "src": [
+    "exams.pdf:p31",
+    "exams.pdf:p64",
+    "exams.pdf:p71",
+    "exams.pdf:p81"
+   ]
+  },
+  {
+   "id": "cue-count",
+   "type": "question-shape",
+   "at": "p-ospf-count",
+   "cue": "the number of remote networks",
+   "trig": [
+    "remote networks"
+   ],
+   "variants": [
+    "how many remote networks are there",
+    "how many are remote networks are there"
+   ],
+   "expect": "\"N directly connected networks and M remote networks\"",
+   "why": "[[t-p-direct|المباشرة]] على منافذ الراوتر، و[[t-p-remote|البعيدة]] كل الباقي في الرسم.",
+   "exams": [
+    "JAN25",
+    "SUM25",
+    "SEP25",
+    "MAY23",
+    "MAY26",
+    "SEP22U"
+   ],
+   "src": [
+    "exams.pdf:p12",
+    "exams.pdf:p19",
+    "exams.pdf:p25",
+    "exams.pdf:p31",
+    "exams.pdf:p37",
+    "exams.pdf:p44",
+    "exams.pdf:p50",
+    "exams.pdf:p63",
+    "exams.pdf:p81",
+    "exams.pdf:p90"
+   ]
+  },
+  {
+   "id": "cue-prefix",
+   "type": "question-shape",
+   "at": "p-ospf-count",
+   "cue": "the prefix (network address) and the prefix length",
+   "trig": [
+    "prefix length"
+   ],
+   "variants": [
+    "the network address and the prefix length",
+    "the prefix and the prefix length"
+   ],
+   "expect": "network address + /n, e.g. `172.16.0.4/30`",
+   "why": "اكتب [[t-p-prefix|عنوان الشبكة]] مع /n، مو عنوان المنفذ.",
+   "exams": [
+    "JAN25",
+    "SUM25",
+    "SEP25",
+    "MAY26",
+    "MAY24",
+    "JAN23"
+   ],
+   "src": [
+    "exams.pdf:p12",
+    "exams.pdf:p19",
+    "exams.pdf:p25",
+    "exams.pdf:p37",
+    "exams.pdf:p44",
+    "exams.pdf:p90"
+   ]
+  },
+  {
+   "id": "cue-details",
+   "type": "question-shape",
+   "at": "p-wildcard",
+   "cue": "include the details of the calculation",
+   "trig": [
+    "details of the calculation"
+   ],
+   "variants": [
+    "include the calculation details",
+    "Show the steps of calculation",
+    "include the details",
+    "include the detail of the calculation"
+   ],
+   "expect": "Full mask 255.255.255.255 − given mask = wildcard (show all 3 lines)",
+   "why": "المصحح يبي [[t-p-w3|الثلاث أسطر]]، مو الناتج بس.",
+   "exams": [
+    "MAY23",
+    "JAN23",
+    "SEP22U",
+    "AUG23",
+    "SUM25",
+    "MAY26",
+    "MOCK",
+    "SEP2223"
+   ],
+   "src": [
+    "exams.pdf:p20",
+    "exams.pdf:p32",
+    "exams.pdf:p46",
+    "exams.pdf:p51",
+    "exams.pdf:p66",
+    "exams.pdf:p84",
+    "exams.pdf:p91",
+    "exams.pdf:p95",
+    "exams.pdf:p96"
+   ]
+  },
+  {
+   "id": "cue-exiting",
+   "type": "code",
+   "at": "p-acl-std",
+   "cue": "filtering traffic exiting the interface",
+   "trig": [
+    "exiting"
+   ],
+   "variants": [
+    "Apply the ACL on traffic exiting interface",
+    "filter outgoing traffic"
+   ],
+   "expect": "`ip access-group N out`",
+   "why": "«exiting» أو «outgoing» = [[t-p-apply|out]].",
+   "exams": [
+    "MAY23",
+    "JAN23",
+    "AUG23",
+    "JAN25",
+    "SEP25",
+    "MAY26",
+    "GE1920"
+   ],
+   "src": [
+    "exams.pdf:p14",
+    "exams.pdf:p26",
+    "exams.pdf:p33",
+    "exams.pdf:p46",
+    "exams.pdf:p59",
+    "exams.pdf:p66",
+    "exams.pdf:p91"
+   ]
+  },
+  {
+   "id": "cue-entering",
+   "type": "code",
+   "at": "p-acl-std",
+   "cue": "filtering traffic entering the interface",
+   "trig": [
+    "entering"
+   ],
+   "variants": [
+    "filter incoming traffic"
+   ],
+   "expect": "`ip access-group N in`",
+   "why": "«entering» أو «incoming» = [[t-p-apply|in]].",
+   "exams": [
+    "MAY24",
+    "F2122",
+    "SEP2223"
+   ],
+   "src": [
+    "exams.pdf:p39",
+    "exams.pdf:p75",
+    "exams.pdf:p83"
+   ]
+  },
+  {
+   "id": "cue-host",
+   "type": "code",
+   "at": "p-acl-std",
+   "cue": "Allow traffic from the following IP address",
+   "trig": [
+    "IP address"
+   ],
+   "variants": [
+    "Forbid traffic from the following IP address",
+    "Deny traffic from the following IP address"
+   ],
+   "expect": "`permit host x` (or `deny host x` for Forbid)",
+   "why": "عنوان جهاز واحد = [[t-a-host|host]].",
+   "exams": [
+    "JAN25",
+    "JAN25",
+    "SUM25",
+    "SUM25",
+    "SEP25"
+   ],
+   "src": [
+    "exams.pdf:p14",
+    "exams.pdf:p20",
+    "exams.pdf:p26"
+   ]
+  },
+  {
+   "id": "cue-allother",
+   "type": "code",
+   "at": "p-acl-std",
+   "cue": "Allow all other traffic",
+   "trig": [
+    "all other traffic"
+   ],
+   "variants": [
+    "Deny all other traffic",
+    "All other traffic is denied",
+    "Allow all traffic to go through"
+   ],
+   "expect": "`permit any` (standard) / `permit ip any any` (extended); `deny any` when asked",
+   "why": "آخر سطر في القائمة. وتذكّر إن بعده [[t-a-implicit|deny مخفي]].",
+   "exams": [
+    "SUM25",
+    "SUM25",
+    "SEP25",
+    "MAY24",
+    "F2122",
+    "SEP2223",
+    "JAN25",
+    "MAY26",
+    "MAY26"
+   ],
+   "src": [
+    "exams.pdf:p14",
+    "exams.pdf:p20",
+    "exams.pdf:p26",
+    "exams.pdf:p39",
+    "exams.pdf:p75",
+    "exams.pdf:p83",
+    "exams.pdf:p91",
+    "exams.pdf:p92"
+   ]
+  },
+  {
+   "id": "cue-email",
+   "type": "code",
+   "at": "p-acl-ext",
+   "cue": "send and receive emails",
+   "trig": [
+    "send and receive emails"
+   ],
+   "variants": [],
+   "expect": "two ACEs: `eq smtp` and `eq pop3`",
+   "why": "الإرسال [[t-p-ports|smtp]] والاستقبال pop3، فسطرين.",
+   "exams": [
+    "SUM25"
+   ],
+   "src": [
+    "exams.pdf:p20"
+   ]
+  },
+  {
+   "id": "cue-web",
+   "type": "code",
+   "at": "p-acl-ext",
+   "cue": "access any web page on the Internet",
+   "trig": [
+    "web page"
+   ],
+   "variants": [
+    "only the web page on the Internet",
+    "Allow http traffic",
+    "Allow https traffic"
+   ],
+   "expect": "`tcp … eq www` (and `eq 443` for https)",
+   "why": "الويب = [[t-p-ports|www (80)]]، و https = 443.",
+   "exams": [
+    "JAN23",
+    "AUG23",
+    "MAY26",
+    "MAY26"
+   ],
+   "src": [
+    "exams.pdf:p45",
+    "exams.pdf:p65",
+    "exams.pdf:p91"
+   ]
+  },
+  {
+   "id": "cue-telnet",
+   "type": "code",
+   "at": "p-acl-ext",
+   "cue": "Allow telnet traffic",
+   "trig": [
+    "telnet"
+   ],
+   "variants": [
+    "not able Telnet"
+   ],
+   "expect": "`tcp … eq telnet`",
+   "why": "telnet بروتوكول TCP، فتكتب [[t-p-ports|tcp … eq telnet]].",
+   "exams": [
+    "MAY26",
+    "MAY24"
+   ],
+   "src": [
+    "exams.pdf:p40",
+    "exams.pdf:p91"
+   ]
+  },
+  {
+   "id": "cue-std-place",
+   "type": "question-shape",
+   "at": "a-place",
+   "cue": "Where should a standard ACL be placed",
+   "trig": [
+    "standard ACL"
+   ],
+   "variants": [],
+   "expect": "close to the destination (it filters only by source)",
+   "why": "[[t-a-place-std|standard عند الوجهة]].",
+   "exams": [
+    "SEP24"
+   ],
+   "src": [
+    "exams.pdf:p5"
+   ]
+  },
+  {
+   "id": "cue-ext-place",
+   "type": "question-shape",
+   "at": "a-place",
+   "cue": "Where should an extended ACL be placed",
+   "trig": [
+    "extended ACL"
+   ],
+   "variants": [
+    "should an Extended ACL be placed",
+    "where in general should we place this list",
+    "as close as possible to the source of the traffic",
+    "Explain where extended and standard ACLs should be places"
+   ],
+   "expect": "close to the source (drop unwanted traffic early, save bandwidth)",
+   "why": "[[t-a-place-ext|extended عند المصدر]].",
+   "exams": [
+    "SEP25",
+    "AUG23",
+    "SEP2223",
+    "JAN23",
+    "GE1920"
+   ],
+   "src": [
+    "exams.pdf:p23",
+    "exams.pdf:p43",
+    "exams.pdf:p55",
+    "exams.pdf:p61",
+    "exams.pdf:p80"
+   ]
+  },
+  {
+   "id": "cue-permit",
+   "type": "question-shape",
+   "at": "a-implicit",
+   "cue": "at least one permit statement",
+   "trig": [
+    "at least one permit"
+   ],
+   "variants": [
+    "at list one permit statement"
+   ],
+   "expect": "the implicit deny any at the end blocks everything else",
+   "why": "السبب كله [[t-a-implicit|implicit deny]].",
+   "exams": [
+    "SEP24",
+    "MAY24",
+    "JAN23",
+    "SEP2223",
+    "GE1920"
+   ],
+   "src": [
+    "exams.pdf:p5",
+    "exams.pdf:p36",
+    "exams.pdf:p42",
+    "exams.pdf:p55",
+    "exams.pdf:p80"
+   ]
+  },
+  {
+   "id": "cue-identify",
+   "type": "question-shape",
+   "at": "p-acl-trouble",
+   "cue": "Identify the problem and explain what should be done",
+   "trig": [
+    "Identify the problem"
+   ],
+   "variants": [],
+   "expect": "check in order: interface, direction, ACL number, ACE order/values (NAT: pool name, inside/outside; OSPF: area, wildcard)",
+   "why": "امشِ على [[t-p-trouble|قائمة الفحص]]، واكتب المشكلة ثم أوامر الحل.",
+   "exams": [
+    "MAY23",
+    "MAY24",
+    "JAN23",
+    "AUG23"
+   ],
+   "src": [
+    "exams.pdf:p33",
+    "exams.pdf:p39",
+    "exams.pdf:p46",
+    "exams.pdf:p66"
+   ]
+  },
+  {
+   "id": "cue-pat",
+   "type": "definition",
+   "at": "n-types",
+   "cue": "at the same time",
+   "trig": [
+    "same time"
+   ],
+   "variants": [
+    "from a single IPv4 address or a few IPv4 addresses"
+   ],
+   "expect": "PAT (NAT overload, the `overload` keyword)",
+   "why": "أجهزة كثيرة بنفس الوقت = [[t-n-pat|PAT]].",
+   "exams": [
+    "MAY26",
+    "MAY24"
+   ],
+   "src": [
+    "exams.pdf:p36",
+    "exams.pdf:p89"
+   ]
+  },
+  {
+   "id": "cue-static-nat",
+   "type": "definition",
+   "at": "n-types",
+   "cue": "Where is Static NAT useful",
+   "trig": [
+    "Static NAT useful"
+   ],
+   "variants": [],
+   "expect": "web servers / devices that need a fixed address reachable from the internet",
+   "why": "[[t-n-static|Static]] للسيرفرات اللي عنوانها لازم ثابت.",
+   "exams": [
+    "JAN25"
+   ],
+   "src": [
+    "exams.pdf:p10"
+   ]
+  },
+  {
+   "id": "cue-nat-overload",
+   "type": "code",
+   "at": "p-nat",
+   "cue": "Port Address Translation (PAT) using a pool",
+   "trig": [
+    "Port Address Translation"
+   ],
+   "variants": [
+    "configured for Port Address Translation (PAT) using a pool of IPv4 addresses"
+   ],
+   "expect": "`ip nat inside source list N pool NAME overload`",
+   "why": "PAT مع pool = نفس الـ dynamic NAT بس تضيف [[t-n-overload|overload]].",
+   "exams": [
+    "JAN25",
+    "SEP25"
+   ],
+   "src": [
+    "exams.pdf:p13",
+    "exams.pdf:p26"
+   ]
+  },
+  {
+   "id": "cue-s2s",
+   "type": "definition",
+   "at": "v-types",
+   "cue": "unaware that a VPN is being used",
+   "trig": [
+    "unaware"
+   ],
+   "variants": [
+    "static configuration of the VPN tunnel",
+    "Connects branch networks together"
+   ],
+   "expect": "Site-to-site VPN",
+   "why": "المستخدم ما يدري = [[t-v-s2s|site-to-site]].",
+   "exams": [
+    "MAY26",
+    "MAY24",
+    "MOCK"
+   ],
+   "src": [
+    "exams.pdf:p37",
+    "exams.pdf:p42",
+    "exams.pdf:p90",
+    "exams.pdf:p95"
+   ]
+  },
+  {
+   "id": "cue-remote",
+   "type": "definition",
+   "at": "v-types",
+   "cue": "connect individual hosts securely",
+   "trig": [
+    "individual hosts"
+   ],
+   "variants": [
+    "VPN client software",
+    "most teleworkers"
+   ],
+   "expect": "Remote-access VPN",
+   "why": "أفراد أو client software = [[t-v-remote|remote access]].",
+   "exams": [
+    "MAY24",
+    "MAY24",
+    "MOCK"
+   ],
+   "src": [
+    "exams.pdf:p37",
+    "exams.pdf:p42",
+    "exams.pdf:p54",
+    "exams.pdf:p95"
+   ]
+  },
+  {
+   "id": "cue-same-priority",
+   "type": "definition",
+   "at": "p-dr",
+   "cue": "all the routers have the same priority",
+   "trig": [
+    "same priority"
+   ],
+   "variants": [],
+   "expect": "highest router ID = DR, second highest = BDR",
+   "why": "الـ priority متساوية، فـ[[t-o-election|أعلى Router ID]] يفوز.",
+   "exams": [
+    "GE1920",
+    "F2122",
+    "SEP2223",
+    "SEP2223",
+    "MOCK"
+   ],
+   "src": [
+    "exams.pdf:p58",
+    "exams.pdf:p73",
+    "exams.pdf:p85",
+    "exams.pdf:p97"
+   ]
+  },
+  {
+   "id": "cue-priority0",
+   "type": "definition",
+   "at": "o-dr",
+   "cue": "priority is set to 0",
+   "trig": [
+    "set to 0"
+   ],
+   "variants": [],
+   "expect": "never DR or BDR (DROTHER)",
+   "why": "صفر = ما يدخل الانتخاب أبداً ([[t-o-prio|priority 0]]).",
+   "exams": [
+    "SEP25"
+   ],
+   "src": [
+    "exams.pdf:p23"
+   ]
+  },
+  {
+   "id": "cue-alwaysdr",
+   "type": "definition",
+   "at": "o-dr",
+   "cue": "always becomes the DR",
+   "trig": [
+    "always becomes the DR"
+   ],
+   "variants": [
+    "is always the DR"
+   ],
+   "expect": "`ip ospf priority 255` on its interface (or the highest router ID)",
+   "why": "ارفع [[t-o-prio|الـ priority]] على منفذه.",
+   "exams": [
+    "F2122",
+    "SEP2223"
+   ],
+   "src": [
+    "exams.pdf:p69",
+    "exams.pdf:p85"
+   ]
+  },
+  {
+   "id": "cue-encrypt",
+   "type": "definition",
+   "at": "v-benefits",
+   "cue": "achieved by encrypting data",
+   "trig": [
+    "encrypting"
+   ],
+   "variants": [
+    "uses encryption algorithms"
+   ],
+   "expect": "Confidentiality",
+   "why": "التشفير = [[t-v-conf|السرية]].",
+   "exams": [
+    "MAY24",
+    "JAN23",
+    "AUG23",
+    "MAY23"
+   ],
+   "src": [
+    "exams.pdf:p29",
+    "exams.pdf:p35",
+    "exams.pdf:p42",
+    "exams.pdf:p61"
+   ]
+  },
+  {
+   "id": "cue-hash",
+   "type": "definition",
+   "at": "v-benefits",
+   "cue": "uses hashing algorithms",
+   "trig": [
+    "hashing"
+   ],
+   "variants": [],
+   "expect": "Integrity",
+   "why": "الهاش = [[t-v-conf|السلامة]] (ما تغيّرت).",
+   "exams": [
+    "SEP22U"
+   ],
+   "src": [
+    "exams.pdf:p48"
+   ]
+  },
+  {
+   "id": "cue-notall",
+   "type": "question-shape",
+   "at": "s-terms",
+   "cue": "not all the terms will be used",
+   "trig": [
+    "not all the terms"
+   ],
+   "variants": [
+    "Not all the terms will be used"
+   ],
+   "expect": "one term in the list is extra: don't force it",
+   "why": "فيه مصطلح زيادة ما يُستخدم، فلا تحاول تحطه.",
+   "exams": [
+    "SEP24",
+    "JAN25",
+    "MAY26"
+   ],
+   "src": [
+    "exams.pdf:p5",
+    "exams.pdf:p10",
+    "exams.pdf:p89"
+   ]
+  }
+ ]
+}

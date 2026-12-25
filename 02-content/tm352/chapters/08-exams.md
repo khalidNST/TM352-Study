@@ -125,7 +125,7 @@ exams: true
 - Client requests a restricted resource; server answers "unauthorised" with a unique nonce.
 - Client sends the user name (not the password) with an MD5 hash of the credentials and the nonce.
 - Server looks up the password and computes the same MD5 hash with its nonce.
-- Equal hashes: access granted; otherwise denied. The password is never transmitted.
+- Equal hashes: access granted; otherwise denied. The password is never sent.
 :::
 
 ::: exam Summer 21/22 fig=keys @s-keys | Demonstrate the sender and receiver steps to keep a message from Omar to Ahmed confidential using the symmetric key method.

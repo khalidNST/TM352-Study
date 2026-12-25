@@ -129,12 +129,12 @@ A: False, according to the answer key. IaaS is one service inside the cloud soft
 
 ::: terms
 - {#t-cloud} **Cloud computing (NIST)**: on-demand network access to a shared pool of configurable resources (networks, servers, storage, apps) that can be provisioned and released quickly with little management effort.
-  ع: تعريف الحوسبة السحابية (NIST): وصول عبر الشبكة حسب الطلب لمجموعة موارد مشتركة قابلة للضبط (شبكات وسيرفرات وتخزين وتطبيقات)، تنحجز وتنفك بسرعة وبأقل جهد إدارة.
+  ع: تعريف الحوسبة السحابية (NIST): توصل على الشبكة وقت ما تبي لمجموعة موارد مشتركة تقدر تضبطها (شبكات وسيرفرات وتخزين وتطبيقات)، تنحجز وتنفك بسرعة وبأقل جهد إدارة.
 - {#t-ondemand} **On-demand self-service**: you get resources yourself, automatically, without talking to a person at the provider.
-  ع: خدمة ذاتية حسب الطلب: تاخذ الموارد بنفسك وبشكل تلقائي، بدون ما تكلّم أحد عند المزوّد.
+  ع: خدمة ذاتية حسب الطلب: تاخذ الموارد بنفسك وتلقائياً، بدون ما تكلّم أحد عند المزوّد.
 - {#t-broad} **Broad network access**: available over the network from any device.
-  ع: وصول واسع عبر الشبكة: الخدمة متاحة على الشبكة من أي جهاز.
-- {#t-pooling} **Resource pooling**: the provider shares its resources between many customers (multi-tenant); you don't know their exact location.
+  ع: توصل لها من أي مكان: الخدمة على الشبكة وتفتحها من أي جهاز.
+- {#t-pooling} **Resource pooling**: the provider shares its resources with many customers (multi-tenant); you don't know where exactly they are.
   ع: تجميع الموارد: المزوّد يشارك موارده بين عملاء كثير (multi-tenant)، وأنت ما تعرف مكانها بالضبط.
 - {#t-elastic} **Rapid elasticity**: resources grow and shrink quickly with demand and seem unlimited.
   ع: المرونة السريعة: الموارد تكبر وتصغر بسرعة حسب الطلب، وتبان كأنها بلا حدود.
@@ -181,7 +181,7 @@ A: False, according to the answer key. IaaS is one service inside the cloud soft
   ع: Scaling out: تزيد عدد السيرفرات (مثلاً من سيرفرين ويب خلف موزّع أحمال إلى ثلاثة).
 - {#t-scaleup} **Scaling up**: adding more resources (CPU, memory) to one machine.
   ع: Scaling up: تزيد موارد جهاز واحد (معالج وذاكرة).
-- {#t-flavor} **Flavor**: one of a limited set of guest configurations (processors, memory, disk) that providers offer so guests pack into a host efficiently.
+- {#t-flavor} **Flavor**: a fixed guest size (processors, memory, disk) that the provider offers, so many guests fit well on one host.
   ع: الـ flavor: إعداد من مجموعة إعدادات محدودة للضيف (معالجات وذاكرة وقرص)، يعطيها المزوّد عشان الضيوف يتعبّون في الجهاز المضيف بكفاءة.
 :::
 

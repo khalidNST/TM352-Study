@@ -1,0 +1,414 @@
+{
+ "aliases": [
+  [
+   "ACL",
+   "Access Control List",
+   "قائمة التحكم"
+  ],
+  [
+   "ACE",
+   "ACL statement",
+   "access control entry"
+  ],
+  [
+   "Standard ACL",
+   "standard"
+  ],
+  [
+   "Extended ACL",
+   "extended"
+  ],
+  [
+   "implicit deny",
+   "deny any"
+  ],
+  [
+   "wildcard mask",
+   "wildcard",
+   "inverse mask"
+  ],
+  [
+   "ip access-group",
+   "access-group"
+  ],
+  [
+   "NAT",
+   "Network Address Translation"
+  ],
+  [
+   "PAT",
+   "NAT overload",
+   "overload",
+   "Port Address Translation"
+  ],
+  [
+   "VPN",
+   "Virtual Private Network"
+  ],
+  [
+   "GRE",
+   "Generic Routing Encapsulation"
+  ],
+  [
+   "DR",
+   "Designated Router"
+  ],
+  [
+   "BDR",
+   "Backup Designated Router"
+  ],
+  [
+   "Router ID",
+   "router-id",
+   "RID"
+  ],
+  [
+   "passive-interface",
+   "passive"
+  ],
+  [
+   "default-information originate",
+   "originate"
+  ],
+  [
+   "LSDB",
+   "link-state database"
+  ],
+  [
+   "CDP",
+   "Cisco Discovery Protocol"
+  ],
+  [
+   "LLDP",
+   "Link Layer Discovery Protocol"
+  ],
+  [
+   "Syslog",
+   "syslog"
+  ],
+  [
+   "MNEMONIC",
+   "mnemonic"
+  ],
+  [
+   "DoS",
+   "Denial of Service"
+  ],
+  [
+   "Reconnaissance",
+   "recon"
+  ],
+  [
+   "default static route",
+   "default route",
+   "ip route 0.0.0.0"
+  ],
+  [
+   "QoS",
+   "Quality of Service"
+  ],
+  [
+   "EtherChannel",
+   "link aggregation"
+  ],
+  [
+   "DR",
+   "المسؤول المعيّن"
+  ],
+  [
+   "wildcard",
+   "ويلدكارد"
+  ]
+ ],
+ "terms": [
+  {
+   "term": "ACL",
+   "ar": "قائمة تحكم بالوصول: أسطر permit و deny تفلتر الباكيتات",
+   "aliases": [
+    "Access Control List",
+    "قائمة التحكم"
+   ]
+  },
+  {
+   "term": "ACE",
+   "ar": "سطر واحد في الـ ACL",
+   "aliases": [
+    "ACL statement",
+    "access control entry"
+   ]
+  },
+  {
+   "term": "Standard ACL",
+   "ar": "يفلتر بعنوان المصدر بس (1-99)",
+   "aliases": [
+    "standard"
+   ]
+  },
+  {
+   "term": "Extended ACL",
+   "ar": "يفلتر بالمصدر والوجهة والبروتوكول والبورت (100-199)",
+   "aliases": [
+    "extended"
+   ]
+  },
+  {
+   "term": "implicit deny",
+   "ar": "deny any مخفي في آخر كل قائمة",
+   "aliases": [
+    "deny any"
+   ]
+  },
+  {
+   "term": "wildcard mask",
+   "ar": "مثل الـ mask بالعكس: 0 طابق، 1 تجاهل",
+   "aliases": [
+    "wildcard",
+    "inverse mask"
+   ]
+  },
+  {
+   "term": "host",
+   "ar": "كلمة بدل wildcard 0.0.0.0",
+   "aliases": []
+  },
+  {
+   "term": "any",
+   "ar": "كلمة بدل 255.255.255.255",
+   "aliases": []
+  },
+  {
+   "term": "ip access-group",
+   "ar": "يربط القائمة بالمنفذ in أو out",
+   "aliases": [
+    "access-group"
+   ]
+  },
+  {
+   "term": "NAT",
+   "ar": "ترجمة العناوين الخاصة لعامة",
+   "aliases": [
+    "Network Address Translation"
+   ]
+  },
+  {
+   "term": "PAT",
+   "ar": "كثير مقابل عنوان واحد بالبورت",
+   "aliases": [
+    "NAT overload",
+    "overload",
+    "Port Address Translation"
+   ]
+  },
+  {
+   "term": "Static NAT",
+   "ar": "واحد مقابل واحد ثابت",
+   "aliases": []
+  },
+  {
+   "term": "Dynamic NAT",
+   "ar": "واحد مقابل واحد من pool",
+   "aliases": []
+  },
+  {
+   "term": "inside local",
+   "ar": "المصدر من الداخل",
+   "aliases": []
+  },
+  {
+   "term": "inside global",
+   "ar": "المصدر من برّا",
+   "aliases": []
+  },
+  {
+   "term": "outside local",
+   "ar": "الوجهة من الداخل",
+   "aliases": []
+  },
+  {
+   "term": "outside global",
+   "ar": "الوجهة من برّا",
+   "aliases": []
+  },
+  {
+   "term": "VPN",
+   "ar": "اتصال خاص مشفّر فوق الإنترنت",
+   "aliases": [
+    "Virtual Private Network"
+   ]
+  },
+  {
+   "term": "Site-to-site VPN",
+   "ar": "يربط شبكات كاملة",
+   "aliases": []
+  },
+  {
+   "term": "Remote-access VPN",
+   "ar": "يربط مستخدم واحد",
+   "aliases": []
+  },
+  {
+   "term": "GRE",
+   "ar": "نفق بدون تشفير",
+   "aliases": [
+    "Generic Routing Encapsulation"
+   ]
+  },
+  {
+   "term": "IPsec",
+   "ar": "حماية الـ VPN بالتشفير",
+   "aliases": []
+  },
+  {
+   "term": "OSPF",
+   "ar": "بروتوكول توجيه link-state",
+   "aliases": []
+  },
+  {
+   "term": "DR",
+   "ar": "الراوتر اللي يجمع ويوزّع الـ LSAs",
+   "aliases": [
+    "Designated Router"
+   ]
+  },
+  {
+   "term": "BDR",
+   "ar": "احتياطي الـ DR",
+   "aliases": [
+    "Backup Designated Router"
+   ]
+  },
+  {
+   "term": "Router ID",
+   "ar": "رقم يميّز راوتر OSPF",
+   "aliases": [
+    "router-id",
+    "RID"
+   ]
+  },
+  {
+   "term": "passive-interface",
+   "ar": "يوقف Hello على المنفذ",
+   "aliases": [
+    "passive"
+   ]
+  },
+  {
+   "term": "default-information originate",
+   "ar": "ينشر الـ default route",
+   "aliases": [
+    "originate"
+   ]
+  },
+  {
+   "term": "LSA",
+   "ar": "معلومة حالة رابط",
+   "aliases": []
+  },
+  {
+   "term": "LSDB",
+   "ar": "قاعدة بيانات حالة الروابط",
+   "aliases": [
+    "link-state database"
+   ]
+  },
+  {
+   "term": "CDP",
+   "ar": "اكتشاف أجهزة سيسكو، Layer 2",
+   "aliases": [
+    "Cisco Discovery Protocol"
+   ]
+  },
+  {
+   "term": "LLDP",
+   "ar": "مثل CDP ومفتوح",
+   "aliases": [
+    "Link Layer Discovery Protocol"
+   ]
+  },
+  {
+   "term": "SNMP",
+   "ar": "مراقبة وإدارة الأجهزة",
+   "aliases": []
+  },
+  {
+   "term": "MIB",
+   "ar": "قاعدة بيانات الجهاز في SNMP",
+   "aliases": []
+  },
+  {
+   "term": "Syslog",
+   "ar": "رسائل الأحداث لسيرفر واحد",
+   "aliases": [
+    "syslog"
+   ]
+  },
+  {
+   "term": "severity",
+   "ar": "رقم الخطورة 0-7",
+   "aliases": []
+  },
+  {
+   "term": "facility",
+   "ar": "مصدر الرسالة",
+   "aliases": []
+  },
+  {
+   "term": "MNEMONIC",
+   "ar": "كلمة ترمز للحدث",
+   "aliases": [
+    "mnemonic"
+   ]
+  },
+  {
+   "term": "DoS",
+   "ar": "حجب الخدمة",
+   "aliases": [
+    "Denial of Service"
+   ]
+  },
+  {
+   "term": "Reconnaissance",
+   "ar": "استطلاع",
+   "aliases": [
+    "recon"
+   ]
+  },
+  {
+   "term": "Social engineering",
+   "ar": "هندسة اجتماعية",
+   "aliases": []
+  },
+  {
+   "term": "leased line",
+   "ar": "خط مؤجر",
+   "aliases": []
+  },
+  {
+   "term": "default static route",
+   "ar": "مسار 0.0.0.0/0",
+   "aliases": [
+    "default route",
+    "ip route 0.0.0.0"
+   ]
+  },
+  {
+   "term": "QoS",
+   "ar": "جودة الخدمة",
+   "aliases": [
+    "Quality of Service"
+   ]
+  },
+  {
+   "term": "jitter",
+   "ar": "اختلاف التأخير",
+   "aliases": []
+  },
+  {
+   "term": "EtherChannel",
+   "ar": "جمع روابط في رابط منطقي",
+   "aliases": [
+    "link aggregation"
+   ]
+  }
+ ]
+}

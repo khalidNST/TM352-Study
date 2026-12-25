@@ -1,4 +1,21 @@
 {
+ "examOrder": [
+  "F20Su",
+  "F21S",
+  "F21Su",
+  "F21SuO",
+  "M2425",
+  "M2526",
+  "F22F",
+  "F25F",
+  "M24D",
+  "O1",
+  "O2",
+  "X1",
+  "X2",
+  "FQA",
+  "FM"
+ ],
  "exams": {
   "F21S": {
    "name": "Final 2021/2022 Spring",

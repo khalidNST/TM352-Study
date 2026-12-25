@@ -5,10 +5,10 @@
  },
  "types": {
   "code": "كود",
-  "definition": "تعريف",
-  "tf-trigger": "صح/خطأ",
   "task4-angle": "زاوية Task 4",
-  "question-shape": "شكل السؤال"
+  "question-shape": "شكل السؤال",
+  "definition": "تعريف",
+  "tf-trigger": "صح/خطأ"
  },
  "unconfirmed": [
   {

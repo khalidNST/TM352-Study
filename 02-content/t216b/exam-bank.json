@@ -1,0 +1,4124 @@
+{
+ "examOrder": [
+  "MAY26",
+  "SEP25",
+  "SUM25",
+  "JAN25",
+  "SEP24",
+  "MAY24",
+  "AUG23",
+  "MAY23",
+  "JAN23",
+  "SEP2223",
+  "SEP22U",
+  "F2122",
+  "GE1920"
+ ],
+ "freqNote": "**Method.** Only **non-choice** questions count: Part 2 short questions and Part 3 tasks. **Multiple-choice questions (Part 1) are excluded from every count**; they appear in each file's «قسم الخيارات». An identical question in two papers counts twice. The Modules 11–14 review lists at the end of the training mock are review questions (not counted; shown as «اختبر نفسك»). The practical chapter is always last whatever its count.",
+ "exams": {
+  "SEP24": {
+   "name": "Fall SEP 2024/2025",
+   "file": "exams.pdf p.3-7"
+  },
+  "JAN25": {
+   "name": "January 2025",
+   "file": "exams.pdf p.8-14"
+  },
+  "SUM25": {
+   "name": "Summer 2025",
+   "file": "exams.pdf p.15-20"
+  },
+  "SEP25": {
+   "name": "Fall SEP 2025/2026",
+   "file": "exams.pdf p.21-27"
+  },
+  "MAY23": {
+   "name": "May 2023",
+   "file": "exams.pdf p.28-33"
+  },
+  "MAY24": {
+   "name": "May 2024",
+   "file": "exams.pdf p.34-40"
+  },
+  "JAN23": {
+   "name": "January 2023",
+   "file": "exams.pdf p.41-46"
+  },
+  "SEP22U": {
+   "name": "SEP 2022 (updated 2025)",
+   "file": "exams.pdf p.47-51"
+  },
+  "GE1920": {
+   "name": "Generally Enhanced 2019/2020",
+   "file": "exams.pdf p.52-59"
+  },
+  "AUG23": {
+   "name": "August 2023",
+   "file": "exams.pdf p.60-67"
+  },
+  "F2122": {
+   "name": "Fall 2021/2022",
+   "file": "exams.pdf p.68-77"
+  },
+  "SEP2223": {
+   "name": "Sep 2022-2023",
+   "file": "exams.pdf p.78-85"
+  },
+  "MAY26": {
+   "name": "May 2026",
+   "file": "exams.pdf p.86-92"
+  },
+  "MOCK": {
+   "name": "Training mock & expected questions",
+   "file": "exams.pdf p.93-100"
+  }
+ },
+ "topics": {
+  "acl": {
+   "block": "CCNA-3 M4-M5",
+   "en": "ACL concepts"
+  },
+  "security": {
+   "block": "CCNA-3 M3 (exams only)",
+   "en": "Network security concepts"
+  },
+  "nat": {
+   "block": "CCNA-3 M6",
+   "en": "NAT for IPv4"
+  },
+  "vpn": {
+   "block": "CCNA-3 M8 (exams only)",
+   "en": "VPN and IPsec"
+  },
+  "ospf": {
+   "block": "CCNA-3 M1-M2",
+   "en": "OSPF concepts"
+  },
+  "netmgmt": {
+   "block": "CCNA-3 M10",
+   "en": "Network management"
+  },
+  "wan": {
+   "block": "CCNA-3 M7 (exams only)",
+   "en": "WAN concepts"
+  },
+  "other": {
+   "block": "CCNA-3 M9, M11-M14",
+   "en": "QoS, cloud, switching and design"
+  },
+  "static": {
+   "block": "CCNA-2 M15-M16 (exams only)",
+   "en": "Static and default routes"
+  },
+  "practical": {
+   "block": "Part 3",
+   "en": "Practical: OSPF, ACL, NAT, wildcard, syslog"
+  }
+ },
+ "keys": [
+  {
+   "key": "acl-what",
+   "topic": "acl",
+   "type": "essay",
+   "explainedAt": "a-what",
+   "master": [
+    "An ACL is a list of permit or deny statements (ACEs).",
+    "The router checks each packet header against the ACEs, top to bottom, and forwards or drops it (packet filtering)."
+   ],
+   "variants": [
+    {
+     "exam": "SEP24",
+     "part": "II",
+     "q": "What is an ACL?"
+    },
+    {
+     "exam": "MAY23",
+     "part": "II",
+     "q": "What is an Access Control List (ACL)?"
+    },
+    {
+     "exam": "MAY24",
+     "part": "II",
+     "q": "What is an Access Control List (ACL)?"
+    },
+    {
+     "exam": "GE1920",
+     "part": "II",
+     "q": "What is an ACL (Access Control List)?"
+    }
+   ]
+  },
+  {
+   "key": "acl-uses",
+   "topic": "acl",
+   "type": "essay",
+   "explainedAt": "a-what",
+   "master": [
+    "Limit traffic to make the network faster.",
+    "Control traffic flow and give basic security (allow or block hosts and services).",
+    "Filter by traffic type and give priority to some traffic."
+   ],
+   "variants": [
+    {
+     "exam": "MAY23",
+     "part": "II",
+     "q": "Mention one of the uses of an ACL."
+    },
+    {
+     "exam": "SEP22U",
+     "part": "II",
+     "q": "Mention one of the uses of an ACL."
+    },
+    {
+     "exam": "AUG23",
+     "part": "II",
+     "q": "Mention one of the uses of an ACL."
+    }
+   ]
+  },
+  {
+   "key": "acl-permit",
+   "topic": "acl",
+   "type": "essay",
+   "explainedAt": "a-implicit",
+   "master": [
+    "Every ACL ends with a hidden implicit deny any.",
+    "Without at least one permit, all traffic is blocked."
+   ],
+   "variants": [
+    {
+     "exam": "SEP24",
+     "part": "II",
+     "q": "Why there should be at least one permit statement in an ACL?"
+    },
+    {
+     "exam": "MAY24",
+     "part": "II",
+     "q": "Explain why there should be at least one permit statement in an ACL."
+    },
+    {
+     "exam": "JAN23",
+     "part": "II",
+     "q": "Explain why there should be at least one permit statement in an ACL."
+    },
+    {
+     "exam": "GE1920",
+     "part": "II",
+     "q": "Why should there be at list one permit statement in and an ACL?"
+    },
+    {
+     "exam": "SEP2223",
+     "part": "II",
+     "q": "Explain why there should be at least one permit statement in an ACL."
+    }
+   ]
+  },
+  {
+   "key": "acl-nomatch",
+   "topic": "acl",
+   "type": "essay",
+   "explainedAt": "a-implicit",
+   "master": [
+    "The packet is dropped by the implicit deny at the end of the ACL."
+   ],
+   "variants": [
+    {
+     "exam": "MAY26",
+     "part": "II",
+     "q": "What will happen to the packet if there is no match with any ACEs statement in the access control list (ACL)?"
+    }
+   ]
+  },
+  {
+   "key": "acl-placement",
+   "topic": "acl",
+   "type": "essay",
+   "explainedAt": "a-place",
+   "master": [
+    "Standard ACL: close to the destination, because it checks only the source address (near the source it could block too much).",
+    "Extended ACL: close to the source, so unwanted traffic is dropped early and saves bandwidth and router resources."
+   ],
+   "variants": [
+    {
+     "exam": "SEP24",
+     "part": "II",
+     "q": "Where should a standard ACL be placed? Explain Why?"
+    },
+    {
+     "exam": "SEP25",
+     "part": "II",
+     "q": "Where should an extended ACL be placed? Explain."
+    },
+    {
+     "exam": "JAN23",
+     "part": "II",
+     "q": "An Extended ACL should be placed as close as possible to the source of the traffic; explain the reason behind this."
+    },
+    {
+     "exam": "GE1920",
+     "part": "II",
+     "q": "Every Access Control List should be placed where it has the greatest impact on efficiency. Explain where extended and standard ACLs should be places. You should include the reason(s) behind this."
+    },
+    {
+     "exam": "AUG23",
+     "part": "II",
+     "q": "Where in general should an Extended ACL be placed?"
+    },
+    {
+     "exam": "SEP2223",
+     "part": "II",
+     "q": "If an extended ACL needs to be configured, where in general should we place this list."
+    }
+   ]
+  },
+  {
+   "key": "acl-std-ext",
+   "topic": "acl",
+   "type": "essay",
+   "explainedAt": "a-types",
+   "master": [
+    "Standard ACL: permits or denies using the source IPv4 address only.",
+    "Extended ACL: uses source and destination address, protocol and TCP/UDP ports, so it gives finer control."
+   ],
+   "variants": [
+    {
+     "exam": "JAN25",
+     "part": "II",
+     "q": "There are two types of Access Control Lists (ACLs): standard ACL and extended ACL; briefly discuss each of these 2 types."
+    },
+    {
+     "exam": "SUM25",
+     "part": "II",
+     "q": "What is the difference between a standard Access Control List and an extended Access control List?"
+    },
+    {
+     "exam": "SEP22U",
+     "part": "II",
+     "q": "Explain the difference between a Standard ACL (Access Control List) and an Extended ACL."
+    },
+    {
+     "exam": "AUG23",
+     "part": "II",
+     "q": "Why in some cases it is better to use an Extended ACL (Access Control List)?"
+    },
+    {
+     "exam": "MAY26",
+     "part": "II",
+     "q": "What is the difference between a standard ACL and an extended ACL?"
+    }
+   ]
+  },
+  {
+   "key": "acl-layer",
+   "topic": "acl",
+   "type": "essay",
+   "explainedAt": "a-types",
+   "master": [
+    "Standard ACLs filter at Layer 3 (source IPv4 address).",
+    "Packet filtering in general works at Layer 3 and Layer 4 (extended ACLs add ports)."
+   ],
+   "variants": [
+    {
+     "exam": "SUM25",
+     "part": "II",
+     "q": "At which layers of the OSI reference models does a standard Access Control List operates?"
+    },
+    {
+     "exam": "SEP25",
+     "part": "II",
+     "q": "At which layer(s) of the OSI reference model does the standard ACL list operates?"
+    },
+    {
+     "exam": "SEP2223",
+     "part": "II",
+     "q": "At which layer(s) does packet filtering work."
+    }
+   ]
+  },
+  {
+   "key": "acl-ranges",
+   "topic": "acl",
+   "type": "essay",
+   "explainedAt": "a-types",
+   "master": [
+    "Extended numbered ACLs: 100-199 and 2000-2699.",
+    "(Standard: 1-99 and 1300-1999.)"
+   ],
+   "variants": [
+    {
+     "exam": "MAY26",
+     "part": "II",
+     "q": "In Cisco IOS, what number ranges are used to identify extended ACLs?"
+    }
+   ]
+  },
+  {
+   "key": "acl-rules",
+   "topic": "acl",
+   "type": "essay",
+   "explainedAt": "a-rules",
+   "master": [
+    "One ACL per interface, per direction, per protocol.",
+    "ACEs are checked top-down; the first match is used.",
+    "There is an implicit deny all at the end."
+   ],
+   "variants": [
+    {
+     "exam": "GE1920",
+     "part": "II",
+     "q": "There are three rules for applying ACLs; mention these 3 rules."
+    }
+   ]
+  },
+  {
+   "key": "acl-max",
+   "topic": "acl",
+   "type": "essay",
+   "explainedAt": "a-rules",
+   "master": [
+    "Per interface: 2 directions × 2 protocols = 4 ACLs.",
+    "3 interfaces × 2 directions × 2 protocols = 12 ACLs."
+   ],
+   "variants": [
+    {
+     "exam": "JAN25",
+     "part": "II",
+     "q": "Determine the maximum number of ACLs that can be applied on a router with 3 interfaces using 2 protocols (IPv4 and IPv6)."
+    }
+   ]
+  },
+  {
+   "key": "sec-attack-match",
+   "topic": "security",
+   "type": "essay",
+   "explainedAt": "s-attacks",
+   "master": [
+    "Reconnaissance: ping sweep, port scan (collect information).",
+    "Access: password attack, man-in-the-middle (get in).",
+    "DoS: send more data than the target can handle.",
+    "Social engineering: tailgating, shoulder surfing, phishing, pretexting (trick people)."
+   ],
+   "variants": [
+    {
+     "exam": "SEP24",
+     "part": "II",
+     "q": "For each of the following questions, identify the correct type of Network Attack (tailgating, password attack, port scanning, man-in-the-middle)."
+    },
+    {
+     "exam": "MAY23",
+     "part": "II",
+     "q": "For every description used, identify the appropriate type of attack (ping sweep; looking over someone's shoulder)."
+    },
+    {
+     "exam": "SEP22U",
+     "part": "II",
+     "q": "For every description used, identify the appropriate type of attack (pretends to need personal data; sends an enormous quantity of data)."
+    },
+    {
+     "exam": "AUG23",
+     "part": "II",
+     "q": "For every description used identify the appropriate type of attack (port scan; fraudulent email)."
+    }
+   ]
+  },
+  {
+   "key": "sec-access",
+   "topic": "security",
+   "type": "essay",
+   "explainedAt": "s-attacks",
+   "master": [
+    "Access attacks use known weaknesses in authentication, FTP and web services.",
+    "Goal: get into accounts, databases and sensitive data, or raise privileges to administrator."
+   ],
+   "variants": [
+    {
+     "exam": "SUM25",
+     "part": "II",
+     "q": "Access Attack is one of the network attacks; explain it"
+    },
+    {
+     "exam": "AUG23",
+     "part": "II",
+     "q": "Explain what Access attack is."
+    },
+    {
+     "exam": "MAY26",
+     "part": "II",
+     "q": "What is the purpose of access attacks?"
+    }
+   ]
+  },
+  {
+   "key": "sec-recon",
+   "topic": "security",
+   "type": "essay",
+   "explainedAt": "s-attacks",
+   "master": [
+    "Reconnaissance is collecting information about a target network (IP addresses, open ports, services) with ping sweeps and port scans.",
+    "It is the first step: it shows the attacker the weaknesses to plan the next attack."
+   ],
+   "variants": [
+    {
+     "exam": "JAN23",
+     "part": "II",
+     "q": "Explain what Reconnaissance Attack is."
+    },
+    {
+     "exam": "SEP22U",
+     "part": "II",
+     "q": "Explain what a Reconnaissance Attack is."
+    },
+    {
+     "exam": "MAY26",
+     "part": "II",
+     "q": "Why is reconnaissance attack important for threat actors?"
+    }
+   ]
+  },
+  {
+   "key": "sec-dos",
+   "topic": "security",
+   "type": "essay",
+   "explainedAt": "s-attacks",
+   "master": [
+    "A DoS attack makes a service unavailable to real users by flooding it with traffic or sending data that makes it crash.",
+    "DoS attacks are a big risk and simple to do, even for an unskilled attacker."
+   ],
+   "variants": [
+    {
+     "exam": "MAY23",
+     "part": "II",
+     "q": "Explain what DoS attack is."
+    },
+    {
+     "exam": "SEP2223",
+     "part": "II",
+     "q": "Networks are susceptible to different types of attacks: DOS Attack is one of them. Discuss this type of attack."
+    }
+   ]
+  },
+  {
+   "key": "sec-social",
+   "topic": "security",
+   "type": "essay",
+   "explainedAt": "s-attacks",
+   "master": [
+    "Social engineering is an access attack that tricks people into doing actions or giving away confidential information.",
+    "It can be in person, by phone or over the internet."
+   ],
+   "variants": [
+    {
+     "exam": "JAN25",
+     "part": "II",
+     "q": "Explain Social Engineering Attack"
+    }
+   ]
+  },
+  {
+   "key": "sec-syn",
+   "topic": "security",
+   "type": "essay",
+   "explainedAt": "s-floods",
+   "master": [
+    "The attacker sends many TCP SYN requests and never completes the three-way handshake.",
+    "The server keeps waiting, its resources run out, and real users are refused (DoS)."
+   ],
+   "variants": [
+    {
+     "exam": "MAY23",
+     "part": "II",
+     "q": "Explain how the TCP SYN Flood attack works."
+    }
+   ]
+  },
+  {
+   "key": "sec-udp",
+   "topic": "security",
+   "type": "essay",
+   "explainedAt": "s-floods",
+   "master": [
+    "The attacker sends many UDP packets to random ports on the target.",
+    "The target checks each port and replies ICMP port unreachable, using CPU and bandwidth until the service is unavailable (DoS)."
+   ],
+   "variants": [
+    {
+     "exam": "JAN23",
+     "part": "II",
+     "q": "Explain how the UDP flood attack work."
+    },
+    {
+     "exam": "SEP22U",
+     "part": "II",
+     "q": "Explain how the UDP Flood Attack works."
+    }
+   ]
+  },
+  {
+   "key": "sec-hackers",
+   "topic": "security",
+   "type": "essay",
+   "explainedAt": "s-hackers",
+   "master": [
+    "White hat: ethical hackers; they find weaknesses legally and report them before they are used.",
+    "Gray hat: break in without permission but without bad intent, to show weaknesses.",
+    "Black hat: criminals who break security for personal gain or to cause damage."
+   ],
+   "variants": [
+    {
+     "exam": "MAY24",
+     "part": "II",
+     "q": "Hacker is a common term used to describe a threat actor; explain the difference between Gray Hat Hackers and Black Hat Hackers."
+    },
+    {
+     "exam": "JAN23",
+     "part": "II",
+     "q": "What is the difference between a white hat hacker and a black hat hacker"
+    },
+    {
+     "exam": "SEP25",
+     "part": "II",
+     "q": "Which type of hackers do the following description refers to? (ethical hackers who report vulnerabilities)"
+    },
+    {
+     "exam": "F2122",
+     "part": "II",
+     "q": "Explain the difference between White Hat Hackers and Black Hat Hackers."
+    }
+   ]
+  },
+  {
+   "key": "sec-terms",
+   "topic": "security",
+   "type": "essay",
+   "explainedAt": "s-terms",
+   "master": [
+    "Asset: anything of value (people, equipment, data).",
+    "Vulnerability: a weakness that a threat could use.",
+    "Threat: a possible danger to assets or data.",
+    "Exploit: a mechanism that uses a vulnerability.",
+    "Risk: the likelihood that a threat uses a vulnerability.",
+    "Mitigation: a counter-measure that lowers the risk."
+   ],
+   "variants": [
+    {
+     "exam": "JAN25",
+     "part": "II",
+     "q": "Match the security terms to their corresponding descriptions; not all the terms will be used."
+    },
+    {
+     "exam": "SEP2223",
+     "part": "II",
+     "q": "Match each description to its corresponding security term. [Assets – Threat - Exploit – Mitigation -Vulnerability]"
+    },
+    {
+     "exam": "MAY26",
+     "part": "II",
+     "q": "Match the security terms to their appropriate description. (Not all the terms will be used)."
+    }
+   ]
+  },
+  {
+   "key": "sec-malware",
+   "topic": "security",
+   "type": "essay",
+   "explainedAt": "s-malware",
+   "master": [
+    "Rootkit: gives the attacker administrator-level access.",
+    "Trojan horse: looks like a normal program; gives remote access; does not copy itself.",
+    "Worm: copies itself and spreads by itself through weaknesses.",
+    "Virus (script): attacks the OS interpreter that runs scripts."
+   ],
+   "variants": [
+    {
+     "exam": "SUM25",
+     "part": "II",
+     "q": "There are different types of malwares that hackers use to gain access to end devices. For each description identify the appropriate type of malware."
+    }
+   ]
+  },
+  {
+   "key": "sec-exfil",
+   "topic": "security",
+   "type": "essay",
+   "explainedAt": "s-other",
+   "master": [
+    "Data exfiltration is moving data out of a network or system to an outside place without permission, by attackers or malware."
+   ],
+   "variants": [
+    {
+     "exam": "SEP25",
+     "part": "II",
+     "q": "What is data exfiltration?"
+    }
+   ]
+  },
+  {
+   "key": "sec-l2",
+   "topic": "security",
+   "type": "essay",
+   "explainedAt": "s-other",
+   "master": [
+    "MAC address flooding (CAM table overflow).",
+    "ARP spoofing / ARP poisoning."
+   ],
+   "variants": [
+    {
+     "exam": "GE1920",
+     "part": "II",
+     "q": "Layer 2 need to be protected from attacks; mention 2 types of layers 2 attacks"
+    }
+   ]
+  },
+  {
+   "key": "nat-use",
+   "topic": "nat",
+   "type": "essay",
+   "explainedAt": "n-what",
+   "master": [
+    "The primary use of NAT is to save (conserve) public IPv4 addresses.",
+    "It lets hosts with private addresses reach the internet by translating them to public addresses; it also hides inside addresses."
+   ],
+   "variants": [
+    {
+     "exam": "MAY23",
+     "part": "II",
+     "q": "What is the primary use of Network Address Translation (NAT)?"
+    },
+    {
+     "exam": "JAN23",
+     "part": "II",
+     "q": "What is the primary use of NAT?"
+    },
+    {
+     "exam": "JAN23",
+     "part": "II",
+     "q": "What is the main role of NAT?"
+    },
+    {
+     "exam": "SEP2223",
+     "part": "II",
+     "q": "What's the use of NAT?"
+    }
+   ]
+  },
+  {
+   "key": "nat-subnet",
+   "topic": "nat",
+   "type": "essay",
+   "explainedAt": "n-what",
+   "master": [
+    "A subnet is a smaller part of a network, made by dividing an IP address range with a subnet mask."
+   ],
+   "variants": [
+    {
+     "exam": "SEP22U",
+     "part": "II",
+     "q": "What is a Subnet?"
+    }
+   ]
+  },
+  {
+   "key": "nat-types",
+   "topic": "nat",
+   "type": "essay",
+   "explainedAt": "n-types",
+   "master": [
+    "Static NAT: one-to-one, fixed mapping.",
+    "Dynamic NAT: a pool of public addresses, first-come first-served.",
+    "PAT (NAT overload): many private addresses share one (or a few) public addresses, using port numbers."
+   ],
+   "variants": [
+    {
+     "exam": "SEP24",
+     "part": "II",
+     "q": "There are three types of Network Address Translation \"NAT\"; list two"
+    },
+    {
+     "exam": "F2122",
+     "part": "II",
+     "q": "There are three types of Network Address Translation \"NAT\"; list two"
+    },
+    {
+     "exam": "SEP2223",
+     "part": "II",
+     "q": "There are 3 different types of NAT. list of them"
+    }
+   ]
+  },
+  {
+   "key": "nat-compare",
+   "topic": "nat",
+   "type": "essay",
+   "explainedAt": "n-types",
+   "master": [
+    "Static NAT: one-to-one mapping that never changes.",
+    "Dynamic NAT: one-to-one too, but taken from a pool, first-come first-served.",
+    "PAT (NAT overload): many-to-one; the router uses the source port number to tell sessions apart."
+   ],
+   "variants": [
+    {
+     "exam": "JAN25",
+     "part": "II",
+     "q": "Discuss the following two types of Network Address Translation: Dynamic NAT and PAT."
+    },
+    {
+     "exam": "MAY23",
+     "part": "II",
+     "q": "Compare the following two types of NAT: Static NAT and Dynamic NAT."
+    },
+    {
+     "exam": "JAN23",
+     "part": "II",
+     "q": "Explain the difference between Dynamic NAT and Port Address Translation."
+    },
+    {
+     "exam": "SEP22U",
+     "part": "II",
+     "q": "Compare the following two types of NAT: Static NAT and Port Address Translation (NAT overload)."
+    },
+    {
+     "exam": "AUG23",
+     "part": "II",
+     "q": "What is Port Address Translation (PAT)?"
+    }
+   ]
+  },
+  {
+   "key": "nat-static-use",
+   "topic": "nat",
+   "type": "essay",
+   "explainedAt": "n-types",
+   "master": [
+    "For web servers or devices that need a fixed address reachable from the internet (for example a company web server)."
+   ],
+   "variants": [
+    {
+     "exam": "JAN25",
+     "part": "II",
+     "q": "Where is Static NAT useful?"
+    }
+   ]
+  },
+  {
+   "key": "nat-scenario",
+   "topic": "nat",
+   "type": "essay",
+   "explainedAt": "n-types",
+   "master": [
+    "Many inside hosts with one or a few public addresses → PAT (NAT overload, the overload keyword)."
+   ],
+   "variants": [
+    {
+     "exam": "MAY24",
+     "part": "II",
+     "q": "Which NAT type is the most appropriate for the following scenario: ... the router will populate the translation table from a single IPv4 address or a few IPv4 addresses."
+    },
+    {
+     "exam": "MAY26",
+     "part": "II",
+     "q": "A company has 50 PCs connected to a LAN using private IP addressing ... all the PCs can be connected to the internet at the same time. What type of NAT should be used?"
+    }
+   ]
+  },
+  {
+   "key": "nat-addresses",
+   "topic": "nat",
+   "type": "essay",
+   "explainedAt": "n-terms",
+   "master": [
+    "Inside local: the source address as seen from inside (private).",
+    "Inside global: the source address as seen from outside (public).",
+    "Outside local: the destination address as seen from inside.",
+    "Outside global: the destination address as seen from outside."
+   ],
+   "variants": [
+    {
+     "exam": "MAY24",
+     "part": "II",
+     "q": "NAT includes four different types of addresses ... For each description, match its corresponding NAT address type."
+    },
+    {
+     "exam": "F2122",
+     "part": "II",
+     "q": "PC1 is communicating with the web server through a NAT-enable router (R2). Fill the empty fields with its corresponding type of NAT address."
+    }
+   ]
+  },
+  {
+   "key": "nat-adv-dis",
+   "topic": "nat",
+   "type": "essay",
+   "explainedAt": "n-pros",
+   "master": [
+    "Advantage: saves public IPv4 addresses (and hides inside addresses).",
+    "Disadvantage: adds forwarding delay; end-to-end addressing and traceability are lost; some applications (and IPsec tunnels) have problems."
+   ],
+   "variants": [
+    {
+     "exam": "SEP24",
+     "part": "II",
+     "q": "Mention one advantage and one disadvantage of NAT."
+    },
+    {
+     "exam": "AUG23",
+     "part": "II",
+     "q": "Mention one advantage of NAT"
+    },
+    {
+     "exam": "AUG23",
+     "part": "II",
+     "q": "Mention one disadvantage of NAT"
+    },
+    {
+     "exam": "MAY26",
+     "part": "II",
+     "q": "Mention one disadvantage of NAT."
+    }
+   ]
+  },
+  {
+   "key": "vpn-types",
+   "topic": "vpn",
+   "type": "essay",
+   "explainedAt": "v-types",
+   "master": [
+    "Site-to-site VPN: connects whole networks (branch to head office) through VPN gateways/routers; users don't know a VPN is used.",
+    "Remote-access VPN: connects one user (teleworker, mobile user) to the company network, with VPN client software or a browser."
+   ],
+   "variants": [
+    {
+     "exam": "JAN25",
+     "part": "II",
+     "q": "Explain what is meant by site-to-site VPN"
+    },
+    {
+     "exam": "SUM25",
+     "part": "II",
+     "q": "What is the difference between remote-access VPN and site-to-site VPN"
+    },
+    {
+     "exam": "SEP25",
+     "part": "II",
+     "q": "What is the purpose of site-to-site VPNs?"
+    },
+    {
+     "exam": "MAY23",
+     "part": "II",
+     "q": "Discuss the two types of VPN: Site-to-Site VPN and Remote Access VPN."
+    },
+    {
+     "exam": "SEP22U",
+     "part": "II",
+     "q": "Which of the following two types of VPN (Site to Site VPN and Remote Access VPN) is better?"
+    },
+    {
+     "exam": "GE1920",
+     "part": "II",
+     "q": "There are two types of VPN Access: Site-to-site VPNs and Remote-access VPNs. Briefly explain each type."
+    },
+    {
+     "exam": "AUG23",
+     "part": "II",
+     "q": "There are two types of VPNs: Site to Site VPN and Remote Access VPN. for each type mention the best scenario where it could be used."
+    },
+    {
+     "exam": "MOCK",
+     "part": "II",
+     "q": "There are two types of VPN networks: Site to site and Remote access. What is the difference between these two types?"
+    }
+   ]
+  },
+  {
+   "key": "vpn-identify",
+   "topic": "vpn",
+   "type": "essay",
+   "explainedAt": "v-types",
+   "master": [
+    "Static tunnel configuration, connects branch networks, hosts send traffic through a VPN gateway, users unaware → Site-to-site.",
+    "Individual hosts, VPN client software, teleworkers, VPN server at the network edge → Remote access."
+   ],
+   "variants": [
+    {
+     "exam": "MAY24",
+     "part": "II",
+     "q": "For each description, identify the VPN type (Remote Access VPN or Site-to-Site VPN)."
+    },
+    {
+     "exam": "MAY26",
+     "part": "II",
+     "q": "Which type of VPN is being used in the following scenario: users are always connected to the main branch and are unaware that a VPN is being used."
+    },
+    {
+     "exam": "MOCK",
+     "part": "II",
+     "q": "Identify each of the below VPN statements as either Site-to-Site VPN or Remote Access VPN"
+    }
+   ]
+  },
+  {
+   "key": "vpn-benefits",
+   "topic": "vpn",
+   "type": "essay",
+   "explainedAt": "v-benefits",
+   "master": [
+    "Cost savings (use the internet instead of leased lines).",
+    "Security (encryption and authentication).",
+    "Scalability.",
+    "Compatibility with broadband technology."
+   ],
+   "variants": [
+    {
+     "exam": "SEP25",
+     "part": "II",
+     "q": "List two benefits of using VPN?"
+    },
+    {
+     "exam": "MAY23",
+     "part": "II",
+     "q": "Mention one benefit of VPN."
+    },
+    {
+     "exam": "SEP22U",
+     "part": "II",
+     "q": "Mention one benefit of VPN"
+    },
+    {
+     "exam": "GE1920",
+     "part": "II",
+     "q": "List two benefits of VPN"
+    },
+    {
+     "exam": "AUG23",
+     "part": "II",
+     "q": "What is the use of using VPN"
+    },
+    {
+     "exam": "MAY26",
+     "part": "II",
+     "q": "List two advantages of VPN."
+    }
+   ]
+  },
+  {
+   "key": "vpn-dh",
+   "topic": "vpn",
+   "type": "essay",
+   "explainedAt": "v-ipsec",
+   "master": [
+    "Diffie-Hellman lets the two sides make the same shared secret key without sending the key over the network (secure key exchange)."
+   ],
+   "variants": [
+    {
+     "exam": "SEP25",
+     "part": "II",
+     "q": "What is the role of Diffie-Hellman in IPsec?"
+    }
+   ]
+  },
+  {
+   "key": "vpn-remote-methods",
+   "topic": "vpn",
+   "type": "essay",
+   "explainedAt": "v-ipsec",
+   "master": [
+    "Client-based VPN: VPN client software on the user's device.",
+    "Clientless VPN: a web browser (SSL VPN), nothing to install."
+   ],
+   "variants": [
+    {
+     "exam": "MOCK",
+     "part": "II",
+     "q": "What are the two primary methods for deploying remote access VPN."
+    }
+   ]
+  },
+  {
+   "key": "ospf-multiarea",
+   "topic": "ospf",
+   "type": "essay",
+   "explainedAt": "o-areas",
+   "master": [
+    "Smaller routing tables (and LSDB).",
+    "Less link-state update overhead (less CPU and memory).",
+    "Fewer SPF calculations: a change stays inside its area because LSA flooding stops at the area border."
+   ],
+   "variants": [
+    {
+     "exam": "SEP24",
+     "part": "II",
+     "q": "List one advantage of Multi-areas OSPF"
+    },
+    {
+     "exam": "MAY24",
+     "part": "II",
+     "q": "Multi-area OSPF has many advantages over Single-area OSPF; mention one of these advantages."
+    },
+    {
+     "exam": "F2122",
+     "part": "II",
+     "q": "Mention one purpose of having Multi-areas OSPF"
+    },
+    {
+     "exam": "MOCK",
+     "part": "II",
+     "q": "Discuss some of the advantages of multiple area OSPF over single area OSPF"
+    }
+   ]
+  },
+  {
+   "key": "ospf-single-multi",
+   "topic": "ospf",
+   "type": "essay",
+   "explainedAt": "o-areas",
+   "master": [
+    "Single-area OSPF: all routers in one area (best practice area 0).",
+    "Multiarea OSPF: many areas in a hierarchy; all areas connect to the backbone, area 0."
+   ],
+   "variants": [
+    {
+     "exam": "MAY26",
+     "part": "II",
+     "q": "What is the difference between single-area OSPF and multiarea OSPF?"
+    }
+   ]
+  },
+  {
+   "key": "ospf-lsp",
+   "topic": "ospf",
+   "type": "essay",
+   "explainedAt": "o-packets",
+   "master": [
+    "Hello: discovers neighbors and builds adjacencies.",
+    "DBD: checks database synchronization.",
+    "LSR: requests specific link-state records.",
+    "LSU: sends the requested records.",
+    "LSAck: acknowledges the other packet types."
+   ],
+   "variants": [
+    {
+     "exam": "SEP24",
+     "part": "II",
+     "q": "Identify which OSPF Link State Packet \"LSP\" correspond to each definition."
+    }
+   ]
+  },
+  {
+   "key": "ospf-db",
+   "topic": "ospf",
+   "type": "essay",
+   "explainedAt": "o-packets",
+   "master": [
+    "Adjacency database → neighbor table.",
+    "Link-state database (LSDB) → topology table.",
+    "Forwarding database → routing table."
+   ],
+   "variants": [
+    {
+     "exam": "SEP25",
+     "part": "II",
+     "q": "OSPF message is used to create and maintain three OSPF databases ... Identify which database is used to create: the routing table; the neighbor table."
+    }
+   ]
+  },
+  {
+   "key": "ospf-states",
+   "topic": "ospf",
+   "type": "essay",
+   "explainedAt": "o-packets",
+   "master": [
+    "Down: no Hello received.",
+    "Init: Hello received from the neighbor.",
+    "Two-Way: two-way communication; DR/BDR election on multiaccess links.",
+    "ExStart → Exchange (DBD packets) → Loading (LSR/LSU) → Full (LSDB synchronized)."
+   ],
+   "variants": [
+    {
+     "exam": "MAY24",
+     "part": "II",
+     "q": "OSPF progresses through different states while attempting to reach convergence ... For each description, match its corresponding state."
+    }
+   ]
+  },
+  {
+   "key": "ospf-dr-role",
+   "topic": "ospf",
+   "type": "essay",
+   "explainedAt": "o-dr",
+   "master": [
+    "On multiaccess networks the DR collects and sends out the LSAs, so routers don't form full adjacencies with every other router.",
+    "This cuts the number of adjacencies and the LSA flooding (less overhead)."
+   ],
+   "variants": [
+    {
+     "exam": "SEP25",
+     "part": "II",
+     "q": "On multiaccess networks, OSPF elects a DR. What is its role?"
+    },
+    {
+     "exam": "MAY26",
+     "part": "II",
+     "q": "In a multiaccess network, the OSPF elects a DR. What is the purpose of the DR?"
+    }
+   ]
+  },
+  {
+   "key": "ospf-priority0",
+   "topic": "ospf",
+   "type": "essay",
+   "explainedAt": "o-dr",
+   "master": [
+    "The router can never be DR or BDR on that network; it becomes a DROTHER but still runs OSPF."
+   ],
+   "variants": [
+    {
+     "exam": "SEP25",
+     "part": "II",
+     "q": "What happens if an OSPF interface priority is set to 0?"
+    }
+   ]
+  },
+  {
+   "key": "ospf-force-dr",
+   "topic": "ospf",
+   "type": "essay",
+   "explainedAt": "o-dr",
+   "master": [
+    "Give its interface the highest OSPF priority (ip ospf priority 255; default 1, range 0-255).",
+    "Or make sure it has the highest router ID (set router IDs manually)."
+   ],
+   "variants": [
+    {
+     "exam": "F2122",
+     "part": "II",
+     "q": "In a multiaccess network, OSPF elect a DR and a BDR. Explain how we can make sure that a specific router always becomes the DR"
+    },
+    {
+     "exam": "SEP2223",
+     "part": "III",
+     "q": "Explain how we can make sure that, during the election process, router R3 is always the DR?"
+    }
+   ]
+  },
+  {
+   "key": "ospf-dr-fail",
+   "topic": "ospf",
+   "type": "essay",
+   "explainedAt": "o-dr",
+   "master": [
+    "The BDR becomes the new DR, and a new BDR is elected."
+   ],
+   "variants": [
+    {
+     "exam": "MAY26",
+     "part": "II",
+     "q": "In a multiaccess network, what will happen if the DR fails?"
+    }
+   ]
+  },
+  {
+   "key": "ospf-rid",
+   "topic": "ospf",
+   "type": "essay",
+   "explainedAt": "o-rid",
+   "master": [
+    "1. The router-id configured with the router-id command.",
+    "2. Else the highest IPv4 address of any loopback interface.",
+    "3. Else the highest active IPv4 address of a physical interface."
+   ],
+   "variants": [
+    {
+     "exam": "MAY26",
+     "part": "II",
+     "q": "A router has four physical interfaces and one loopback interface ... What will be the Router ID of this router?"
+    },
+    {
+     "exam": "MOCK",
+     "part": "II",
+     "q": "There are three ways to determine router ID. List these three ways and place them in term of priority"
+    }
+   ]
+  },
+  {
+   "key": "cdp-purpose",
+   "topic": "netmgmt",
+   "type": "essay",
+   "explainedAt": "nm-cdp",
+   "master": [
+    "CDP is a Cisco protocol that finds directly connected Cisco devices and shares their details (device ID, IP address, interface, platform, capabilities).",
+    "It helps with troubleshooting and drawing the network map."
+   ],
+   "variants": [
+    {
+     "exam": "JAN23",
+     "part": "II",
+     "q": "What is the main purpose of the CDP protocol?"
+    },
+    {
+     "exam": "GE1920",
+     "part": "II",
+     "q": "What is the purpose of the CDP protocol (Cisco Discovery Protocol)?"
+    },
+    {
+     "exam": "AUG23",
+     "part": "II",
+     "q": "Explain the benefit of using the CDP (Cisco Discovery Protocol) protocol on Cisco switches and routers."
+    },
+    {
+     "exam": "F2122",
+     "part": "II",
+     "q": "Explain the purpose behind the CDP protocol (Cisco Discovery Protocol)."
+    }
+   ]
+  },
+  {
+   "key": "cdp-layer",
+   "topic": "netmgmt",
+   "type": "essay",
+   "explainedAt": "nm-cdp",
+   "master": [
+    "Layer 2 (Data Link layer)."
+   ],
+   "variants": [
+    {
+     "exam": "JAN23",
+     "part": "II",
+     "q": "At which Layer of the OSI reference model does CDP operates?"
+    }
+   ]
+  },
+  {
+   "key": "cdp-disable",
+   "topic": "netmgmt",
+   "type": "essay",
+   "explainedAt": "nm-cdp",
+   "master": [
+    "no cdp enable (in interface configuration mode)."
+   ],
+   "variants": [
+    {
+     "exam": "AUG23",
+     "part": "II",
+     "q": "What is the command that should be used to disable CDP on an interface?"
+    }
+   ]
+  },
+  {
+   "key": "cdp-security",
+   "topic": "netmgmt",
+   "type": "essay",
+   "explainedAt": "nm-cdp",
+   "master": [
+    "Risk: CDP sends device details (IP, IOS version, platform) that an attacker can collect.",
+    "Fix: turn CDP off on interfaces toward untrusted networks (no cdp enable), or off on the device (no cdp run)."
+   ],
+   "variants": [
+    {
+     "exam": "F2122",
+     "part": "II",
+     "q": "What is the security vulnerability of the CDP protocol and what can we do to solve this issue?"
+    }
+   ]
+  },
+  {
+   "key": "lldp-vs-cdp",
+   "topic": "netmgmt",
+   "type": "essay",
+   "explainedAt": "nm-cdp",
+   "master": [
+    "LLDP is an open, vendor-neutral standard (IEEE 802.1AB); CDP is Cisco-only.",
+    "So LLDP is preferred in networks with devices from many vendors."
+   ],
+   "variants": [
+    {
+     "exam": "JAN23",
+     "part": "II",
+     "q": "Why is the LLDP protocol preferred over the CDP protocol?"
+    },
+    {
+     "exam": "GE1920",
+     "part": "II",
+     "q": "Compare CDP and LLDP in terms of purpose, operation, and deployment considerations in multi-vendor environments."
+    }
+   ]
+  },
+  {
+   "key": "snmp",
+   "topic": "netmgmt",
+   "type": "essay",
+   "explainedAt": "nm-snmp",
+   "master": [
+    "SNMP lets administrators monitor and manage network devices.",
+    "Three elements: SNMP manager (in the NMS), SNMP agent (on the device), MIB (the device's database).",
+    "The manager polls with get/set; the agent sends traps (alerts) without being asked."
+   ],
+   "variants": [
+    {
+     "exam": "GE1920",
+     "part": "II",
+     "q": "Discuss how SNMP enhances proactive network management. Include the role of MIBs, polling, traps, and typical use-cases in enterprise networks."
+    },
+    {
+     "exam": "MOCK",
+     "part": "II",
+     "q": "What is the purpose of SNMP? SNMP system consist of three elements; list them"
+    }
+   ]
+  },
+  {
+   "key": "syslog-central",
+   "topic": "netmgmt",
+   "type": "essay",
+   "explainedAt": "nm-syslog",
+   "master": [
+    "Syslog sends event messages from all devices to one syslog server (UDP 514), so you see all events in one place.",
+    "Severity 0-2: act now; 3-5: check soon; 6-7: information and debugging."
+   ],
+   "variants": [
+    {
+     "exam": "GE1920",
+     "part": "II",
+     "q": "Describe how centralized logging using Syslog improves network visibility. Explain how different severity levels influence incident response."
+    }
+   ]
+  },
+  {
+   "key": "baseline",
+   "topic": "netmgmt",
+   "type": "essay",
+   "explainedAt": "nm-baseline",
+   "master": [
+    "A baseline records what normal performance looks like (utilization, delay, CPU, errors).",
+    "Without it you can't tell normal from abnormal, so troubleshooting is guesswork and decisions are wrong."
+   ],
+   "variants": [
+    {
+     "exam": "GE1920",
+     "part": "II",
+     "q": "Explain the importance of establishing a Network Baseline. How can the absence of a baseline lead to poor decision-making in network optimization and troubleshooting?"
+    }
+   ]
+  },
+  {
+   "key": "monitoring",
+   "topic": "netmgmt",
+   "type": "essay",
+   "explainedAt": "nm-baseline",
+   "master": [
+    "Monitoring tools watch interface use all the time; when a link passes a threshold (for example 85-90%) they alert before users feel it.",
+    "Admins then add bandwidth, use QoS or balance the load."
+   ],
+   "variants": [
+    {
+     "exam": "GE1920",
+     "part": "II",
+     "q": "Using a real-world scenario, explain how network monitoring tools help detect early signs of congestion before it escalates into an outage."
+    }
+   ]
+  },
+  {
+   "key": "documentation",
+   "topic": "netmgmt",
+   "type": "essay",
+   "explainedAt": "nm-baseline",
+   "master": [
+    "Good documentation makes troubleshooting, configuration and changes faster.",
+    "Include: physical and logical topology, IP addressing plan, device configs and versions, VLAN/routing/security policies, change history and baseline."
+   ],
+   "variants": [
+    {
+     "exam": "GE1920",
+     "part": "II",
+     "q": "Why is proper network documentation critical for effective network administration? Describe the essential components that must be included."
+    }
+   ]
+  },
+  {
+   "key": "wan-layers",
+   "topic": "wan",
+   "type": "essay",
+   "explainedAt": "w-basics",
+   "master": [
+    "Layer 1 (Physical) and Layer 2 (Data Link)."
+   ],
+   "variants": [
+    {
+     "exam": "SEP24",
+     "part": "II",
+     "q": "At which layer of the OSI reference Model does WAN operates?"
+    },
+    {
+     "exam": "GE1920",
+     "part": "II",
+     "q": "The WAN operates at different layer(s) of the OSI reference, mention these layers."
+    }
+   ]
+  },
+  {
+   "key": "wan-terms",
+   "topic": "wan",
+   "type": "essay",
+   "explainedAt": "w-basics",
+   "master": [
+    "DCE: puts data on the local loop.",
+    "Demarcation point: separates customer equipment from provider equipment.",
+    "Local loop: the cable from the CPE to the CO.",
+    "Central office (CO): the provider's local building."
+   ],
+   "variants": [
+    {
+     "exam": "SEP24",
+     "part": "II",
+     "q": "Identify which WAN term correspond to each definition"
+    }
+   ]
+  },
+  {
+   "key": "lan-vs-wan",
+   "topic": "wan",
+   "type": "essay",
+   "explainedAt": "w-basics",
+   "master": [
+    "LAN: small area; connects local devices; owned by the organization.",
+    "WAN: large area; connects remote sites and users; owned by service providers."
+   ],
+   "variants": [
+    {
+     "exam": "SUM25",
+     "part": "II",
+     "q": "Mention two differences between LANs and WANs"
+    }
+   ]
+  },
+  {
+   "key": "wan-devices",
+   "topic": "wan",
+   "type": "essay",
+   "explainedAt": "w-basics",
+   "master": [
+    "A = access server, B = router, C = core routers, D = cable modem."
+   ],
+   "variants": [
+    {
+     "exam": "GE1920",
+     "part": "II",
+     "q": "Match the WAN devices to their appropriate place in figure A"
+    }
+   ]
+  },
+  {
+   "key": "leased-lines",
+   "topic": "wan",
+   "type": "essay",
+   "explainedAt": "w-links",
+   "master": [
+    "Advantages: simple, high quality, high availability.",
+    "Disadvantages: high cost, limited flexibility."
+   ],
+   "variants": [
+    {
+     "exam": "JAN25",
+     "part": "II",
+     "q": "List one advantage and one disadvantage of leased lines."
+    },
+    {
+     "exam": "SUM25",
+     "part": "II",
+     "q": "Mention one advantage and one disadvantage of Leased Lines."
+    },
+    {
+     "exam": "MAY24",
+     "part": "II",
+     "q": "Mention one advantage and one disadvantage of Leased Lines."
+    }
+   ]
+  },
+  {
+   "key": "circuit-packet",
+   "topic": "wan",
+   "type": "essay",
+   "explainedAt": "w-links",
+   "master": [
+    "Circuit-switched: a dedicated path is set up first and kept for the whole call; fixed delay and bandwidth (telephone network).",
+    "Packet-switched: data is split into packets that share the links; efficient, but delay can change (the internet).",
+    "Same: both connect a sender and a receiver."
+   ],
+   "variants": [
+    {
+     "exam": "GE1920",
+     "part": "II",
+     "q": "Compare and contrast Circuit-switched network and Packet-switched network."
+    },
+    {
+     "exam": "MOCK",
+     "part": "II",
+     "q": "Explain the differences and similarities between Circuit Switched network and Packet Switched network."
+    }
+   ]
+  },
+  {
+   "key": "p2p-mesh",
+   "topic": "wan",
+   "type": "essay",
+   "explainedAt": "w-links",
+   "master": [
+    "Point-to-point: a direct link between two sites; simple and reliable, but doesn't scale.",
+    "Full mesh: every site connects to every other site; very redundant, but costly and complex."
+   ],
+   "variants": [
+    {
+     "exam": "SEP2223",
+     "part": "II",
+     "q": "WAN are implemented using logical topology designs: point to point topology and fully mesh topology are two of them. Discuss the difference between these two types."
+    }
+   ]
+  },
+  {
+   "key": "qos-video",
+   "topic": "other",
+   "type": "essay",
+   "explainedAt": "x-qos",
+   "master": [
+    "Video is bursty, delay sensitive and drop sensitive, and uses a lot of resources (it is greedy).",
+    "Course slide: video latency should be no more than 400 ms."
+   ],
+   "variants": [
+    {
+     "exam": "MAY24",
+     "part": "II",
+     "q": "Identify which of the following are characteristics of video traffic? (bursty; consumes few network resources; can tolerate latency up to 400 ms; delay sensitive)"
+    }
+   ],
+   "fix": "The May 2024 key marks “It can tolerate latency up to 400 ms” as No, but the Module 9 slide says video latency “should be no more than 400 ms”. Both readings are shown; see the ⚠ note."
+  },
+  {
+   "key": "qos-terms",
+   "topic": "other",
+   "type": "essay",
+   "explainedAt": "x-qos",
+   "master": [
+    "Packet loss: happens when congestion occurs.",
+    "Serialization delay: fixed time to put a frame on the wire.",
+    "Queue: holds packets in memory until they can be sent.",
+    "Bandwidth: bits per second.",
+    "Code delay: fixed time to compress data at the source.",
+    "Congestion: demand is more than the bandwidth.",
+    "Jitter: variation in delay.",
+    "Propagation delay: variable time for the frame to cross the links."
+   ],
+   "variants": [
+    {
+     "exam": "MOCK",
+     "part": "II",
+     "q": "Identify Network transmission quality terminology. Match each term to its description."
+    }
+   ]
+  },
+  {
+   "key": "cloud-modes",
+   "topic": "other",
+   "type": "essay",
+   "explainedAt": "x-cloud",
+   "master": [
+    "Public cloud: for the general population.",
+    "Private cloud: for one organization (for example a government).",
+    "Hybrid cloud: two or more clouds joined in one architecture.",
+    "Community cloud: shared by organizations with the same needs."
+   ],
+   "variants": [
+    {
+     "exam": "SEP24",
+     "part": "II",
+     "q": "There are four primary clouds modes: list two"
+    },
+    {
+     "exam": "GE1920",
+     "part": "II",
+     "q": "There are four primary clouds modes; list 2 and briefly explain them"
+    }
+   ]
+  },
+  {
+   "key": "virt-benefits",
+   "topic": "other",
+   "type": "essay",
+   "explainedAt": "x-cloud",
+   "master": [
+    "Better use of hardware (many VMs on one server) and lower hardware cost.",
+    "Easier backup, snapshots and recovery; VMs are isolated."
+   ],
+   "variants": [
+    {
+     "exam": "SEP24",
+     "part": "II",
+     "q": "Mention 2 advantages/benefits of virtualizations"
+    }
+   ]
+  },
+  {
+   "key": "switch-considerations",
+   "topic": "other",
+   "type": "essay",
+   "explainedAt": "x-switch",
+   "master": [
+    "Reliability: continuous access to the network.",
+    "Scalability: room for growth.",
+    "Frame buffers: store frames on busy ports.",
+    "Port speed: speed of the connection."
+   ],
+   "variants": [
+    {
+     "exam": "JAN25",
+     "part": "II",
+     "q": "When selecting a switch there are many business considerations ... Match each consideration to its appropriate description"
+    }
+   ]
+  },
+  {
+   "key": "etherchannel",
+   "topic": "other",
+   "type": "essay",
+   "explainedAt": "x-switch",
+   "master": [
+    "EtherChannel combines several physical Ethernet links into one logical link.",
+    "Benefits: more bandwidth, redundancy if a link fails, simpler management (seen as one interface)."
+   ],
+   "variants": [
+    {
+     "exam": "SEP2223",
+     "part": "II",
+     "q": "What is the main purpose of link aggregation (EtherChannel)?"
+    }
+   ]
+  },
+  {
+   "key": "enterprise-arch",
+   "topic": "other",
+   "type": "essay",
+   "explainedAt": "x-design",
+   "master": [
+    "1 Building access, 2 Building distribution, 3 Server farm & data center, 4 Internet connectivity, 5 Remote access & VPN, 6 WAN site-to-site."
+   ],
+   "variants": [
+    {
+     "exam": "MOCK",
+     "part": "II",
+     "q": "Complete the Cisco Enterprise Architecture module by placing each name from the beneath list in its correct location."
+    }
+   ]
+  },
+  {
+   "key": "static-default",
+   "topic": "static",
+   "type": "essay",
+   "explainedAt": "r-static",
+   "master": [
+    "A route entered by hand that is used when no more specific route matches; in IPv4 it is 0.0.0.0/0 (ip route 0.0.0.0 0.0.0.0 ...)."
+   ],
+   "variants": [
+    {
+     "exam": "MAY26",
+     "part": "II",
+     "q": "What is a default static route?"
+    }
+   ]
+  },
+  {
+   "key": "static-stub",
+   "topic": "static",
+   "type": "essay",
+   "explainedAt": "r-static",
+   "master": [
+    "A network that has only one way out to other networks."
+   ],
+   "variants": [
+    {
+     "exam": "MAY26",
+     "part": "II",
+     "q": "What is a stub network?"
+    }
+   ]
+  },
+  {
+   "key": "static-full",
+   "topic": "static",
+   "type": "essay",
+   "explainedAt": "r-static",
+   "master": [
+    "A static route that gives both the exit interface and the next-hop IP address."
+   ],
+   "variants": [
+    {
+     "exam": "MAY26",
+     "part": "II",
+     "q": "What is a full specified static route?"
+    }
+   ]
+  },
+  {
+   "key": "static-why",
+   "topic": "static",
+   "type": "essay",
+   "explainedAt": "r-static",
+   "master": [
+    "Small, stable networks: routes rarely change and no routing-protocol updates are needed (less overhead)."
+   ],
+   "variants": [
+    {
+     "exam": "MAY26",
+     "part": "II",
+     "q": "Mention one reason where static routing is better to be used than dynamic routing."
+    }
+   ]
+  },
+  {
+   "key": "ospf-cfg-count",
+   "topic": "practical",
+   "type": "essay",
+   "explainedAt": "p-ospf-count",
+   "master": [
+    "Directly connected = the networks on the router's own interfaces (count the Internet link too).",
+    "Remote = all the other networks in the figure that the router learns from neighbors."
+   ],
+   "variants": [
+    {
+     "exam": "JAN25",
+     "part": "III",
+     "q": "Determine the number networks that are directly connected to R1 and the number of remote networks for R1?"
+    },
+    {
+     "exam": "SUM25",
+     "part": "III",
+     "q": "Determine the number networks that are directly connected to R4 and the number of remote networks for R4?"
+    },
+    {
+     "exam": "SEP25",
+     "part": "III",
+     "q": "Determine the number of networks that are directly connected to R3 and the number of remote networks for R3?"
+    },
+    {
+     "exam": "MAY23",
+     "part": "III",
+     "q": "From the perspective of Router R3, determine the number of directly connected networks to R3 and the number of remote networks to R3."
+    },
+    {
+     "exam": "MAY24",
+     "part": "III",
+     "q": "How many directly connected networks are connected to R3 and how many remote networks are there for R3?"
+    },
+    {
+     "exam": "JAN23",
+     "part": "III",
+     "q": "How many directly networks are connected to router R3 and how many are remote networks are there for router R3?"
+    },
+    {
+     "exam": "SEP22U",
+     "part": "III",
+     "q": "From the perspective of Router R2, determine the number of directly connected networks to R3 and the number of remote networks to R2."
+    },
+    {
+     "exam": "AUG23",
+     "part": "III",
+     "q": "How many directly networks are connected to R1 and how many are remote networks are there for R1?"
+    },
+    {
+     "exam": "SEP2223",
+     "part": "III",
+     "q": "How many directly connected networks are connected to R2 and how many are remote networks are there for R2?"
+    },
+    {
+     "exam": "MAY26",
+     "part": "III",
+     "q": "Determine the number of networks that are directly connected to R3 and the number of remote networks for R3."
+    }
+   ],
+   "title": "Count directly connected and remote networks"
+  },
+  {
+   "key": "ospf-cfg-list",
+   "topic": "practical",
+   "type": "essay",
+   "explainedAt": "p-ospf-count",
+   "master": [
+    "Write each network on the router's interfaces as network address + prefix length, for example 172.16.0.4/30."
+   ],
+   "variants": [
+    {
+     "exam": "SEP24",
+     "part": "III",
+     "q": "List all the directly connected networks to router R3"
+    },
+    {
+     "exam": "JAN25",
+     "part": "III",
+     "q": "List all the directly connected networks to R1 (the prefix (network address) and the prefix length)."
+    },
+    {
+     "exam": "SUM25",
+     "part": "III",
+     "q": "List all the directly connected networks to R4 (the prefix (network address) and the prefix length)."
+    },
+    {
+     "exam": "SEP25",
+     "part": "III",
+     "q": "List all the directly connected networks to R3 (the prefix (network address) and the prefix length)."
+    },
+    {
+     "exam": "MAY23",
+     "part": "III",
+     "q": "List all the directly connected networks to R3."
+    },
+    {
+     "exam": "MAY24",
+     "part": "III",
+     "q": "List all the directly connected networks to R3 (the network address and the prefix length)."
+    },
+    {
+     "exam": "JAN23",
+     "part": "III",
+     "q": "List all the directly connected networks to R3 (the prefix and the prefix length)"
+    },
+    {
+     "exam": "SEP22U",
+     "part": "III",
+     "q": "List all the directly connected networks to R2."
+    },
+    {
+     "exam": "GE1920",
+     "part": "III",
+     "q": "List all the directly connected networks to router R3 and identify the area(s) to which they belong to."
+    },
+    {
+     "exam": "AUG23",
+     "part": "III",
+     "q": "List all the directly connected networks to R1."
+    },
+    {
+     "exam": "F2122",
+     "part": "III",
+     "q": "List all the directly connected networks to router R2"
+    },
+    {
+     "exam": "SEP2223",
+     "part": "III",
+     "q": "List all the directly connected networks to R2"
+    },
+    {
+     "exam": "MAY26",
+     "part": "III",
+     "q": "List all the directly connected networks to R3 (the prefix (network address) and the prefix length)."
+    }
+   ],
+   "title": "List the directly connected networks"
+  },
+  {
+   "key": "ospf-cfg-enable",
+   "topic": "practical",
+   "type": "essay",
+   "explainedAt": "p-ospf-cmds",
+   "master": [
+    "router ospf <process-id> (global configuration mode).",
+    "From user EXEC: enable → configure terminal first; from privileged EXEC: configure terminal first."
+   ],
+   "variants": [
+    {
+     "exam": "SEP24",
+     "part": "III",
+     "q": "Write the commands that should be used to configure OSPF on router R3. Note: the process ID is 65"
+    },
+    {
+     "exam": "JAN25",
+     "part": "III",
+     "q": "Enable OSPF on router R1 (refer to figure 1). Note: the process ID is 99 – you are in a privilege mode"
+    },
+    {
+     "exam": "SUM25",
+     "part": "III",
+     "q": "Enable OSPF on router R4 (refer to figure 1). Note: the process ID is 88 – You are in User Exec Mode"
+    },
+    {
+     "exam": "SEP25",
+     "part": "III",
+     "q": "Enable the process ID is 77 (OSPF on router R3)"
+    },
+    {
+     "exam": "MAY23",
+     "part": "III",
+     "q": "Enable OSPF on Router R3. Note: The process ID is 37."
+    },
+    {
+     "exam": "MAY24",
+     "part": "III",
+     "q": "Enable OSPF on router R3 (refer to figure 1). Note: The process ID is 158."
+    },
+    {
+     "exam": "JAN23",
+     "part": "III",
+     "q": "Write the command to enable OSPF on router R3 (refer to figure 1). Note: the process ID is 15"
+    },
+    {
+     "exam": "SEP22U",
+     "part": "III",
+     "q": "Enable OSPF on router R2 (refer to figure 1). Note: the process ID is 157 – you are in privilege mode"
+    },
+    {
+     "exam": "GE1920",
+     "part": "III",
+     "q": "Write the commands that should be used to configure OSPF on router R3 (refer to figure 1). Note: the process ID is 15 – privilege mode"
+    },
+    {
+     "exam": "AUG23",
+     "part": "III",
+     "q": "Enable OSPF on router R1 (refer to figure 1). Note: the process ID is 195"
+    },
+    {
+     "exam": "F2122",
+     "part": "III",
+     "q": "Write the commands that should be used to enable OSPF on router R2 (refer to figure 1). Note: the process ID is 170"
+    },
+    {
+     "exam": "SEP2223",
+     "part": "III",
+     "q": "Enable OSPF on router R2 (refer to figure 1). Note: the process ID 99."
+    },
+    {
+     "exam": "SEP2223",
+     "part": "III",
+     "q": "Write the commands that you should use to configure OSPF on router R1. Note: the process ID is 201. Note2: you are in the global configuration mode"
+    },
+    {
+     "exam": "MAY26",
+     "part": "III",
+     "q": "Enable OSPF on router R3 (refer to Figure 1). Note: The process ID is 33."
+    }
+   ],
+   "title": "Enable OSPF (router ospf + the mode)"
+  },
+  {
+   "key": "ospf-cfg-network",
+   "topic": "practical",
+   "type": "essay",
+   "explainedAt": "p-ospf-cmds",
+   "master": [
+    "network <network-address> <wildcard> area 0 for each directly connected network (wildcard = 255.255.255.255 − subnet mask).",
+    "Skip the network to the Internet when the question says so."
+   ],
+   "variants": [
+    {
+     "exam": "SEP24",
+     "part": "III",
+     "q": "Write the commands that should be used to advertise all the directly connected networks of router R3. Note1: do not advertise the network connected to the Internet."
+    },
+    {
+     "exam": "JAN25",
+     "part": "III",
+     "q": "Advertise all the directly connected networks of router R1. (Refer to figure 1)"
+    },
+    {
+     "exam": "SUM25",
+     "part": "III",
+     "q": "Advertise all the directly connected networks of router R4. (Refer to figure 1)"
+    },
+    {
+     "exam": "SEP25",
+     "part": "III",
+     "q": "Advertise all the directly connected networks of router R3. (Refer to figure 1)"
+    },
+    {
+     "exam": "MAY23",
+     "part": "III",
+     "q": "Advertise all the directly connected networks of Router R3. Note: You are in the router configuration mode for OSPF."
+    },
+    {
+     "exam": "MAY24",
+     "part": "III",
+     "q": "Advertise all the directly connected networks of router R3. (Refer to figure 1)"
+    },
+    {
+     "exam": "JAN23",
+     "part": "III",
+     "q": "Write the commands to advertise all the directly connected networks of router R3. (Refer to figure 1)"
+    },
+    {
+     "exam": "SEP22U",
+     "part": "III",
+     "q": "Advertise all the directly connected networks of router R2. Note: you are in the router configuration mode for OSPF."
+    },
+    {
+     "exam": "GE1920",
+     "part": "III",
+     "q": "Write the commands that should be used to advertise all the directly connected networks of router R3. (Refer to figure 1 and part A)."
+    },
+    {
+     "exam": "AUG23",
+     "part": "III",
+     "q": "Advertise all the directly connected networks of router R1. Note: you are in the router configuration mode for OSPF."
+    },
+    {
+     "exam": "F2122",
+     "part": "III",
+     "q": "Write the commands that should be used to advertise all the directly connected networks of router R2. Note1: do not advertise the network connected to the Internet."
+    },
+    {
+     "exam": "SEP2223",
+     "part": "III",
+     "q": "Advertise all the directly connected networks of router R2. Note1: do not advertise the network connected to the internet"
+    },
+    {
+     "exam": "SEP2223",
+     "part": "III",
+     "q": "Write the commands that you should use to advertise all the directly connected networks of router R1."
+    },
+    {
+     "exam": "MAY26",
+     "part": "III",
+     "q": "Advertise all the directly connected networks of router R3. (Refer to Figure 1.)"
+    }
+   ],
+   "title": "Advertise the networks (network … wildcard area)"
+  },
+  {
+   "key": "ospf-cfg-passive",
+   "topic": "practical",
+   "type": "essay",
+   "explainedAt": "p-ospf-cmds",
+   "master": [
+    "passive-interface <LAN interface> for each LAN (Gigabit) interface, in router configuration mode.",
+    "OSPF stops sending Hellos there, but the LAN is still advertised."
+   ],
+   "variants": [
+    {
+     "exam": "SEP24",
+     "part": "III",
+     "q": "Write the command that should be used on router R3 to disable OSPF on Gigabit Ethernet interfaces on each LAN"
+    },
+    {
+     "exam": "JAN25",
+     "part": "III",
+     "q": "Disable the advertisement of OSPF only on R1 interfaces G0/0 and G0/1"
+    },
+    {
+     "exam": "SUM25",
+     "part": "III",
+     "q": "Disable the advertisement of OSPF only on R4 interface G0/0"
+    },
+    {
+     "exam": "SEP25",
+     "part": "III",
+     "q": "Disable the advertisement route to all on R3 interfaces LANs"
+    },
+    {
+     "exam": "MAY24",
+     "part": "III",
+     "q": "Disable the advertisement of OSPF on all the LAN interfaces of router R3."
+    },
+    {
+     "exam": "JAN23",
+     "part": "III",
+     "q": "Write the command to disable the advertisement of OSPF on Giga Ethernet Interface G0/0 on Router R3"
+    },
+    {
+     "exam": "SEP22U",
+     "part": "III",
+     "q": "Disable OSPF on G0/0 and G0/1 interfaces"
+    },
+    {
+     "exam": "GE1920",
+     "part": "III",
+     "q": "Write the command that should be used on router R3 to disable OSPF on Gigabit Ethernet interfaces G0/0 and G0/1"
+    },
+    {
+     "exam": "AUG23",
+     "part": "III",
+     "q": "Write the command that should be used on router R1 to disable OSPF on LAN (refer to figure 1)"
+    },
+    {
+     "exam": "F2122",
+     "part": "III",
+     "q": "Write the command that should be used on router R2 to disable OSPF on LAN (refer to figure 1)"
+    },
+    {
+     "exam": "SEP2223",
+     "part": "III",
+     "q": "Write the command that you should use to disable OSPF on LAN interfaces"
+    },
+    {
+     "exam": "MAY26",
+     "part": "III",
+     "q": "Disable the advertisement of OSPF only on R3 interfaces G0/1 and G0/2."
+    }
+   ],
+   "title": "passive-interface on LAN interfaces"
+  },
+  {
+   "key": "ospf-cfg-rid",
+   "topic": "practical",
+   "type": "essay",
+   "explainedAt": "p-ospf-cmds",
+   "master": [
+    "router-id a.b.c.d (router configuration mode)."
+   ],
+   "variants": [
+    {
+     "exam": "SEP24",
+     "part": "III",
+     "q": "Write the command that should be used to configure the router ID 180.20.5.5 on router R3."
+    },
+    {
+     "exam": "JAN25",
+     "part": "III",
+     "q": "Write the command that should be used to configure the router ID 10.20.50.159 on router R1."
+    },
+    {
+     "exam": "SUM25",
+     "part": "III",
+     "q": "Write the command that should be used to configure the router ID 190.190.190.190 on router R4."
+    },
+    {
+     "exam": "JAN23",
+     "part": "III",
+     "q": "Write the command that should be used to configure the router ID 5.2.4.19 for router R3"
+    },
+    {
+     "exam": "GE1920",
+     "part": "III",
+     "q": "Write the command that should be used to configure the router ID 17.15.10.10 on router R3."
+    },
+    {
+     "exam": "AUG23",
+     "part": "III",
+     "q": "Write the command that should be used to configure the router ID 10.20.30.40 on router R1"
+    },
+    {
+     "exam": "F2122",
+     "part": "III",
+     "q": "Write the command that should be used to configure the router ID 5.5.5.5 on router R2"
+    },
+    {
+     "exam": "SEP2223",
+     "part": "III",
+     "q": "Configure the router ID \"2.2.2.2\" on router R1"
+    },
+    {
+     "exam": "MAY26",
+     "part": "III",
+     "q": "Configure the router ID 1.2.3.4 on router R3."
+    }
+   ],
+   "title": "router-id"
+  },
+  {
+   "key": "default-route",
+   "topic": "practical",
+   "type": "essay",
+   "explainedAt": "p-ospf-default",
+   "master": [
+    "ip route 0.0.0.0 0.0.0.0 <exit-interface> or <next-hop IP> (global configuration mode)."
+   ],
+   "variants": [
+    {
+     "exam": "SEP24",
+     "part": "III",
+     "q": "Write the command that should be used to configure a default static route via interface S0/0/0"
+    },
+    {
+     "exam": "SUM25",
+     "part": "III",
+     "q": "On router R1 configure a default static route via the exit interface G0/0 so that all traffic will be forwarded to the internet."
+    },
+    {
+     "exam": "SEP25",
+     "part": "III",
+     "q": "Configure a default static route on R3 to route all unwanted traffic to 195.17.25.130"
+    },
+    {
+     "exam": "MAY23",
+     "part": "III",
+     "q": "Configure, on Router R2, a default static route via interface G0/0. Note: You are in the global configuration mode."
+    },
+    {
+     "exam": "MAY24",
+     "part": "III",
+     "q": "On Router R2, the network administrator forgot to configure the default static route via the exit interface G0/1."
+    },
+    {
+     "exam": "JAN23",
+     "part": "III",
+     "q": "On Router R1 configure a default static route via the exit interface G0/1. Note: you are in the global configuration mode"
+    },
+    {
+     "exam": "SEP22U",
+     "part": "III",
+     "q": "On Router R3 configure a default static route via the next hop IP address 200.20.10.7"
+    },
+    {
+     "exam": "F2122",
+     "part": "III",
+     "q": "Write the command that should be used to configure, on router R2, a default static route via interface S0/0/1 or next hop is 199.180.20.2"
+    },
+    {
+     "exam": "SEP2223",
+     "part": "III",
+     "q": "Configure on router R2, a default static route via next hop IP address 172.16.0.5"
+    },
+    {
+     "exam": "SEP2223",
+     "part": "III",
+     "q": "On router R2, write the command that you should use to configure the default route. Note: use the following ip address 209.165.200.226 as the next hop ip address. Note 2: you are in the privilege mode"
+    },
+    {
+     "exam": "MAY26",
+     "part": "III",
+     "q": "Configure a default static route on R3 to route all unmatched traffic via interface S0/0/1."
+    }
+   ],
+   "title": "Default static route"
+  },
+  {
+   "key": "default-originate",
+   "topic": "practical",
+   "type": "essay",
+   "explainedAt": "p-ospf-default",
+   "master": [
+    "default-information originate (router configuration mode, on the router that has the default route)."
+   ],
+   "variants": [
+    {
+     "exam": "SEP24",
+     "part": "III",
+     "q": "Write the command that should be used on router R3 to propagate a default route."
+    },
+    {
+     "exam": "SUM25",
+     "part": "III",
+     "q": "On router R1 advertise the default static route to all other routers. Note: you are now in the router ospf configuration mode"
+    },
+    {
+     "exam": "SEP25",
+     "part": "III",
+     "q": "Advertise the default static route to all other routers."
+    },
+    {
+     "exam": "MAY23",
+     "part": "III",
+     "q": "Propagate the default route on Router R2. Note: You are in the router configuration mode."
+    },
+    {
+     "exam": "MAY24",
+     "part": "III",
+     "q": "Configure the default static route ... and advertise the default static route to all other routers."
+    },
+    {
+     "exam": "JAN23",
+     "part": "III",
+     "q": "Write the command to propagate the default static route that was configured on router R1"
+    },
+    {
+     "exam": "SEP22U",
+     "part": "III",
+     "q": "Propagate the default route on router R3."
+    },
+    {
+     "exam": "GE1920",
+     "part": "III",
+     "q": "Write the command that should be used on router R3 to propagate a default route."
+    },
+    {
+     "exam": "SEP2223",
+     "part": "III",
+     "q": "Propagate the default route on router R2."
+    },
+    {
+     "exam": "SEP2223",
+     "part": "III",
+     "q": "On router R2, propagate the default route. Note: the process ID is 201. Note2: you are in the global configuration mode"
+    },
+    {
+     "exam": "MAY26",
+     "part": "III",
+     "q": "set the default static route to all other routers"
+    }
+   ],
+   "title": "default-information originate"
+  },
+  {
+   "key": "loopback",
+   "topic": "practical",
+   "type": "essay",
+   "explainedAt": "p-ospf-default",
+   "master": [
+    "interface loopback <n> then ip address <address> <mask> (from global configuration mode)."
+   ],
+   "variants": [
+    {
+     "exam": "MAY23",
+     "part": "III",
+     "q": "On R3, configure a loopback interface and assign an IP address to this interface (loopback 3, 150.30.5.100 255.255.255.224, global configuration mode)."
+    },
+    {
+     "exam": "AUG23",
+     "part": "III",
+     "q": "On R1 configure a loopback interface and assign an IP address to this interface (loopback 15, 200.200.200.200 255.255.255.224, global configuration mode)."
+    },
+    {
+     "exam": "F2122",
+     "part": "III",
+     "q": "Write the commands that should be used on router R2 to configure a loopback interface (loopback 10, 15.15.15.15 255.255.255.255, privilege mode)."
+    },
+    {
+     "exam": "SEP2223",
+     "part": "III",
+     "q": "On R2 configure a loopback interface and assign an IP address to this interface (loopback 2, 199.20.5.10 255.255.255.192, global configuration mode)."
+    }
+   ],
+   "title": "Loopback interface"
+  },
+  {
+   "key": "ospf-areas-cfg",
+   "topic": "practical",
+   "type": "essay",
+   "explainedAt": "p-multiarea",
+   "master": [
+    "List each area the router has an interface in.",
+    "Use the right area number in each network command (network … area 15)."
+   ],
+   "variants": [
+    {
+     "exam": "GE1920",
+     "part": "III",
+     "q": "To which OSPF area(s) is router R3 connected to"
+    }
+   ],
+   "title": "Multiarea OSPF: areas"
+  },
+  {
+   "key": "ospf-troubleshoot",
+   "topic": "practical",
+   "type": "essay",
+   "explainedAt": "p-multiarea",
+   "master": [
+    "Compare each router's 'Routing for Networks' with the figure: look for a wrong area, a wrong wildcard or a missing network.",
+    "Here R3 put 10.0.1.0/25 and 10.0.2.0/25 in area 50 (and wildcard 0.0.0.128); R4 advertised 192.168.20.0 instead of 192.168.2.0."
+   ],
+   "variants": [
+    {
+     "exam": "F2122",
+     "part": "III",
+     "q": "Examine the following exhibit (exhibit 2) and explain why the following networks \"10.0.1.0/25\", \"10.0.2.0/25\", and \"192.168.2.0/24\" are not appearing in some routers."
+    }
+   ],
+   "title": "OSPF troubleshooting (show ip protocols)"
+  },
+  {
+   "key": "dr-election",
+   "topic": "practical",
+   "type": "essay",
+   "explainedAt": "p-dr",
+   "master": [
+    "Router ID of each router: router-id, else the highest loopback, else the highest physical IP.",
+    "All priorities equal → highest router ID = DR, second highest = BDR."
+   ],
+   "variants": [
+    {
+     "exam": "GE1920",
+     "part": "III",
+     "q": "Using the topology of figure 2 determine the router ID of each of the three routers. Which routers will be elected as DR and BDR?"
+    },
+    {
+     "exam": "F2122",
+     "part": "III",
+     "q": "Using the topology of figure 3 determine the router ID of each of the three routers. Which routers will be elected as DR and BDR?"
+    },
+    {
+     "exam": "SEP2223",
+     "part": "III",
+     "q": "Using the topology of figure two determine the router ID of each of the three routers. Which routers will be elected as DR and BDR?"
+    },
+    {
+     "exam": "MOCK",
+     "part": "III",
+     "q": "Using the topology of figure 5 determine the router ID of each of the five routers. Which routers will be elected as DR and BDR?"
+    }
+   ],
+   "title": "DR/BDR election and router IDs"
+  },
+  {
+   "key": "wildcard-calc",
+   "topic": "practical",
+   "type": "essay",
+   "explainedAt": "p-wildcard",
+   "master": [
+    "Full mask 255.255.255.255 − subnet mask = wildcard, octet by octet (show the 3 lines)."
+   ],
+   "variants": [
+    {
+     "exam": "SEP24",
+     "part": "III",
+     "q": "Calculate the wildcard mask for 255.255.255.240"
+    },
+    {
+     "exam": "SUM25",
+     "part": "III",
+     "q": "Having a wildcard mask of 255.255.255.224, calculate the wildcard mask. (include the calculation details)."
+    },
+    {
+     "exam": "SEP25",
+     "part": "III",
+     "q": "Having a subnet mask of 255.255.255.224 (/27), calculate its equivalent wildcard mask?"
+    },
+    {
+     "exam": "MAY23",
+     "part": "III",
+     "q": "From the subnet mask 255.255.240.0 determine the wildcard mask. Note: include the details of the calculation"
+    },
+    {
+     "exam": "SEP22U",
+     "part": "III",
+     "q": "From the subnet mask 255.255.255.224 determine the wildcard mask. Note: include the details of the calculation"
+    },
+    {
+     "exam": "GE1920",
+     "part": "III",
+     "q": "Calculate the wildcard mask for 255.255.240.0"
+    },
+    {
+     "exam": "AUG23",
+     "part": "III",
+     "q": "From the subnet mask 255.255.192.0 calculate the wildcard mask. Note: include the details of the calculation"
+    },
+    {
+     "exam": "F2122",
+     "part": "III",
+     "q": "Given the following subnet mask 255.255.224.0, determine the wildcard mask"
+    },
+    {
+     "exam": "MAY26",
+     "part": "III",
+     "q": "From the subnet mask 255.192.0.0, determine the equivalent wildcard mask. (Note: Show the steps of calculation.)"
+    },
+    {
+     "exam": "MOCK",
+     "part": "III",
+     "q": "Calculate the wildcard mask for the following subnet 255.255.224.0 (include the details)"
+    },
+    {
+     "exam": "MOCK",
+     "part": "III",
+     "q": "Calculate the wildcard mask for the following subnet 255.255.64.0 (include the details)"
+    }
+   ],
+   "title": "Wildcard from a subnet mask"
+  },
+  {
+   "key": "mask-from-wildcard",
+   "topic": "practical",
+   "type": "essay",
+   "explainedAt": "p-wildcard",
+   "master": [
+    "Full mask 255.255.255.255 − wildcard = subnet mask (show the 3 lines)."
+   ],
+   "variants": [
+    {
+     "exam": "JAN23",
+     "part": "III",
+     "q": "From the wildcard mask 0.63.255.255 determine the subnet mask. Note: include the details of the calculation"
+    },
+    {
+     "exam": "GE1920",
+     "part": "III",
+     "q": "Calculate the mask for 0.0.63.255"
+    },
+    {
+     "exam": "SEP2223",
+     "part": "III",
+     "q": "Having a wildcard mask 0.0.0.127 determine it equivalent subnet mask. Note: include the detail of the calculation"
+    }
+   ],
+   "title": "Subnet mask from a wildcard"
+  },
+  {
+   "key": "syslog-fields",
+   "topic": "practical",
+   "type": "essay",
+   "explainedAt": "p-syslog",
+   "master": [
+    "Format: seq no: timestamp: %FACILITY-SEVERITY-MNEMONIC: description.",
+    "Facility = the word after %, Severity = the number (0-7), MNEMONIC = the word after the number, Description = the text after the colon."
+   ],
+   "variants": [
+    {
+     "exam": "SEP24",
+     "part": "III",
+     "q": "Refer to the Syslog output and determine the: Date and Time, Facility, Severity, MNEMONIC, Description"
+    },
+    {
+     "exam": "JAN25",
+     "part": "II",
+     "q": "Having received the following syslog message (figure A), determine: [MNEMONIC - Message - Severity – Facility]"
+    },
+    {
+     "exam": "SUM25",
+     "part": "II",
+     "q": "From the syslog message (figure C) determine: [Message- Facility - Timestamp – MNEMONIC]"
+    },
+    {
+     "exam": "SEP25",
+     "part": "II",
+     "q": "Having received the following syslog message (figure A), determine: Facility, Severity, MNEMONIC, Message"
+    },
+    {
+     "exam": "MAY23",
+     "part": "III",
+     "q": "Figure 2 display a Syslog message; identify the following fields from this Syslog message: NEMONIC; Facility; and Severity."
+    },
+    {
+     "exam": "MAY24",
+     "part": "III",
+     "q": "Figure 3 displays a Syslog message; identify the following fields from this Syslog message: Severity, MNEMONIC, and Facility."
+    },
+    {
+     "exam": "JAN23",
+     "part": "III",
+     "q": "Figure 3 displays a Syslog message; identify the following fields from this Syslog message: Description; Severity; and Facility."
+    },
+    {
+     "exam": "SEP22U",
+     "part": "III",
+     "q": "Figure 2 display a Syslog message; identify the following fields from this Syslog message: MNEMONIC; Facility; and Description."
+    },
+    {
+     "exam": "AUG23",
+     "part": "III",
+     "q": "Figure 3 display a Syslog message; identify the following fields from this Syslog message: MNEMONIC, Facility, and Severity"
+    },
+    {
+     "exam": "F2122",
+     "part": "III",
+     "q": "Refer to the Syslog output (figure 2) and determine the: Date and Time, Facility, Severity, MNEMONIC"
+    },
+    {
+     "exam": "SEP2223",
+     "part": "III",
+     "q": "The following figure (figure3) display a syslog message. Identify the following fields from this syslog message: NEMONIC, Facility, Severity, Description"
+    },
+    {
+     "exam": "MAY26",
+     "part": "III",
+     "q": "Having received the following syslog message (Figure 2), determine: Message, Facility, MNEMONIC, Severity"
+    },
+    {
+     "exam": "MOCK",
+     "part": "III",
+     "q": "The following is an example of syslog output. Determine the: seq no, timestamp, Facility, Severity, MNEMONIC, Description"
+    },
+    {
+     "exam": "MOCK",
+     "part": "III",
+     "q": "The following is an example of syslog output. Determine the: seq no, timestamp, Facility, Severity"
+    }
+   ],
+   "title": "Syslog message fields",
+   "figureAs": "syslog anatomy (::: syslog in p-syslog)"
+  },
+  {
+   "key": "acl-std-cfg",
+   "topic": "practical",
+   "type": "essay",
+   "explainedAt": "p-acl-std",
+   "master": [
+    "access-list <1-99> permit|deny <source> <wildcard> (host x for one host, any for all).",
+    "Order: specific hosts before their network; end with permit any (or deny any).",
+    "Apply: interface <x> then ip access-group <n> in|out."
+   ],
+   "variants": [
+    {
+     "exam": "JAN25",
+     "part": "III",
+     "q": "The network Administrator wants to configure a Standard ACL on router R4. Write the commands needed to configure a standard ACL to complete the following tasks"
+    },
+    {
+     "exam": "SUM25",
+     "part": "III",
+     "q": "Write the commands needed to configure a standard ACL to complete the following tasks"
+    },
+    {
+     "exam": "MAY24",
+     "part": "III",
+     "q": "Configure a Standard ACL number 15 which performs the following tasks"
+    },
+    {
+     "exam": "GE1920",
+     "part": "III",
+     "q": "Configure a standard ACL list on router R2."
+    },
+    {
+     "exam": "AUG23",
+     "part": "III",
+     "q": "Configure a standard ACL which performs the following: Only host 172.16.1.10 can network 172.16.3.0/24 ..."
+    },
+    {
+     "exam": "F2122",
+     "part": "III",
+     "q": "Configure a standard ACL on router R1. The ACL should perform the following"
+    },
+    {
+     "exam": "MAY26",
+     "part": "III",
+     "q": "Write a standard access control list which denies an IP address (172.16.2.10) from network 172.16.2.0/24. All other traffic is denied. Three commands are needed to complete this task."
+    }
+   ],
+   "title": "Configure a standard ACL"
+  },
+  {
+   "key": "acl-ext-cfg",
+   "topic": "practical",
+   "type": "essay",
+   "explainedAt": "p-acl-ext",
+   "master": [
+    "access-list <100-199> permit|deny <protocol> <source> <wildcard> <destination> <wildcard> [eq <port>].",
+    "Protocol: ip for all traffic, tcp with eq www/443/ftp/telnet/smtp/pop3.",
+    "End with permit ip any any (or deny ip any any); then apply with ip access-group."
+   ],
+   "variants": [
+    {
+     "exam": "SUM25",
+     "part": "III",
+     "q": "The administrator has configured an extended ACL which performs the following tasks ... Complete the missing parts of the configuration"
+    },
+    {
+     "exam": "SEP25",
+     "part": "III",
+     "q": "The network Administrator wants to configure an Extended ACL on router R1. Write the commands needed to configure an extended ACL"
+    },
+    {
+     "exam": "AUG23",
+     "part": "III",
+     "q": "Configure an extended ACL which performs the following: Only host 172.16.1.10 can network 172.16.3.0/24 ..."
+    },
+    {
+     "exam": "F2122",
+     "part": "III",
+     "q": "A network administrator is going to configure an extended ACL which perform the following"
+    },
+    {
+     "exam": "SEP2223",
+     "part": "III",
+     "q": "Your college has configured an extended ACL which do the following"
+    },
+    {
+     "exam": "SEP2223",
+     "part": "III",
+     "q": "Configure extended ACL on router R4. The extended ACL should perform the following."
+    },
+    {
+     "exam": "MAY26",
+     "part": "III",
+     "q": "The network administrator wants to configure an Extended ACL on router R2. Complete the configuration based on the following information"
+    }
+   ],
+   "title": "Configure / complete an extended ACL"
+  },
+  {
+   "key": "acl-where",
+   "topic": "practical",
+   "type": "essay",
+   "explainedAt": "p-acl-where",
+   "master": [
+    "Standard: on the router nearest the destination, on the interface toward the destination, usually out.",
+    "Extended: on the router nearest the source, on the interface where the source traffic enters, usually in.",
+    "Give the reason (source-only filter vs. save bandwidth)."
+   ],
+   "variants": [
+    {
+     "exam": "AUG23",
+     "part": "III",
+     "q": "Where should we apply this standard ACL? (On which router and which interface) Explain the reason"
+    },
+    {
+     "exam": "AUG23",
+     "part": "III",
+     "q": "Where should we apply this extended ACL? (On which router and which interface) Explain the reason"
+    },
+    {
+     "exam": "F2122",
+     "part": "III",
+     "q": "explain on which router, interface and direction this extended ACL should be configured on."
+    },
+    {
+     "exam": "SEP2223",
+     "part": "III",
+     "q": "Applied Extended ACL?"
+    }
+   ],
+   "title": "Where to apply the ACL (router, interface, direction)"
+  },
+  {
+   "key": "acl-troubleshoot",
+   "topic": "practical",
+   "type": "essay",
+   "explainedAt": "p-acl-trouble",
+   "master": [
+    "Compare the policy with show running-config line by line.",
+    "Check in order: the interface, the direction (in/out), the ACL number in ip access-group, and each ACE (order, permit/deny, addresses, port).",
+    "Say the problem, then write the fix commands (no ip access-group … then the right one)."
+   ],
+   "variants": [
+    {
+     "exam": "MAY23",
+     "part": "III",
+     "q": "Troubleshooting an ACL ... Identify the problem and explain what should be done"
+    },
+    {
+     "exam": "MAY24",
+     "part": "III",
+     "q": "Troubleshooting an ACL (ACL 105 on R2 S0/2/0) ... Identify the problem and explain what should be done."
+    },
+    {
+     "exam": "MAY24",
+     "part": "III",
+     "q": "Troubleshoot the following ACL: host 192.168.11.10 is not able Telnet to 192.168.31.12 ... explain why the ACL is not working as planned and what should be done"
+    },
+    {
+     "exam": "JAN23",
+     "part": "III",
+     "q": "Troubleshooting an ACL (ACL 105 on R1 S0/0/1) ... Identify the problem and explain what should be done"
+    },
+    {
+     "exam": "AUG23",
+     "part": "III",
+     "q": "Troubleshooting an ACL (ACL 120 on R3 S0/0/0) ... Identify the problem and explain what should be done"
+    }
+   ],
+   "title": "Troubleshoot an ACL"
+  },
+  {
+   "key": "nat-cfg",
+   "topic": "practical",
+   "type": "essay",
+   "explainedAt": "p-nat",
+   "master": [
+    "ip nat pool <name> <first> <last> netmask <mask>",
+    "access-list <n> permit <inside network> <wildcard>",
+    "ip nat inside source list <n> pool <name> [overload]",
+    "ip nat inside on the inside interface, ip nat outside on the outside interface."
+   ],
+   "variants": [
+    {
+     "exam": "JAN25",
+     "part": "III",
+     "q": "Router R2, the border router, is configured for Port Address Translation (PAT) using a pool of public IPv4 addresses ... Complete the missing parts of the configuration"
+    },
+    {
+     "exam": "MAY26",
+     "part": "III",
+     "q": "The network administrator is configuring dynamic NAT on router R2. Complete the following configuration"
+    }
+   ],
+   "title": "Complete a NAT / PAT configuration"
+  },
+  {
+   "key": "nat-troubleshoot",
+   "topic": "practical",
+   "type": "essay",
+   "explainedAt": "p-nat",
+   "master": [
+    "Check that the pool name in ip nat inside source matches ip nat pool.",
+    "Check that one interface is ip nat inside (toward the LAN) and another is ip nat outside (toward the internet)."
+   ],
+   "variants": [
+    {
+     "exam": "SUM25",
+     "part": "II",
+     "q": "IP NAT was configured on R2 as shown in figure A; however, NAT is not working properly ... identify the problem. Furthermore, explain what need to be done"
+    },
+    {
+     "exam": "SEP25",
+     "part": "III",
+     "q": "The network administrator received complaints that none of the users are able to access the servers (Swr1 and Swr2). Refer back to figure 2 and explain why"
+    }
+   ],
+   "title": "Troubleshoot NAT"
+  },
+  {
+   "key": "mcq-congestion",
+   "topic": "other",
+   "type": "mcq",
+   "explainedAt": "x-qos",
+   "answer": "Packet loss",
+   "master": "When congestion happens, queues fill up and packets are dropped (packet loss).",
+   "reason": "لما يصير ازدحام، الذاكرة تمتلي والباكيتات تنرمي، فالجواب Packet loss.",
+   "variants": [
+    {
+     "exam": "SEP24",
+     "part": "I",
+     "type": "mcq",
+     "q": "What happens when congestion occurs?",
+     "options": [
+      "Packet loss",
+      "Jitter",
+      "Code delay",
+      "Serialization delay"
+     ],
+     "a": "Packet loss"
+    },
+    {
+     "exam": "SEP2223",
+     "part": "I",
+     "type": "mcq",
+     "q": "What happens when congestion occurs?",
+     "options": [
+      "Packet loss",
+      "Jitter",
+      "Code delay",
+      "Serialization"
+     ],
+     "a": "Packet loss"
+    }
+   ]
+  },
+  {
+   "key": "mcq-trojan",
+   "topic": "security",
+   "type": "mcq",
+   "explainedAt": "s-malware",
+   "answer": "Trojan Horse",
+   "master": "A Trojan horse does not copy itself and looks like a normal program.",
+   "reason": "الـ Trojan ما ينسخ نفسه ويتنكر كبرنامج عادي.",
+   "variants": [
+    {
+     "exam": "SEP24",
+     "part": "I",
+     "type": "mcq",
+     "q": "Which malware is non-self-replicating type of malware? It often contains malicious code that is designed to look like something else, such as a legitimate application of file.",
+     "options": [
+      "Adware",
+      "Trojan Horse",
+      "Spyware",
+      "Worm"
+     ],
+     "a": "Trojan Horse"
+    }
+   ]
+  },
+  {
+   "key": "mcq-vpn-security",
+   "topic": "vpn",
+   "type": "mcq",
+   "explainedAt": "v-benefits",
+   "answer": "Security",
+   "master": "Encryption and authentication protocols are the Security benefit of VPN.",
+   "reason": "التشفير والتحقق من الهوية هذي فائدة Security.",
+   "variants": [
+    {
+     "exam": "SEP24",
+     "part": "I",
+     "type": "mcq",
+     "q": "Which VPN benefit uses advanced encryption and authentication protocols to protect data from unauthorized access?",
+     "options": [
+      "Cost saving",
+      "Security",
+      "Scalability",
+      "Compatibility"
+     ],
+     "a": "Security"
+    }
+   ]
+  },
+  {
+   "key": "mcq-api-internal",
+   "topic": "other",
+   "type": "mcq",
+   "explainedAt": "x-design",
+   "answer": "Internal or private API",
+   "master": "Internal (private) APIs are used only inside one organization.",
+   "reason": "الـ API الداخلي (private) يُستخدم داخل الشركة بس.",
+   "variants": [
+    {
+     "exam": "SEP24",
+     "part": "I",
+     "type": "mcq",
+     "q": "Which of the following APIs would be used exclusively between computing devices within Cisco?",
+     "options": [
+      "Open or public API",
+      "Internal or private API",
+      "Partner API",
+      "Secret API"
+     ],
+     "a": "Internal or private API"
+    }
+   ]
+  },
+  {
+   "key": "mcq-fifo",
+   "topic": "other",
+   "type": "mcq",
+   "explainedAt": "x-qos",
+   "answer": "FIFO",
+   "master": "FIFO has one queue and treats all packets the same (first come, first served).",
+   "reason": "FIFO طابور واحد، وكل الباكيتات لها نفس المعاملة، اللي يجي أول يطلع أول.",
+   "variants": [
+    {
+     "exam": "JAN25",
+     "part": "I",
+     "type": "mcq",
+     "q": "Which queuing algorithm has only a single queue and treats all packets equally?",
+     "options": [
+      "FIFO",
+      "LLQ",
+      "CBWFQ",
+      "WFQ"
+     ],
+     "a": "FIFO"
+    },
+    {
+     "exam": "SEP25",
+     "part": "I",
+     "type": "mcq",
+     "q": "Which queuing algorithm has only a single queue and treats all packets equally?",
+     "options": [
+      "LLQ",
+      "WFQ",
+      "FIFO",
+      "CBWFQ"
+     ],
+     "a": "FIFO"
+    },
+    {
+     "exam": "GE1920",
+     "part": "I",
+     "type": "mcq",
+     "q": "_________queuing, also known as first-come, first-served queuing, involves buffering and forwarding of packets in the order of arrival.",
+     "options": [
+      "WFQ",
+      "CBWFQ",
+      "FIFO",
+      "LLQ"
+     ],
+     "a": "FIFO"
+    }
+   ]
+  },
+  {
+   "key": "mcq-gre",
+   "topic": "vpn",
+   "type": "mcq",
+   "explainedAt": "v-ipsec",
+   "answer": "GRE",
+   "master": "GRE builds a virtual point-to-point tunnel but does not encrypt the traffic.",
+   "reason": "GRE يسوي نفق point-to-point بس بدون تشفير.",
+   "variants": [
+    {
+     "exam": "JAN25",
+     "part": "I",
+     "type": "mcq",
+     "q": "Which protocol creates a virtual point-to-point connection to tunnel unencrypted traffic between Cisco routers?",
+     "options": [
+      "OSPF",
+      "IPsec",
+      "GRE",
+      "IKE"
+     ],
+     "a": "GRE"
+    }
+   ]
+  },
+  {
+   "key": "mcq-gre-incorrect",
+   "topic": "vpn",
+   "type": "mcq",
+   "explainedAt": "v-ipsec",
+   "answer": "Generic Routing Encapsulation (GRE) is a secure, site-to-site VPN tunneling protocol.",
+   "master": "GRE is not secure: it has no encryption. The other statements are true.",
+   "reason": "الغلط إن GRE «secure»، لأنه ما يشفّر.",
+   "variants": [
+    {
+     "exam": "GE1920",
+     "part": "I",
+     "type": "mcq",
+     "q": "Which statement is incorrect about GRE?",
+     "options": [
+      "Generic Routing Encapsulation (GRE) is a secure, site-to-site VPN tunneling protocol.",
+      "GRE is stateless.",
+      "GRE encapsulation supports any OSI Layer 3 protocol.",
+      "GRE header, together with the tunneling IP header, creates at least 24 bytes"
+     ],
+     "a": "Generic Routing Encapsulation (GRE) is a secure, site-to-site VPN tunneling protocol."
+    }
+   ]
+  },
+  {
+   "key": "mcq-cloud-anywhere",
+   "topic": "other",
+   "type": "mcq",
+   "explainedAt": "x-cloud",
+   "answer": "Cloud services",
+   "master": "Cloud services let employees use services from anywhere at any time.",
+   "reason": "خدمات السحابة توصل لها من أي مكان وأي وقت.",
+   "variants": [
+    {
+     "exam": "JAN25",
+     "part": "I",
+     "type": "mcq",
+     "q": "A multinational company needs employees to access services from anywhere at any time. Which technology supports this?",
+     "options": [
+      "Virtualization",
+      "Cloud services",
+      "Dedicated services",
+      "Cisco ACI"
+     ],
+     "a": "Cloud services"
+    }
+   ]
+  },
+  {
+   "key": "mcq-hypervisor2",
+   "topic": "other",
+   "type": "mcq",
+   "explainedAt": "x-cloud",
+   "answer": "Type 2",
+   "master": "A Type 2 hypervisor runs on top of an existing OS (Windows VM on a Mac).",
+   "reason": "Type 2 يشتغل فوق نظام تشغيل موجود، مثل ويندوز وهمي على ماك.",
+   "variants": [
+    {
+     "exam": "JAN25",
+     "part": "I",
+     "type": "mcq",
+     "q": "Installing Windows as a virtual OS on a Mac laptop uses which hypervisor type?",
+     "options": [
+      "Type 1",
+      "Virtual Machine",
+      "Type 2",
+      "Bare metal"
+     ],
+     "a": "Type 2"
+    }
+   ]
+  },
+  {
+   "key": "mcq-hypervisor1",
+   "topic": "other",
+   "type": "mcq",
+   "explainedAt": "x-cloud",
+   "answer": "Type 1",
+   "master": "Data centers use Type 1 (bare metal) hypervisors that run directly on the hardware.",
+   "reason": "مراكز البيانات تستخدم Type 1 لأنه يشتغل على الهاردوير مباشرة.",
+   "variants": [
+    {
+     "exam": "SUM25",
+     "part": "I",
+     "type": "mcq",
+     "q": "Which type of hypervisor would most likely be used in a data center?",
+     "options": [
+      "Type 1",
+      "Type 2",
+      "Nexus",
+      "Hadoop"
+     ],
+     "a": "Type 1"
+    }
+   ]
+  },
+  {
+   "key": "mcq-multilayer",
+   "topic": "other",
+   "type": "mcq",
+   "explainedAt": "x-switch",
+   "answer": "Ability to build a routing table",
+   "master": "A multilayer switch can route, so it builds a routing table.",
+   "reason": "السويتش متعدد الطبقات يقدر يسوي routing، فيبني routing table.",
+   "variants": [
+    {
+     "exam": "JAN25",
+     "part": "I",
+     "type": "mcq",
+     "q": "Which feature most influences choosing a multilayer switch over a Layer 2 switch?",
+     "options": [
+      "Port aggregation",
+      "Power delivery",
+      "Multiple forwarding paths using VLANs",
+      "Ability to build a routing table"
+     ],
+     "a": "Ability to build a routing table"
+    }
+   ]
+  },
+  {
+   "key": "mcq-ace-seq",
+   "topic": "acl",
+   "type": "mcq",
+   "explainedAt": "a-wildcard",
+   "answer": "5 deny 172.23.16.0 0.0.15.255",
+   "master": "A /20 needs wildcard 0.0.15.255, and the deny must come before ACE 10 (permit 172.23.0.0 0.0.255.255), so it needs sequence number 5.",
+   "reason": "/20 يعني wildcard 0.0.15.255. والـ deny لازم يجي قبل السطر 10 اللي يسمح بـ 172.23.0.0/16، فرقمه لازم أصغر من 10: يعني 5.",
+   "variants": [
+    {
+     "exam": "JAN25",
+     "part": "I",
+     "type": "mcq",
+     "q": "An ACL must deny traffic from subnet 172.23.16.0/20. Which ACE is correct? (exhibit: 10 permit 172.23.0.0, wildcard bits 0.0.255.255; 20 deny any)",
+     "options": [
+      "5 deny 172.23.16.0 0.0.255.255",
+      "30 deny 172.23.16.0 0.0.15.255",
+      "5 deny 172.23.16.0 0.0.15.255",
+      "15 deny 172.23.16.0 0.0.15.255"
+     ],
+     "a": "5 deny 172.23.16.0 0.0.15.255"
+    }
+   ]
+  },
+  {
+   "key": "mcq-drop-lower",
+   "topic": "other",
+   "type": "mcq",
+   "explainedAt": "x-qos",
+   "answer": "Drop lower-priority packets",
+   "master": "Per the key: dropping lower-priority packets protects the important traffic from loss when the interface is congested.",
+   "reason": "حسب مفتاح الإجابة: نرمي الباكيتات الأقل أهمية عشان المهم ما يضيع.",
+   "variants": [
+    {
+     "exam": "SUM25",
+     "part": "I",
+     "type": "mcq",
+     "q": "Which approach prevents packet loss due to congestion on an interface?",
+     "options": [
+      "Disable queuing mechanisms",
+      "Drop lower-priority packets",
+      "Prevent bursts traffic",
+      "Decrease buffer space"
+     ],
+     "a": "Drop lower-priority packets"
+    }
+   ]
+  },
+  {
+   "key": "mcq-mib",
+   "topic": "netmgmt",
+   "type": "mcq",
+   "explainedAt": "nm-snmp",
+   "answer": "To store data about a device",
+   "master": "The MIB is the database on the device that stores its management data.",
+   "reason": "الـ MIB قاعدة بيانات على الجهاز نفسه فيها معلوماته.",
+   "variants": [
+    {
+     "exam": "SUM25",
+     "part": "I",
+     "type": "mcq",
+     "q": "What is the function of the MIB element as part of a network management system?",
+     "options": [
+      "To store data about a device",
+      "To collect data from SNMP agents",
+      "To change configurations on SNMP agents",
+      "To send and retrieve network management information"
+     ],
+     "a": "To store data about a device"
+    }
+   ]
+  },
+  {
+   "key": "mcq-social-phone",
+   "topic": "security",
+   "type": "mcq",
+   "explainedAt": "s-attacks",
+   "answer": "Social engineering",
+   "master": "Asking for a username and password by phone is social engineering.",
+   "reason": "اتصال يطلب اسم المستخدم وكلمة المرور = هندسة اجتماعية.",
+   "variants": [
+    {
+     "exam": "SUM25",
+     "part": "I",
+     "type": "mcq",
+     "q": "A user receives a phone call from a person who claims to represent IT services and then asks that user for confirmation of username and password for auditing purposes. Which security threat does this phone call represent?",
+     "options": [
+      "DDoS",
+      "Anonymous keylogging",
+      "Social engineering",
+      "spam"
+     ],
+     "a": "Social engineering"
+    }
+   ]
+  },
+  {
+   "key": "mcq-ping-sweep",
+   "topic": "security",
+   "type": "mcq",
+   "explainedAt": "s-attacks",
+   "answer": "A network scanning technique that indicates the live hosts in a range of IP addresses.",
+   "master": "A ping sweep finds which hosts are alive in a range of IP addresses (reconnaissance).",
+   "reason": "الـ ping sweep يكشف أي الأجهزة شغالة في مجموعة عناوين.",
+   "variants": [
+    {
+     "exam": "SEP25",
+     "part": "I",
+     "type": "mcq",
+     "q": "What is a ping sweep?",
+     "options": [
+      "A scanning technique that examines a range of TCP and UDP port numbers on a host to detect listening services.",
+      "A network scanning technique that indicates the live hosts in a range of IP addresses.",
+      "A query and response protocol that identifies information about a domain, including the addresses that are assigned to that domain.",
+      "A software application that enables the capture of all network packets that are sent across a LAN."
+     ],
+     "a": "A network scanning technique that indicates the live hosts in a range of IP addresses."
+    }
+   ]
+  },
+  {
+   "key": "mcq-qos-converged",
+   "topic": "other",
+   "type": "mcq",
+   "explainedAt": "x-qos",
+   "answer": "Voice and video communications are more sensitive to latency.",
+   "master": "Voice and video are sensitive to delay, so they need QoS in a converged network.",
+   "reason": "الصوت والفيديو يتأثرون بالتأخير، عشان كذا نحتاج QoS.",
+   "variants": [
+    {
+     "exam": "SEP25",
+     "part": "I",
+     "type": "mcq",
+     "q": "Why is QoS an important issue in a converged network that combines voice, video, and data communications?",
+     "options": [
+      "Data communication must be given the first priority.",
+      "Data communication is sensitive to jitter.",
+      "Legacy equipment is unable to transmit voice and video without QoS.",
+      "Voice and video communications are more sensitive to latency."
+     ],
+     "a": "Voice and video communications are more sensitive to latency."
+    }
+   ]
+  },
+  {
+   "key": "mcq-private-cloud",
+   "topic": "other",
+   "type": "mcq",
+   "explainedAt": "x-cloud",
+   "answer": "Private cloud",
+   "master": "A private cloud is for one specific organization or entity (for example a government).",
+   "reason": "السحابة الخاصة لجهة وحدة بس.",
+   "variants": [
+    {
+     "exam": "SEP25",
+     "part": "I",
+     "type": "mcq",
+     "q": "Which cloud model provides services for a specific organization or entity?",
+     "options": [
+      "A private cloud",
+      "A public cloud",
+      "A hybrid cloud",
+      "A community cloud"
+     ],
+     "a": "A private cloud"
+    },
+    {
+     "exam": "MAY23",
+     "part": "I",
+     "type": "mcq",
+     "q": "__________ are a cloud-based applications and services intended for a specific organization or entity, such as the government.",
+     "options": [
+      "Public Cloud",
+      "Hybrid Cloud",
+      "Private Cloud",
+      "Community Clouds"
+     ],
+     "a": "Private Cloud"
+    }
+   ]
+  },
+  {
+   "key": "mcq-public-cloud",
+   "topic": "other",
+   "type": "mcq",
+   "explainedAt": "x-cloud",
+   "answer": "Public Cloud",
+   "master": "A public cloud is for the general population.",
+   "reason": "السحابة العامة متاحة لكل الناس.",
+   "variants": [
+    {
+     "exam": "SEP22U",
+     "part": "I",
+     "type": "mcq",
+     "q": "__________ are a cloud-based application and service made available to the general population.",
+     "options": [
+      "Private Cloud",
+      "Public Cloud",
+      "Hybrid clouds",
+      "Community clouds"
+     ],
+     "a": "Public Cloud"
+    }
+   ]
+  },
+  {
+   "key": "mcq-hybrid-cloud",
+   "topic": "other",
+   "type": "mcq",
+   "explainedAt": "x-cloud",
+   "answer": "Hybrid cloud",
+   "master": "A hybrid cloud is two or more clouds connected in one architecture.",
+   "reason": "الهجينة: سحابتين أو أكثر مربوطة ببعض.",
+   "variants": [
+    {
+     "exam": "F2122",
+     "part": "I",
+     "type": "mcq",
+     "q": "Which cloud model represents two or more clouds where each part remains a distinctive object, but both are connected using a single architecture?",
+     "options": [
+      "public cloud",
+      "Private cloud",
+      "Hybrid cloud",
+      "Community cloud"
+     ],
+     "a": "Hybrid cloud"
+    },
+    {
+     "exam": "SEP2223",
+     "part": "I",
+     "type": "mcq",
+     "q": "Which cloud model represents two or more clouds where each part remains a distinctive object, but both are connected using a single architecture?",
+     "options": [
+      "Public cloud",
+      "Private cloud",
+      "Hybrid cloud",
+      "Community cloud"
+     ],
+     "a": "Hybrid cloud"
+    }
+   ]
+  },
+  {
+   "key": "mcq-data-plane",
+   "topic": "other",
+   "type": "mcq",
+   "explainedAt": "x-design",
+   "answer": "Forwarding traffic flows",
+   "master": "The data plane forwards the traffic; the control plane builds the tables.",
+   "reason": "الـ data plane يمرر الحركة، والـ control plane يبني الجداول.",
+   "variants": [
+    {
+     "exam": "SEP25",
+     "part": "I",
+     "type": "mcq",
+     "q": "What is a function of the data plane of a network device?",
+     "options": [
+      "Forwarding traffic flows",
+      "Resolving MAC addresses",
+      "Building the routing table",
+      "Sending information to the CPU for processing"
+     ],
+     "a": "Forwarding traffic flows"
+    }
+   ]
+  },
+  {
+   "key": "mcq-control-plane",
+   "topic": "other",
+   "type": "mcq",
+   "explainedAt": "x-design",
+   "answer": "Control plane",
+   "master": "Per the key: the control plane gives the Layer 2 and Layer 3 functions that create the data paths.",
+   "reason": "حسب مفتاح الإجابة: الـ control plane هو اللي يبني مسارات البيانات.",
+   "variants": [
+    {
+     "exam": "MAY26",
+     "part": "I",
+     "type": "mcq",
+     "q": "Which component in a traditional infrastructure device provides Layer 2 and Layer 3 functions to create data paths within a network?",
+     "options": [
+      "Data plane",
+      "Control plane",
+      "Adjacency table",
+      "Forwarding information base"
+     ],
+     "a": "Control plane"
+    }
+   ]
+  },
+  {
+   "key": "mcq-two-tier",
+   "topic": "other",
+   "type": "mcq",
+   "explainedAt": "x-design",
+   "answer": "Distribution and core layers collapsed into one tier, and the access layer on a separate tier",
+   "master": "In a two-tier (collapsed core) design the distribution and core layers are one tier.",
+   "reason": "التصميم بطبقتين: الـ distribution والـ core صاروا طبقة وحدة.",
+   "variants": [
+    {
+     "exam": "SEP25",
+     "part": "I",
+     "type": "mcq",
+     "q": "What is a definition of a two-tier LAN network design?",
+     "options": [
+      "Access and distribution layers collapsed into one tier, and the core layer on a separate tier",
+      "Access, distribution, and core layers collapsed into one tier, with a separate backbone layer",
+      "Access and core layers collapsed into one tier, and the distribution layer on a separate tier",
+      "Distribution and core layers collapsed into one tier, and the access layer on a separate tier"
+     ],
+     "a": "Distribution and core layers collapsed into one tier, and the access layer on a separate tier"
+    }
+   ]
+  },
+  {
+   "key": "mcq-access-layer",
+   "topic": "other",
+   "type": "mcq",
+   "explainedAt": "x-design",
+   "answer": "Access",
+   "master": "The access layer connects the users directly to the network.",
+   "reason": "طبقة الـ access هي اللي يتصل فيها المستخدم مباشرة.",
+   "variants": [
+    {
+     "exam": "F2122",
+     "part": "I",
+     "type": "mcq",
+     "q": "Which network layer provides direct, switched network connectivity to the user?",
+     "options": [
+      "Core",
+      "Distribution",
+      "Access",
+      "None of the above"
+     ],
+     "a": "Access"
+    }
+   ]
+  },
+  {
+   "key": "mcq-confidentiality",
+   "topic": "vpn",
+   "type": "mcq",
+   "explainedAt": "v-benefits",
+   "answer": "Confidentiality",
+   "master": "Encrypting data gives confidentiality.",
+   "reason": "التشفير = السرية (Confidentiality).",
+   "variants": [
+    {
+     "exam": "MAY23",
+     "part": "I",
+     "type": "mcq",
+     "q": "__________ uses encryption algorithms to prevent cybercriminals from reading the packet contents.",
+     "options": [
+      "Integrity",
+      "Confidentiality",
+      "Authentication",
+      "Diffie-Hellman"
+     ],
+     "a": "Confidentiality"
+    },
+    {
+     "exam": "MAY24",
+     "part": "I",
+     "type": "mcq",
+     "q": "Which objective of secure communications is achieved by encrypting data?",
+     "options": [
+      "Availability",
+      "Integrity",
+      "Authentication",
+      "Confidentiality"
+     ],
+     "a": "Confidentiality"
+    },
+    {
+     "exam": "JAN23",
+     "part": "I",
+     "type": "mcq",
+     "q": "Which objective of secure communications is achieved by encrypting data?",
+     "options": [
+      "Confidentiality",
+      "Availability",
+      "Integrity",
+      "Authentication"
+     ],
+     "a": "Confidentiality"
+    },
+    {
+     "exam": "AUG23",
+     "part": "I",
+     "type": "mcq",
+     "q": "Which objective of secure communications is achieved by encrypting data?",
+     "options": [
+      "Authentication",
+      "Encryption",
+      "Integrity",
+      "Confidentiality"
+     ],
+     "a": "Confidentiality"
+    }
+   ]
+  },
+  {
+   "key": "mcq-integrity",
+   "topic": "vpn",
+   "type": "mcq",
+   "explainedAt": "v-benefits",
+   "answer": "Integrity",
+   "master": "Hashing makes sure packets were not changed: integrity.",
+   "reason": "الهاش يتأكد إن الباكيت ما تغيّر = Integrity.",
+   "variants": [
+    {
+     "exam": "SEP22U",
+     "part": "I",
+     "type": "mcq",
+     "q": "__________ uses hashing algorithms to ensure that packets have not been altered between source and destination.",
+     "options": [
+      "Integrity",
+      "Diffie-Hellman",
+      "Authentication",
+      "Confidentiality"
+     ],
+     "a": "Integrity"
+    }
+   ]
+  },
+  {
+   "key": "mcq-propagation",
+   "topic": "other",
+   "type": "mcq",
+   "explainedAt": "x-qos",
+   "answer": "Propagation Delay",
+   "master": "Propagation delay is the variable time for the frame to travel between source and destination.",
+   "reason": "الـ propagation delay وقت متغيّر يمشيه الفريم من المصدر للوجهة.",
+   "variants": [
+    {
+     "exam": "MAY23",
+     "part": "I",
+     "type": "mcq",
+     "q": "__________ is the variable amount of time it takes for the frame to travel between the source and destination.",
+     "options": [
+      "Code Delay",
+      "Queuing Delay",
+      "De-jitter Delay",
+      "Propagation Delay"
+     ],
+     "a": "Propagation Delay"
+    }
+   ]
+  },
+  {
+   "key": "mcq-packetization",
+   "topic": "other",
+   "type": "mcq",
+   "explainedAt": "x-qos",
+   "answer": "Packetization delay",
+   "master": "Packetization delay is the fixed time to put a packet together with all its headers.",
+   "reason": "الـ packetization delay وقت ثابت لتجهيز الباكيت بكل الهيدرز.",
+   "variants": [
+    {
+     "exam": "SEP22U",
+     "part": "I",
+     "type": "mcq",
+     "q": "__________ is the fixed time it takes to encapsulate a packet with all the necessary header information.",
+     "options": [
+      "Code delay",
+      "Queuing delay",
+      "Packetization delay",
+      "Propagation delay"
+     ],
+     "a": "Packetization delay"
+    }
+   ]
+  },
+  {
+   "key": "mcq-std-layer",
+   "topic": "acl",
+   "type": "mcq",
+   "explainedAt": "a-types",
+   "answer": "Layer 3",
+   "master": "Standard ACLs filter only at Layer 3 (source IPv4 address).",
+   "reason": "الـ standard يفلتر في Layer 3 بس.",
+   "variants": [
+    {
+     "exam": "MAY23",
+     "part": "I",
+     "type": "mcq",
+     "q": "Standard ACLs filter at __________.",
+     "options": [
+      "Layer 3",
+      "Layer 4",
+      "Layers 3 and 4",
+      "Layers 1 to 7"
+     ],
+     "a": "Layer 3"
+    }
+   ]
+  },
+  {
+   "key": "mcq-ext-layer",
+   "topic": "acl",
+   "type": "mcq",
+   "explainedAt": "a-types",
+   "answer": "Layers 3 and 4",
+   "master": "Extended ACLs filter at Layer 3 (addresses) and Layer 4 (ports).",
+   "reason": "الـ extended يفلتر Layer 3 و Layer 4.",
+   "variants": [
+    {
+     "exam": "SEP22U",
+     "part": "I",
+     "type": "mcq",
+     "q": "Extended ACLs filter at __________.",
+     "options": [
+      "Layer 3",
+      "Layer 4",
+      "Layers 3 and 4",
+      "Layers (1 to 7)"
+     ],
+     "a": "Layers 3 and 4"
+    }
+   ]
+  },
+  {
+   "key": "mcq-std-incorrect",
+   "topic": "acl",
+   "type": "mcq",
+   "explainedAt": "a-types",
+   "answer": "Standard ACLs specify the source and destination addresses",
+   "master": "Wrong statement: standard ACLs use only the source address. The others are true.",
+   "reason": "الغلط إن الـ standard يحدد المصدر والوجهة، هو يحدد المصدر بس.",
+   "variants": [
+    {
+     "exam": "GE1920",
+     "part": "I",
+     "type": "mcq",
+     "q": "Which of the following statements is incorrect about standard ACL?",
+     "options": [
+      "Standard ACL can be created using either a number or a name.",
+      "Standard ACL are identified by a number from 1 to 99",
+      "Standard ACL should be placed as close to the destination as possible.",
+      "Standard ACLs specify the source and destination addresses"
+     ],
+     "a": "Standard ACLs specify the source and destination addresses"
+    }
+   ]
+  },
+  {
+   "key": "mcq-latency",
+   "topic": "other",
+   "type": "mcq",
+   "explainedAt": "x-qos",
+   "answer": "Latency",
+   "master": "The round-trip time of a ping is latency (delay).",
+   "reason": "وقت رحلة الـ ping ذهاب وعودة = latency.",
+   "variants": [
+    {
+     "exam": "MAY24",
+     "part": "I",
+     "type": "mcq",
+     "q": "A network engineer performs a ping test and receives a value that shows the time it takes for a packet to travel from a source to a destination device and return. Which term describes the value?",
+     "options": [
+      "Priority",
+      "Latency",
+      "Jitter",
+      "Bandwidth"
+     ],
+     "a": "Latency"
+    },
+    {
+     "exam": "AUG23",
+     "part": "I",
+     "type": "mcq",
+     "q": "A network engineer performs a ping test and receives a value that shows the time it takes for a packet to travel from a source to a destination device and return. Which term describes the value?",
+     "options": [
+      "Latency",
+      "Priority",
+      "Bandwidth",
+      "Jitter"
+     ],
+     "a": "Latency"
+    }
+   ]
+  },
+  {
+   "key": "mcq-48gb",
+   "topic": "other",
+   "type": "mcq",
+   "explainedAt": "x-switch",
+   "answer": "48Gb/s",
+   "master": "48 ports × 1 Gb/s at full wire speed = 48 Gb/s.",
+   "reason": "48 بورت × 1 جيجا = 48 جيجا بالثانية.",
+   "variants": [
+    {
+     "exam": "MAY24",
+     "part": "I",
+     "type": "mcq",
+     "q": "How much traffic is a 48-port gigabit switch capable of switching when operating at full wire speed?",
+     "options": [
+      "24Gb/s",
+      "1Gb/s",
+      "44Gb/s",
+      "48Gb/s"
+     ],
+     "a": "48Gb/s"
+    }
+   ]
+  },
+  {
+   "key": "mcq-physical-topology",
+   "topic": "other",
+   "type": "mcq",
+   "explainedAt": "x-design",
+   "answer": "It defines how hosts and network devices connect to the LAN.",
+   "master": "The physical topology shows how hosts and devices are connected.",
+   "reason": "الطوبولوجيا الفيزيائية توضح كيف الأجهزة متصلة.",
+   "variants": [
+    {
+     "exam": "MAY24",
+     "part": "I",
+     "type": "mcq",
+     "q": "Which statement describes the physical topology for a LAN?",
+     "options": [
+      "It shows the order in which hosts access the network.",
+      "It describes whether the LAN is a broadcast or token-passing network.",
+      "It defines how hosts and network devices connect to the LAN.",
+      "It shows the addressing scheme that is employed in the LAN."
+     ],
+     "a": "It defines how hosts and network devices connect to the LAN."
+    }
+   ]
+  },
+  {
+   "key": "mcq-remote-vpn",
+   "topic": "vpn",
+   "type": "mcq",
+   "explainedAt": "v-types",
+   "answer": "It is used to connect individual hosts securely to a company network over the Internet.",
+   "master": "A remote-access VPN connects single hosts to the company network.",
+   "reason": "الـ remote-access يربط أجهزة أفراد بشبكة الشركة.",
+   "variants": [
+    {
+     "exam": "JAN23",
+     "part": "I",
+     "type": "mcq",
+     "q": "Which statement describes a remote access VPN?",
+     "options": [
+      "It requires static configuration of the VPN tunnel.",
+      "It requires the host to send TCP/IP traffic through a VPN gateway.",
+      "It is used to connect individual hosts securely to a company network over the Internet.",
+      "It connects entire networks to each other."
+     ],
+     "a": "It is used to connect individual hosts securely to a company network over the Internet."
+    }
+   ]
+  },
+  {
+   "key": "mcq-nat-two",
+   "topic": "nat",
+   "type": "mcq",
+   "explainedAt": "n-pros",
+   "answer": "b and d",
+   "master": "Choose two: (b) NAT breaks some applications that need end-to-end connectivity (disadvantage); (d) NAT slows down IPv4 address depletion (advantage).",
+   "reason": "اختار اثنين: يسبب مشاكل لتطبيقات end-to-end، ويبطّئ خلصان عناوين IPv4.",
+   "variants": [
+    {
+     "exam": "JAN23",
+     "part": "I",
+     "type": "mcq",
+     "q": "Which two statements accurately describe an advantage or a disadvantage when deploying NAT for IPv4 in a network? (Choose two.) a. NAT adds authentication capability to IPv4. b. NAT introduces problems for some applications that require end-to-end connectivity. c. NAT will impact negatively on switch performance. d. NAT provides a solution to slow down the IPv4 address depletion. e. NAT improves packet handling. f. NAT causes routing tables to include more information.",
+     "options": [
+      "b and d",
+      "a and d",
+      "b and e",
+      "c and f"
+     ],
+     "a": "b and d"
+    }
+   ]
+  },
+  {
+   "key": "mcq-voice-priority",
+   "topic": "other",
+   "type": "mcq",
+   "explainedAt": "x-qos",
+   "answer": "Voice traffic",
+   "master": "Voice gets the most preferential treatment in QoS.",
+   "reason": "الصوت ياخذ أعلى أولوية.",
+   "variants": [
+    {
+     "exam": "JAN23",
+     "part": "I",
+     "type": "mcq",
+     "q": "In QoS models, which type of traffic is commonly provided the most preferential treatment over all other application traffic?",
+     "options": [
+      "Web traffic",
+      "Email",
+      "Voice traffic",
+      "File transfers"
+     ],
+     "a": "Voice traffic"
+    },
+    {
+     "exam": "MAY26",
+     "part": "I",
+     "type": "mcq",
+     "q": "Which type of traffic does Cisco recommend be placed in the strict priority queue (PQ) when low latency queuing (LLQ) is being used?",
+     "options": [
+      "Video",
+      "Data",
+      "Voice",
+      "Management"
+     ],
+     "a": "Voice"
+    }
+   ]
+  },
+  {
+   "key": "mcq-internal-router",
+   "topic": "ospf",
+   "type": "mcq",
+   "explainedAt": "o-areas",
+   "answer": "Internal router",
+   "master": "A router with all its interfaces in the same area is an internal router.",
+   "reason": "الراوتر اللي كل منافذه في نفس الـ area اسمه internal router.",
+   "variants": [
+    {
+     "exam": "GE1920",
+     "part": "I",
+     "type": "mcq",
+     "q": "Which of the following type of OSPF router matches the following definition? \"This is a router that has all of its interfaces in the same area.\"",
+     "options": [
+      "Internal router",
+      "Backbone router",
+      "Autonomous System Boundary Router",
+      "Area border router"
+     ],
+     "a": "Internal router"
+    }
+   ]
+  },
+  {
+   "key": "mcq-static-nat",
+   "topic": "nat",
+   "type": "mcq",
+   "explainedAt": "n-terms",
+   "answer": "An inside local address is translated to a specified inside global address.",
+   "master": "Static NAT maps one inside local address to one fixed inside global address.",
+   "reason": "الـ static NAT يربط inside local بـ inside global ثابت.",
+   "variants": [
+    {
+     "exam": "AUG23",
+     "part": "I",
+     "type": "mcq",
+     "q": "What address translation is performed by static NAT?",
+     "options": [
+      "An inside local address is translated to a specified outside global address.",
+      "An inside local address is translated to a specified outside local address.",
+      "An outside local address is translated to a specified outside global address.",
+      "An inside local address is translated to a specified inside global address."
+     ],
+     "a": "An inside local address is translated to a specified inside global address."
+    }
+   ]
+  },
+  {
+   "key": "mcq-wan",
+   "topic": "wan",
+   "type": "mcq",
+   "explainedAt": "w-basics",
+   "answer": "WAN",
+   "master": "Connecting branch offices in other countries needs a WAN.",
+   "reason": "ربط فروع في دول ثانية = WAN.",
+   "variants": [
+    {
+     "exam": "AUG23",
+     "part": "I",
+     "type": "mcq",
+     "q": "A company is expanding its business to other countries. All branch offices must remain connected to corporate headquarters at all times. Which network technology is required to support this scenario?",
+     "options": [
+      "WLAN",
+      "WAN",
+      "MAN",
+      "LAN"
+     ],
+     "a": "WAN"
+    }
+   ]
+  },
+  {
+   "key": "mcq-ransomware",
+   "topic": "security",
+   "type": "mcq",
+   "explainedAt": "s-malware",
+   "answer": "Ransomware",
+   "master": "Ransomware locks the computer and asks for payment.",
+   "reason": "الـ ransomware يقفل الجهاز ويطلب فلوس.",
+   "variants": [
+    {
+     "exam": "F2122",
+     "part": "I",
+     "type": "mcq",
+     "q": "Which malware denies access to the infected computer system and demands payment before the restriction is removed?",
+     "options": [
+      "Virus",
+      "Spyware",
+      "Rootkit",
+      "Ransomware"
+     ],
+     "a": "Ransomware"
+    }
+   ]
+  },
+  {
+   "key": "mcq-best-effort",
+   "topic": "other",
+   "type": "mcq",
+   "explainedAt": "x-qos",
+   "answer": "best effort",
+   "master": "The best-effort model needs no special QoS mechanisms.",
+   "reason": "الـ best-effort ما يحتاج أي إعداد QoS.",
+   "variants": [
+    {
+     "exam": "F2122",
+     "part": "I",
+     "type": "mcq",
+     "q": "Which QoS model requires no special QoS mechanisms?",
+     "options": [
+      "best effort",
+      "Integrated services",
+      "Differential services",
+      "Exponential services"
+     ],
+     "a": "best effort"
+    }
+   ]
+  },
+  {
+   "key": "mcq-virtualization",
+   "topic": "other",
+   "type": "mcq",
+   "explainedAt": "x-cloud",
+   "answer": "Virtualization",
+   "master": "Virtualization separates the OS from the hardware.",
+   "reason": "الـ virtualization يفصل نظام التشغيل عن الهاردوير.",
+   "variants": [
+    {
+     "exam": "SEP2223",
+     "part": "I",
+     "type": "mcq",
+     "q": "What technology separates the OS from the hardware.",
+     "options": [
+      "Web application",
+      "Virtualization",
+      "Dedicated servers",
+      "Firmware"
+     ],
+     "a": "Virtualization"
+    }
+   ]
+  },
+  {
+   "key": "mcq-symmetric",
+   "topic": "vpn",
+   "type": "mcq",
+   "explainedAt": "v-ipsec",
+   "answer": "Symmetric",
+   "master": "Symmetric encryption uses the same key to encrypt and decrypt.",
+   "reason": "المتماثل = نفس المفتاح للتشفير والفك.",
+   "variants": [
+    {
+     "exam": "SEP2223",
+     "part": "I",
+     "type": "mcq",
+     "q": "Which encryption method uses the same key to encrypt and decrypt data?",
+     "options": [
+      "Triple DES",
+      "Symmetric",
+      "Asymmetric",
+      "Block Cipher"
+     ],
+     "a": "Symmetric"
+    }
+   ]
+  },
+  {
+   "key": "mcq-icmp-recon",
+   "topic": "security",
+   "type": "mcq",
+   "explainedAt": "s-attacks",
+   "answer": "ICMP echo request and echo reply",
+   "master": "Ping (ICMP echo request/reply) is used for reconnaissance and scanning.",
+   "reason": "الـ ping (ICMP echo) يُستخدم للاستطلاع والمسح.",
+   "variants": [
+    {
+     "exam": "MAY26",
+     "part": "I",
+     "type": "mcq",
+     "q": "________ is used to perform network reconnaissance and scanning attacks.",
+     "options": [
+      "ICMP echo request and echo reply",
+      "ICMP unreachable",
+      "ICMP mask reply",
+      "ICMP router discovery"
+     ],
+     "a": "ICMP echo request and echo reply"
+    }
+   ]
+  },
+  {
+   "key": "mcq-vpn-branch",
+   "topic": "vpn",
+   "type": "mcq",
+   "explainedAt": "v-types",
+   "answer": "VPN",
+   "master": "Over a public WAN (the internet) a branch office uses a VPN.",
+   "reason": "على شبكة عامة الفرع يتصل بـ VPN.",
+   "variants": [
+    {
+     "exam": "MAY26",
+     "part": "I",
+     "type": "mcq",
+     "q": "What is the recommended technology to use over a public WAN infrastructure when a branch office is connected to the corporate site?",
+     "options": [
+      "ISDN",
+      "ATM",
+      "Municipality Wi-Fi",
+      "VPN"
+     ],
+     "a": "VPN"
+    }
+   ]
+  },
+  {
+   "key": "mcq-snmp-trap",
+   "topic": "netmgmt",
+   "type": "mcq",
+   "explainedAt": "nm-snmp",
+   "answer": "SNMP",
+   "master": "Per the key: SNMP traps are unsolicited alerts (for example high CPU).",
+   "reason": "حسب مفتاح الإجابة: الـ SNMP trap تنبيه يجي بدون طلب، مثل ارتفاع الـ CPU.",
+   "variants": [
+    {
+     "exam": "MAY26",
+     "part": "I",
+     "type": "mcq",
+     "q": "Which protocol or service can be configured to send unsolicited messages to alert the network administrator about a network event such as extremely high CPU utilization on a router?",
+     "options": [
+      "NTP",
+      "NetFlow",
+      "Syslog",
+      "SNMP"
+     ],
+     "a": "SNMP"
+    }
+   ]
+  },
+  {
+   "key": "mcq-cdp-detail",
+   "topic": "netmgmt",
+   "type": "mcq",
+   "explainedAt": "nm-cdp",
+   "answer": "The IP address of the neighbor",
+   "master": "show cdp neighbors detail adds the neighbor's IP address.",
+   "reason": "الـ detail يزيد عنوان IP حق الجار.",
+   "variants": [
+    {
+     "exam": "MAY26",
+     "part": "I",
+     "type": "mcq",
+     "q": "What information can be gathered about a neighbor device from the show cdp neighbors detail command that cannot be found with the show cdp neighbors command?",
+     "options": [
+      "The capability of the router",
+      "The IP address of the neighbor",
+      "The hostname of the neighbor",
+      "The platform that is used by the neighbor"
+     ],
+     "a": "The IP address of the neighbor"
+    }
+   ]
+  }
+ ]
+}

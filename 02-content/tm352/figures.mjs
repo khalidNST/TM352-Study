@@ -713,3 +713,11 @@ export const reviewDrawings = [
   { fig: "saas", q: "Review q37: SaaS … draw a diagram that shows different layers, starting from the tenant down to the hardware." },
   { fig: "iaas", q: "Review q38: IaaS … draw a diagram that shows the different layers, starting from the tenant down to the hardware." },
 ];
+
+// Notes printed at the end of DIAGRAMS.md
+export const figNotes = [
+  "Figures marked “no course figure in the local sources” (security sequences, MVC, SOAP) follow the steps of the answer keys; only Block 2 and Block 3 slides are in `sources/tm352/`.",
+  "`fig-infra` adds the DMZ and intranet labels from the DMZ slide (p.6) to the traditional design (p.2), because the exam question asks for a DMZ.",
+  "`fig-cordova` adds the plug-in layer described on Block 3 Part 2 p.11-p.13 to the web view figure on p.10.",
+  "`fig-dh` shows no Diffie–Hellman arithmetic: no source gives the formula, so the site does not compute K.",
+];
