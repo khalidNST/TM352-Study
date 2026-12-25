@@ -87,7 +87,7 @@
     main.innerHTML = DATA.chapters.map((c) => `<article class="chapter" id="ch-${c.slug}" data-num="${c.num}" aria-label="الملف ${c.num}: ${escH(c.ar)}">
       <header class="ch-head ${color(c.num)}"><div class="tab">${tabInner(c, false)}</div><div class="strip"></div>
         <h1 class="ch-title" dir="ltr">${c.en}</h1><p class="ch-ar">${escH(c.ar)}</p>
-        <div class="ch-meta">${badge(c.freq)}<span dir="ltr">${escH(c.block)}</span>${c.block1 ? '<span class="src-badge">مصدر: مراجعة + اختبارات</span>' : ""}</div></header>
+        <div class="ch-meta">${badge(c.freq)}<span dir="ltr">${escH(c.block)}</span>${c.srcBadge ? `<span class="src-badge">${escH(c.srcBadge)}</span>` : ""}</div></header>
       ${c.html}</article>`).join("") + `<p class="end-note">خلصت كل الملفات. <a href="#/${C}">ارجع للفهرس</a></p>`;
     readerReady = true;
     chObs?.disconnect(); secObs?.disconnect();
@@ -102,7 +102,7 @@
     if (cur && cur.num === num) return;
     cur = byNum(num); // no toast when the file changes (removed on request)
     if (view === "reader" && fromScroll) history.replaceState(null, "", `#/${C}/f/${cur.slug}`);
-    document.title = `${cur.enText} · ${cur.ar} · TM352`;
+    document.title = `${cur.enText} · ${cur.ar} · ${C.toUpperCase()}`;
     chrome(); buildRail();
   }
   function setSection(id) {
@@ -208,7 +208,7 @@
       <dl>${terms.map((t) => `<div class="gterm" data-l="${letter(t)}"><dt dir="ltr">${escH(t.term)}</dt><dd>${escH(t.ar)}<div class="gplaces">${t.places.map((p) => {
         const c = bySlug(p.slug); const s = c.sections.find((x) => x.id === p.sec);
         return `<a href="#/${C}/f/${p.slug}/${p.id}">${s ? `${s.num} ${escH(s.ar)}` : escH(c.ar)}</a>`; }).join("") || "—"}</div></dd></div>`).join("")}</dl></div>`;
-    document.title = "Glossary · TM352"; window.scrollTo(0, 0);
+    document.title = `Glossary · ${C.toUpperCase()}`; window.scrollTo(0, 0);
   }
 
   // ---------- SEARCH ----------
@@ -312,6 +312,7 @@
     }
     closePops();
     if (!t.closest("#rail")) rail.classList.remove("open");
+    if (toolClick(ev, t)) return;
     if (figClick(ev, t)) return;
     const ref = t.closest("a.ref");
     if (ref) { // Arabic → English reference
@@ -398,6 +399,35 @@
     if (!typing && e.key === "/") { e.preventDefault(); openSearch(); }
   });
 
+
+  // ---------- syslog anatomy + wildcard practice (T216B) ----------
+  function toolClick(ev, t) {
+    const sl = t.closest(".sl[data-field]");
+    if (sl) {
+      const box = sl.closest(".syslog");
+      $$(".sl.on", box).forEach((x) => x.classList.remove("on")); sl.classList.add("on");
+      $(".sl-out", box).innerHTML = `<b>${escH(sl.textContent)}</b> = ${escH(sl.dataset.field)}`;
+      const term = document.getElementById(sl.dataset.ref);
+      if (term && onScreen(term)) pulse(term);
+      return true;
+    }
+    const chip = t.closest(".wp-chip");
+    if (chip) { const w = chip.closest(".wpractice"); $(".wp-in", w).value = chip.textContent; wild(w, "mask"); return true; }
+    const go = t.closest(".wp-go"); if (go) { wild(go.closest(".wpractice"), go.dataset.kind); return true; }
+    return false;
+  }
+  document.addEventListener("keydown", (e) => { if ((e.key === "Enter" || e.key === " ") && e.target.matches?.(".sl[data-field]")) { e.preventDefault(); e.target.click(); } });
+  function wild(w, kind) {
+    const out = $(".wp-out", w), raw = $(".wp-in", w).value.trim(), o = raw.split(".").map((x) => Number(x));
+    if (o.length !== 4 || o.some((x) => !Number.isInteger(x) || x < 0 || x > 255)) { out.innerHTML = `<p dir="rtl">اكتب أربع أرقام بين 0 و 255 بينها نقاط، مثل <bdi dir="ltr">255.255.255.224</bdi>.</p>`; return; }
+    const r = o.map((x) => 255 - x), mask = kind === "mask" ? o : r;
+    const bits = mask.map((x) => x.toString(2).padStart(8, "0")).join(""), okMask = /^1*0*$/.test(bits);
+    const rows = kind === "mask" ? [["Full mask", "255.255.255.255"], ["Subnet mask (given)", raw], ["Wildcard", r.join(".")]] : [["Full mask", "255.255.255.255"], ["Wildcard (given)", raw], ["Subnet mask", r.join(".")]];
+    out.innerHTML = `<div class="wcalc" dir="ltr" lang="en">${rows.map(([k, v], i) => `<div class="wc-row${i === 2 ? " wc-res" : ""}"><span class="wc-k">${k}</span><span class="wc-op">${i === 1 ? "−" : i === 2 ? "=" : ""}</span><span class="wc-v">${v}</span></div>`).join("")}
+      <div class="wc-steps">${o.map((x) => `255 − ${x} = ${255 - x}`).join(" · ")}</div></div>
+      ${okMask ? `<p dir="rtl">الطريقة: اطرح كل خانة من 255. والـ prefix هنا <bdi dir="ltr">/${bits.indexOf("0") < 0 ? 32 : bits.indexOf("0")}</bdi>.</p>` : `<p dir="rtl" class="wp-bad">انتبه: <bdi dir="ltr">${escH(kind === "mask" ? raw : r.join("."))}</bdi> مو subnet mask صحيح، لأن الواحدات (1) لازم تكون ورا بعض من اليسار. الطرح نفسه صحيح، بس القيمة ما تنفع كـ mask.</p>`}`;
+  }
+  $("#main").addEventListener("keydown", (e) => { if (e.key === "Enter" && e.target.matches(".wp-in")) { e.preventDefault(); wild(e.target.closest(".wpractice"), "mask"); } });
 
   // ---------- figures: references, step-by-step drawing, full screen ----------
   const figScope = (el) => el.closest(".note.figq, .figwrap, .reveal-body") ?? el.closest("section");

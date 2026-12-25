@@ -49,7 +49,17 @@ function shape(p) {
         textLines(x, y + 68, p.label, { fs: 13 });
     }
     case "text":
-      return textLines(p.x, p.y, p.label, { fs: p.small ? 12 : 13.5, cls: p.strong ? "ft fstrong" : p.small ? "fsub" : "ft", rot: p.rot });
+      return textLines(p.x, p.y, p.label, { fs: p.fs ?? (p.small ? 12 : 13.5), cls: p.tc ?? (p.strong ? "ft fstrong" : p.small ? "fsub" : "ft"), rot: p.rot, anchor: p.anchor });
+    case "router":
+      return `<circle class="s frouter" cx="${p.x}" cy="${p.y}" r="${p.r ?? 17}"/><path class="s fl frx" fill="none" d="M${p.x - 8},${p.y - 3} h16 M${p.x - 8},${p.y + 3} h16"/>` +
+        textLines(p.x, p.y + (p.r ?? 17) + 12, p.label, { fs: 13, cls: "ft fstrong" });
+    case "pc":
+      return `<rect class="s fpc" x="${p.x - 12}" y="${p.y - 9}" width="24" height="16" rx="2"/><path class="s fl" d="M${p.x - 7},${p.y + 11} h14"/>` +
+        (p.label ? textLines(p.x, p.y + 23, p.label, { fs: 11, cls: "fsub" }) : "");
+    case "server":
+      return `<rect class="s fpc" x="${p.x - 9}" y="${p.y - 14}" width="18" height="28" rx="2"/>` + (p.label ? textLines(p.x, p.y + 26, p.label, { fs: 11, cls: "fsub" }) : "");
+    case "sw":
+      return `<rect class="s fsw" x="${p.x - 20}" y="${p.y - 8}" width="40" height="16" rx="3"/>` + (p.label ? textLines(p.x, p.y + 20, p.label, { fs: 11, cls: "fsub" }) : "");
     case "line": {
       const list = p.segs ?? [p.pts];
       let out = "";
@@ -82,7 +92,7 @@ export function partLabel(p) {
 // suffix: "" for the first copy of a figure, "--2", "--3" for later copies
 export function figSvg(f, suffix = "") {
   const pid = (id) => `fig-${f.id}-${id}${suffix}`;
-  const body = f.parts.map((p) => `<g class="fx${p.hot ? " hot" : ""}" data-part="${p.id}" id="${pid(p.id)}">${shape(p)}</g>`).join("");
+  const body = f.parts.map((p) => `<g class="fx${p.hot ? " hot" : ""}${p.extra ? " fx-extra" : ""}${p.cls ? ` ${p.cls}` : ""}" data-part="${p.id}" id="${pid(p.id)}">${shape(p)}</g>`).join("");
   let legend = "";
   if (f.legend) {
     const { x, y, items } = f.legend;

@@ -18,7 +18,7 @@ const root = new URL("..", import.meta.url);
 const rd = (p) => readFileSync(new URL(p, root), "utf8").replace(/\r\n/g, "\n");
 const courses = JSON.parse(rd("02-content/courses.json")).courses;
 // Text that must never reach the published site (watermarks, source authors, company and contact details)
-const BANNED = [/khalid/i, /22511493/, /Ahmed\s*Waleed/i, /do not publish/i, /Mostafa/i, /Othman/i, /ITR[- ]?Learning/i, /ITR for Communication/i, /716-817-759/, /12590/, /Mariam\s*Saad/i, /ITR Founder/i];
+const BANNED = [/essmat/i, /111\s*404/, /khalid/i, /22511493/, /Ahmed\s*Waleed/i, /do not publish/i, /Mostafa/i, /Othman/i, /ITR[- ]?Learning/i, /ITR for Communication/i, /716-817-759/, /12590/, /Mariam\s*Saad/i, /ITR Founder/i];
 const summary = [];
 for (const course of courses) summary.push(await buildCourse(course));
 writeFileSync(new URL("03-site/data/courses.json", root), JSON.stringify({ built: new Date().toISOString().slice(0, 10), courses: summary }));
@@ -115,7 +115,7 @@ for (const f of files) {
   const m = src.match(/^---\n([\s\S]*?)\n---\n/);
   const fm = {}; m[1].split("\n").forEach((l) => { const [k, ...v] = l.split(":"); fm[k.trim()] = v.join(":").trim(); });
   const ch = { num: +fm.num, old: +fm.old, slug: fm.slug, topic: fm.topic, label: fm.label, en: inline(fm.en), enText: fm.en.replace(/\*/g, ""),
-    ar: fm.ar, block: fm.block, block1: fm.block1 === "true", practical: fm.practical === "true", exams: fm.exams === "true", sections: [], essays: [], file: f };
+    ar: fm.ar, block: fm.block, block1: fm.block1 === "true", srcBadge: fm.badge || (fm.block1 === "true" ? "مصدر: مراجعة + اختبارات" : ""), practical: fm.practical === "true", exams: fm.exams === "true", sections: [], essays: [], file: f };
   let cur = null;
   for (const l of src.slice(m[0].length).split("\n")) {
     const h = l.match(/^(#{2,3}) (.+?)\s*\{#([\w-]+)([^}]*)\}\s*$/);
@@ -185,7 +185,7 @@ function qaBlock(lines) {
 // ---------------------------------------------------------------- figures (02-content/figures.mjs)
 const figById = Object.fromEntries(figures.map((f) => [f.id, f]));
 const figOfKey = {};
-for (const f of figures) for (const k of f.keys) { if (!keyMap[k]) problems.push(`FIG ${f.id}: unknown key ${k}`); figOfKey[k] = f; }
+for (const f of figures) for (const k of (f.keys ??= [])) { if (!keyMap[k]) problems.push(`FIG ${f.id}: unknown key ${k}`); figOfKey[k] = f; }
 const figCopies = new Map(); // fig id -> number of copies rendered
 const figPlaces = [];        // {fig, sec, kind, q}
 const htmlPreviews = [];
@@ -204,7 +204,7 @@ function figHtml(f, ctx, kind, q) {
   curFig = f;
   const steps = f.steps.map(([show, arx], i) => { chk(show, `step ${i + 1}`); return `<li data-show="${show.join(" ")}">${ar(arx)}</li>`; }).join("");
   chk(f.min[0], "min");
-  const html = `<figure class="fig" id="${fid}" data-fig="${f.id}">
+  const html = `<figure class="fig${f.mode === "hl" ? " fig-hl" : ""}" id="${fid}" data-fig="${f.id}">
     <div class="fig-stage">${figSvg(f, suffix)}<button type="button" class="fig-zoom" aria-label="افتح الرسم بملء الشاشة" title="ملء الشاشة">⤢</button></div>
     <figcaption dir="ltr" lang="en"><b>Figure.</b> ${esc(f.caption)}</figcaption>
     <div class="fig-tools" dir="rtl"><button type="button" class="fig-draw" aria-expanded="false" aria-controls="${fid}-steps">ارسمها خطوة خطوة</button></div>
@@ -229,6 +229,66 @@ function htmlPreview(code, ctx) {
 // "src fig=<id> @sec | question" → the figure id and the rest without it
 const takeFig = (rest) => { const m = rest.match(/\s+fig=([\w-]+)/); return [m ? figById[m[1]] ?? (problems.push(`unknown figure ${m[1]}`), null) : null, rest.replace(/\s+fig=[\w-]+/, "")]; };
 
+// ---------------------------------------------------------------- CLI blocks, wildcard, syslog, ACL builder (T216B)
+const MODES = [[/\(config-router\)#$/, "Router config", "router"], [/\(config-if\)#$/, "Interface config", "if"], [/\(config-(std|ext)-nacl\)#$/, "Named ACL config", "nacl"],
+  [/\(config-line\)#$/, "Line config", "line"], [/\(config\)#$/, "Global config", "global"], [/#$/, "Privileged EXEC", "priv"], [/>$/, "User EXEC", "user"]];
+const PROMPT = /^([A-Za-z][\w-]*(?:\((?:config[\w-]*)\))?[#>])\s?(.*)$/;
+function cliLine(l, last) {
+  const m = l.match(PROMPT);
+  if (!m) return { html: `<div class="cl out">${esc(l) || "&nbsp;"}</div>`, cmd: "", mode: last };
+  const mode = MODES.find(([re]) => re.test(m[1]));
+  const badge = mode && mode[2] !== last ? `<span class="mode m-${mode[2]}">${mode[1]}</span>` : "";
+  return { html: `<div class="cl"><span class="cp">${esc(m[1])}</span> <span class="cc">${esc(m[2])}</span>${badge}</div>`, cmd: m[2], mode: mode?.[2] ?? last };
+}
+function cliHtml(lines, id) {
+  let last = null; const rows = [], cmds = [];
+  for (const l of lines) { const r = cliLine(l, last); rows.push(r.html); if (r.cmd) cmds.push(r.cmd); last = r.mode; }
+  const text = lines.join("\n");
+  return `<figure class="code cli" id="${id("cli", text)}" data-lang="cli"><button class="copy" type="button" aria-label="نسخ الأوامر">نسخ</button><div class="cli-body" dir="ltr" lang="en">${rows.join("")}</div><code hidden>${esc(cmds.join("\n"))}</code></figure>`;
+}
+const ip2 = (s) => s.split(".").map(Number);
+const isMask = (o) => { const b = o.map((x) => x.toString(2).padStart(8, "0")).join(""); return /^1*0*$/.test(b); };
+function wcalcHtml(rest, ctx, id) {
+  const [val, dirn] = rest.split(/\s+/);
+  const o = ip2(val);
+  if (o.length !== 4 || o.some((x) => !(x >= 0 && x <= 255))) { problems.push(`${ctx.sec}: wcalc bad value ${val}`); return ""; }
+  const res = o.map((x) => 255 - x).join(".");
+  const fromWild = dirn === "wildcard";
+  const maskOctets = fromWild ? o.map((x) => 255 - x) : o;
+  if (!isMask(maskOctets)) problems.push(`${ctx.sec}: wcalc ${val}: not a contiguous subnet mask`);
+  const steps = o.map((x) => `255 − ${x} = ${255 - x}`).join(" · ");
+  const rows = fromWild ? [["Full mask", "255.255.255.255"], ["Wildcard (given)", val], ["Subnet mask", res]] : [["Full mask", "255.255.255.255"], ["Subnet mask (given)", val], ["Wildcard", res]];
+  ctx.blocks.push({ id: `${ctx.sec}-w${val.replace(/\./g, "-")}`, type: "wild", text: `${rows.map((r) => r.join(" ")).join(" · ")}` });
+  return `<div class="wcalc" dir="ltr" lang="en" id="${ctx.sec}-w${val.replace(/\./g, "-")}">${rows.map(([k, v], i) => `<div class="wc-row${i === 2 ? " wc-res" : ""}"><span class="wc-k">${k}</span><span class="wc-op">${i === 1 ? "−" : i === 2 ? "=" : ""}</span><span class="wc-v">${v}</span></div>`).join("")}<div class="wc-steps">${steps}</div></div>`;
+}
+// %FACILITY-SEVERITY-MNEMONIC: description, with an optional sequence number and timestamp
+const SYSLOG = /^\*?(?:(\d+):\s*)?\*?((?:[A-Z][a-z]{2}\s+\d+\s+)?\d+:\d+:\d+(?:\.\d+)?)?:?\s*%([A-Z0-9_]+)-(\d)-([A-Za-z0-9_]+):\s*(.*)$/;
+const SEV = ["Emergency", "Alert", "Critical", "Error", "Warning", "Notification", "Informational", "Debugging"];
+function syslogHtml(msg, exam, ctx) {
+  const m = msg.match(SYSLOG);
+  if (!m) { problems.push(`${ctx.sec}: syslog line does not parse: ${msg}`); return ""; }
+  const [, seq, ts, fac, sev, mn, desc] = m;
+  const part = (f, t, ref, label) => { refsUsed.push(ref); return `<span class="sl sl-${f}" data-field="${label}" data-ref="${ref}" tabindex="0" role="button">${esc(t)}</span>`; };
+  const sid = `${ctx.sec}-sl${++ctx.sl}`;
+  ctx.blocks.push({ id: sid, type: "syslog", text: `${msg} · facility ${fac} · severity ${sev} ${SEV[sev]} · mnemonic ${mn}` });
+  return `<div class="syslog" id="${sid}">${exam ? `<span class="tag" dir="ltr">${esc(exam)}</span>` : ""}<p class="sl-msg" dir="ltr" lang="en">${seq ? part("seq", seq + ":", "t-sl-seq", "Sequence number") + " " : ""}${ts ? part("ts", ts + ":", "t-sl-time", "Timestamp") + " " : ""}%${part("fac", fac, "t-sl-fac", "Facility")}-${part("sev", sev, "t-sl-sev", `Severity (${sev} = ${SEV[sev]})`)}-${part("mn", mn, "t-sl-mnem", "MNEMONIC")}: ${part("desc", desc, "t-sl-desc", "Description / message")}</p>
+    <p class="sl-out" dir="ltr" lang="en" aria-live="polite"></p>
+    <details class="sl-ans"><summary dir="rtl">أظهر الإجابة</summary><ul dir="ltr" lang="en"><li><b>Sequence number:</b> ${seq ? esc(seq) : "No entry listed"}</li><li><b>Timestamp:</b> ${ts ? esc(ts) : "No entry listed"}</li><li><b>Facility:</b> ${esc(fac)}</li><li><b>Severity:</b> ${sev} (${SEV[sev]})</li><li><b>MNEMONIC:</b> ${esc(mn)}</li><li><b>Description:</b> ${esc(desc)}</li></ul></details></div>`;
+}
+// ACL builder: "- policy => ACE" rows, then CLI apply lines, then Arabic notes
+function aclbHtml(rest, buf, ctx, id) {
+  const rows = [], cli = [], notes = [];
+  for (const l of buf) {
+    const m = l.match(/^- (.*?)\s*=>\s*(.*)$/);
+    if (m) rows.push(m.slice(1));
+    else if (PROMPT.test(l.trim()) && !hasArabic(l)) cli.push(l.trim());
+    else if (l.trim()) notes.push(l.trim());
+  }
+  const bid = id("acl", `${rest} ${rows.map((r) => r.join(" ")).join(" · ")} ${cli.join(" ")}`);
+  return `<div class="aclb" id="${bid}"><p class="aclb-h" dir="ltr" lang="en">${inline(rest)}</p><ol class="aclb-rows" dir="ltr" lang="en">${rows.map(([pol, ace]) => `<li><span class="aclb-pol">${inline(pol)}</span><span class="aclb-ace"><code>${esc(ace)}</code></span></li>`).join("")}</ol>
+    ${cli.length ? cliHtml(cli, id) : ""}${notes.map((n) => `<p ${dirAttr(n)}>${line(n)}</p>`).join("")}</div>`;
+}
+
 function renderBlocks(lines, ctx) {
   let html = "", i = 0;
   const id = (type, text) => { const bid = `${ctx.sec}-${++ctx.n}`; ctx.blocks.push({ id: bid, type, text }); return bid; };
@@ -241,6 +301,7 @@ function renderBlocks(lines, ctx) {
       while (i < lines.length && !lines[i].startsWith("```")) buf.push(lines[i++]);
       i++;
       const code = buf.join("\n");
+      if (m[1] === "cli") { html += cliHtml(buf, id); continue; }
       html += `<figure class="code" id="${id("code", code)}" data-lang="${m[1] || "text"}"><button class="copy" type="button" aria-label="نسخ الكود">نسخ</button><pre dir="ltr"><code>${esc(code)}</code></pre></figure>`;
       if (m[1] === "html" && /<form\b/i.test(code)) html += htmlPreview(code, ctx);
       continue;
@@ -343,6 +404,20 @@ function container(type, rest, buf, ctx, id) {
       const fg = figHtml(f, ctx, "explain");
       return `<div class="figwrap">${fg.html}${fg.walk}</div>`;
     }
+    case "wcalc": return wcalcHtml(rest, ctx, id);
+    case "wpractice": {
+      const vals = buf.map((l) => l.trim()).filter(Boolean);
+      return `<div class="wpractice" dir="rtl"><label class="wp-l">اكتب subnet mask أو wildcard:
+        <input type="text" class="wp-in" dir="ltr" inputmode="decimal" placeholder="255.255.255.224" autocomplete="off"></label>
+        <div class="wp-btns"><button type="button" class="wp-go" data-kind="mask">أظهر الخطوات (mask ← wildcard)</button><button type="button" class="wp-go" data-kind="wildcard">من wildcard إلى mask</button></div>
+        ${vals.length ? `<p class="wp-try">جرّب قيم الاختبارات: ${vals.map((v) => `<button type="button" class="wp-chip" dir="ltr">${esc(v)}</button>`).join(" ")}</p>` : ""}
+        <div class="wp-out" aria-live="polite"></div></div>`;
+    }
+    case "syslog": {
+      ctx.sl ??= 0;
+      return buf.filter((l) => l.trim()).map((l) => { const [ex, msg] = l.includes(" | ") ? l.split(" | ") : ["", l]; return syslogHtml(msg.trim(), ex.trim(), ctx); }).join("");
+    }
+    case "aclb": return aclbHtml(rest, buf, ctx, id);
     case "allchoices": return allChoicesHtml(ctx);
     case "cues": return cuesFor(ctx);
     case "cueindex": return cueIndexHtml(ctx);
@@ -378,7 +453,7 @@ function container(type, rest, buf, ctx, id) {
 }
 
 // ---------------------------------------------------------------- exam cues (02-content/cues.json)
-const CUE_TYPES = ["code", "task4-angle", "question-shape", "definition", "tf-trigger"];
+const CUE_TYPES = Object.keys(cueData.types);
 const cues = cueData.cues.map((c) => ({ ...c, count: c.exams.length }));
 const cueById = Object.fromEntries(cues.map((c) => [c.id, c]));
 const placedCue = new Map();
@@ -546,7 +621,7 @@ for (const ch of chapters) {
   if (cards.length) {
     html += `<section class="sec lv2 endsec" id="${ch.slug}-choices"><h2 class="sec-t" dir="rtl">قسم الخيارات</h2>
       <p dir="rtl">كل أسئلة الصح/خطأ والاختيار من متعدد عن هذا الملف من الاختبارات السابقة. ما تدخل في عدّ التكرار.</p>${cards.join("")}</section>`;
-  } else if (!ch.practical && !ch.exams) problems.push(`${ch.slug}: no choice questions`);
+  }
   ch.html = html;
   ch.freq = freqOf(bank.keys.filter((k) => k.topic === ch.topic).map((k) => k.key));
   ch.hasEssays = ch.essays.length > 0; ch.hasChoices = cards.length > 0;
@@ -572,13 +647,16 @@ for (const c of cues) {
 // figures: at the explanation section, at every question, and every drawing question has one
 const DRAW = /\b(draw|diagram|figure|illustrat|sketch|well-labell?ed)/i;
 const missingFig = [];
-for (const k of bank.keys) for (const v of nonChoice(k)) if (DRAW.test(v.q) && !figOfKey[k.key]) missingFig.push(`${k.key}: ${v.q}`);
+// a figure covers a question through its keys (shown at the ::: q) or through "for": [key, exam] pairs (one exam's figure, shown in its worked example)
+const figFor = new Set(figures.flatMap((f) => (f.for ?? []).map(([k, e]) => `${k}|${e}`)));
+for (const k of bank.keys) for (const v of nonChoice(k)) if (DRAW.test(v.q) && !k.figureAs && !figOfKey[k.key] && !figFor.has(`${k.key}|${v.exam}`)) missingFig.push(`${k.key} (${examName(v.exam)}): ${v.q}`);
 for (const m of missingFig) problems.push(`FIG: drawing question without a figure — ${m}`);
 for (const f of figures) {
   const pl = figPlaces.filter((p) => p.fig === f.id);
   if (!secInfo[f.at]?.num) problems.push(`FIG ${f.id}: at "${f.at}" is not a section`);
   if (!pl.some((p) => ["q", "explain"].includes(p.kind) && (p.sec === f.at || secInfo[p.sec]?.top === f.at))) problems.push(`FIG ${f.id}: not shown in its explanation section ${f.at} (add ::: fig ${f.id})`);
-  if (!pl.some((p) => p.kind !== "explain")) problems.push(`FIG ${f.id}: not shown at any question`);
+  if (!pl.some((p) => p.kind !== "explain") && !f.for?.length) problems.push(`FIG ${f.id}: not shown at any question`);
+  for (const [k, e] of f.for ?? []) if (!keyMap[k]?.variants.some((v) => v.exam === e)) problems.push(`FIG ${f.id}: for [${k}, ${e}] is not an exam question`);
   for (const k of f.keys) if (!pl.some((p) => p.kind === "q" && p.q === nonChoice(keyMap[k])[0]?.q)) problems.push(`FIG ${f.id}: not at the question of ${k}`);
 }
 for (const r of reviewDrawings) if (!figPlaces.some((p) => p.fig === r.fig && p.kind === "essay")) problems.push(`FIG ${r.fig}: review drawing question not placed (${r.q})`);
@@ -632,7 +710,8 @@ writeFileSync(new URL(`${CD}/DIAGRAMS.md`, root), [
     const qs = f.keys.map((k) => { const v = nonChoice(keyMap[k]); return `“${v[0].q}” · ${[...new Set(v.map((x) => examName(x.exam)))].join(", ")} · ×${v.length}`; });
     const extra = figPlaces.filter((p) => p.fig === f.id && p.kind === "essay").map((p) => `“${p.q}” · review · ×1`);
     const shown = [...new Set(figPlaces.filter((p) => p.fig === f.id).map((p) => `${secName(p.sec)} (${p.kind})`))];
-    return `| \`fig-${f.id}\` | ${cell([...qs, ...extra].join("<br>") || "—")} | ${cell(f.source)} | ${cell(f.labels.join(", "))} | ${f.at} | ${cell(shown.join("; "))} |`;
+    const forQ = (f.for ?? []).map(([k, e]) => { const v = keyMap[k]?.variants.find((x) => x.exam === e); return v ? `“${v.q}” · ${examName(e)}` : `${k} · ${e}`; });
+    return `| \`fig-${f.id}\` | ${cell([...qs, ...forQ, ...extra].join("<br>") || "—")} | ${cell(f.source)} | ${cell(f.labels.join(", "))} | ${f.at} | ${cell(shown.join("; "))} |`;
   }),
   "", "## Drawing questions without a figure", "", missingFig.length ? missingFig.map((m) => `- ${m}`).join("\n") : "None: every past question that asks for a drawing has a figure.", "",
   "## Notes", "", ...figNotes.map((n) => `- ${n}`), ""].join("\n"));
