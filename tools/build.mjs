@@ -263,17 +263,16 @@ function wcalcHtml(rest, ctx, id) {
 }
 // %FACILITY-SEVERITY-MNEMONIC: description, with an optional sequence number and timestamp
 const SYSLOG = /^\*?(?:(\d+):\s*)?\*?((?:[A-Z][a-z]{2}\s+\d+\s+)?\d+:\d+:\d+(?:\.\d+)?)?:?\s*%([A-Z0-9_]+)-(\d)-([A-Za-z0-9_]+):\s*(.*)$/;
-const SEV = ["Emergency", "Alert", "Critical", "Error", "Warning", "Notification", "Informational", "Debugging"];
 function syslogHtml(msg, exam, ctx) {
   const m = msg.match(SYSLOG);
   if (!m) { problems.push(`${ctx.sec}: syslog line does not parse: ${msg}`); return ""; }
   const [, seq, ts, fac, sev, mn, desc] = m;
   const part = (f, t, ref, label) => { refsUsed.push(ref); return `<span class="sl sl-${f}" data-field="${label}" data-ref="${ref}" tabindex="0" role="button">${esc(t)}</span>`; };
   const sid = `${ctx.sec}-sl${++ctx.sl}`;
-  ctx.blocks.push({ id: sid, type: "syslog", text: `${msg} · facility ${fac} · severity ${sev} ${SEV[sev]} · mnemonic ${mn}` });
-  return `<div class="syslog" id="${sid}">${exam ? `<span class="tag" dir="ltr">${esc(exam)}</span>` : ""}<p class="sl-msg" dir="ltr" lang="en">${seq ? part("seq", seq + ":", "t-sl-seq", "Sequence number") + " " : ""}${ts ? part("ts", ts + ":", "t-sl-time", "Timestamp") + " " : ""}%${part("fac", fac, "t-sl-fac", "Facility")}-${part("sev", sev, "t-sl-sev", `Severity (${sev} = ${SEV[sev]})`)}-${part("mn", mn, "t-sl-mnem", "MNEMONIC")}: ${part("desc", desc, "t-sl-desc", "Description / message")}</p>
+  ctx.blocks.push({ id: sid, type: "syslog", text: `${msg} · facility ${fac} · severity ${sev} · mnemonic ${mn}` });
+  return `<div class="syslog" id="${sid}">${exam ? `<span class="tag" dir="ltr">${esc(exam)}</span>` : ""}<p class="sl-msg" dir="ltr" lang="en">${seq ? part("seq", seq + ":", "t-sl-seq", "Sequence number") + " " : ""}${ts ? part("ts", ts + ":", "t-sl-time", "Timestamp") + " " : ""}%${part("fac", fac, "t-sl-fac", "Facility")}-${part("sev", sev, "t-sl-sev", "Severity")}-${part("mn", mn, "t-sl-mnem", "MNEMONIC")}: ${part("desc", desc, "t-sl-desc", "Description / message")}</p>
     <p class="sl-out" dir="ltr" lang="en" aria-live="polite"></p>
-    <details class="sl-ans"><summary dir="rtl">أظهر الإجابة</summary><ul dir="ltr" lang="en"><li><b>Sequence number:</b> ${seq ? esc(seq) : "No entry listed"}</li><li><b>Timestamp:</b> ${ts ? esc(ts) : "No entry listed"}</li><li><b>Facility:</b> ${esc(fac)}</li><li><b>Severity:</b> ${sev} (${SEV[sev]})</li><li><b>MNEMONIC:</b> ${esc(mn)}</li><li><b>Description:</b> ${esc(desc)}</li></ul></details></div>`;
+    <details class="sl-ans"><summary dir="rtl">أظهر الإجابة</summary><ul dir="ltr" lang="en"><li><b>Sequence number:</b> ${seq ? esc(seq) : "No entry listed"}</li><li><b>Timestamp:</b> ${ts ? esc(ts) : "No entry listed"}</li><li><b>Facility:</b> ${esc(fac)}</li><li><b>Severity:</b> ${sev}</li><li><b>MNEMONIC:</b> ${esc(mn)}</li><li><b>Description:</b> ${esc(desc)}</li></ul></details></div>`;
 }
 // ACL builder: "- policy => ACE" rows, then CLI apply lines, then Arabic notes
 function aclbHtml(rest, buf, ctx, id) {

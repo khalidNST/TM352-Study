@@ -7,7 +7,6 @@ label: WAN
 en: WAN *Concepts*
 ar: مفاهيم الشبكات الواسعة WAN
 block: CCNA-3 · Module 7
-badge: مصدر: الاختبارات فقط
 ---
 
 ## خطوط وتبديل WAN · WAN links and switching {#w-links keys="leased-lines,circuit-packet,p2p-mesh" src="exams.pdf:p11,p18,p36,p54,p80,p94 (no Module 7 slides)"}

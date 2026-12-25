@@ -12,4 +12,6 @@
 
 **T216B components:** ```` ```cli ```` blocks (prompt + mode badge per line), `::: aclb` (policy → ACE rows + apply lines), `::: wcalc` (Full / Given / Wildcard + octet subtraction), `::: wpractice` (try any mask), `::: syslog` (tap a field), and exam topologies in `figures.mjs` with an OSPF practice mode.
 
-**Sources:** CCNA-3 slides for Modules 1, 2, 4, 5, 6, 9, 10 and the exam compilation (13 finals + 1 training mock, with answer keys). **No slides** for CCNA-2 M15–M16, CCNA-3 M3, M7, M8, M11–M14: those chapters come only from the answer keys and the mock's review lists (badge «مصدر: الاختبارات فقط»). Contact details, company numbers and watermarks in the sources are never copied (the build fails if they appear).
+**Scope (exam-only):** the course explains only what appears in the exam compilation (13 finals + 1 training mock). Anything found only in the slides was removed on request; `tools/verify_exam_only_t216b.py` checks this. The one exception is the ⚠ note about the May 2024 video question, which quotes the slide because the key and the slide disagree.
+
+**Sources:** the exam compilation with its answer keys. The slides (Modules 1, 2, 4, 5, 6, 9, 10) are used only to check wording. Contact details, company numbers and watermarks are never copied (the build fails if they appear).

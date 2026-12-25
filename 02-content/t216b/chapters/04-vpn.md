@@ -7,7 +7,6 @@ label: VPN
 en: VPN and *IPsec*
 ar: الشبكات الافتراضية الخاصة VPN و IPsec
 block: CCNA-3 · Module 8
-badge: مصدر: الاختبارات فقط
 ---
 
 ## نوعين VPN · Site-to-site vs remote access {#v-types keys="vpn-types,vpn-identify" src="exams.pdf:p11,p18,p24,p30,p37,p42,p49,p54,p62,p90,p94-p95 (no Module 8 slides)"}
@@ -49,8 +48,8 @@ badge: مصدر: الاختبارات فقط
   ع: الأمان: التشفير والتحقق من الهوية يحمون البيانات.
 - {#t-v-scal} **Scalability**: easy to add new sites and users.
   ع: التوسّع: سهل نضيف فروع ومستخدمين جدد.
-- {#t-v-compat} **Compatibility**: works with broadband technologies (DSL, cable).
-  ع: التوافق: يشتغل مع تقنيات الإنترنت العادية مثل DSL والكيبل.
+- {#t-v-compat} **Compatibility**: works with broadband technology.
+  ع: التوافق: يشتغل مع تقنيات الإنترنت العادية (broadband).
 - {#t-v-conf} **Confidentiality / integrity**: encryption gives confidentiality (nobody can read the data); hashing gives integrity (the data was not changed).
   ع: السرية والسلامة: التشفير يعطي سرية (ما أحد يقرا البيانات)، والهاش يعطي سلامة (البيانات ما تغيّرت).
 :::

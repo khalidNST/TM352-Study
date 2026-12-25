@@ -7,7 +7,6 @@ label: SECURITY
 en: Network *Security*
 ar: أمن الشبكات: الهجمات والمخاطر
 block: CCNA-3 · Module 3
-badge: مصدر: الاختبارات فقط
 ---
 
 ## أنواع الهجمات · Types of attacks {#s-attacks keys="sec-attack-match,sec-access,sec-recon,sec-dos,sec-social" src="exams.pdf:p5,p10,p17,p29,p43,p48,p63,p79,p89 (no Module 3 slides)"}

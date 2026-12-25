@@ -12,15 +12,15 @@ block: CCNA-3 · Module 10
 ## الـ CDP والـ LLDP · Device discovery {#nm-cdp keys="cdp-purpose,cdp-layer,cdp-disable,cdp-security,lldp-vs-cdp" src="m10-netmgmt.pdf:p3-p11; exams.pdf:p43,p55-p56,p62,p70,p87"}
 
 ::: terms
-- {#t-m-cdp} **CDP (Cisco Discovery Protocol)**: a Cisco-only Layer 2 protocol that finds directly connected Cisco devices and shares their details: device ID, IP address, interface, platform, capabilities. It helps troubleshooting and drawing the network map. It is on by default.
-  ع: الـ CDP بروتوكول خاص بسيسكو في Layer 2، يكتشف أجهزة سيسكو المتصلة مباشرة ويعطيك تفاصيلها: الاسم والعنوان والمنفذ والموديل وقدراتها. يساعد في حل المشاكل ورسم خريطة الشبكة، وشغّال من نفسه.
-- {#t-m-nocdp} **no cdp enable**: interface command that stops CDP advertisements on that interface (no cdp run turns CDP off on the whole device).
-  ع: no cdp enable أمر على المنفذ يوقف رسائل CDP منه بس، و no cdp run يوقفه في الجهاز كله.
+- {#t-m-cdp} **CDP (Cisco Discovery Protocol)**: a Cisco-proprietary Layer 2 protocol that discovers directly connected Cisco devices and shares their details: device ID, IP address, interface, platform, capabilities. It helps troubleshooting and network mapping.
+  ع: الـ CDP بروتوكول خاص بسيسكو في Layer 2، يكتشف أجهزة سيسكو المتصلة مباشرة ويعطيك تفاصيلها: الاسم والعنوان والمنفذ والموديل وقدراتها. يساعد في حل المشاكل ورسم خريطة الشبكة.
+- {#t-m-nocdp} **no cdp enable**: the command that disables CDP on an interface.
+  ع: no cdp enable: الأمر اللي يوقف CDP على المنفذ.
 - {#t-m-cdprisk} **CDP security risk**: CDP sends device details (IP, IOS version, platform) that an attacker can collect. Turn it off on interfaces toward untrusted networks.
   ع: خطر الـ CDP: يرسل تفاصيل الجهاز، والمهاجم يقدر يجمعها. الحل نوقفه على المنافذ اللي تطل على شبكات ما نثق فيها.
-- {#t-m-cdpdetail} **show cdp neighbors detail**: also shows the neighbor's IP address (and IOS version), which show cdp neighbors does not show.
+- {#t-m-cdpdetail} **show cdp neighbors detail**: also shows the IP address of the neighbor, which show cdp neighbors does not show.
   ع: show cdp neighbors detail يعطيك زيادة عنوان IP حق الجار، وهذا ما يطلع في show cdp neighbors العادي.
-- {#t-m-lldp} **LLDP (Link Layer Discovery Protocol)**: a vendor-neutral discovery protocol like CDP (open standard IEEE 802.1AB), so it works with devices from many vendors.
+- {#t-m-lldp} **LLDP**: an open standard (IEEE 802.1AB) like CDP that works across multiple vendors.
   ع: الـ LLDP مثل CDP بس مفتوح لكل الشركات (IEEE 802.1AB)، فيشتغل مع أجهزة من أكثر من شركة.
 :::
 
@@ -85,10 +85,10 @@ R1(config-if)# no cdp enable
 ## الـ SNMP {#nm-snmp keys="snmp" src="m10-netmgmt.pdf:p21-p27; exams.pdf:p16,p56,p87,p94"}
 
 ::: terms
-- {#t-m-snmp} **SNMP**: an application-layer protocol that lets administrators monitor and manage network devices, find problems and plan for growth.
-  ع: الـ SNMP بروتوكول في طبقة التطبيقات، يخلي الأدمن يراقب أجهزة الشبكة ويديرها، ويلقى المشاكل، ويخطط للتوسّع.
-- {#t-m-manager} **SNMP manager**: part of the NMS; collects data with get and changes settings with set.
-  ع: الـ SNMP manager: جزء من نظام إدارة الشبكة، يجمع المعلومات بـ get ويغيّر الإعدادات بـ set.
+- {#t-m-snmp} **SNMP**: monitors, manages and configures network devices by exchanging management information.
+  ع: الـ SNMP يراقب أجهزة الشبكة ويديرها ويضبطها، عن طريق تبادل معلومات الإدارة.
+- {#t-m-manager} **SNMP manager**: the central system that requests and receives information.
+  ع: الـ SNMP manager: النظام المركزي اللي يطلب المعلومات ويستقبلها.
 - {#t-m-agent} **SNMP agent**: software on the managed device that collects and stores the device's data.
   ع: الـ SNMP agent: برنامج على الجهاز نفسه يجمع معلوماته ويخزّنها.
 - {#t-m-mib} **MIB (Management Information Base)**: the database on the device that stores its data.
@@ -108,17 +108,17 @@ R1(config-if)# no cdp enable
 ## الـ Syslog {#nm-syslog keys="syslog-central" src="m10-netmgmt.pdf:p33-p38; exams.pdf:p56"}
 
 ::: terms
-- {#t-m-syslog} **Syslog**: sends event messages from devices to a syslog server (UDP port 514), so you can collect, filter and read all events in one place.
-  ع: الـ Syslog يرسل رسائل الأحداث من الأجهزة لسيرفر syslog على UDP بورت 514، فتجمع كل الأحداث وتشوفها في مكان واحد.
+- {#t-m-syslog} **Syslog**: sends the logs of all devices to one place, so you see all system events together.
+  ع: الـ Syslog يجمع رسائل كل الأجهزة في مكان واحد، فتشوف كل الأحداث مع بعض.
 - {#t-sl-seq} **Sequence number (seq no)**: an optional number at the start of the message that orders the messages.
   ع: الـ seq no: رقم اختياري في بداية الرسالة يرتّب الرسائل.
 - {#t-sl-time} **Timestamp**: the date and time of the event (only if timestamps are turned on).
   ع: الـ timestamp: وقت وتاريخ الحدث، يطلع بس لو فعّلنا الوقت.
 - {#t-sl-fac} **Facility**: the service or part of the device that made the message, for example OSPF, LINK, SYS, IP. It comes right after the %.
   ع: الـ Facility: الخدمة أو الجزء اللي طلّع الرسالة، مثل OSPF و LINK و SYS. تجي بعد علامة % مباشرة.
-- {#t-sl-sev} **Severity**: a number from 0 (emergency) to 7 (debugging); a lower number means a more serious event.
-  ع: الـ Severity: رقم من 0 (طوارئ) إلى 7 (debugging). كل ما صغر الرقم كان الحدث أخطر.
-- {#t-sl-mnem} **MNEMONIC**: a short code word for the event, for example ADJCHG, CHANGED, UPDOWN. It comes after the severity number.
+- {#t-sl-sev} **Severity**: a number from 0 to 7; a lower number means a more serious event (0-2 critical, 3-5 errors/warnings, 6-7 information/debug).
+  ع: الـ Severity: رقم من 0 إلى 7. كل ما صغر الرقم كان الحدث أخطر.
+- {#t-sl-mnem} **MNEMONIC**: a short code word for the event, for example ADJCHG, CHANGED, NBRCHANGE. It comes after the severity number.
   ع: الـ MNEMONIC: كلمة قصيرة ترمز للحدث، مثل ADJCHG و CHANGED. تجي بعد رقم الـ severity.
 - {#t-sl-desc} **Description (message)**: the text after the last colon that explains the event.
   ع: الـ Description: النص اللي بعد آخر نقطتين، يشرح وش صار.
@@ -129,21 +129,16 @@ R1(config-if)# no cdp enable
 اضغط على أي جزء من الرسالة تحت ويقول لك وش اسمه:
 
 ::: syslog
-Module 10 example | %LINK-3-UPDOWN: Interface Port-channel1, changed state to up
+January 2025 | *Mar 1 11:52:42: %LINK-5-CHANGED: Interface GigabitEthernet0/0/0, changed state to administratively down
 :::
 
-| Severity | Name | Meaning |
+| Severity | Meaning | What to do |
 |---|---|---|
-| 0 | Emergency | System unusable |
-| 1 | Alert | Immediate action needed |
-| 2 | Critical | Critical condition |
-| 3 | Error | Error condition |
-| 4 | Warning | Warning condition |
-| 5 | Notification | Normal, but significant condition |
-| 6 | Informational | Informational message |
-| 7 | Debugging | Debugging message |
+| 0-2 | Emergencies / critical faults | Act immediately |
+| 3-5 | Errors / warnings | Investigate soon |
+| 6-7 | Informational / debug | Use for analysis |
 
 ::: q syslog-central
-- كل الأجهزة ترسل رسائلها لسيرفر syslog واحد، فتشوف كل الأحداث في مكان واحد وتربطها ببعض بسرعة.
+- كل الأجهزة ترسل رسائلها لمكان واحد، فتشوف كل الأحداث في مكان واحد وتربطها ببعض بسرعة.
 - الـ severity يرتّب الشغل: 0 إلى 2 أعطال خطيرة (تصرّف فوراً)، 3 إلى 5 أخطاء وتحذيرات (شيّك قريب)، 6 و 7 معلومات و debug (للتحليل).
 :::
