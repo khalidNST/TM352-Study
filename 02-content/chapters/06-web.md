@@ -68,6 +68,9 @@ A: False. HEAD only requests the headers of a resource, without the body.
 
 تصميم الويب عادةً يتبع MVC: [[t-model|Model]] للبيانات، و[[t-view|View]] للعرض، و[[t-controller|Controller]] يستقبل المدخلات وينظّم التفاعل بينهم.
 
+::: fig mvc
+:::
+
 ::: trick
 Q: The controller module of the MVC pattern is responsible for viewing content to the user.
 A: False. Viewing content is the job of the View; the Controller handles input and the Model–View interaction.
@@ -129,7 +132,7 @@ A: False. SOAP requests are XML messages; the URI belongs to REST.
 
 القاعدة: الاسم دايماً بين علامتي تنصيص، والقيمة ممكن تكون null. فالمثالين في [[t-json|الـ terms]] صحيحين. وتحويل JSON إلى XML موجود في الملف العملي.
 
-::: essay Review q1, q47 @wb-mvc | Web design typically follows the model-view-controller (MVC) pattern. Explain it.
+::: essay Review q1, q47 fig=mvc @wb-mvc | Web design typically follows the model-view-controller (MVC) pattern. Explain it.
 A: Model: the application's data and logic. View: displays the data to the user. Controller: handles user input and updates the model or the view.
 
 جملة لكل حرف من الثلاثة.

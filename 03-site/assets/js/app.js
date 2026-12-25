@@ -195,7 +195,7 @@
     const s = map[pos], e = map[Math.min(pos + len - 1, map.length - 1)] + 1, from = Math.max(0, s - 60), to = Math.min(text.length, e + 80);
     return `<bdi>${from ? "…" : ""}${escH(text.slice(from, s))}<mark>${escH(text.slice(s, e))}</mark>${escH(text.slice(e, to))}${to < text.length ? "…" : ""}</bdi>`;
   }
-  const TYPE = { cue: "إشارة سؤال", say: "هيكل السؤال", term: "مصطلح", q: "سؤال متكرر", choice: "خيارات", essay: "مقالي", trick: "تريك", fix: "تصحيح" };
+  const TYPE = { fig: "رسم", cue: "إشارة سؤال", say: "هيكل السؤال", term: "مصطلح", q: "سؤال متكرر", choice: "خيارات", essay: "مقالي", trick: "تريك", fix: "تصحيح" };
   function runSearch(q) {
     const box = $("#search-results");
     if (!q.trim()) { box.innerHTML = `<p class="sr-empty">اكتب كلمة بالعربي أو الإنجليزي. أمثلة: Glance، ديفي، readObject، هايبرد، breakpoints.</p>`; return; }
@@ -227,7 +227,7 @@
   function clearFind() { $$("mark.find-hit", main).forEach((m) => { const p = m.parentNode; p.replaceChild(document.createTextNode(m.textContent), m); p.normalize(); }); hits = []; hitIdx = -1; $("#find-count").textContent = "0 / 0"; }
   function doFind(q) {
     clearFind(); const nq = norm(q).trim(); if (!nq || view !== "reader") return;
-    const w = document.createTreeWalker(main, NodeFilter.SHOW_TEXT, { acceptNode: (n) => n.parentElement.closest("button, .pop") ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT });
+    const w = document.createTreeWalker(main, NodeFilter.SHOW_TEXT, { acceptNode: (n) => n.parentElement.closest("button, .pop, svg, .fs-list") ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT });
     const nodes = []; while (w.nextNode()) nodes.push(w.currentNode);
     for (const node of nodes) {
       const text = node.nodeValue, { out, map } = normMap(text), ranges = []; let p = out.indexOf(nq);
@@ -271,6 +271,7 @@
     }
     closePops();
     if (!t.closest("#rail")) rail.classList.remove("open");
+    if (figClick(ev, t)) return;
     const ref = t.closest("a.ref");
     if (ref) { // Arabic → English reference
       ev.preventDefault();
@@ -318,8 +319,17 @@
   }
   document.addEventListener("change", (e) => { if (e.target.matches(".qcard input[type=radio]")) e.target.closest(".qcard").querySelector(".submit").disabled = false; });
   // hover on an Arabic reference lightly marks its English span (no scrolling)
-  document.addEventListener("mouseover", (e) => { const r = e.target.closest?.("a.ref"); if (r && !noHover()) document.getElementById(r.dataset.ref)?.classList.add("hl"); });
-  document.addEventListener("mouseout", (e) => { const r = e.target.closest?.("a.ref"); if (r) document.getElementById(r.dataset.ref)?.classList.remove("hl"); });
+  document.addEventListener("mouseover", (e) => {
+    if (noHover()) return;
+    const r = e.target.closest?.("a.ref");
+    if (r) { (r.classList.contains("fref") ? figPart(r, r.dataset.part) : [document.getElementById(r.dataset.ref)]).forEach((el) => el?.classList.add("hl")); return; }
+    const p = e.target.closest?.(".fig-stage [data-part]");
+    if (p) partLines(p.closest(".fig"), p.dataset.part).forEach((el) => el.classList.add("hl"));
+  });
+  document.addEventListener("mouseout", (e) => {
+    const r = e.target.closest?.("a.ref, .fig-stage [data-part]");
+    if (r) $$(".hl", r.closest(".note, .figwrap, .reveal-body, section") ?? document).forEach((el) => el.classList.remove("hl"));
+  });
   $("#backq").onclick = () => { if (returnTo) { quietUntil = Date.now() + 1500; returnTo.scrollIntoView({ block: "center" }); flash(returnTo); } $("#backq").hidden = true; };
 
   $("#btn-search").onclick = openSearch; $("#search-close").onclick = closeSearch;
@@ -340,11 +350,121 @@
   $("#find-input").addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); stepFind(e.shiftKey ? -1 : 1); } });
   document.addEventListener("keydown", (e) => {
     const typing = /INPUT|TEXTAREA/.test(document.activeElement?.tagName);
+    if (e.key === "Escape" && fv && !fv.hidden) { closeView(); return; }
     if (e.key === "Escape") { if (!$("#search").hidden) closeSearch(); else if (!fabmenu.hidden) closeFab(); else if (!$("#findbar").hidden) closeFind(); else closePops(); return; }
     if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") { e.preventDefault(); openSearch(); return; }
     if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "f" && view === "reader") { e.preventDefault(); openFind(); return; }
     if (!typing && e.key === "/") { e.preventDefault(); openSearch(); }
   });
+
+
+  // ---------- figures: references, step-by-step drawing, full screen ----------
+  const figScope = (el) => el.closest(".note.figq, .figwrap, .reveal-body") ?? el.closest("section");
+  const figOf = (el) => { const sc = figScope(el); return sc?.querySelector(".fig"); };
+  const figPart = (el, part) => { const f = el.closest(".fig") ?? figOf(el); return f ? $$(`.fig-svg [data-part="${part}"]`, f) : []; };
+  // the English answer lines (or the Arabic walk-through refs) that belong to a part
+  function partLines(fig, part) {
+    const sc = figScope(fig); if (!sc) return [];
+    const en = $$("[data-parts]", sc).filter((l) => l.dataset.parts.split(" ").includes(part));
+    return en.length ? en : $$(`a.fref[data-part="${part}"]`, sc);
+  }
+  function pulse(el) { el.classList.remove("pulse"); void el.getBoundingClientRect(); el.classList.add("pulse"); setTimeout(() => el.classList.remove("pulse"), 2100); }
+  function onScreen(el) { const r = el.getBoundingClientRect(); return r.bottom > 70 && r.top < innerHeight - 20; }
+  function figClick(ev, t) {
+    const fr = t.closest("a.fref");
+    if (fr) { // Arabic reference → the component in the figure
+      ev.preventDefault();
+      const parts = figPart(fr, fr.dataset.part); if (!parts.length) return true;
+      const stage = parts[0].closest(".fig-stage");
+      if (!onScreen(stage)) { quietUntil = Date.now() + 1200; stage.scrollIntoView({ block: "center", behavior: reduced() ? "auto" : "smooth" }); }
+      parts.forEach(pulse); return true;
+    }
+    if (t.closest(".fig-zoom")) { openView(t.closest(".fig")); return true; }
+    const part = t.closest(".fig-stage [data-part]");
+    if (part && !t.closest(".fig.stepping")) { // component → its line in the answer
+      pulse(part);
+      const lines = partLines(part.closest(".fig"), part.dataset.part);
+      if (lines.length && !lines.some(onScreen)) { quietUntil = Date.now() + 1200; lines[0].scrollIntoView({ block: "center", behavior: reduced() ? "auto" : "smooth" }); }
+      lines.forEach(pulse); return true;
+    }
+    if (t.closest(".fig-stage")) { openView(t.closest(".fig")); return true; }
+    const draw = t.closest(".fig-draw"); if (draw) { stepMode(draw.closest(".fig"), draw.getAttribute("aria-expanded") !== "true"); return true; }
+    const nav = t.closest(".fs-prev, .fs-next, .fs-exit, .fs-min");
+    if (nav) {
+      const fig = nav.closest(".fig");
+      if (nav.matches(".fs-exit")) stepMode(fig, false);
+      else if (nav.matches(".fs-min")) showMin(fig, nav.getAttribute("aria-pressed") !== "true");
+      else showStep(fig, +fig.dataset.step + (nav.matches(".fs-next") ? 1 : -1));
+      return true;
+    }
+    return false;
+  }
+  function stepMode(fig, on) {
+    const btn = $(".fig-draw", fig), box = $(".fig-steps", fig);
+    btn.setAttribute("aria-expanded", String(on)); box.hidden = !on;
+    fig.classList.toggle("stepping", on);
+    if (on) showStep(fig, 0); else { $$(".fx", fig).forEach((x) => x.classList.remove("on", "now")); $(".fs-min", fig).setAttribute("aria-pressed", "false"); }
+  }
+  function showStep(fig, i) {
+    const steps = $$(".fs-list li", fig), n = steps.length; i = Math.max(0, Math.min(n - 1, i));
+    fig.dataset.step = i; fig.classList.add("stepping"); $(".fs-min", fig).setAttribute("aria-pressed", "false");
+    const shown = new Set(), now = new Set(steps[i].dataset.show.split(" "));
+    steps.slice(0, i + 1).forEach((li) => li.dataset.show.split(" ").forEach((p) => shown.add(p)));
+    $$(".fig-svg .fx", fig).forEach((x) => { x.classList.toggle("on", shown.has(x.dataset.part)); x.classList.toggle("now", now.has(x.dataset.part)); });
+    $(".fs-count", fig).textContent = `الخطوة ${arNum(i + 1)} من ${arNum(n)}`;
+    $(".fs-text", fig).innerHTML = steps[i].innerHTML;
+    $(".fs-prev", fig).disabled = i === 0; $(".fs-next", fig).disabled = i === n - 1;
+    $(".fs-end", fig).hidden = i !== n - 1;
+  }
+  function showMin(fig, on) {
+    const b = $(".fs-min", fig); b.setAttribute("aria-pressed", String(on));
+    if (!on) { showStep(fig, +fig.dataset.step); return; }
+    const keep = new Set(b.dataset.show.split(" "));
+    $$(".fig-svg .fx", fig).forEach((x) => { x.classList.toggle("on", keep.has(x.dataset.part)); x.classList.remove("now"); });
+    $(".fs-count", fig).textContent = "النسخة المختصرة";
+  }
+  // full screen: pinch-zoom and pan (touch), wheel zoom and drag (mouse), Esc or ✕ closes
+  let fv = null, fvBack = null;
+  const view_ = { s: 1, x: 0, y: 0 }, ptrs = new Map(); let pinch = null, drag = null;
+  function openView(fig) {
+    if (!fv) {
+      fv = document.createElement("div"); fv.className = "figview"; fv.hidden = true; fv.setAttribute("role", "dialog"); fv.setAttribute("aria-modal", "true");
+      fv.innerHTML = `<div class="fv-bar"><span class="fv-title" dir="ltr"></span><button type="button" class="fv-reset" aria-label="رجّع الحجم">⟲</button><button type="button" class="fv-close" aria-label="سكّر">✕</button></div><div class="fv-stage"></div><p class="fv-hint">قرّب بإصبعين أو بعجلة الماوس، واسحب عشان تتحرك. Esc يسكّر.</p>`;
+      document.body.append(fv);
+      fv.querySelector(".fv-close").onclick = closeView; fv.querySelector(".fv-reset").onclick = () => fitView();
+      const st = fv.querySelector(".fv-stage");
+      st.addEventListener("wheel", (e) => { e.preventDefault(); zoomAt(e.clientX, e.clientY, e.deltaY < 0 ? 1.15 : 1 / 1.15); }, { passive: false });
+      st.addEventListener("pointerdown", (e) => { try { st.setPointerCapture(e.pointerId); } catch { /* synthetic pointer */ } ptrs.set(e.pointerId, [e.clientX, e.clientY]); if (ptrs.size === 1) { drag = [e.clientX - view_.x, e.clientY - view_.y]; st.classList.add("drag"); } else if (ptrs.size === 2) { const [a, b] = [...ptrs.values()]; pinch = { d: Math.hypot(a[0] - b[0], a[1] - b[1]), s: view_.s }; drag = null; } });
+      st.addEventListener("pointermove", (e) => {
+        if (!ptrs.has(e.pointerId)) return; ptrs.set(e.pointerId, [e.clientX, e.clientY]);
+        if (pinch && ptrs.size === 2) { const [a, b] = [...ptrs.values()]; const d = Math.hypot(a[0] - b[0], a[1] - b[1]); zoomAt((a[0] + b[0]) / 2, (a[1] + b[1]) / 2, (pinch.s * d / pinch.d) / view_.s); }
+        else if (drag) { view_.x = e.clientX - drag[0]; view_.y = e.clientY - drag[1]; applyView(); }
+      });
+      const up = (e) => { ptrs.delete(e.pointerId); if (ptrs.size < 2) pinch = null; if (!ptrs.size) { drag = null; st.classList.remove("drag"); } };
+      st.addEventListener("pointerup", up); st.addEventListener("pointercancel", up);
+      st.addEventListener("dblclick", () => fitView());
+    }
+    const svg = fig.querySelector(".fig-svg").cloneNode(true);
+    svg.querySelectorAll("[id]").forEach((n) => n.removeAttribute("id")); svg.removeAttribute("aria-labelledby");
+    svg.setAttribute("aria-label", fig.querySelector("figcaption").textContent.replace(/^Figure\.\s*/, ""));
+    svg.querySelectorAll(".fx").forEach((x) => x.classList.remove("on", "now", "pulse", "hl"));
+    const st = fv.querySelector(".fv-stage"); st.replaceChildren(svg);
+    fv.querySelector(".fv-title").textContent = svg.getAttribute("aria-label");
+    fvBack = document.activeElement; fv.hidden = false; document.documentElement.style.overflow = "hidden";
+    fitView(); fv.querySelector(".fv-close").focus();
+  }
+  function fitView() { view_.s = 1; view_.x = 0; view_.y = 0; applyView(); }
+  function zoomAt(cx, cy, k) {
+    const st = fv.querySelector(".fv-stage").getBoundingClientRect(), s2 = Math.max(0.5, Math.min(8, view_.s * k)); k = s2 / view_.s;
+    view_.x = cx - st.left - (cx - st.left - view_.x) * k; view_.y = cy - st.top - (cy - st.top - view_.y) * k; view_.s = s2; applyView();
+  }
+  function applyView() { const svg = fv.querySelector("svg"); if (svg) svg.style.transform = `translate(${view_.x}px, ${view_.y}px) scale(${view_.s})`; }
+  function closeView() { if (!fv || fv.hidden) return; fv.hidden = true; document.documentElement.style.overflow = ""; fvBack?.focus?.(); }
+  // rendered HTML previews (sandboxed srcdoc, no scripts): fit the iframe to its page
+  document.addEventListener("load", (e) => {
+    const f = e.target; if (!(f instanceof HTMLIFrameElement) || !f.closest(".html-preview")) return;
+    try { const d = f.contentDocument; f.style.height = `${Math.min(900, Math.ceil(d.body.getBoundingClientRect().height) + 34)}px`; } catch { /* keep default height */ }
+  }, true);
 
   // ---------- router ----------
   function route() {

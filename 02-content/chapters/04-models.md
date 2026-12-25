@@ -71,6 +71,14 @@ A: False. Each VM needs its own guest OS; sharing libraries is a feature of cont
 - IaaS: سيرفرات وتخزين وشبكات، وأنت تدير نظام التشغيل والتطبيقات، مثل Amazon EC2.
 :::
 
+ولو السؤال طلب رسم طبقات SaaS أو IaaS من الـ tenant لين الـ hardware، هذا شكلها في الكورس:
+
+::: fig saas
+:::
+
+::: fig iaas
+:::
+
 ::: fix
 Q: In SaaS, the tenant does not manage the underlying cloud infrastructure but has control over operating systems, storage, and deployed applications.
 A: False, because this sentence is the NIST definition of IaaS. A SaaS user controls none of these and does not deploy applications.
@@ -178,6 +186,24 @@ A: False, according to the answer key. IaaS is one service inside the cloud soft
 :::
 
 موزّع الأحمال الأول استخدم [[t-roundrobin|round robin]]. و[[t-scaleout|Scaling out]] يزيد عدد السيرفرات، وهو اللي يحقق المرونة. و[[t-scaleup|Scaling up]] يكبّر جهاز واحد، ونادر إلا مع الافتراضية. و[[t-flavor|الـ flavors]] عددها محدود عشان يتعبّى الجهاز المضيف بكفاءة.
+
+::: essay Review q36 fig=nist @c-service | The NIST service model is very simple and ignores much of the detail needed to create and manage a cloud. Draw a diagram that shows its different layers.
+A: Abstraction layer: Applications (SaaS) on top of Software (PaaS) on top of Infrastructure (IaaS). Physical layer: server, storage and network.
+
+طبقتين بس: فوق الخط الثلاث خدمات داخل بعض، وتحت الخط الأجهزة.
+:::
+
+::: essay Review q37 fig=saas @c-service | SaaS is one of the cloud models. Draw a diagram that shows its different layers, starting from the tenant down to the hardware.
+A: Tenants on top share one application; each tenant has its own app data; under them one middleware, one operating system and one hardware layer.
+
+الفكرة: تطبيق واحد للكل، والخاص بكل عميل بياناته بس.
+:::
+
+::: essay Review q38 fig=iaas @c-service | IaaS is one of the cloud models. Draw a diagram that shows the different layers, starting from the tenant down to the hardware.
+A: Each tenant has its own application, app data and middleware; under them the operating system and the hardware.
+
+الفكرة: كل عميل عنده عموده الخاص (تطبيق وبيانات و middleware)، والمزوّد يعطي البنية تحت.
+:::
 
 ::: essay Review q28 @c-nist | The NIST cloud model is composed of five essential characteristics. List them.
 A: On-demand self-service, broad network access, resource pooling, rapid elasticity, measured service.

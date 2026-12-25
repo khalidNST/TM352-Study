@@ -90,3 +90,21 @@ Dark only. Bilingual: **English first** (terms, answers, questions), then **Arab
 - **«كيف تنبني أسئلة الفاينل»** opens the practical file (7.1) and is linked from the home page under the cover text (sage underline link with a one-line subtitle). It has the Part III skeleton (`::: say` notes: the exam sentence in quotes, `→` the code or answer it produces, then Arabic; dashed sage rule), the decision rules (English terms first, Arabic after, small code examples), and the **cue index**.
 - **Cue index:** grouped by type (كود، زاوية Task 4، شكل السؤال، تعريف، صح/خطأ), sorted by count. Each row is a link: `×N`, the phrase (italic), the expected answer (muted), and the section number + title (sage). A filter field at the top hides rows that don't contain every typed word.
 - **Search:** cues are indexed. Matching cues come first under «إشارات السؤال» (exact phrase first, then the shortest cue), then the explanations by file.
+
+## 9. Diagrams (رسم)
+
+- Source of truth: `02-content/figures.mjs` (parts with ids, steps, marker checklist, minimum version, Arabic walk-through). `tools/fig-svg.mjs` draws each one as an **original inline SVG** (no scans; course crops for checking stay in `sources/_figures/`, gitignored). `02-content/DIAGRAMS.md` is generated.
+- **Where:** at every `::: q` of the figure's keys (label «سؤال رسم»: Q → figure + English caption → English answer → Arabic points → «الرسم جزء جزء»), at `::: fig <id>` in the explanation section, and in review essays / bank questions with `fig=<id>`. The build fails if a figure is missing at its explanation or its questions, or if a past question says draw/diagram/figure and has no figure.
+- **Style:** `--violet` stage, 1px `--line` border, rounded boxes, `--linen` lines and labels (Inter 12–13.5), `--sage` for the active parts (`.hot`) and highlights, `--muted` for zone labels. Line kinds: management solid linen, VM traffic dashed sage, internet dotted gold. Box tones (app/os/hw) are dark tints, so text stays linen.
+- **References:** `[[@part|label]]` in Arabic → tap pulses the part (sage, 2 s); hover highlights lightly. Tapping a part pulses its English answer line (lines get `data-parts` by matching the part's label or `m` words), or the Arabic refs at the explanation copy.
+- **«ارسمها خطوة خطوة»:** prev/next; each step reveals its parts (cumulative), current parts in sage, one Arabic line. Last step: the marker's checklist and «الحد الأدنى» with a button that shows only the minimum parts.
+- **Full screen:** tap the figure (not a part) or ⤢. Pinch-zoom/pan on touch, wheel-zoom/drag on desktop, double-click or ⟲ resets, Esc or ✕ closes. Figures fit the column (max 560px); no horizontal page scroll (checked at 390/820/1440).
+- **Task 2 HTML preview:** every ```html block with a `<form>` gets a live render in a sandboxed `<iframe srcdoc>` (no scripts, no form submission) under a plain browser bar.
+- **Search:** caption, labels, part names, alt text and walk-through are indexed (type «رسم»).
+
+| Figure pairs (WCAG 2.x) | Ratio |
+|---|---|
+| `--linen` on `--violet` / box tones (#3E2A3A, #40243F, #28302C, #2C3328, #2A2036, #3A2A47) | 12.81 / 9.95–11.8 |
+| `--muted` labels on `--violet` / tones | 7.50 / 5.82–6.93 |
+| `--sage` lines on `--violet` / tones | 7.06 / 5.48–6.53 |
+| `--gold` internet line on `--violet` | 10.67 |

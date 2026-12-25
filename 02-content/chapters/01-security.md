@@ -301,7 +301,7 @@ A: False. A message that seems to come from someone who never sent it is fabrica
 
 وفي سؤال اختيار من مفتاح الإجابة: التشفير اللي **يعتمد على حالة الشفرة** هو [[t-stream|Stream cipher]]. هالمعلومة ما جات في الكتب.
 
-::: essay Review q10 @s-keys | Demonstrate the steps at sender and receiver to preserve the confidentiality of a message sent from Omar to Ahmed using an asymmetric key method.
+::: essay Review q10 fig=keys @s-keys | Demonstrate the steps at sender and receiver to preserve the confidentiality of a message sent from Omar to Ahmed using an asymmetric key method.
 A: Sender (Omar): encrypts the message with Ahmed's public key. Receiver (Ahmed): decrypts it with his own private key.
 
 السرية دايماً بمفاتيح المستقبل: عامّه للتشفير وخاصّه للفك.
