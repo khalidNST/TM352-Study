@@ -118,6 +118,9 @@ Cordova يغلّف كود الويب داخل [[t-webview|web view]]. لما ا�
 
 الـ [[t-plugin|plug-in]] وسيط بين JavaScript والـ native: Java لأندرويد و Objective-C لـ iOS. يعني **أنت تكتب JavaScript بس**، والـ plug-in هو اللي يتعامل مع Objective-C.
 
+::: fig cordova
+:::
+
 ::: ex
 مثال الكتاب: [[t-getpicture|getPicture]] نفس السطر على كل المنصات.
 Plug-ins من الكتاب: battery status، camera، contacts، accelerometer، compass، geolocation، vibration.
@@ -156,7 +159,7 @@ A: No need for native developer skills; existing web skills allow quick deployme
 اكتب أربع نقاط: مهارات ويب، كود واحد، بدون APIs خاصة، و framework مثل Cordova.
 :::
 
-::: essay Review q68 @m-cordova | If we chose Cordova for a hybrid app, how is the interaction between the web view and device functionality achieved?
+::: essay Review q68 fig=cordova @m-cordova | If we chose Cordova for a hybrid app, how is the interaction between the web view and device functionality achieved?
 A: Through JavaScript APIs provided by Apache Cordova. Each API has two parts: a JavaScript library that lets code in the web view request device tasks, and a library that translates the request into the right native API call.
 
 الجواب هو جزئين الـ API بالضبط: مكتبة JavaScript تطلب، ومكتبة تترجم لاستدعاء native.

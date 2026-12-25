@@ -330,7 +330,7 @@ A: False. A message that seems to come from someone who never sent it is fabrica
 
 وفي سؤال اختيار من مفتاح الإجابة: التشفير اللي **يعتمد على حالة الشفرة** هو [[t-stream|Stream cipher]]. هالمعلومة ما جات في الكتب.
 
-::: essay Review q10 @s-keys | Demonstrate the steps at sender and receiver to preserve the confidentiality of a message sent from Omar to Ahmed using an asymmetric key method.
+::: essay Review q10 fig=keys @s-keys | Demonstrate the steps at sender and receiver to preserve the confidentiality of a message sent from Omar to Ahmed using an asymmetric key method.
 A: Sender (Omar): encrypts the message with Ahmed's public key. Receiver (Ahmed): decrypts it with his own private key.
 
 السرية دايماً بمفاتيح المستقبل: عامّه للتشفير وخاصّه للفك.
@@ -459,6 +459,9 @@ Cordova يغلّف كود الويب داخل [[t-webview|web view]]. لما ا�
 
 الـ [[t-plugin|plug-in]] وسيط بين JavaScript والـ native: Java لأندرويد و Objective-C لـ iOS. يعني **أنت تكتب JavaScript بس**، والـ plug-in هو اللي يتعامل مع Objective-C.
 
+::: fig cordova
+:::
+
 ::: ex
 مثال الكتاب: [[t-getpicture|getPicture]] نفس السطر على كل المنصات.
 Plug-ins من الكتاب: battery status، camera، contacts، accelerometer، compass، geolocation، vibration.
@@ -497,7 +500,7 @@ A: No need for native developer skills; existing web skills allow quick deployme
 اكتب أربع نقاط: مهارات ويب، كود واحد، بدون APIs خاصة، و framework مثل Cordova.
 :::
 
-::: essay Review q68 @m-cordova | If we chose Cordova for a hybrid app, how is the interaction between the web view and device functionality achieved?
+::: essay Review q68 fig=cordova @m-cordova | If we chose Cordova for a hybrid app, how is the interaction between the web view and device functionality achieved?
 A: Through JavaScript APIs provided by Apache Cordova. Each API has two parts: a JavaScript library that lets code in the web view request device tasks, and a library that translates the request into the right native API call.
 
 الجواب هو جزئين الـ API بالضبط: مكتبة JavaScript تطلب، ومكتبة تترجم لاستدعاء native.
@@ -785,6 +788,14 @@ A: False. Each VM needs its own guest OS; sharing libraries is a feature of cont
 - IaaS: سيرفرات وتخزين وشبكات، وأنت تدير نظام التشغيل والتطبيقات، مثل Amazon EC2.
 :::
 
+ولو السؤال طلب رسم طبقات SaaS أو IaaS من الـ tenant لين الـ hardware، هذا شكلها في الكورس:
+
+::: fig saas
+:::
+
+::: fig iaas
+:::
+
 ::: fix
 Q: In SaaS, the tenant does not manage the underlying cloud infrastructure but has control over operating systems, storage, and deployed applications.
 A: False, because this sentence is the NIST definition of IaaS. A SaaS user controls none of these and does not deploy applications.
@@ -892,6 +903,24 @@ A: False, according to the answer key. IaaS is one service inside the cloud soft
 :::
 
 موزّع الأحمال الأول استخدم [[t-roundrobin|round robin]]. و[[t-scaleout|Scaling out]] يزيد عدد السيرفرات، وهو اللي يحقق المرونة. و[[t-scaleup|Scaling up]] يكبّر جهاز واحد، ونادر إلا مع الافتراضية. و[[t-flavor|الـ flavors]] عددها محدود عشان يتعبّى الجهاز المضيف بكفاءة.
+
+::: essay Review q36 fig=nist @c-service | The NIST service model is very simple and ignores much of the detail needed to create and manage a cloud. Draw a diagram that shows its different layers.
+A: Abstraction layer: Applications (SaaS) on top of Software (PaaS) on top of Infrastructure (IaaS). Physical layer: server, storage and network.
+
+طبقتين بس: فوق الخط الثلاث خدمات داخل بعض، وتحت الخط الأجهزة.
+:::
+
+::: essay Review q37 fig=saas @c-service | SaaS is one of the cloud models. Draw a diagram that shows its different layers, starting from the tenant down to the hardware.
+A: Tenants on top share one application; each tenant has its own app data; under them one middleware, one operating system and one hardware layer.
+
+الفكرة: تطبيق واحد للكل، والخاص بكل عميل بياناته بس.
+:::
+
+::: essay Review q38 fig=iaas @c-service | IaaS is one of the cloud models. Draw a diagram that shows the different layers, starting from the tenant down to the hardware.
+A: Each tenant has its own application, app data and middleware; under them the operating system and the hardware.
+
+الفكرة: كل عميل عنده عموده الخاص (تطبيق وبيانات و middleware)، والمزوّد يعطي البنية تحت.
+:::
 
 ::: essay Review q28 @c-nist | The NIST cloud model is composed of five essential characteristics. List them.
 A: On-demand self-service, broad network access, resource pooling, rapid elasticity, measured service.
@@ -1115,6 +1144,9 @@ A: False. HEAD only requests the headers of a resource, without the body.
 
 تصميم الويب عادةً يتبع MVC: [[t-model|Model]] للبيانات، و[[t-view|View]] للعرض، و[[t-controller|Controller]] يستقبل المدخلات وينظّم التفاعل بينهم.
 
+::: fig mvc
+:::
+
 ::: trick
 Q: The controller module of the MVC pattern is responsible for viewing content to the user.
 A: False. Viewing content is the job of the View; the Controller handles input and the Model–View interaction.
@@ -1176,7 +1208,7 @@ A: False. SOAP requests are XML messages; the URI belongs to REST.
 
 القاعدة: الاسم دايماً بين علامتي تنصيص، والقيمة ممكن تكون null. فالمثالين في [[t-json|الـ terms]] صحيحين. وتحويل JSON إلى XML موجود في الملف العملي.
 
-::: essay Review q1, q47 @wb-mvc | Web design typically follows the model-view-controller (MVC) pattern. Explain it.
+::: essay Review q1, q47 fig=mvc @wb-mvc | Web design typically follows the model-view-controller (MVC) pattern. Explain it.
 A: Model: the application's data and logic. View: displays the data to the user. Controller: handles user input and updates the model or the view.
 
 جملة لكل حرف من الثلاثة.
@@ -2659,7 +2691,7 @@ exams: true
 - No spaces in element names: "Matches played" → MatchesPlayed.
 :::
 
-::: exam ×4: Summer 20/21 · Spring 21/22 · Fall 25/26 KSA · Examples @s-hash | Demonstrate the steps to confirm the integrity and the sender's identity of a message sent by Alia to Dina (digital signature), separating sender and receiver.
+::: exam ×4: Summer 20/21 · Spring 21/22 · Fall 25/26 KSA · Examples fig=ds @s-hash | Demonstrate the steps to confirm the integrity and the sender's identity of a message sent by Alia to Dina (digital signature), separating sender and receiver.
 - Sender: write the message and hash it.
 - Sender: encrypt the message digest with the sender's private key.
 - Sender: send the plaintext message and the encrypted digest.
@@ -2668,7 +2700,7 @@ exams: true
 - Any difference: the message was tampered with, or it did not come from the sender.
 :::
 
-::: exam ×2: Mock 24-25 · Mock 25-26 @s-ca | Demonstrate the steps required to obtain a certificate for a web server signed by a Certificate Authority (CA).
+::: exam ×2: Mock 24-25 · Mock 25-26 fig=ca @s-ca | Demonstrate the steps required to obtain a certificate for a web server signed by a Certificate Authority (CA).
 - Generate a key pair (private + public key).
 - Create a CSR with the public key and company/domain details.
 - Submit the CSR to a CA.
@@ -2677,7 +2709,7 @@ exams: true
 - Install the certificate on the server and enable HTTPS.
 :::
 
-::: exam ×2: Mock 24-25 · Examples @s-auth | Demonstrate the steps of basic authentication when a user tries to access a restricted URI.
+::: exam ×2: Mock 24-25 · Examples fig=basic @s-auth | Demonstrate the steps of basic authentication when a user tries to access a restricted URI.
 - Client requests the restricted URI.
 - Server replies 401 Unauthorized.
 - User enters username and password.
@@ -2685,19 +2717,19 @@ exams: true
 - Server checks: 200 OK, or 401 again.
 :::
 
-::: exam ×2: Final (Q/A) · Examples @d-openstack | Draw the OpenStack architecture and explain the Compute node and the Network node.
+::: exam ×2: Final (Q/A) · Examples fig=openstack @d-openstack | Draw the OpenStack architecture and explain the Compute node and the Network node.
 - Draw: controller node, network node, compute nodes, images, storage, database; management network + VM traffic network; internet.
 - Compute node: hosts the VMs; loads the VM image when the controller asks; sets up the VM's network interfaces; gives ephemeral storage.
 - Network node: assigns IP addresses to VMs; routes traffic between VMs and to the internet.
 :::
 
-::: exam ×2: Spring 21/22 · Examples @d-aws | Compare AWS and OpenStack regarding computing, networking and storage services.
+::: exam ×2: Spring 21/22 · Examples fig=aws @d-aws | Compare AWS and OpenStack regarding computing, networking and storage services.
 - Computing: AWS EC2 (VMs, image format AMI) | OpenStack Nova (creates, schedules, removes VMs).
 - Networking: AWS Route 53 (DNS) | OpenStack Neutron (network connectivity as a service).
 - Storage: AWS S3 (static content, each object has a URL) + CloudFront (edge caching) | OpenStack Swift (object storage) + Cinder (block storage).
 :::
 
-::: exam ×2: Summer 20/21 · Summer 21/22 @c-containers | Compare virtual machines and containers.
+::: exam ×2: Summer 20/21 · Summer 21/22 fig=vm-containers @c-containers | Compare virtual machines and containers.
 - VM: each VM needs its own guest OS, even when two VMs run the same app.
 - Container: uses the host OS, no guest OS.
 - Containers running the same app share common Bin/Libs.
@@ -2721,7 +2753,7 @@ exams: true
 - Trip_driver_name means "driver": { "name": … } inside the trip.
 :::
 
-::: exam Fall 25/26 KSA @d-openstack | Explain the key components and management structure of the OpenStack cloud architecture.
+::: exam Fall 25/26 KSA fig=openstack @d-openstack | Explain the key components and management structure of the OpenStack cloud architecture.
 - OpenStack: an open-source IaaS platform for public and private clouds.
 - Controller node: central management; core services and orchestration; APIs and dashboard.
 - Network node: IP addresses, routing and bridging for the VMs.
@@ -2729,25 +2761,25 @@ exams: true
 - (Any three nodes are enough; image storage and storage node also count.)
 :::
 
-::: exam Fall 25/26 KSA @s-hash | Explain the keys used in public key encryption. How is a digital signature achieved with a public key system?
+::: exam Fall 25/26 KSA fig=ds @s-hash | Explain the keys used in public key encryption. How is a digital signature achieved with a public key system?
 - Two related keys: the public key encrypts, the private key decrypts (or vice versa).
 - Signature: encrypt with the sender's private key; anyone decrypts with the related public key.
 - This identifies the author, like a written signature.
 :::
 
-::: exam Spring 21/22 @s-auth | Demonstrate the steps for digest authentication.
+::: exam Spring 21/22 fig=digest @s-auth | Demonstrate the steps for digest authentication.
 - Client requests a restricted resource; server answers "unauthorised" with a unique nonce.
 - Client sends the user name (not the password) with an MD5 hash of the credentials and the nonce.
 - Server looks up the password and computes the same MD5 hash with its nonce.
 - Equal hashes: access granted; otherwise denied. The password is never transmitted.
 :::
 
-::: exam Summer 21/22 @s-keys | Demonstrate the sender and receiver steps to keep a message from Omar to Ahmed confidential using the symmetric key method.
+::: exam Summer 21/22 fig=keys @s-keys | Demonstrate the sender and receiver steps to keep a message from Omar to Ahmed confidential using the symmetric key method.
 - Sender: plaintext + encryption algorithm + common secret key → ciphertext.
 - Receiver: ciphertext + decryption algorithm + the same secret key → plaintext.
 :::
 
-::: exam Examples @s-keys | Compare the two methods of key encryption regarding their process and disadvantages.
+::: exam Examples fig=keys @s-keys | Compare the two methods of key encryption regarding their process and disadvantages.
 - Symmetric: the same key encrypts and decrypts; disadvantage: key exchange is difficult.
 - Asymmetric: two related keys made in pairs; one encrypts, the other decrypts; disadvantage: more time and processing.
 :::
@@ -2758,13 +2790,13 @@ exams: true
 - Availability: systems work promptly and service is not denied to authorised users.
 :::
 
-::: exam Examples @c-ucsb | Compare the UCSB+IBM and NIST models regarding the available services and layers.
+::: exam Examples fig=ucsb @c-ucsb | Compare the UCSB+IBM and NIST models regarding the available services and layers.
 - NIST: three services (SaaS, PaaS, IaaS) over one physical layer.
 - UCSB+IBM: five layers (two more than NIST) and five services: SaaS, PaaS, IaaS, DaaS, CaaS.
 - UCSB+IBM splits the physical layer: software kernels and middleware, then firmware/hardware (HaaS).
 :::
 
-::: exam Summer 20/21 @d-infra | Suggest a traditional infrastructure design that supports a DMZ, a database and a local DNS server, and show the connections.
+::: exam Summer 20/21 fig=infra @d-infra | Suggest a traditional infrastructure design that supports a DMZ, a database and a local DNS server, and show the connections.
 - Draw the exterior firewall, the DMZ with the public servers, the interior firewall and the intranet with the database.
 - Add the local DNS server and draw every connection (connections carry a quarter of the marks).
 :::
@@ -2781,20 +2813,20 @@ exams: true
 - Web: runs in the browser (HTML5, CSS3, JavaScript); cross-platform; needs less skill; slower; limited hardware; reveals source code.
 :::
 
-::: exam Mock 24-25 @d-infra | Explain the Demilitarized Zone (DMZ) in securing the cloud architecture.
+::: exam Mock 24-25 fig=dmz @d-infra | Explain the Demilitarized Zone (DMZ) in securing the cloud architecture.
 - A network area between two firewalls.
 - Exterior firewall protects the whole network; interior firewall protects the intranet.
 - Public services (e.g. web servers) are placed in the DMZ.
 الرسم لحاله ياخذ درجتين بس من خمس، فاكتب الشرح.
 :::
 
-::: exam Mock 25-26 @c-service | Compare between the cloud service models.
+::: exam Mock 25-26 fig=nist @c-service | Compare between the cloud service models.
 - SaaS: ready apps over the internet; the user manages nothing; e.g. Gmail.
 - PaaS: platform to build and run your app; provider manages the infrastructure; e.g. Google App Engine.
 - IaaS: servers, storage and networks; the user manages the OS and apps; e.g. Amazon EC2.
 :::
 
-::: exam Mock 25-26 @s-dh | Show the steps to encrypt Unicode messages with Caesar using a key made by Diffie–Hellman (secrets 3 and 5, shared value 2; 144697 Unicode characters).
+::: exam Mock 25-26 fig=dh @s-dh | Show the steps to encrypt Unicode messages with Caesar using a key made by Diffie–Hellman (secrets 3 and 5, shared value 2; 144697 Unicode characters).
 - Both sides use Diffie–Hellman to agree the same secret key K without sending it.
 - Sender encrypts each character: c = (p + K) mod 144697.
 - Receiver decrypts: p = (c − K) mod 144697.
@@ -2803,7 +2835,7 @@ exams: true
 
 ### من المراجعة · From the theory review {#x-theory-review}
 
-::: exam Review q10 @s-keys | Show the steps to keep a message confidential using asymmetric keys.
+::: exam Review q10 fig=keys @s-keys | Show the steps to keep a message confidential using asymmetric keys.
 - Sender encrypts with the receiver's public key.
 - Receiver decrypts with the receiver's private key.
 :::
@@ -2828,7 +2860,7 @@ exams: true
 - Usually needs an internet connection.
 :::
 
-::: exam Review q68 @m-cordova | How does Cordova connect the web view to the device functions?
+::: exam Review q68 fig=cordova @m-cordova | How does Cordova connect the web view to the device functions?
 - Through Cordova JavaScript APIs.
 - Part 1: a JavaScript library the app calls.
 - Part 2: a library that turns the call into the native API call.
@@ -2927,7 +2959,7 @@ exams: true
 - SOAP: a W3C standard; request and response are XML; can also use SMTP/FTP; the payload must be processed to know the intent.
 :::
 
-::: exam Review q1, q47 @wb-mvc | Explain the model-view-controller (MVC) pattern.
+::: exam Review q1, q47 fig=mvc @wb-mvc | Explain the model-view-controller (MVC) pattern.
 - Model: the data and logic.
 - View: shows the data to the user.
 - Controller: handles user input and updates the model and view.

@@ -9,7 +9,11 @@
 //  - the theory chapter order doesn't follow the non-choice counts (practical must be last)
 //  - watermark text leaks into the output
 //  - an exam cue (cues.json) has no source line, a bad explainedAt, or is not shown exactly once
+//  - a figure (figures.mjs) is missing at its explanation section or at one of its questions,
+//    a [[@part]] or step points to a missing part, or a past question asks for a drawing and has no figure
 import { readFileSync, writeFileSync, readdirSync, mkdirSync } from "node:fs";
+import { figures, reviewDrawings } from "../02-content/figures.mjs";
+import { figSvg, allPartIds, partLabel } from "./fig-svg.mjs";
 
 const root = new URL("..", import.meta.url);
 const rd = (p) => readFileSync(new URL(p, root), "utf8").replace(/\r\n/g, "\n");
@@ -26,11 +30,16 @@ const problems = [];
 const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const hasArabic = (s) => /[\u0600-\u06FF]/.test(s);
 const refsUsed = [];
+let curFig = null; // the figure whose Arabic text is being rendered ([[@part|label]] refs)
 
 function inline(s) {
   const keep = [];
   const hold = (html) => `\u0000${keep.push(html) - 1}\u0000`;
   s = s.replace(/`([^`]+)`/g, (_, c) => hold(`<code dir="ltr">${esc(c)}</code>`));
+  s = s.replace(/\[\[@([\w-]+)\|([^\]]+)\]\]/g, (_, part, label) => {
+    if (!curFig || !allPartIds(curFig).includes(part)) problems.push(`FIG ${curFig?.id}: [[@${part}]] is not a part of the figure`);
+    return hold(`<a class="ref fref" href="#" data-part="${part}"${hasArabic(label) ? "" : ' dir="ltr"'}>${esc(label)}</a>`);
+  });
   s = s.replace(/\[\[([\w-]+)\|([^\]]+)\]\]/g, (_, id, label) => {
     refsUsed.push(id);
     return hold(`<a class="ref" href="#${id}" data-ref="${id}"${hasArabic(label) ? "" : ' dir="ltr"'}>${esc(label)}</a>`);
@@ -115,13 +124,13 @@ chapters.sort((a, b) => a.num - b.num);
 const order = []; // section ids in reading order (chapter end blocks get pseudo ids)
 const secInfo = {};
 for (const ch of chapters) {
-  let m2 = 0, m3 = 0;
+  let m2 = 0, m3 = 0, top = null;
   for (const s of ch.sections) {
-    if (s.level === 2) { m2++; m3 = 0; s.num = `${ch.num}.${m2}`; } else { m3++; s.num = `${ch.num}.${m2}.${m3}`; }
+    if (s.level === 2) { m2++; m3 = 0; s.num = `${ch.num}.${m2}`; top = s.id; } else { m3++; s.num = `${ch.num}.${m2}.${m3}`; }
     const [arT, enT] = s.title.split(" · ");
     s.ar = arT; s.en = enT ?? "";
     if (secInfo[s.id]) problems.push(`duplicate section id ${s.id}`);
-    secInfo[s.id] = { ch: ch.num, slug: ch.slug, num: s.num, en: s.en, ar: s.ar, idx: order.length };
+    secInfo[s.id] = { ch: ch.num, slug: ch.slug, num: s.num, en: s.en, ar: s.ar, idx: order.length, top };
     order.push(s.id);
     anchors.set(s.id, { ch: ch.num, sec: s.id });
   }
@@ -162,6 +171,53 @@ function qaBlock(lines) {
   return { q, a, ar: arL.join(" ") };
 }
 
+// ---------------------------------------------------------------- figures (02-content/figures.mjs)
+const figById = Object.fromEntries(figures.map((f) => [f.id, f]));
+const figOfKey = {};
+for (const f of figures) for (const k of f.keys) { if (!keyMap[k]) problems.push(`FIG ${f.id}: unknown key ${k}`); figOfKey[k] = f; }
+const figCopies = new Map(); // fig id -> number of copies rendered
+const figPlaces = [];        // {fig, sec, kind, q}
+const htmlPreviews = [];
+// English answer lines that mention a part get data-parts (so a tap on the part finds its line)
+function partsIn(f, text) {
+  const t = text.toLowerCase();
+  return f.parts.filter((p) => [partLabel(p), ...(p.m ?? [])].filter(Boolean).some((w) => t.includes(w.toLowerCase()))).map((p) => p.id);
+}
+function figHtml(f, ctx, kind, q) {
+  const n = (figCopies.get(f.id) ?? 0) + 1; figCopies.set(f.id, n);
+  const suffix = n > 1 ? `--${n}` : "", fid = `fig-${f.id}${suffix}`;
+  figPlaces.push({ fig: f.id, sec: ctx.sec, kind, q });
+  if (n === 1) ctx.blocks.push({ id: fid, type: "fig", text: `${f.caption} · ${f.labels.join(" · ")} · ${f.parts.map(partLabel).filter(Boolean).join(" · ")} · ${(f.terms ?? []).join(" · ")} · ${f.alt} · ${f.walk.map((w) => w.replace(/\[\[@[\w-]+\|([^\]]+)\]\]/g, "$1")).join(" ")}` });
+  const ids = allPartIds(f);
+  const chk = (list, who) => list.forEach((p) => { if (!ids.includes(p)) problems.push(`FIG ${f.id}: ${who} uses missing part ${p}`); });
+  curFig = f;
+  const steps = f.steps.map(([show, arx], i) => { chk(show, `step ${i + 1}`); return `<li data-show="${show.join(" ")}">${ar(arx)}</li>`; }).join("");
+  chk(f.min[0], "min");
+  const html = `<figure class="fig" id="${fid}" data-fig="${f.id}">
+    <div class="fig-stage">${figSvg(f, suffix)}<button type="button" class="fig-zoom" aria-label="افتح الرسم بملء الشاشة" title="ملء الشاشة">⤢</button></div>
+    <figcaption dir="ltr" lang="en"><b>Figure.</b> ${esc(f.caption)}</figcaption>
+    <div class="fig-tools" dir="rtl"><button type="button" class="fig-draw" aria-expanded="false" aria-controls="${fid}-steps">ارسمها خطوة خطوة</button></div>
+    <div class="fig-steps" id="${fid}-steps" hidden><ol class="fs-list" hidden>${steps}</ol>
+      <p class="fs-count" dir="rtl" aria-live="polite"></p><p class="fs-text" dir="rtl"></p>
+      <div class="fs-nav" dir="rtl"><button type="button" class="fs-prev">السابق</button><button type="button" class="fs-next">التالي</button><button type="button" class="fs-exit">اعرض الرسم كامل</button></div>
+      <div class="fs-end" hidden><p class="fs-h" dir="rtl">قائمة المصحح: الأسماء اللي لازم تكون في رسمك</p>
+        <ul class="fs-check" dir="ltr" lang="en">${f.labels.map((l) => `<li>${esc(l)}</li>`).join("")}</ul>
+        <p class="fs-h" dir="rtl">الحد الأدنى إذا الوقت ضيق</p><p dir="rtl">${ar(f.min[1])}</p>
+        <button type="button" class="fs-min" data-show="${f.min[0].join(" ")}" aria-pressed="false">اعرض النسخة المختصرة</button></div></div></figure>`;
+  const walk = `<p class="fig-h" dir="rtl">الرسم جزء جزء</p><ul class="fig-walk" dir="rtl">${f.walk.map((w) => `<li>${ar(w)}</li>`).join("")}</ul>`;
+  curFig = null;
+  return { html, walk };
+}
+function htmlPreview(code, ctx) {
+  const doc = /<html\b/i.test(code) ? code : `<!DOCTYPE html><html><head><meta charset="utf-8"><title>Preview</title></head><body>${code}</body></html>`;
+  htmlPreviews.push(ctx.sec);
+  return `<figure class="html-preview"><figcaption dir="rtl">شكل الصفحة في المتصفح (معاينة حيّة للكود اللي فوق)</figcaption>
+    <div class="hp-bar" dir="ltr" aria-hidden="true"><span></span><span></span><span></span><b>page.html</b></div>
+    <iframe sandbox="allow-same-origin" referrerpolicy="no-referrer" loading="lazy" title="Rendered preview of the HTML page above" srcdoc="${esc(doc)}"></iframe></figure>`;
+}
+// "src fig=<id> @sec | question" → the figure id and the rest without it
+const takeFig = (rest) => { const m = rest.match(/\s+fig=([\w-]+)/); return [m ? figById[m[1]] ?? (problems.push(`unknown figure ${m[1]}`), null) : null, rest.replace(/\s+fig=[\w-]+/, "")]; };
+
 function renderBlocks(lines, ctx) {
   let html = "", i = 0;
   const id = (type, text) => { const bid = `${ctx.sec}-${++ctx.n}`; ctx.blocks.push({ id: bid, type, text }); return bid; };
@@ -175,6 +231,7 @@ function renderBlocks(lines, ctx) {
       i++;
       const code = buf.join("\n");
       html += `<figure class="code" id="${id("code", code)}" data-lang="${m[1] || "text"}"><button class="copy" type="button" aria-label="نسخ الكود">نسخ</button><pre dir="ltr"><code>${esc(code)}</code></pre></figure>`;
+      if (m[1] === "html" && /<form\b/i.test(code)) html += htmlPreview(code, ctx);
       continue;
     }
     m = l.match(/^(:{3,})\s*(\w+)\s*(.*)$/);
@@ -253,18 +310,27 @@ function container(type, rest, buf, ctx, id) {
       const pts = [k.master].flat();
       ctx.blocks.push({ id: bid, type: "q", text: `${vs[0].q} ${pts.join(" ")} ${arPts.join(" ")} ${arx}` });
       const variants = vs.slice(1).filter((v) => v.q !== vs[0].q);
-      return `<div class="note freq" id="${bid}"><span class="note-label">سؤال متكرر</span>${badge(fq, "×").replace("× ×", "×")}
-        <p class="nq" dir="ltr" lang="en"><b>Q.</b> ${esc(vs[0].q)}</p>
-        ${pts.length > 1 ? `<ul class="short" dir="ltr" lang="en">${pts.map((p) => `<li>${esc(p)}</li>`).join("")}</ul>` : `<p class="na" dir="ltr" lang="en"><b>A.</b> ${esc(pts[0])}</p>`}
-        ${arHtml}${at}
+      const f = figOfKey[rest], fg = f ? figHtml(f, ctx, "q", vs[0].q) : null;
+      const dp = (p) => { const ps = f ? partsIn(f, p) : []; return ps.length ? ` data-parts="${ps.join(" ")}"` : ""; };
+      return `<div class="note freq${f ? " figq" : ""}" id="${bid}"><span class="note-label">${f ? "سؤال رسم" : "سؤال متكرر"}</span>${badge(fq, "×").replace("× ×", "×")}
+        <p class="nq" dir="ltr" lang="en"><b>Q.</b> ${esc(vs[0].q)}</p>${fg ? fg.html : ""}
+        ${pts.length > 1 ? `<ul class="short" dir="ltr" lang="en">${pts.map((p) => `<li${dp(p)}>${esc(p)}</li>`).join("")}</ul>` : `<p class="na" dir="ltr" lang="en"${dp(pts[0])}><b>A.</b> ${esc(pts[0])}</p>`}
+        ${arHtml}${fg ? fg.walk : ""}${at}
         ${variants.length ? `<details class="variants"><summary>جا بصيغ ثانية (${variants.length})</summary><ul dir="ltr">${variants.map((v) => `<li>${esc(examName(v.exam))}: “${esc(v.q)}”</li>`).join("")}</ul></details>` : ""}</div>`;
     }
     case "essay": {
+      const [ef, rest2] = takeFig(rest); rest = rest2;
       const mm = rest.match(/^(.*?)\s+@([\w-]+)\s*\|\s*(.*)$/);
       if (!mm) { problems.push(`${ctx.sec}: essay needs "<src> @<section> | <question>"`); return ""; }
       const { a, ar: arx } = qaBlock(buf);
-      ctx.essays.push({ src: mm[1].replace(/^Review/, "مراجعة"), at: mm[2], q: mm[3], a, ar: arx });
+      ctx.essays.push({ src: mm[1].replace(/^Review/, "مراجعة"), at: mm[2], q: mm[3], a, ar: arx, fig: ef });
       return "";
+    }
+    case "fig": {
+      const f = figById[rest];
+      if (!f) { problems.push(`${ctx.sec}: ::: fig unknown figure ${rest}`); return ""; }
+      const fg = figHtml(f, ctx, "explain");
+      return `<div class="figwrap">${fg.html}${fg.walk}</div>`;
     }
     case "allchoices": return allChoicesHtml(ctx);
     case "cues": return cuesFor(ctx);
@@ -277,17 +343,20 @@ function container(type, rest, buf, ctx, id) {
         <p class="nq" dir="ltr" lang="en">“${inline(q)}”</p><p class="na" dir="ltr" lang="en"><b>→</b> ${inline(a)}</p><p dir="rtl">${ar(arx)}</p></div>`;
     }
     case "exam": {
+      const [xf, rest2] = takeFig(rest); rest = rest2;
       const mm = rest.match(/^(.*?)\s+@([\w-]+)\s*\|\s*(.*)$/);
       if (!mm) { problems.push(`${ctx.sec}: exam needs "<src> @<section> | <question>"`); return ""; }
       const bullets = buf.filter((l) => l.startsWith("- ")).map((l) => l.slice(2));
       const tip = buf.filter((l) => l.trim() && !l.startsWith("- ")).join(" ");
       const eid = `xq-${++ctx.xq}`;
       ctx.blocks.push({ id: eid, type: "exam", text: `${mm[3]} ${bullets.join(" ")}` });
+      const xg = xf ? figHtml(xf, ctx, "exam", mm[3]) : null;
+      const xdp = (b) => { const ps = xf ? partsIn(xf, b) : []; return ps.length ? ` data-parts="${ps.join(" ")}"` : ""; };
       return `<article class="qcard essay xq" id="${eid}"><h3 dir="rtl">سؤال ${ctx.xq}</h3>
         <p class="qtext" dir="ltr" lang="en">${esc(mm[3])}</p><div class="tags"><span class="tag" dir="ltr">${esc(mm[1])}</span></div>
         <div class="reveal"><button type="button" class="reveal-btn" aria-expanded="false" aria-controls="${eid}-a">أظهر الإجابة</button>
-        <div class="reveal-body" id="${eid}-a" hidden><ul class="short" dir="ltr" lang="en">${bullets.map((b) => `<li>${inline(b)}</li>`).join("")}</ul>
-        ${tip ? `<p dir="rtl" class="tip">${ar(tip)}</p>` : ""}${chip(mm[2], secInfo[ctx.sec].idx, `exam ${eid}`)}</div></div></article>`;
+        <div class="reveal-body" id="${eid}-a" hidden>${xg ? xg.html : ""}<ul class="short" dir="ltr" lang="en">${bullets.map((b) => `<li${xdp(b)}>${inline(b)}</li>`).join("")}</ul>
+        ${tip ? `<p dir="rtl" class="tip">${ar(tip)}</p>` : ""}${xg ? xg.walk : ""}${chip(mm[2], secInfo[ctx.sec].idx, `exam ${eid}`)}</div></div></article>`;
     }
     case "reveal": {
       const rid = `${ctx.sec}-r${++ctx.r}`;
@@ -422,10 +491,13 @@ for (const ch of chapters) {
       ${ch.essays.map((e, i) => {
         const eid = `e-${ch.slug}-${i + 1}`;
         index.push({ id: eid, ch: ch.num, sec: `${ch.slug}-essays`, type: "essay", text: e.q });
+        const ectx = { sec: `${ch.slug}-essays`, blocks: [] };
+        const eg = e.fig ? figHtml(e.fig, ectx, "essay", `${e.src}: ${e.q}`) : null;
+        for (const b of ectx.blocks) index.push({ ...b, ch: ch.num, sec: `${ch.slug}-essays` });
         return `<article class="qcard essay" id="${eid}"><h3 dir="rtl">سؤال ${i + 1}</h3>
         <p class="qtext" dir="ltr" lang="en">${esc(e.q)}</p><div class="tags"><span class="tag">${esc(e.src)}</span></div>
         <div class="reveal"><button type="button" class="reveal-btn" aria-expanded="false" aria-controls="${eid}-a">أظهر الإجابة</button>
-        <div class="reveal-body" id="${eid}-a" hidden><p class="na" dir="ltr" lang="en"><b>A.</b> ${inline(e.a)}</p><p dir="rtl">${ar(e.ar)}</p>${chip(e.at, essIdx, `essay ${eid}`)}</div></div></article>`;
+        <div class="reveal-body" id="${eid}-a" hidden>${eg ? eg.html : ""}<p class="na" dir="ltr" lang="en"${e.fig && partsIn(e.fig, e.a).length ? ` data-parts="${partsIn(e.fig, e.a).join(" ")}"` : ""}><b>A.</b> ${inline(e.a)}</p><p dir="rtl">${ar(e.ar)}</p>${eg ? eg.walk : ""}${chip(e.at, essIdx, `essay ${eid}`)}</div></div></article>`;
       }).join("")}</section>`;
   }
   // ---- choice section from the bank
@@ -486,6 +558,19 @@ for (const c of cues) {
   if (!secInfo[c.at]?.num) problems.push(`CUE ${c.id}: explainedAt "${c.at}" is not a section`);
   else if ((placedCue.get(c.id) ?? 0) !== 1) problems.push(`CUE ${c.id}: shown ${placedCue.get(c.id) ?? 0} times (needs exactly one)`);
 }
+// figures: at the explanation section, at every question, and every drawing question has one
+const DRAW = /\b(draw|diagram|figure|illustrat|sketch|well-labell?ed)/i;
+const missingFig = [];
+for (const k of bank.keys) for (const v of nonChoice(k)) if (DRAW.test(v.q) && !figOfKey[k.key]) missingFig.push(`${k.key}: ${v.q}`);
+for (const m of missingFig) problems.push(`FIG: drawing question without a figure — ${m}`);
+for (const f of figures) {
+  const pl = figPlaces.filter((p) => p.fig === f.id);
+  if (!secInfo[f.at]?.num) problems.push(`FIG ${f.id}: at "${f.at}" is not a section`);
+  if (!pl.some((p) => ["q", "explain"].includes(p.kind) && (p.sec === f.at || secInfo[p.sec]?.top === f.at))) problems.push(`FIG ${f.id}: not shown in its explanation section ${f.at} (add ::: fig ${f.id})`);
+  if (!pl.some((p) => p.kind !== "explain")) problems.push(`FIG ${f.id}: not shown at any question`);
+  for (const k of f.keys) if (!pl.some((p) => p.kind === "q" && p.q === nonChoice(keyMap[k])[0]?.q)) problems.push(`FIG ${f.id}: not at the question of ${k}`);
+}
+for (const r of reviewDrawings) if (!figPlaces.some((p) => p.fig === r.fig && p.kind === "essay")) problems.push(`FIG ${r.fig}: review drawing question not placed (${r.q})`);
 const theory = chapters.filter((c) => !c.practical && !c.exams);
 for (let i = 1; i < theory.length; i++) if (theory[i].freq.n > theory[i - 1].freq.n) problems.push(`ORDER: ${theory[i].slug} (${theory[i].freq.n}) should come before ${theory[i - 1].slug} (${theory[i - 1].freq.n})`);
 if (!(chapters.at(-1).exams && chapters.at(-2).practical)) problems.push("ORDER: the practical file must be followed only by the final bank");
@@ -524,6 +609,28 @@ writeFileSync(new URL("02-content/CUES.md", root), [
   "", "## Seeds not confirmed in the sources (not published)", "",
   ...cueData.unconfirmed.map((u) => `- ${u.seed}: ${u.why}`), ""].join("\n"));
 
+// DIAGRAMS.md: one row per figure (generated from figures.mjs; edit that file, not this one)
+const secName = (id) => { const x = secInfo[id]; return x?.num ? `${x.num} ${x.en || x.ar}` : id.replace(/-(essays|choices)$/, " (end-of-file $1)"); };
+writeFileSync(new URL("02-content/DIAGRAMS.md", root), [
+  "# Diagrams — questions answered with a figure", "",
+  "Generated by `tools/build.mjs` from `02-content/figures.mjs`. Every figure is an original SVG redrawn from the course figure (no scans are published); the page crops used to check them are in `sources/_figures/` (gitignored).", "",
+  `${figures.length} figures, ${figPlaces.length} placements, ${htmlPreviews.length} rendered HTML previews (Part III Task 2).`, "",
+  "| id | question (exam wording · exams · count) | source | labels the marker looks for | explainedAt | shown at |",
+  "|---|---|---|---|---|---|",
+  ...figures.map((f) => {
+    const qs = f.keys.map((k) => { const v = nonChoice(keyMap[k]); return `“${v[0].q}” · ${[...new Set(v.map((x) => examName(x.exam)))].join(", ")} · ×${v.length}`; });
+    const extra = figPlaces.filter((p) => p.fig === f.id && p.kind === "essay").map((p) => `“${p.q}” · review · ×1`);
+    const shown = [...new Set(figPlaces.filter((p) => p.fig === f.id).map((p) => `${secName(p.sec)} (${p.kind})`))];
+    return `| \`fig-${f.id}\` | ${cell([...qs, ...extra].join("<br>") || "—")} | ${cell(f.source)} | ${cell(f.labels.join(", "))} | ${f.at} | ${cell(shown.join("; "))} |`;
+  }),
+  "", "## Drawing questions without a figure", "", missingFig.length ? missingFig.map((m) => `- ${m}`).join("\n") : "None: every past question that asks for a drawing has a figure.", "",
+  "## Notes", "",
+  "- Figures marked “no course figure in the local sources” (security sequences, MVC, SOAP) follow the steps of the answer keys; only Block 2 and Block 3 slides are in `sources/`.",
+  "- `fig-infra` adds the DMZ and intranet labels from the DMZ slide (p.6) to the traditional design (p.2), because the exam question asks for a DMZ.",
+  "- `fig-cordova` adds the plug-in layer described on Block 3 Part 2 p.11-p.13 to the web view figure on p.10.",
+  "- `fig-dh` shows no Diffie–Hellman arithmetic: no source gives the formula, so the site does not compute K.", ""].join("\n"));
+
+console.log(`figures ${figures.length}, figure copies ${figPlaces.length}, html previews ${htmlPreviews.length}`);
 console.log(`chapters ${chapters.length}, sections ${chapters.reduce((a, c) => a + c.sections.length, 0)}, anchors ${anchors.size}, refs ${refsUsed.length}, index ${index.length}`);
 chapters.forEach((c) => console.log(`  ${c.num}. ${c.slug} — ${c.freq.n} non-choice`));
 if (problems.length) { console.log(`\nBUILD FAILED (${problems.length}):\n` + problems.join("\n")); process.exitCode = 1; }
