@@ -1,7 +1,7 @@
 """tools/verify_cues.py — check that every exam cue comes from a real exam line.
 
-Reads 02-content/cues.json and the local, git-ignored sources (sources/_extracted/*.txt, sources/new3/*.txt,
-sources/new4/*.txt).
+Reads 02-content/cues.json and the local, git-ignored sources (sources/tm352/_extracted/*.txt, sources/tm352/new3/*.txt,
+sources/tm352/new4/*.txt).
 For every cue and every variant it finds the line in the exam files (quotes, dashes, case and line breaks
 are normalised; "…" in a cue matches any short gap). With --write it stores the places as `src`
 ("file:page") in cues.json, which the build shows as data-src.
@@ -14,9 +14,9 @@ import json, re, sys, unicodedata
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-EX = ROOT / "sources" / "_extracted"
-NEW = ROOT / "sources" / "new3"
-NEW4 = ROOT / "sources" / "new4"
+EX = ROOT / "sources" / "tm352" / "_extracted"
+NEW = ROOT / "sources" / "tm352" / "new3"
+NEW4 = ROOT / "sources" / "tm352" / "new4"
 # extracted text -> the name shown on the site (no personal names)
 FILES = {
     EX / "Fianl - TM352 - 1.txt": "Fianl_-_TM352_-_1.pdf",
@@ -54,7 +54,7 @@ def load():
     docs = []
     for path, name in FILES.items():
         if isinstance(path, str):  # a glob pattern under sources/ (keeps personal names out of this file)
-            found = sorted((ROOT / "sources").glob(path))
+            found = sorted((ROOT / "sources" / "tm352").glob(path))
             if not found: sys.exit(f"missing source: {path}")
             path = found[0]
         raw = path.read_text(encoding="utf-8", errors="replace")
