@@ -20,6 +20,8 @@
 
 **Sources:** slides 2-1, 2-2, 3-1, 3-2; books Block 2 Part 1/2, Block 3 Part 1/2; Theory Review; True/False compilation; Final Questions/Answers; Mocks 24-25 and 25-26 (+ solved); Mock 2024 (docx); Final papers 1–5; `Solotion.txt`. There are no Block 1 books, so the Security and Web chapters come only from the review, the T/F file and the answer keys (badge «مصدر: مراجعة + اختبارات»).
 
-**Not in any source (left out):** Keystone, the "interruption" threat class, the "something you have" factor, and the numeric Diffie–Hellman formula.
+**Not in any source (left out):** Keystone, the "interruption" threat class, and the "something you have" factor.
+
+**Diffie–Hellman numbers:** the calculation (x^a, x^b, no modulus) comes from Final Part 7 and Part 10 (new answer files). **MCQ compilation:** 69 questions; facts found only there are marked as coming from an answer key.
 
 **Final bank (file 8):** built from `exam-bank.json` (`::: allchoices`, every choice question grouped by paper) plus `::: exam <src> @<section> | <question>` blocks with short English bullet answers. It is not counted in frequency and always comes after the practical file.

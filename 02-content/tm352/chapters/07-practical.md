@@ -656,7 +656,7 @@ Task 3: form parameters (@FormParam) and POST.
 Task 4: زاوية الهاردوير، مع اقتراح GPS. مثال الملف: 200 مع خصم 10% = 180.
 ::::
 
-## تحويل JSON إلى XML · JSON → XML {#p-xml old="s7-6" keys="json-to-xml,to-json" src="FQA-Answers:p8; Mock24-25-Solved:p4; Mock25-26-Solved:p9; Fall2025-26-KSA; 3in1:p3-p4,p9,p17-p18; part2-examples:p1,p3,p5-p6"}
+## تحويل JSON إلى XML · JSON → XML {#p-xml old="s7-6" keys="json-to-xml,to-json" src="FQA-Answers:p8; Part6:p1; Mock24-25-Solved:p4; Mock25-26-Solved:p9; Fall2025-26-KSA; 3in1:p3-p4,p9,p17-p18; part2-examples:p1,p3,p5-p6"}
 
 ::: terms
 - {#t-root} **Root element**: one element that wraps everything, named after the array.
@@ -730,6 +730,37 @@ Task 4: زاوية الهاردوير، مع اقتراح GPS. مثال المل
     </employee>
 </employees>
 ```
+::::
+
+:::: reveal أظهر الحل: Calories (اسم فيه مسافة)
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<root>
+    <Calories>
+        <Food>
+            <Name>Apple</Name>
+            <ServingSize>1 (4 oz.)</ServingSize>
+            <Calories>59</Calories>
+        </Food>
+        <Food>
+            <Name>Broccoli</Name>
+            <ServingSize>2 cup</ServingSize>
+            <Calories>45</Calories>
+        </Food>
+        <Food>
+            <Name>Mango</Name>
+            <ServingSize>1 (4 oz.)</ServingSize>
+            <Calories>89</Calories>
+        </Food>
+        <Food>
+            <Name>Carrot</Name>
+            <ServingSize>2 (7 oz.)</ServingSize>
+            <Calories>79</Calories>
+        </Food>
+    </Calories>
+</root>
+```
+الفخ هنا "Serving Size": فيها مسافة، فتصير ServingSize. و "Food" صار اسم العنصر، فاسم الأكلة انحط في Name.
 ::::
 
 :::: reveal أظهر الحل: Laptop specs (كائنات لها أسماء)

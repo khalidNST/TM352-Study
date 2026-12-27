@@ -977,7 +977,7 @@
    "variants": [
     "Hint: the number of Unicode characters is 144697"
    ],
-   "expect": "DH: A = g^a mod p, B = g^b mod p, K = B^a = A^b. Then Caesar: c = (p + K) mod 144697, p = (c − K) mod 144697. Show the sender's and the receiver's side",
+   "expect": "DH: A = x^a, B = x^b, K = B^a = A^b (here 32768). Then Caesar: c = (p + K) mod 144697, p = (c − K) mod 144697. Show the sender's and the receiver's side",
    "why": "«equations and steps» يبي المعادلات مكتوبة لكل طرف. والـ Hint يعطيك الـ mod: 144697 مو 26 ([[t-caesar-formula|Caesar بمفتاح]]).",
    "exams": [
     "M2526"

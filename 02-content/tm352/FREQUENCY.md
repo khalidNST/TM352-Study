@@ -13,13 +13,13 @@ Ties are broken by the number of Theory-Review essay questions on the topic.
 
 | Order | Chapter | Block | Non-choice appearances | Review essays (tie-break) | Choice questions (not counted) | Exams |
 |---|---|---|---|---|---|---|
-| 1 | Web security & encryption | B1P5 | **15** | 1 | 44 | Final (Questions/Answers set); Mock 24-25 Spring ×2; Final examples · Part II (Laptop specs) ×2; Mock 25-26 Fall ×2; Final 2020/2021 Summer; Final 2021/2022 Spring ×2; Final 2025/2026 Fall KSA ×2; Final examples · Part II (Premier League); Final 2021/2022 Summer; Final examples · Part II (Trips) |
-| 2 | Mobile apps: native / web / hybrid | B3P2 | **14** | 4 | 13 | Final (Questions/Answers set) ×2; Mock 2024 First Semester; Final 2021/2022 Summer KSA (Uber); Final 2021/2022 Summer KSA (Metric); Final paper 3 (Restaurant); Final paper 4 (Calories); Final paper 5 (Premier League); Mock 24-25 Spring; Mock 25-26 Fall; Final 2020/2021 Summer; Final 2021/2022 Spring; Final 2025/2026 Fall KSA; Part III workbook (Discount) |
-| 3 | Designing a cloud: OpenStack & AWS | B2P2 | **7** | 4 | 22 | Final (Questions/Answers set); Final examples · Part II (Laptop specs); Mock 24-25 Spring; Final 2025/2026 Fall KSA; Final 2021/2022 Spring; Final examples · Part II (Trips); Final 2020/2021 Summer |
-| 4 | Cloud models & virtualization | B2P1 | **4** | 5 | 19 | Mock 25-26 Fall; Final 2020/2021 Summer; Final 2021/2022 Summer; Final examples · Part II (Premier League) |
-| 5 | Mobile web & responsive design | B3P1 | **4** | 2 | 14 | Final 2020/2021 Summer; Final examples · Part II (Laptop specs); Final 2025/2026 Fall KSA; Final examples · Part II (Premier League) |
-| 6 | Web foundations & services | B1P1-P4 | **0** | 1 | 38 | — |
-| 7 | Practical: RESTful scenarios, JSON→XML, SOAP | Part III | **25** | 0 | 0 | Mock 2024 First Semester ×2; Final (Questions/Answers set) ×2; Final 2021/2022 Summer KSA (Uber); Final paper 3 (Restaurant); Final paper 4 (Calories); Final 2021/2022 Spring ×2; Final 2025/2026 Fall KSA ×2; Part III workbook (Discount); Final 2021/2022 Summer KSA (Metric); Final paper 5 (Premier League); Mock 25-26 Fall ×2; Mock 24-25 Spring ×2; Final 2021/2022 Summer; Final examples · Part II (Laptop specs); Final examples · Part II (Premier League); Final examples · Part II (Trips); Final 2020/2021 Summer ×3 |
+| 1 | Web security & encryption | B1P5 | **16** | 2 | 61 | Final (Questions/Answers set); Mock 24-25 Spring ×2; Final examples · Part II (Laptop specs) ×2; Mock 25-26 Fall ×2; Final 2020/2021 Summer; Final 2021/2022 Spring ×2; Final 2025/2026 Fall KSA ×2; Final examples · Part II (Premier League); Final 2021/2022 Summer; Final examples · Part II (Trips); Final Part 7 (Diffie–Hellman) |
+| 2 | Mobile apps: native / web / hybrid | B3P2 | **14** | 4 | 14 | Final (Questions/Answers set) ×2; Mock 2024 First Semester; Final 2021/2022 Summer KSA (Uber); Final 2021/2022 Summer KSA (Metric); Final paper 3 (Restaurant); Final paper 4 (Calories); Final paper 5 (Premier League); Mock 24-25 Spring; Mock 25-26 Fall; Final 2020/2021 Summer; Final 2021/2022 Spring; Final 2025/2026 Fall KSA; Part III workbook (Discount) |
+| 3 | Designing a cloud: OpenStack & AWS | B2P2 | **7** | 4 | 23 | Final (Questions/Answers set); Final examples · Part II (Laptop specs); Mock 24-25 Spring; Final 2025/2026 Fall KSA; Final 2021/2022 Spring; Final examples · Part II (Trips); Final 2020/2021 Summer |
+| 4 | Cloud models & virtualization | B2P1 | **4** | 5 | 20 | Mock 25-26 Fall; Final 2020/2021 Summer; Final 2021/2022 Summer; Final examples · Part II (Premier League) |
+| 5 | Mobile web & responsive design | B3P1 | **4** | 2 | 21 | Final 2020/2021 Summer; Final examples · Part II (Laptop specs); Final 2025/2026 Fall KSA; Final examples · Part II (Premier League) |
+| 6 | Web foundations & services | B1P1-P4 | **0** | 1 | 85 | — |
+| 7 | Practical: RESTful scenarios, JSON→XML, SOAP | Part III | **26** | 0 | 0 | Mock 2024 First Semester ×2; Final (Questions/Answers set) ×2; Final 2021/2022 Summer KSA (Uber); Final paper 3 (Restaurant); Final paper 4 (Calories); Final 2021/2022 Spring ×2; Final 2025/2026 Fall KSA ×2; Part III workbook (Discount); Final 2021/2022 Summer KSA (Metric); Final paper 5 (Premier League); Mock 25-26 Fall ×2; Mock 24-25 Spring ×2; Final 2021/2022 Summer; Final examples · Part II (Laptop specs); Final examples · Part II (Premier League); Final examples · Part II (Trips); Final Part 6 (Calories XML); Final 2020/2021 Summer ×3 |
 
 ## 2. Section order inside each chapter (by non-choice count; ties keep reading order)
 
@@ -31,7 +31,7 @@ Ties are broken by the number of Theory-Review essay questions on the topic.
 | التحقق من الهوية · Authentication | 4 |
 | الشهادات الرقمية · Certificates & CA | 2 |
 | المفتاح المتماثل وغير المتماثل · Symmetric vs asymmetric | 2 |
-| ديفي هيلمان · Diffie–Hellman | 1 |
+| ديفي هيلمان · Diffie–Hellman | 2 |
 | مثلث الأمن · CIA triad | 1 |
 | أصناف التهديدات · Threat classes | 0 |
 | الشفرات الكلاسيكية · Substitution & Caesar | 0 |
@@ -82,7 +82,9 @@ Ties are broken by the number of Theory-Review essay questions on the topic.
 | المعايير المفتوحة · Open standards | 0 |
 | طرق HTTP والمنافذ · HTTP methods & ports | 0 |
 | نمط MVC · Model–View–Controller | 0 |
+| معمارية SOA و WSDL · Service-oriented architecture | 0 |
 | SOAP مقابل REST | 0 |
+| قواعد XML · XML rules | 0 |
 | JSON الصحيح · Valid JSON | 0 |
 
 **Practical: RESTful scenarios, JSON→XML, SOAP**
@@ -93,7 +95,7 @@ Ties are broken by the number of Theory-Review essay questions on the topic.
 | القالب الثابت · The Part III template | 12 |
 | بنك إجابات Task 4 · Task 4 answer bank | 13 |
 | النمط A: بحث وضرب · Pattern A — lookup & multiply | 8 |
-| تحويل JSON إلى XML · JSON → XML | 10 |
+| تحويل JSON إلى XML · JSON → XML | 11 |
 | النمط C: تجميع · Pattern C — aggregate | 2 |
 | النمط B: إضافة للملف · Pattern B — append to file | 1 |
 | بدون ملف: Weight converter | 1 |
@@ -113,12 +115,13 @@ Ties are broken by the number of Theory-Review essay questions on the topic.
 | `essay-basic-steps` | 2 | Mock 24-25 Spring (PII) — “Demonstrate the steps of basic authentication applied when user attempts to access a restricted URI. [5]”<br>Final examples · Part II (Laptop specs) (PII) — “Demonstrate the steps of basic authentication applied when user attempts to access a restricted URI. [5]” | Client requests the restricted URI. Server replies 401 Unauthorized. User enters username and password. Client resends with the Base64 credentials in the header. Server checks them: access granted, or 401 again. |
 | `essay-ca-steps` | 2 | Mock 24-25 Spring (PII) — “Demonstrate the steps required to obtain a certificate for a web server signed by a Certificate Authority (CA).”<br>Mock 25-26 Fall (PII) — “Demonstrate the steps required to obtain a certificate for a web server signed by a Certificate Authority (CA). [10]” | Generate a key pair (private + public). Create a CSR (public key + company/domain details). Submit the CSR to a CA. The CA verifies your identity / domain. The CA signs and issues the certificate. Install it on the server and enable HTTPS. |
 | `essay-basic-digest` | 1 | Final (Questions/Answers set) (PII) — “Discuss Basic authentication and Digest authentication. Identify which method uses the MD5 hash function and briefly explain why it is more secure than the other. [10]” | Basic: username:password in Base64 in the header; easy to decode. Digest: server sends a nonce; client sends an MD5 hash of the credentials + nonce. Digest uses MD5 and is more secure: the password never travels, the nonce stops replay. |
-| `essay-caesar-dh` ⚠ | 1 | Mock 25-26 Fall (PII) — “Show the equations and steps applied by both sender and receivers for encrypting messages written in Unicode characters using Caesar encryption. The encryption should use a key generated by Diffie–Hellman algorithm with sender's secret key 3, shared plaintext 2, receiver's secret key 5. Hint: the number of Unicode characters is 144697. [10]” | Both sides compute the same key K with Diffie–Hellman (secrets 3 and 5, shared value 2). Sender: c = (p + K) mod 144697. Receiver: p = (c − K) mod 144697. 144697 = number of Unicode characters (not 26). |
+| `essay-caesar-dh` ⚠ | 1 | Mock 25-26 Fall (PII) — “Show the equations and steps applied by both sender and receivers for encrypting messages written in Unicode characters using Caesar encryption. The encryption should use a key generated by Diffie–Hellman algorithm with sender's secret key 3, shared plaintext 2, receiver's secret key 5. Hint: the number of Unicode characters is 144697. [10]” | Diffie–Hellman: x = 2, a = 3, b = 5. Sender sends A = 2^3 = 8. Receiver sends B = 2^5 = 32. Same key: sender K = 32^3 = 32768, receiver K = 8^5 = 32768. Sender encrypts: c = (p + 32768) mod 144697. Receiver decrypts: p = (c − 32768) mod 144697. Example, letter A (p = 65): c = 32833, then p = 65. |
 | `essay-pk-ds` | 1 | Final 2025/2026 Fall KSA (PII) — “Explain the keys used in public key encryption method. Discuss how digital signature is achieved using public key system. [5]” | Two related keys: public encrypts, private decrypts (or vice versa). Signature: sender encrypts with the private key; anyone decrypts with the public key. This proves who wrote it, like a written signature. |
 | `essay-digest-steps` | 1 | Final 2021/2022 Spring (PII) — “Demonstrate the steps for digest authentication. [10]” | Client requests a restricted resource; server replies 'unauthorised' + a nonce. Client sends the user name + MD5 hash of the credentials and nonce. Server computes the same hash with its nonce and compares. Match: access granted; no match: denied. The password never travels. |
 | `essay-sym-confidentiality` | 1 | Final 2021/2022 Summer (PII) — “Demonstrate the steps that should occur at sender and receiver to preserve the confidentiality of a message sent from Omar to Ahmed using the symmetric key method. [10]” | Sender: plaintext + encryption algorithm + shared secret key → ciphertext. Receiver: ciphertext + decryption algorithm + the same key → plaintext. |
 | `essay-sym-vs-asym` | 1 | Final examples · Part II (Laptop specs) (PII) — “Compare between two different methods of key encryption regarding their process and disadvantages. [5]” | Symmetric: one key encrypts and decrypts; disadvantage: hard to exchange the key. Asymmetric: two related keys (one encrypts, the other decrypts); disadvantage: more time and processing. |
 | `essay-cia` | 1 | Final examples · Part II (Trips) (PII) — “According to Stallings (2014) … these three objectives form the CIA triad. Discuss C – I – A in CIA triad. [8]” | Confidentiality: data confidentiality + privacy. Integrity: data integrity + system integrity. Availability: systems work promptly; service not denied to authorised users. |
+| `essay-dh-numbers` | 1 | Final Part 7 (Diffie–Hellman) (P) — “Apply Diffie–Hellman key exchange: the sender's secret key is a = 3, the receiver's secret key is b = 4 and the message to be exchanged is 7. Generate the secret common key and check that it is the same on both sides.” | Shared value x = 7, sender secret a = 3, receiver secret b = 4. Sender sends x^a = 7^3 = 343. Receiver sends x^b = 7^4 = 2401. Sender computes 2401^3 = 13,841,287,201. Receiver computes 343^4 = 13,841,287,201. Both sides have the same key. |
 
 ### Mobile apps: native / web / hybrid
 
@@ -156,8 +159,8 @@ Ties are broken by the number of Theory-Review essay questions on the topic.
 
 | Key | × | Variants | Master answer |
 |---|---|---|---|
+| `json-to-xml` | 9 | Final (Questions/Answers set) (PIII) — “Provide the XML representation of the Premier League JSON. [8]”<br>Mock 24-25 Spring (PII) — “Provide the XML representation of the employees JSON. [10]”<br>Mock 25-26 Fall (PII) — “Provide the XML representation of the employees JSON. [10]”<br>Final 2021/2022 Summer (PII) — “Provide the XML representation of the cars JSON (Nissan / Ford). [10]”<br>Final 2025/2026 Fall KSA (PIII) — “Provide the XML representation of the Premier League JSON. [8]”<br>Final examples · Part II (Laptop specs) (PII) — “Provide the XML representation of the Laptop specs JSON. [10]”<br>Final examples · Part II (Premier League) (PII) — “Provide the XML representation of the Premier League JSON. [10]”<br>Final examples · Part II (Trips) (PII) — “Convert the Trips JSON into well-formed XML. [10]”<br>Final Part 6 (Calories XML) (P) — “Convert the Calories JSON file into a well-formed XML document.” | One root element (named after the array). One element per array item; one child element per field. No spaces in element names: Premier League → PremierLeague. |
 | `scenario-a` | 8 | Mock 2024 First Semester (PIII) — “Money2Home (SAR2Any.json)”<br>Final (Questions/Answers set) (PIII) — “TravelFare (FareRates.json)”<br>Final 2021/2022 Summer KSA (Uber) (PIII) — “Uber (riders.json)”<br>Final paper 3 (Restaurant) (PIII) — “Restaurant (food.json)”<br>Final paper 4 (Calories) (PIII) — “Calories (Calories.json)”<br>Final 2021/2022 Spring (PIII) — “Electricity cost (electricity.json)”<br>Final 2025/2026 Fall KSA (PIII) — “Hydration tracker (Hydration.json)”<br>Part III workbook (Discount) (PIII) — “Discount / TAAD (customer.json)” | Part III RESTful scenario, Pattern A — lookup & multiply (Tasks 1–3). |
-| `json-to-xml` | 8 | Final (Questions/Answers set) (PIII) — “Provide the XML representation of the Premier League JSON. [8]”<br>Mock 24-25 Spring (PII) — “Provide the XML representation of the employees JSON. [10]”<br>Mock 25-26 Fall (PII) — “Provide the XML representation of the employees JSON. [10]”<br>Final 2021/2022 Summer (PII) — “Provide the XML representation of the cars JSON (Nissan / Ford). [10]”<br>Final 2025/2026 Fall KSA (PIII) — “Provide the XML representation of the Premier League JSON. [8]”<br>Final examples · Part II (Laptop specs) (PII) — “Provide the XML representation of the Laptop specs JSON. [10]”<br>Final examples · Part II (Premier League) (PII) — “Provide the XML representation of the Premier League JSON. [10]”<br>Final examples · Part II (Trips) (PII) — “Convert the Trips JSON into well-formed XML. [10]” | One root element (named after the array). One element per array item; one child element per field. No spaces in element names: Premier League → PremierLeague. |
 | `scenario-c` | 2 | Final paper 5 (Premier League) (PIII) — “Premier League points (results.json)”<br>Mock 25-26 Fall (PIII) — “GPA calculator (course files)” | Part III RESTful scenario, Pattern C — aggregate (Tasks 1–3). |
 | `to-json` | 2 | Final 2020/2021 Summer (PII) — “Provide a JSON object corresponding to the bookstore XML description. [10]”<br>Final 2021/2022 Spring (PII) — “Provide the JSON representation of the Trips data, considering '_' as a composition relationship. [10]” | Root → object; repeated element → array. Attribute (category="…") → normal pair. Trip_driver_name → "driver": { "name": … }. |
 | `scenario-b` | 1 | Final 2021/2022 Summer KSA (Metric) (PIII) — “Metric converter + transactions.json” | Part III RESTful scenario, Pattern B — append to file (Tasks 1–3). |
@@ -173,7 +176,7 @@ Ties are broken by the number of Theory-Review essay questions on the topic.
 | Part III template (every scenario) | 12 |
 | Task 4 angles | 13 |
 | Pattern A — lookup & multiply | 8 |
-| JSON → XML | 8 |
+| JSON → XML | 9 |
 | Pattern C — aggregate | 2 |
 | Pattern B — append to file | 1 |
 | No-file converter | 1 |

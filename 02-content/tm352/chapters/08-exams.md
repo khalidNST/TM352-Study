@@ -14,12 +14,12 @@ exams: true
 
 هذا الملف للتدريب بعد ما تخلص المذاكرة. فيه جزئين:
 
-1. **كل أسئلة الخيارات** (صح/خطأ و MCQ) من الاختبارات السابقة، مقسمة حسب كل اختبار زي ما جات. اختر وضغط Submit وتشوف الجواب والسبب.
+1. **كل أسئلة الخيارات** (صح/خطأ و MCQ) من الاختبارات السابقة، مقسمة حسب كل اختبار زي ما جات. اختر وضغط Submit وتشوف الجواب والسبب. وفي آخرها ملف الـ MCQ كامل (69 سؤال).
 2. **أهم الأسئلة النظرية** بنفس صيغة الاختبار، وكل جواب نقاط إنجليزية قصيرة وسهلة تكتبها في ورقة الإجابة وتجيب الدرجة.
 
 كل سؤال فيه زر «انشرح في» يوديك للقسم اللي يشرحه لو نسيت الفكرة.
 
-## كل أسئلة الخيارات · All choice questions {#x-choices src="True & False compilation; Final Q/A; Mocks"}
+## كل أسئلة الخيارات · All choice questions {#x-choices src="True & False compilation; MCQ compilation; Final Q/A; Mocks"}
 
 ::: allchoices
 :::
@@ -181,10 +181,20 @@ exams: true
 :::
 
 ::: exam Mock 25-26 fig=dh @s-dh | Show the steps to encrypt Unicode messages with Caesar using a key made by Diffie–Hellman (secrets 3 and 5, shared value 2; 144697 Unicode characters).
-- Both sides use Diffie–Hellman to agree the same secret key K without sending it.
+- Diffie–Hellman with x = 2: sender sends 2^3 = 8, receiver sends 2^5 = 32.
+- Same key: sender 32^3 = 32768, receiver 8^5 = 32768. K is never sent.
 - Sender encrypts each character: c = (p + K) mod 144697.
 - Receiver decrypts: p = (c − K) mod 144697.
 - The modulus is 144697 (all Unicode characters), not 26.
+- Example, letter A (p = 65): c = 65 + 32768 = 32833, and back p = 32833 − 32768 = 65.
+:::
+
+::: exam Final Part 7 @s-dh | Apply Diffie–Hellman with sender secret a = 3, receiver secret b = 4 and value 7. Generate the common key and show it is the same on both sides.
+- Sender sends 7^3 = 343.
+- Receiver sends 7^4 = 2401.
+- Sender computes 2401^3 = 13,841,287,201.
+- Receiver computes 343^4 = 13,841,287,201.
+- Both sides have the same key.
 :::
 
 ### من المراجعة · From the theory review {#x-theory-review}
