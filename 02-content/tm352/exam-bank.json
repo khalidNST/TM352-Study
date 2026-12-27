@@ -14,7 +14,9 @@
   "X1",
   "X2",
   "FQA",
-  "FM"
+  "FM",
+  "TF2",
+  "MCQ"
  ],
  "exams": {
   "F21S": {
@@ -112,6 +114,22 @@
   "TP": {
    "name": "Part III workbook (Discount)",
    "file": "TM352 PART (1).docx"
+  },
+  "MCQ": {
+   "name": "MCQ compilation (69 questions)",
+   "file": "TM352 - Final - MCQ - Answers.pdf"
+  },
+  "TF2": {
+   "name": "True & False, updated file (new questions)",
+   "file": "TM352 - Final - True and False.pdf"
+  },
+  "P6": {
+   "name": "Final Part 6 (Calories XML)",
+   "file": "TM352 - Final - Part 6 - Answer.pdf"
+  },
+  "P7": {
+   "name": "Final Part 7 (Diffie–Hellman)",
+   "file": "TM352 - Final - Part 7 - Answer.pdf"
   }
  },
  "topics": {
@@ -227,6 +245,19 @@
       "Information process"
      ],
      "a": "Decryption"
+    },
+    {
+     "exam": "MCQ",
+     "part": "54",
+     "type": "mcq",
+     "q": "Which of the following is the process of converting cipher text into readable form?",
+     "options": [
+      "Encryption",
+      "Cipher process",
+      "Decryption",
+      "Text process"
+     ],
+     "a": "Decryption"
     }
    ]
   },
@@ -267,6 +298,13 @@
      "part": "I",
      "q": "Caesar cipher is an example of Substitution cipher",
      "a": true
+    },
+    {
+     "exam": "TF2",
+     "part": "26",
+     "type": "tf",
+     "q": "Caesar cipher is an example of stream cipher",
+     "a": false
     }
    ],
    "explainedAt": "s-classic"
@@ -549,6 +587,19 @@
       "Hash functions"
      ],
      "a": "Asymmetric key methods"
+    },
+    {
+     "exam": "MCQ",
+     "part": "55",
+     "type": "mcq",
+     "q": "Which encryption method involves using two related keys, produced in pairs, where one key is used to encrypt a message and the other key is used to decrypt it?",
+     "options": [
+      "Symmetric key methods",
+      "Asymmetric key methods",
+      "Diffie-Hellman methods",
+      "Hash functions"
+     ],
+     "a": "Asymmetric key methods"
     }
    ],
    "explainedAt": "s-keys"
@@ -597,6 +648,20 @@
      "part": "I",
      "q": "To verify a digital signature, we need the Sender’s Private key.",
      "a": false
+    },
+    {
+     "exam": "TF2",
+     "part": "31",
+     "type": "tf",
+     "q": "Asymmetric key cryptography is used to achieve digital signature",
+     "a": true
+    },
+    {
+     "exam": "TF2",
+     "part": "34",
+     "type": "tf",
+     "q": "To verify a digital signature, we need the sender's public key",
+     "a": true
     }
    ],
    "explainedAt": "s-hash"
@@ -620,6 +685,13 @@
      "part": "I",
      "q": "In Message Hashing technique, the hash function is chosen so that any change to the original message will result in a different hash value.",
      "a": true
+    },
+    {
+     "exam": "TF2",
+     "part": "37",
+     "type": "tf",
+     "q": "In Message Hashing technique, the hash function is chosen so that any minor change to the original message will not result in a different hash value",
+     "a": false
     }
    ],
    "explainedAt": "s-hash"
@@ -644,6 +716,19 @@
       "Secure Sockets Layer (SSL)"
      ],
      "a": "Digest authentication"
+    },
+    {
+     "exam": "MCQ",
+     "part": "60",
+     "type": "mcq",
+     "q": "Which of the following authentication methods relies on using the MD5 hash function to securely handle user credentials?",
+     "options": [
+      "Basic authentication",
+      "Digest authentication",
+      "Client certificates",
+      "Secure Sockets Layer (SSL)"
+     ],
+     "a": "Digest authentication"
     }
    ],
    "explainedAt": "s-auth"
@@ -659,6 +744,19 @@
     {
      "exam": "FQA",
      "part": "I",
+     "type": "mcq",
+     "q": "In a hybrid encryption system, which method is typically used first for efficient message encryption before being paired with a public key system?",
+     "options": [
+      "Symmetric key method",
+      "Digest authentication",
+      "Basic authentication",
+      "SSL"
+     ],
+     "a": "Symmetric key method"
+    },
+    {
+     "exam": "MCQ",
+     "part": "56",
      "type": "mcq",
      "q": "In a hybrid encryption system, which method is typically used first for efficient message encryption before being paired with a public key system?",
      "options": [
@@ -746,12 +844,13 @@
    "topic": "security",
    "type": "essay",
    "master": [
-    "Both sides compute the same key K with Diffie–Hellman (secrets 3 and 5, shared value 2).",
-    "Sender: c = (p + K) mod 144697.",
-    "Receiver: p = (c − K) mod 144697.",
-    "144697 = number of Unicode characters (not 26)."
+    "Diffie–Hellman: x = 2, a = 3, b = 5. Sender sends A = 2^3 = 8. Receiver sends B = 2^5 = 32.",
+    "Same key: sender K = 32^3 = 32768, receiver K = 8^5 = 32768.",
+    "Sender encrypts: c = (p + 32768) mod 144697.",
+    "Receiver decrypts: p = (c − 32768) mod 144697.",
+    "Example, letter A (p = 65): c = 32833, then p = 65."
    ],
-   "fix": "الحل المنشور يستخدم mod 26، لكن السؤال يقول عدد حروف Unicode = 144697، فلازم mod 144697. والحل ما حسب الأرقام أصلاً. معادلة Diffie–Hellman الحسابية مو موجودة في أي ملف من المصادر، فما نقدر نحسب K هنا بدون اختراع.",
+   "fix": "أول نسخة من الحل استخدمت mod 26 وما حسبت المفتاح. النسخة الأحدث (Part 10) صححتها: mod 144697، والمفتاح K = 32768.",
    "variants": [
     {
      "exam": "M2526",
@@ -806,6 +905,19 @@
       "Transport Layer"
      ],
      "a": "Transport Layer"
+    },
+    {
+     "exam": "MCQ",
+     "part": "4",
+     "type": "mcq",
+     "q": "Which of the following protocols related to transport layer of OSI model",
+     "options": [
+      "HTTP, SMTP",
+      "IP, ICMP",
+      "TCP, UDP",
+      "PPP, FTP"
+     ],
+     "a": "TCP, UDP"
     }
    ]
   },
@@ -830,6 +942,19 @@
       "SOAP header"
      ],
      "a": "SOAP node"
+    },
+    {
+     "exam": "MCQ",
+     "part": "21",
+     "type": "mcq",
+     "q": "Any Software agent that send and receive SOAP messages is called",
+     "options": [
+      "SOAP Node",
+      "SOAP Envelope",
+      "SOAP RPC",
+      "SOAP header"
+     ],
+     "a": "SOAP Node"
     }
    ]
   },
@@ -900,6 +1025,32 @@
      "part": "I",
      "q": "In a SOAP web service the request is transported as URI",
      "a": false
+    },
+    {
+     "exam": "MCQ",
+     "part": "22",
+     "type": "mcq",
+     "q": "SOAP uses ___________ for request and response messages",
+     "options": [
+      "HTTP",
+      "URL",
+      "URI",
+      "XML"
+     ],
+     "a": "XML"
+    },
+    {
+     "exam": "MCQ",
+     "part": "23",
+     "type": "mcq",
+     "q": "SOAP messages contain",
+     "options": [
+      "HTTP Request",
+      "XML document",
+      "HTTP Response",
+      "URI"
+     ],
+     "a": "XML document"
     }
    ],
    "explainedAt": "wb-soap"
@@ -938,6 +1089,45 @@
      "q": "When using REST web services, requests are sent as",
      "options": [
       "Html",
+      "XML",
+      "JSON",
+      "None of the choices"
+     ],
+     "a": "None of the choices"
+    },
+    {
+     "exam": "MCQ",
+     "part": "27",
+     "type": "mcq",
+     "q": "In a RESTful web service the request is transported as ___________",
+     "options": [
+      "XML",
+      "HTML",
+      "JSON",
+      "URI"
+     ],
+     "a": "URI"
+    },
+    {
+     "exam": "MCQ",
+     "part": "28",
+     "type": "mcq",
+     "q": "In a RESTful web service the request is transferred as ___________",
+     "options": [
+      "HTTP",
+      "URL",
+      "URI",
+      "XML"
+     ],
+     "a": "URI"
+    },
+    {
+     "exam": "MCQ",
+     "part": "29",
+     "type": "mcq",
+     "q": "When using REST web services, requests are sent as",
+     "options": [
+      "HTML",
       "XML",
       "JSON",
       "None of the choices"
@@ -1008,6 +1198,19 @@
      "part": "I",
      "q": "HEAD HTTP method used for modifying files on the server",
      "a": false
+    },
+    {
+     "exam": "MCQ",
+     "part": "10",
+     "type": "mcq",
+     "q": "Which HTTP method asks for the headers but not the body that would be returned by an identical GET method?",
+     "options": [
+      "POST",
+      "PUT",
+      "HEAD",
+      "DELETE"
+     ],
+     "a": "HEAD"
     }
    ],
    "explainedAt": "wb-http"
@@ -1079,6 +1282,32 @@
      "part": "I",
      "q": "TCP Port number distinguish between different applications running on any one computer in a network.",
      "a": true
+    },
+    {
+     "exam": "MCQ",
+     "part": "6",
+     "type": "mcq",
+     "q": "___________ distinguish between different applications running on any one computer in a network.",
+     "options": [
+      "TCP Protocol",
+      "TCP IP Protocol",
+      "TCP Port number",
+      "TCP FTP Protocol"
+     ],
+     "a": "TCP Port number"
+    },
+    {
+     "exam": "MCQ",
+     "part": "7",
+     "type": "mcq",
+     "q": "A computer in a TCP network distinguishes between different applications running on any computer. Which of the following ensures this?",
+     "options": [
+      "TCP Protocol",
+      "TCP Port number",
+      "TCP IP Protocol",
+      "TCP IP Port number"
+     ],
+     "a": "TCP Port number"
     }
    ],
    "explainedAt": "wb-http"
@@ -1161,6 +1390,19 @@
       "OSI"
      ],
      "a": "IETF"
+    },
+    {
+     "exam": "MCQ",
+     "part": "1",
+     "type": "mcq",
+     "q": "Which organization is an open standards body that publishes Requests for Comments (RFCs) for internet standards without formal membership requirements?",
+     "options": [
+      "W3C",
+      "NIST",
+      "IETF",
+      "OSI"
+     ],
+     "a": "IETF"
     }
    ],
    "explainedAt": "wb-standards"
@@ -1176,6 +1418,19 @@
     {
      "exam": "FQA",
      "part": "I",
+     "type": "mcq",
+     "q": "What do web services use to provide a standard means of interoperating between different software applications across a variety of platforms?",
+     "options": [
+      "Private networks",
+      "Open standards",
+      "Asymmetric keys",
+      "Single-page architectures"
+     ],
+     "a": "Open standards"
+    },
+    {
+     "exam": "MCQ",
+     "part": "15",
      "type": "mcq",
      "q": "What do web services use to provide a standard means of interoperating between different software applications across a variety of platforms?",
      "options": [
@@ -1249,6 +1504,19 @@
      "part": "I",
      "type": "mcq",
      "q": "In mobile application development, which type of app is capable of making full use of the device's hardware capabilities (such as GPS, microphones, and accelerometers) using languages like Objective-C, Swift, or Java?",
+     "options": [
+      "Web applications",
+      "Native applications",
+      "Hybrid applications",
+      "Single-page applications"
+     ],
+     "a": "Native applications"
+    },
+    {
+     "exam": "MCQ",
+     "part": "68",
+     "type": "mcq",
+     "q": "In mobile application development, which type of app is capable of making full use of the device’s hardware capabilities (such as GPS, microphones, and accelerometers) using languages like Objective-C, Swift, or Java?",
      "options": [
       "Web applications",
       "Native applications",
@@ -1450,6 +1718,19 @@
     {
      "exam": "FQA",
      "part": "I",
+     "type": "mcq",
+     "q": "In the OpenStack cloud architecture, what is the web-page-based dashboard interface called?",
+     "options": [
+      "Neutron",
+      "Compute",
+      "Horizon",
+      "Identity"
+     ],
+     "a": "Horizon"
+    },
+    {
+     "exam": "MCQ",
+     "part": "67",
      "type": "mcq",
      "q": "In the OpenStack cloud architecture, what is the web-page-based dashboard interface called?",
      "options": [
@@ -1773,6 +2054,19 @@
       "Identity as a Service (IDaaS)"
      ],
      "a": "Infrastructure as a Service (IaaS)"
+    },
+    {
+     "exam": "MCQ",
+     "part": "66",
+     "type": "mcq",
+     "q": "Which cloud service model allows the consumer to provision processing, storage, networks, and run arbitrary software, but the consumer does not manage the underlying physical infrastructure?",
+     "options": [
+      "Software as a Service (SaaS)",
+      "Platform as a Service (PaaS)",
+      "Infrastructure as a Service (IaaS)",
+      "Identity as a Service (IDaaS)"
+     ],
+     "a": "Infrastructure as a Service (IaaS)"
     }
    ],
    "explainedAt": "c-service"
@@ -1930,6 +2224,19 @@
     {
      "exam": "FQA",
      "part": "I",
+     "type": "mcq",
+     "q": "Which of the following is NOT one of the three principles of responsive web design?",
+     "options": [
+      "Fluid design",
+      "Flexible images",
+      "CSS media queries",
+      "Separate mobile site architecture"
+     ],
+     "a": "Separate mobile site architecture"
+    },
+    {
+     "exam": "MCQ",
+     "part": "69",
      "type": "mcq",
      "q": "Which of the following is NOT one of the three principles of responsive web design?",
      "options": [
@@ -2151,6 +2458,11 @@
      "exam": "X5",
      "part": "II",
      "q": "Convert the Trips JSON into well-formed XML. [10]"
+    },
+    {
+     "exam": "P6",
+     "part": "",
+     "q": "Convert the Calories JSON file into a well-formed XML document."
     }
    ],
    "explainedAt": "p-xml"
@@ -2261,6 +2573,19 @@
      "part": "I",
      "q": "alert() method is used to display a message in a dialog box using javascript.",
      "a": true
+    },
+    {
+     "exam": "MCQ",
+     "part": "52",
+     "type": "mcq",
+     "q": "Which method is used to display a message in a dialog box using JavaScript?",
+     "options": [
+      "alert()",
+      "prompt()",
+      "message()",
+      "console.log"
+     ],
+     "a": "alert()"
     }
    ],
    "explainedAt": "mw-spa"
@@ -2369,6 +2694,19 @@
     {
      "exam": "F20Su",
      "part": "I",
+     "type": "mcq",
+     "q": "Authenticating a client of a web server can be done by",
+     "options": [
+      "Digest authentication",
+      "Basic authentication",
+      "Client certificate",
+      "All of the choices"
+     ],
+     "a": "All of the choices"
+    },
+    {
+     "exam": "MCQ",
+     "part": "61",
      "type": "mcq",
      "q": "Authenticating a client of a web server can be done by",
      "options": [
@@ -2853,6 +3191,1118 @@
     }
    ],
    "explainedAt": "p-pathparam"
+  },
+  {
+   "key": "http-origin",
+   "topic": "web",
+   "type": "mcq",
+   "answer": "HTTP",
+   "master": "HTTP is the result of cooperation between the W3C and the IETF.",
+   "reason": "الـ HTTP طلع من تعاون المنظمتين W3C و IETF.",
+   "variants": [
+    {
+     "exam": "MCQ",
+     "part": "2",
+     "type": "mcq",
+     "q": "___________ is a result of cooperation between W3C and IETF open standards organizations",
+     "options": [
+      "TCP",
+      "IPS",
+      "HTTP",
+      "URL"
+     ],
+     "a": "HTTP"
+    }
+   ],
+   "explainedAt": "wb-standards"
+  },
+  {
+   "key": "osi-network",
+   "topic": "web",
+   "type": "mcq",
+   "answer": "IP, ICMP",
+   "master": "Network layer (OSI): IP and ICMP. Transport layer: TCP and UDP.",
+   "reason": "الـ IP والـ ICMP في طبقة الشبكة، والـ TCP والـ UDP في طبقة النقل.",
+   "variants": [
+    {
+     "exam": "MCQ",
+     "part": "3",
+     "type": "mcq",
+     "q": "Which of the following protocols related to network layer of OSI model",
+     "options": [
+      "TCP, UDP",
+      "HTTP, SMTP",
+      "IP, ICMP",
+      "PPP, FTP"
+     ],
+     "a": "IP, ICMP"
+    }
+   ],
+   "explainedAt": "wb-layers"
+  },
+  {
+   "key": "tcp-reliable",
+   "topic": "web",
+   "type": "mcq",
+   "answer": "TCP",
+   "master": "TCP delivers data reliably and in order. UDP guarantees neither.",
+   "reason": "الـ TCP يضمن الوصول والترتيب، والـ UDP ما يضمنهم.",
+   "variants": [
+    {
+     "exam": "MCQ",
+     "part": "5",
+     "type": "mcq",
+     "q": "Which protocol is responsible for reliably delivering data in order between two endpoints on the internet?",
+     "options": [
+      "UDP",
+      "FTP",
+      "TCP",
+      "IP"
+     ],
+     "a": "TCP"
+    }
+   ],
+   "explainedAt": "wb-layers"
+  },
+  {
+   "key": "packet-loss",
+   "topic": "web",
+   "type": "mcq",
+   "answer": "Packet loss",
+   "master": "Packet loss: one or more packets do not arrive, because of congestion or faulty hardware.",
+   "reason": "حزم البيانات ما وصلت بسبب زحمة الشبكة أو عطل في الأجهزة، وهذا اسمه Packet loss.",
+   "variants": [
+    {
+     "exam": "MCQ",
+     "part": "8",
+     "type": "mcq",
+     "q": "What occurs when one or more data packets fail to reach their intended destination due to network congestion or faulty hardware?",
+     "options": [
+      "Spoofing",
+      "Packet loss",
+      "Digest authentication",
+      "Encapsulation"
+     ],
+     "a": "Packet loss"
+    }
+   ],
+   "explainedAt": "wb-layers"
+  },
+  {
+   "key": "status-200",
+   "topic": "web",
+   "type": "mcq",
+   "answer": "OK (standard response for a successful message)",
+   "master": "Status code 200 means OK: the request succeeded.",
+   "reason": "200 نجاح، و400 طلب غلط، و500 خطأ في السيرفر، و301 الصفحة انتقلت.",
+   "variants": [
+    {
+     "exam": "MCQ",
+     "part": "9",
+     "type": "mcq",
+     "q": "In the HTTP protocol, what does the status code “200” signify?",
+     "options": [
+      "Bad request",
+      "OK (standard response for a successful message)",
+      "Internal server error",
+      "Moved permanently"
+     ],
+     "a": "OK (standard response for a successful message)"
+    }
+   ],
+   "explainedAt": "wb-http"
+  },
+  {
+   "key": "post-method",
+   "topic": "web",
+   "type": "mcq",
+   "answer": "post",
+   "master": "POST submits data to the server. GET asks for data.",
+   "reason": "الـ POST يرسل البيانات للسيرفر، والـ GET يجيبها. و submit و upload و INSERT مو طرق HTTP.",
+   "variants": [
+    {
+     "exam": "MCQ",
+     "part": "11",
+     "type": "mcq",
+     "q": "HTTP method of submitting data to server",
+     "options": [
+      "post",
+      "submit",
+      "upload",
+      "put"
+     ],
+     "a": "post"
+    },
+    {
+     "exam": "MCQ",
+     "part": "12",
+     "type": "mcq",
+     "q": "Which of the following HTTP method submits data to the server",
+     "options": [
+      "POST",
+      "GET",
+      "PUT",
+      "INSERT"
+     ],
+     "a": "POST"
+    }
+   ],
+   "explainedAt": "wb-http"
+  },
+  {
+   "key": "html-in-http",
+   "topic": "web",
+   "type": "mcq",
+   "answer": "HTTP",
+   "master": "The HTML page is carried in the body of an HTTP message.",
+   "reason": "صفحة الـ HTML ترجع داخل جسم رسالة HTTP.",
+   "variants": [
+    {
+     "exam": "MCQ",
+     "part": "13",
+     "type": "mcq",
+     "q": "HTML page is transmitted as part of ___________ message body",
+     "options": [
+      "TCP",
+      "IPS",
+      "HTTP",
+      "UDP"
+     ],
+     "a": "HTTP"
+    }
+   ],
+   "explainedAt": "wb-http"
+  },
+  {
+   "key": "monolithic",
+   "topic": "web",
+   "type": "mcq",
+   "answer": "Monolithic single-tier",
+   "master": "Monolithic single-tier is not distributed: everything is in one place. Client-server, peer-to-peer and microservices are distributed.",
+   "reason": "الـ Monolithic كل شي فيه بمكان واحد، فهو مو موزّع.",
+   "variants": [
+    {
+     "exam": "MCQ",
+     "part": "14",
+     "type": "mcq",
+     "q": "Which of the following is not typically considered a distributed architecture pattern used for web services?",
+     "options": [
+      "Client-server",
+      "Peer-to-peer",
+      "Monolithic single-tier",
+      "Microservices"
+     ],
+     "a": "Monolithic single-tier"
+    }
+   ],
+   "explainedAt": "wb-soa"
+  },
+  {
+   "key": "soa-directory",
+   "topic": "web",
+   "type": "mcq",
+   "answer": "The Directory (or registry)",
+   "master": "The directory (registry) holds the details of the available web services; the requester searches it.",
+   "reason": "مقدم الخدمة ينشر تفاصيلها في الـ Directory، والطالب يبحث فيه.",
+   "variants": [
+    {
+     "exam": "MCQ",
+     "part": "16",
+     "type": "mcq",
+     "q": "In a Service-Oriented Architecture (SOA), which component holds the details of available web services and allows a requester to find them?",
+     "options": [
+      "The Requester",
+      "The Web Service",
+      "The Directory (or registry)",
+      "The Network transport layer"
+     ],
+     "a": "The Directory (or registry)"
+    }
+   ],
+   "explainedAt": "wb-soa"
+  },
+  {
+   "key": "ws-transport",
+   "topic": "web",
+   "type": "mcq",
+   "answer": "HTTP, SMTP",
+   "master": "In the web service architecture, the network transport layer uses HTTP, SMTP and FTP. This is not the OSI transport layer.",
+   "reason": "السؤال عن معمارية خدمات الويب مو OSI، فالجواب HTTP و SMTP.",
+   "variants": [
+    {
+     "exam": "MCQ",
+     "part": "17",
+     "type": "mcq",
+     "q": "Which of the following protocols related to network transport layer of the web service architecture",
+     "options": [
+      "TCP, UDP",
+      "HTTP, SMTP",
+      "IP, ICMP",
+      "PPP, FTP"
+     ],
+     "a": "HTTP, SMTP"
+    }
+   ],
+   "explainedAt": "wb-soa"
+  },
+  {
+   "key": "wsdl",
+   "topic": "web",
+   "type": "mcq",
+   "answer": "WSDL",
+   "master": "WSDL (Web Services Description Language) describes the web service and its contract.",
+   "reason": "وصف الخدمة أو عقدها (contract) ينكتب بـ WSDL.",
+   "variants": [
+    {
+     "exam": "MCQ",
+     "part": "18",
+     "type": "mcq",
+     "q": "Data transmitted at Service description layer in SOA is written in",
+     "options": [
+      "HTML",
+      "WSDL",
+      "UDDI",
+      "None of the above"
+     ],
+     "a": "WSDL"
+    },
+    {
+     "exam": "MCQ",
+     "part": "19",
+     "type": "mcq",
+     "q": "A web service contract is described using ___________",
+     "options": [
+      "Web Services Description",
+      "Web Services Description Language",
+      "All of the above",
+      "None of the above"
+     ],
+     "a": "Web Services Description Language"
+    }
+   ],
+   "explainedAt": "wb-soa"
+  },
+  {
+   "key": "soap-parts",
+   "topic": "web",
+   "type": "mcq",
+   "answer": "header",
+   "master": "A SOAP message has an envelope, a header and a body.",
+   "reason": "من بين الخيارات، header هو الوحيد اللي من عناصر رسالة SOAP.",
+   "variants": [
+    {
+     "exam": "MCQ",
+     "part": "20",
+     "type": "mcq",
+     "q": "An essential element of SOAP Messages to sell products via web service",
+     "options": [
+      "header",
+      "convert",
+      "product",
+      "All other choices"
+     ],
+     "a": "header"
+    }
+   ],
+   "explainedAt": "wb-soap"
+  },
+  {
+   "key": "webparam",
+   "topic": "web",
+   "type": "mcq",
+   "answer": "@WebParam",
+   "master": "@WebParam marks a parameter of a SOAP operation. @PathParam, @FormParam and @QueryParam belong to REST.",
+   "reason": "الـ `@WebParam` حق SOAP، والثلاثة الباقية حق REST.",
+   "variants": [
+    {
+     "exam": "MCQ",
+     "part": "24",
+     "type": "mcq",
+     "q": "Which annotation indicates that the operation receives a parameter from a client in a SOAP web service?",
+     "options": [
+      "@PathParam",
+      "@WebParam",
+      "@FormParam",
+      "@QueryParam"
+     ],
+     "a": "@WebParam"
+    }
+   ],
+   "explainedAt": "wb-soap"
+  },
+  {
+   "key": "rest-methods",
+   "topic": "web",
+   "type": "mcq",
+   "answer": "Relying on standard HTTP methods (GET, POST, PUT, DELETE) to manipulate resources",
+   "master": "REST uses the standard HTTP methods (GET, POST, PUT, DELETE) to work with resources.",
+   "reason": "الـ REST يعتمد على طرق HTTP العادية للتعامل مع الموارد.",
+   "variants": [
+    {
+     "exam": "MCQ",
+     "part": "25",
+     "type": "mcq",
+     "q": "In the context of web architecture, a RESTful web service is characterized by:",
+     "options": [
+      "Always using SOAP envelope for message structure",
+      "Using stateful server-side sessions to track client state",
+      "Relying on standard HTTP methods (GET, POST, PUT, DELETE) to manipulate resources",
+      "Embedding all logic in the client without server interaction"
+     ],
+     "a": "Relying on standard HTTP methods (GET, POST, PUT, DELETE) to manipulate resources"
+    }
+   ],
+   "explainedAt": "wb-rest"
+  },
+  {
+   "key": "rest-http",
+   "topic": "web",
+   "type": "mcq",
+   "answer": "HTTP",
+   "master": "RESTful web services communicate over HTTP.",
+   "reason": "الـ REST يشتغل على HTTP مباشرة.",
+   "variants": [
+    {
+     "exam": "MCQ",
+     "part": "26",
+     "type": "mcq",
+     "q": "Which of the following protocol is used by RESTful web services as a medium of communication between client and server?",
+     "options": [
+      "FTP",
+      "DNS",
+      "HTTP",
+      "SMTP"
+     ],
+     "a": "HTTP"
+    }
+   ],
+   "explainedAt": "wb-rest"
+  },
+  {
+   "key": "rest-stateless",
+   "topic": "web",
+   "type": "mcq",
+   "answer": "No information can be stored on the server",
+   "master": "Stateless: the server stores no information about the client; each request carries everything needed.",
+   "reason": "السيرفر ما يخزّن شي عن العميل، وكل طلب يحمل معلوماته كاملة.",
+   "variants": [
+    {
+     "exam": "MCQ",
+     "part": "30",
+     "type": "mcq",
+     "q": "REST web services are described as stateless, meaning:",
+     "options": [
+      "Some information can be stored on the server",
+      "No information can be stored on the server",
+      "REST has no operations",
+      "REST cannot be a web service"
+     ],
+     "a": "No information can be stored on the server"
+    }
+   ],
+   "explainedAt": "wb-rest"
+  },
+  {
+   "key": "rest-modify",
+   "topic": "web",
+   "type": "mcq",
+   "answer": "POST",
+   "master": "By the answer key: POST modifies a resource using the data in the body, PUT creates it or sets its state, DELETE removes it.",
+   "reason": "حسب مفتاح الإجابة: POST يعدّل، و PUT ينشئ أو يحدد الحالة، و DELETE يحذف.",
+   "variants": [
+    {
+     "exam": "MCQ",
+     "part": "31",
+     "type": "mcq",
+     "q": "In a REST-based web service, which HTTP method is used to modify a resource using the data enclosed in the request body?",
+     "options": [
+      "GET",
+      "POST",
+      "PUT",
+      "DELETE"
+     ],
+     "a": "POST"
+    }
+   ],
+   "explainedAt": "wb-rest",
+   "fix": "انتبه: الجواب POST من مفتاح إجابة واحد بس. في مراجع كثيرة برا المادة، PUT هو المعروف للتعديل. ما عندنا مصدر من الكتاب يحسمها، فاسأل دكتورك لو تقدر."
+  },
+  {
+   "key": "path-variable",
+   "topic": "web",
+   "type": "mcq",
+   "answer": "variable",
+   "master": "In @Path(\"/upper/{word}\") the braces { } make word a variable.",
+   "reason": "الأقواس { } معناها إن القيمة متغيّرة.",
+   "variants": [
+    {
+     "exam": "MCQ",
+     "part": "32",
+     "type": "mcq",
+     "q": "The text in the client’s URI “@Path(\"/upper/{word}\")” after the path /upper/ is to be interpreted as ___________",
+     "options": [
+      "variable",
+      "text",
+      "pathparam",
+      "formparam"
+     ],
+     "a": "variable"
+    }
+   ],
+   "explainedAt": "wb-rest"
+  },
+  {
+   "key": "path-text",
+   "topic": "web",
+   "type": "mcq",
+   "answer": "Text",
+   "master": "In @Path('upper/word') there are no braces, so word is fixed text.",
+   "reason": "ما فيه أقواس { }، فكلمة word نص ثابت مو متغيّر.",
+   "variants": [
+    {
+     "exam": "MCQ",
+     "part": "33",
+     "type": "mcq",
+     "q": "The text in the client’s URI “@Path('upper/word')” will be interpreted as what?",
+     "options": [
+      "Variable",
+      "Text",
+      "pathparam",
+      "Path upper"
+     ],
+     "a": "Text"
+    }
+   ],
+   "explainedAt": "wb-rest"
+  },
+  {
+   "key": "xml-namespace",
+   "topic": "web",
+   "type": "mcq",
+   "answer": "Namespace",
+   "master": "An XML namespace keeps element and attribute names unique and unambiguous.",
+   "reason": "الـ Namespace يمنع تعارض الأسماء.",
+   "variants": [
+    {
+     "exam": "MCQ",
+     "part": "34",
+     "type": "mcq",
+     "q": "An XML ___________ provides a methodology that ensures that all element and attribute names are unique and unambiguous",
+     "options": [
+      "Namespace",
+      "Elements",
+      "Tags",
+      "Contents"
+     ],
+     "a": "Namespace"
+    }
+   ],
+   "explainedAt": "wb-xml"
+  },
+  {
+   "key": "xml-tag",
+   "topic": "web",
+   "type": "mcq",
+   "answer": "my_item",
+   "master": "my_item is valid. A tag name cannot contain a space or start with a symbol such as #.",
+   "reason": "اسم الوسم ما يقبل مسافة، وما يبدأ برمز مثل #.",
+   "variants": [
+    {
+     "exam": "MCQ",
+     "part": "35",
+     "type": "mcq",
+     "q": "Which of the following is a valid XML tag",
+     "options": [
+      "my item",
+      "my_item",
+      "#myitem",
+      "None"
+     ],
+     "a": "my_item"
+    }
+   ],
+   "explainedAt": "wb-xml"
+  },
+  {
+   "key": "xml-lt",
+   "topic": "web",
+   "type": "mcq",
+   "answer": "&lt;",
+   "master": "&lt; stands for the less-than character (<); &gt; stands for greater-than (>).",
+   "reason": "الـ lt اختصار less than، والـ gt اختصار greater than.",
+   "variants": [
+    {
+     "exam": "MCQ",
+     "part": "36",
+     "type": "mcq",
+     "q": "In XML, which entity is used to represent the “less than” character (<) to avoid parsing errors?",
+     "options": [
+      "&gt;",
+      "&lt;",
+      "&amp;",
+      "&quot;"
+     ],
+     "a": "&lt;"
+    }
+   ],
+   "explainedAt": "wb-xml"
+  },
+  {
+   "key": "json-types",
+   "topic": "web",
+   "type": "mcq",
+   "answer": "date",
+   "master": "JSON has no date type; a date is written as a string.",
+   "reason": "ما فيه نوع date في JSON، التاريخ ينكتب كنص string.",
+   "variants": [
+    {
+     "exam": "MCQ",
+     "part": "37",
+     "type": "mcq",
+     "q": "Which of the following is not a JSON data type",
+     "options": [
+      "string",
+      "date",
+      "array",
+      "number"
+     ],
+     "a": "date"
+    }
+   ],
+   "explainedAt": "wb-json"
+  },
+  {
+   "key": "json-arrays",
+   "topic": "web",
+   "type": "mcq",
+   "answer": "Square brackets []",
+   "master": "Square brackets [ ] hold arrays; curly braces { } hold objects.",
+   "reason": "القوس المربع [ ] للـ array، والقوس { } للـ object.",
+   "variants": [
+    {
+     "exam": "MCQ",
+     "part": "38",
+     "type": "mcq",
+     "q": "When writing data in JavaScript Object Notation (JSON), what syntax is used to hold arrays?",
+     "options": [
+      "Curly braces {}",
+      "Square brackets []",
+      "Parentheses ()",
+      "Angle brackets <>"
+     ],
+     "a": "Square brackets []"
+    }
+   ],
+   "explainedAt": "wb-json"
+  },
+  {
+   "key": "json-vs-xml",
+   "topic": "web",
+   "type": "mcq",
+   "answer": "It is more compact and maps easily to JavaScript objects",
+   "master": "JSON is more compact than XML and maps easily to JavaScript objects.",
+   "reason": "الـ JSON أصغر، ويتحول بسهولة إلى JavaScript object.",
+   "variants": [
+    {
+     "exam": "MCQ",
+     "part": "39",
+     "type": "mcq",
+     "q": "Which of the following is an advantage of JSON over XML?",
+     "options": [
+      "It uses a complex parser",
+      "It is more compact and maps easily to JavaScript objects",
+      "It is older and more “tried-and-tested”",
+      "It requires fixed tags like HTML"
+     ],
+     "a": "It is more compact and maps easily to JavaScript objects"
+    }
+   ],
+   "explainedAt": "wb-json"
+  },
+  {
+   "key": "form-purpose",
+   "topic": "web",
+   "type": "mcq",
+   "answer": "Collect the user inputs",
+   "master": "HTML forms collect the user's input.",
+   "reason": "الفورم يجمع اللي يدخله المستخدم.",
+   "variants": [
+    {
+     "exam": "MCQ",
+     "part": "40",
+     "type": "mcq",
+     "q": "In HTML forms are used to",
+     "options": [
+      "Collect the user inputs",
+      "Display data from DB",
+      "Design web pages",
+      "Collect data from server"
+     ],
+     "a": "Collect the user inputs"
+    }
+   ],
+   "explainedAt": "wb-html"
+  },
+  {
+   "key": "form-method",
+   "topic": "web",
+   "type": "mcq",
+   "answer": "method",
+   "master": "The method attribute sets the HTTP request type (get or post); action sets the destination URL.",
+   "reason": "الـ method يحدد نوع الطلب، والـ action يحدد وين تروح البيانات.",
+   "variants": [
+    {
+     "exam": "MCQ",
+     "part": "41",
+     "type": "mcq",
+     "q": "In HTML form element, which attribute is used to identify the HTTP request type used",
+     "options": [
+      "post",
+      "action",
+      "destination",
+      "method"
+     ],
+     "a": "method"
+    }
+   ],
+   "explainedAt": "wb-http"
+  },
+  {
+   "key": "html-select",
+   "topic": "web",
+   "type": "mcq",
+   "answer": "<select>",
+   "master": "<select> makes a drop-down box and contains one <option> for each choice.",
+   "reason": "الـ select يسوي قائمة منسدلة، وداخله option لكل خيار.",
+   "variants": [
+    {
+     "exam": "MCQ",
+     "part": "42",
+     "type": "mcq",
+     "q": "Which of the following tag is used to create a combo box (or drop-down box)?",
+     "options": [
+      "<list>",
+      "<select>",
+      "<input type = \"dropdown\">",
+      "<ul>"
+     ],
+     "a": "<select>"
+    },
+    {
+     "exam": "MCQ",
+     "part": "43",
+     "type": "mcq",
+     "q": "Web page element ___________ can contain other elements",
+     "options": [
+      "select",
+      "input",
+      "button",
+      "label"
+     ],
+     "a": "select"
+    }
+   ],
+   "explainedAt": "wb-html"
+  },
+  {
+   "key": "html-fieldset",
+   "topic": "web",
+   "type": "mcq",
+   "answer": "<fieldset>",
+   "master": "<fieldset> groups related form fields; <legend> gives the group a title.",
+   "reason": "الـ fieldset يجمع الحقول، والـ legend يعطيها عنوان.",
+   "variants": [
+    {
+     "exam": "MCQ",
+     "part": "44",
+     "type": "mcq",
+     "q": "Which HTML5 element is used to define the start and end points of a collected data set in a form?",
+     "options": [
+      "<legend>",
+      "<label>",
+      "<fieldset>",
+      "<section>"
+     ],
+     "a": "<fieldset>"
+    }
+   ],
+   "explainedAt": "wb-html"
+  },
+  {
+   "key": "html-canvas",
+   "topic": "web",
+   "type": "mcq",
+   "answer": "<canvas>",
+   "master": "<canvas> lets JavaScript draw 2D graphics without browser plug-ins.",
+   "reason": "الـ canvas مساحة نرسم فيها بـ JavaScript بدون إضافات.",
+   "variants": [
+    {
+     "exam": "MCQ",
+     "part": "45",
+     "type": "mcq",
+     "q": "Which HTML5 element was introduced to allow the drawing of 2D graphics natively without the need for browser plug-ins?",
+     "options": [
+      "<canvas>",
+      "<svg>",
+      "<video>",
+      "<aside>"
+     ],
+     "a": "<canvas>"
+    }
+   ],
+   "explainedAt": "wb-html"
+  },
+  {
+   "key": "xhtml",
+   "topic": "web",
+   "type": "mcq",
+   "answer": "All elements must always be closed",
+   "master": "Strict XHTML: every element must be closed, names are lowercase, and <!DOCTYPE> is required.",
+   "reason": "كل عنصر لازم يتقفل، والأسماء بحروف صغيرة، والـ DOCTYPE إلزامي.",
+   "variants": [
+    {
+     "exam": "MCQ",
+     "part": "46",
+     "type": "mcq",
+     "q": "Which of the following rules is a mandatory requirement when writing strict XHTML?",
+     "options": [
+      "All attribute names must be in uppercase",
+      "The <!DOCTYPE> declaration can be omitted",
+      "All elements must always be closed",
+      "Elements do not need to be properly nested"
+     ],
+     "a": "All elements must always be closed"
+    }
+   ],
+   "explainedAt": "wb-html"
+  },
+  {
+   "key": "dom-hierarchy",
+   "topic": "mobweb",
+   "type": "mcq",
+   "answer": "Hierarchy",
+   "master": "The DOM organises objects as a hierarchy, like a tree.",
+   "reason": "الكائنات مرتبة بشكل هرمي مثل الشجرة.",
+   "variants": [
+    {
+     "exam": "MCQ",
+     "part": "47",
+     "type": "mcq",
+     "q": "The objects are organized in the HTML DOM as ___________",
+     "options": [
+      "Queue",
+      "Class-wise",
+      "Hierarchy",
+      "Stack"
+     ],
+     "a": "Hierarchy"
+    }
+   ],
+   "explainedAt": "mw-dom"
+  },
+  {
+   "key": "dom-window",
+   "topic": "mobweb",
+   "type": "mcq",
+   "answer": "Window Object",
+   "master": "The window object is at the top of the DOM hierarchy; document is inside it.",
+   "reason": "الـ window في الأعلى، والـ document داخله.",
+   "variants": [
+    {
+     "exam": "MCQ",
+     "part": "48",
+     "type": "mcq",
+     "q": "Which object is the top of the DOM hierarchy?",
+     "options": [
+      "Window Object",
+      "Document Object",
+      "Form Object",
+      "Form Control Elements"
+     ],
+     "a": "Window Object"
+    },
+    {
+     "exam": "MCQ",
+     "part": "49",
+     "type": "mcq",
+     "q": "In the Document Object Model (DOM) hierarchy, which object sits at the very top level and contains all other objects?",
+     "options": [
+      "The document object",
+      "The history object",
+      "The navigator object",
+      "The window object"
+     ],
+     "a": "The window object"
+    }
+   ],
+   "explainedAt": "mw-dom"
+  },
+  {
+   "key": "dom-navigator",
+   "topic": "mobweb",
+   "type": "mcq",
+   "answer": "navigator",
+   "master": "The navigator object holds information about the browser in use.",
+   "reason": "الـ navigator فيه معلومات المتصفح.",
+   "variants": [
+    {
+     "exam": "MCQ",
+     "part": "50",
+     "type": "mcq",
+     "q": "Which object is responsible for identifying the currently used browser in DOM?",
+     "options": [
+      "document",
+      "content",
+      "navigator",
+      "frame"
+     ],
+     "a": "navigator"
+    }
+   ],
+   "explainedAt": "mw-dom"
+  },
+  {
+   "key": "dom-byid",
+   "topic": "mobweb",
+   "type": "mcq",
+   "answer": "getElementById()",
+   "master": "getElementById() finds one element by its id. Element is singular, with no s.",
+   "reason": "الـ id لعنصر واحد، عشان كذا Element بدون s.",
+   "variants": [
+    {
+     "exam": "MCQ",
+     "part": "51",
+     "type": "mcq",
+     "q": "Referring to a document element using its id attribute is done by",
+     "options": [
+      "getElement()",
+      "getElementById()",
+      "getElementsById()",
+      "both B and C"
+     ],
+     "a": "getElementById()"
+    }
+   ],
+   "explainedAt": "mw-dom"
+  },
+  {
+   "key": "encryption",
+   "topic": "security",
+   "type": "mcq",
+   "answer": "Encryption",
+   "master": "Encryption turns plaintext into unreadable ciphertext.",
+   "reason": "التشفير Encryption يحوّل النص لشكل ما ينقرا، والـ Decryption عكسه.",
+   "variants": [
+    {
+     "exam": "MCQ",
+     "part": "53",
+     "type": "mcq",
+     "q": "Which of the following is the process of converting a plain text into unreadable form?",
+     "options": [
+      "Encryption",
+      "Cipher process",
+      "Decryption",
+      "Text process"
+     ],
+     "a": "Encryption"
+    }
+   ],
+   "explainedAt": "s-keys"
+  },
+  {
+   "key": "integrity-def",
+   "topic": "security",
+   "type": "mcq",
+   "answer": "Integrity",
+   "master": "Integrity: data is not changed in transit without the recipient noticing. Data integrity: information and programs change only in a specified and authorised manner.",
+   "reason": "ما تغيّرت البيانات، أو تغيّرت بطريقة مصرّح فيها بس = Integrity.",
+   "variants": [
+    {
+     "exam": "MCQ",
+     "part": "57",
+     "type": "mcq",
+     "q": "When data is protected so that it is infeasible for its contents to be changed in transit without any such changes being instantly obvious to the recipient, this ensures:",
+     "options": [
+      "Privacy",
+      "Authenticity",
+      "Integrity",
+      "Authorization"
+     ],
+     "a": "Integrity"
+    },
+    {
+     "exam": "MCQ",
+     "part": "58",
+     "type": "mcq",
+     "q": "Which ensures that information and programs are changed only in a specified and authorized manner?",
+     "options": [
+      "System Integrity",
+      "Data Integrity",
+      "Program Integrity",
+      "Data Privacy"
+     ],
+     "a": "Data Integrity"
+    }
+   ],
+   "explainedAt": "s-cia"
+  },
+  {
+   "key": "privacy",
+   "topic": "security",
+   "type": "mcq",
+   "answer": "Privacy",
+   "master": "Privacy: individuals control what information about them may be collected and stored.",
+   "reason": "تحكم الشخص في معلوماته = Privacy.",
+   "variants": [
+    {
+     "exam": "MCQ",
+     "part": "59",
+     "type": "mcq",
+     "q": "Which security objective ensures that individuals control what information related to them may be collected and stored?",
+     "options": [
+      "Data Integrity",
+      "Availability",
+      "Privacy",
+      "Authenticity"
+     ],
+     "a": "Privacy"
+    }
+   ],
+   "explainedAt": "s-cia"
+  },
+  {
+   "key": "tls",
+   "topic": "security",
+   "type": "mcq",
+   "answer": "It provides encryption and integrity protection for data between client and server",
+   "master": "TLS encrypts the data between client and server and protects its integrity.",
+   "reason": "الـ TLS يشفّر البيانات ويحميها من التعديل بين العميل والسيرفر.",
+   "variants": [
+    {
+     "exam": "MCQ",
+     "part": "62",
+     "type": "mcq",
+     "q": "Which of the following best describes the role of TLS (Transport Layer Security) in web communications?",
+     "options": [
+      "It compresses HTTP messages to reduce bandwidth usage",
+      "It transforms HTML into a more efficient binary form",
+      "It provides encryption and integrity protection for data between client and server",
+      "It routes traffic between different subnets"
+     ],
+     "a": "It provides encryption and integrity protection for data between client and server"
+    }
+   ],
+   "explainedAt": "s-ca"
+  },
+  {
+   "key": "ca-role",
+   "topic": "security",
+   "type": "mcq",
+   "answer": "Sign and validate the server’s public key certificate",
+   "master": "The CA signs and validates the server's public key certificate.",
+   "reason": "الـ CA جهة موثوقة توقّع شهادة السيرفر.",
+   "variants": [
+    {
+     "exam": "MCQ",
+     "part": "63",
+     "type": "mcq",
+     "q": "In HTTPS, the certificate authority (CA) is used to:",
+     "options": [
+      "Issue HTML pages to clients",
+      "Sign and validate the server’s public key certificate",
+      "Encrypt the HTTP payload",
+      "Translate domain names into IP addresses"
+     ],
+     "a": "Sign and validate the server’s public key certificate"
+    }
+   ],
+   "explainedAt": "s-ca"
+  },
+  {
+   "key": "dos",
+   "topic": "security",
+   "type": "mcq",
+   "answer": "Denial of Service",
+   "master": "Denial of Service: a flood of requests stops real users from reaching the site.",
+   "reason": "سيل طلبات يمنع المستخدمين من الموقع = DoS.",
+   "variants": [
+    {
+     "exam": "MCQ",
+     "part": "64",
+     "type": "mcq",
+     "q": "Which of the following describes a security threat where a website receives a flood of requests for a web page, preventing legitimate users from viewing the site?",
+     "options": [
+      "Unauthorized file alteration",
+      "Packet observation/sniffing",
+      "Denial of Service",
+      "Email spoofing"
+     ],
+     "a": "Denial of Service"
+    }
+   ],
+   "explainedAt": "s-threats"
+  },
+  {
+   "key": "owasp",
+   "topic": "security",
+   "type": "mcq",
+   "answer": "Injection",
+   "master": "OWASP Top 10 (2013): number one is Injection, for example SQL injection.",
+   "reason": "الأول في قائمة OWASP 2013 هو Injection، مثل SQL injection.",
+   "variants": [
+    {
+     "exam": "MCQ",
+     "part": "65",
+     "type": "mcq",
+     "q": "According to the Open Web Application Security Project (OWASP) Top 10 list (2013), what is the number one security risk for web applications?",
+     "options": [
+      "Cross-Site Scripting (XSS)",
+      "Sensitive Data Exposure",
+      "Injection",
+      "Unvalidated Redirects and Forwards"
+     ],
+     "a": "Injection"
+    }
+   ],
+   "explainedAt": "s-threats"
+  },
+  {
+   "key": "queryparam",
+   "topic": "web",
+   "type": "tf",
+   "answer": false,
+   "master": "The values are in the URL after the ?, so we use @QueryParam. @FormParam reads form fields.",
+   "reason": "القيم في الرابط بعد علامة ?، فنستخدم `@QueryParam` مو `@FormParam`.",
+   "variants": [
+    {
+     "exam": "TF2",
+     "part": "6",
+     "type": "tf",
+     "q": "@FormParam annotation is suitable to extract the parameters from the following URI: www.example.com/products?from=100&to=200&orderBy=name",
+     "a": false
+    }
+   ],
+   "explainedAt": "wb-rest"
+  },
+  {
+   "key": "essay-dh-numbers",
+   "topic": "security",
+   "type": "essay",
+   "master": [
+    "Shared value x = 7, sender secret a = 3, receiver secret b = 4.",
+    "Sender sends x^a = 7^3 = 343. Receiver sends x^b = 7^4 = 2401.",
+    "Sender computes 2401^3 = 13,841,287,201.",
+    "Receiver computes 343^4 = 13,841,287,201.",
+    "Both sides have the same key."
+   ],
+   "variants": [
+    {
+     "exam": "P7",
+     "part": "",
+     "q": "Apply Diffie–Hellman key exchange: the sender's secret key is a = 3, the receiver's secret key is b = 4 and the message to be exchanged is 7. Generate the secret common key and check that it is the same on both sides."
+    }
+   ],
+   "explainedAt": "s-dh"
   }
  ]
 }

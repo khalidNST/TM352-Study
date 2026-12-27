@@ -20,7 +20,9 @@
 
 **Sources:** slides 2-1, 2-2, 3-1, 3-2; books Block 2 Part 1/2, Block 3 Part 1/2; Theory Review; True/False compilation; Final Questions/Answers; Mocks 24-25 and 25-26 (+ solved); Mock 2024 (docx); Final papers 1–5; `Solotion.txt`. There are no Block 1 books, so the Security and Web chapters come only from the review, the T/F file and the answer keys (badge «مصدر: مراجعة + اختبارات»).
 
-**Not in any source (left out):** Keystone, the "interruption" threat class, the "something you have" factor, and the numeric Diffie–Hellman formula.
+**Not in any source (left out):** Keystone, the "interruption" threat class, and the "something you have" factor.
+
+**Diffie–Hellman numbers:** the calculation (x^a, x^b, no modulus) comes from Final Part 7 and Part 10 (new answer files). **MCQ compilation:** 69 questions; facts found only there are marked as coming from an answer key.
 
 **Final bank (file 8):** built from `exam-bank.json` (`::: allchoices`, every choice question grouped by paper) plus `::: exam <src> @<section> | <question>` blocks with short English bullet answers. It is not counted in frequency and always comes after the practical file.
 
@@ -144,7 +146,7 @@ A: False. Username and password is "what you know".
 - السيرفر يتحقق منها: صحيحة يدخل، غلط يرد 401 مرة ثانية.
 :::
 
-## الشهادات الرقمية · Certificates & CA {#s-ca old="s1-8" keys="essay-ca-steps" src="Mock24-25-Solved:p5; Mock25-26-Solved:p3; Review:q71,q75,q79"}
+## الشهادات الرقمية · Certificates & CA {#s-ca old="s1-8" keys="essay-ca-steps" src="Mock24-25-Solved:p5; Mock25-26-Solved:p3; Review:q71,q75,q79; MCQ:p12"}
 
 ::: terms
 - {#t-cert} **Digital certificate**: a file, signed by a trusted authority, that proves a server's identity and holds its public key. HTTPS needs it.
@@ -157,7 +159,11 @@ A: False. Username and password is "what you know".
   ع: زوج المفاتيح: مفتاح خاص ومفتاح عام مطابق له، ينولّدون مع بعض.
 - {#t-certdef} **What a certificate is**: a digitally signed document that binds a public key to the identity of a person or organisation. The CA is the trusted third party that checks the identity (e.g. through credit agencies or company records) and signs it with its own private key.
   ع: وش هي الشهادة: وثيقة موقّعة رقمياً تربط المفتاح العام بهوية شخص أو شركة. والـ CA طرف ثالث موثوق، يتأكد من الهوية (مثلاً من وكالات الائتمان أو سجلات الشركة)، وبعدين يوقّعها بمفتاحه الخاص.
+- {#t-tls} **TLS (Transport Layer Security)**: encrypts the data between client and server and protects it from being changed (integrity).
+  ع: الـ TLS: يشفّر البيانات بين العميل والسيرفر، ويحميها من التعديل (integrity).
 :::
+
+وفي سؤال اختيار عن دور [[t-tls|TLS]]: التشفير وحماية البيانات من التعديل. ودور الـ CA في HTTPS: يوقّع شهادة السيرفر ويتحقق منها.
 
 عشان السيرفر يشتغل HTTPS لازم يكون عنده [[t-cert|شهادة]] موقّعة من [[t-ca|CA]] موثوقة. الخطوات بالترتيب: تولّد [[t-keypair|زوج مفاتيح]]، تسوي [[t-csr|CSR]]، ترسله للـ CA، تثبت هويتك وملكية الدومين، الـ CA يوقّع ويصدر الشهادة، وتركّبها على السيرفر.
 
@@ -211,16 +217,26 @@ A: False. Username and password is "what you know".
 - رتّبها في جدول بعمودين: طريقة الشغل، والعيب.
 :::
 
-## ديفي هيلمان · Diffie–Hellman {#s-dh old="s1-5,s1-5-1" keys="essay-caesar-dh" src="T/F:p1,p8; Mock25-26-Solved:p4"}
+## ديفي هيلمان · Diffie–Hellman {#s-dh old="s1-5,s1-5-1" keys="essay-caesar-dh,essay-dh-numbers" src="T/F:p1,p8; Mock25-26-Solved:p4; Part7:p1; Part10:p3; Review:q82"}
 
 ::: terms
 - {#t-dh} **Diffie–Hellman**: a method for two people to agree on the same secret key without sending the key over the network. It is key exchange, not encryption.
   ع: Diffie–Hellman: طريقة يتفق فيها شخصين على نفس المفتاح السري بدون ما يرسلون المفتاح على الشبكة. هي لتبادل المفاتيح، مو للتشفير نفسه.
+- {#t-dh-math} **Diffie–Hellman calculation**: with a public number x and secrets a and b: the sender sends x^a, the receiver sends x^b, and each raises the received value to its own secret. Both get K = x^(ab).
+  ع: حساب Diffie–Hellman: فيه رقم معروف x وسرّين a و b. المرسل يرسل x^a، والمستقبل يرسل x^b، وكل واحد يرفع اللي وصله لسرّه. الاثنين يطلعون K = x^(ab).
 - {#t-caesar-formula} **Caesar with a key K**: encrypt c = (p + K) mod N, decrypt p = (c − K) mod N, where N is the number of characters in the alphabet.
   ع: Caesar بمفتاح K: التشفير c = (p + K) mod N، والفك p = (c − K) mod N، و N هو عدد حروف الأبجدية.
 :::
 
 [[t-dh|Diffie–Hellman]] يخلي الطرفين يوصلون لنفس المفتاح السري بدون ما يرسلونه على الشبكة. هو **مو** طريقة تشفير. بعد ما يطلع المفتاح نشفّر فيه بأي طريقة، مثل [[t-caesar-formula|Caesar]].
+
+[[t-dh-math|الحساب]] سهل: كل واحد يرفع الرقم المشترك لسرّه ويرسل الناتج. وبعدين يرفع **اللي وصله** لسرّه، ويطلع نفس المفتاح.
+
+::: ex
+x = 2، وسر المرسل 3، وسر المستقبل 5.
+المرسل يرسل 2³ = 8، والمستقبل يرسل 2⁵ = 32.
+المرسل يحسب 32³ = 32768، والمستقبل يحسب 8⁵ = 32768. نفس المفتاح.
+:::
 
 ::: fix
 Q: Diffie–Hellman algorithm is used for asymmetric key encryption.
@@ -229,18 +245,33 @@ A: False. Diffie–Hellman is used for key exchange, not for encrypting the mess
 مفتاح إجابة «Other exams 1» حطها صح، ومفتاح 2021/2022 Spring حطها خطأ وكتب السبب: تبادل المفاتيح. اعتمدنا خطأ لأن [[t-dh|Diffie–Hellman]] وظيفته تبادل المفتاح بس.
 :::
 
+::: q essay-dh-numbers
+- الرقم المشترك x = 7، وسر المرسل a = 3، وسر المستقبل b = 4.
+- المرسل يرسل 7³ = 343، والمستقبل يرسل 7⁴ = 2401.
+- كل واحد يرفع اللي وصله لسرّه: 2401³ و 343⁴، والاثنين يطلعون 13,841,287,201.
+- السؤال يسمّي الرقم 7 «message to be exchanged»، بس في الحل هو الرقم المشترك x.
+- اكتب الحساب للطرفين، لأن السؤال يطلب تثبت إن المفتاح واحد.
+:::
+
 ::: q essay-caesar-dh
-- الطرفين يحسبون نفس المفتاح K بطريقة Diffie–Hellman: سر المرسل 3، وسر المستقبل 5، والقيمة المشتركة 2. كل واحد يرسل قيمته العامة بس، والمفتاح نفسه ما ينرسل.
+- أول شي المفتاح: سر المرسل 3، وسر المستقبل 5، والقيمة المشتركة 2. الاثنين يطلعون K = 32768، والمفتاح نفسه ما ينرسل.
 - المرسل يشفّر كل حرف: يجمع K على رقم الحرف وياخذ الباقي على 144697.
 - المستقبل يفك: يطرح K وياخذ الباقي على 144697.
+- مثال على حرف A (رقمه 65): ‏65 + 32768 = 32833، وعند الفك يرجع 65.
 - ليش 144697؟ لأن الأبجدية هنا كل حروف Unicode، مو 26 حرف إنجليزي.
 :::
 
 ::: fix
-Q: Published Mock 25-26 solution: c = (p + K) mod 26.
+Q: First published Mock 25-26 solution: c = (p + K) mod 26.
 A: Wrong modulus. With Unicode the modulus must be 144697: c = (p + K) mod 144697.
 
-الحل المنشور كتب mod 26، وهذا غلط لأن السؤال نفسه يقول عدد الحروف 144697. والحل ما حسب أي رقم. معادلة DH الحسابية مو موجودة في أي ملف من المصادر، فما حسبنا قيمة K عشان ما نخترع.
+أول نسخة من الحل كتبت mod 26 وما حسبت المفتاح. النسخة الأحدث (Part 10) صححتها: mod 144697 و K = 32768.
+:::
+
+::: essay Review q82 @s-dh | Explain the Diffie–Hellman key exchange process. What are the key steps, and why is it secure even if an attacker intercepts the public values?
+A: Both sides agree on a public number x and each chooses a secret (a and b). They exchange x^a and x^b, then each raises the received value to its own secret and gets the same key x^(ab). An attacker sees only x, x^a and x^b; the secrets and the key are never sent, and finding them from very large numbers is not practical.
+
+المهاجم يشوف القيم العامة بس. الأسرار والمفتاح ما ينرسلون، وصعب يطلّعهم لما تكون الأرقام كبيرة جداً.
 :::
 
 ## مثلث الأمن · CIA triad {#s-cia old="s1-1" keys="essay-cia" src="Review:q70,q74; part2-examples:p7"}
@@ -280,7 +311,7 @@ A: False. That is Integrity. Authenticity verifies the identity of the sender.
 - التوفر: الأنظمة تشتغل بسرعة، والخدمة ما تنمنع عن المستخدمين المصرّح لهم.
 :::
 
-## أصناف التهديدات · Threat classes {#s-threats old="s1-2" src="T/F:p1-p4"}
+## أصناف التهديدات · Threat classes {#s-threats old="s1-2" src="T/F:p1-p4; MCQ:p12"}
 
 ::: terms
 - {#t-interception} **Interception**: someone reads or listens to data without permission.
@@ -291,9 +322,11 @@ A: False. That is Integrity. Authenticity verifies the identity of the sender.
   ع: التلفيق: رسالة مزوّرة تبان إنها من شخص وهو ما أرسلها.
 - {#t-dos} **Denial-of-service (DoS)**: users cannot reach a service, for example because of a flood of fake requests.
   ع: حجب الخدمة (DoS): المستخدمين ما يقدرون يوصلون للخدمة، مثلاً بسبب سيل طلبات مزيّفة.
+- {#t-owasp} **OWASP Top 10 (2013)**: a list of the biggest security risks for web applications. Number one is Injection, for example SQL injection.
+  ع: قائمة OWASP Top 10 (2013): أكبر المخاطر الأمنية على تطبيقات الويب. الأول فيها Injection، مثل SQL injection.
 :::
 
-الاختبار يعطيك موقف ويسألك عن الصنف: [[t-interception|اعتراض]] يعني تجسس، و[[t-modification|تعديل]] يعني تغيير المحتوى، و[[t-fabrication|تلفيق]] يعني رسالة مزوّرة باسم شخص، و[[t-dos|DoS]] يعني منع الوصول للخدمة.
+الاختبار يعطيك موقف ويسألك عن الصنف: [[t-interception|اعتراض]] يعني تجسس، و[[t-modification|تعديل]] يعني تغيير المحتوى، و[[t-fabrication|تلفيق]] يعني رسالة مزوّرة باسم شخص، و[[t-dos|DoS]] يعني منع الوصول للخدمة. وفي سؤال اختيار عن [[t-owasp|OWASP]]: الخطر الأول هو Injection.
 
 ::: trick
 Q: Modification is the threat that happens when a client cannot access the online shop because of a huge number of fake shopping requests.
@@ -1059,6 +1092,21 @@ A: False. These widths are called breakpoints. Media queries are the CSS rules u
 
 والفرق بين [[t-pages-apps|الصفحة والتطبيق]]: الصفحة تعطيك معلومة، والتطبيق يخليك تنجز شي. وكل هذا يمشي لأن الـ JavaScript يعدّل الصفحة عن طريق [[t-dom|الـ DOM]]. وجا صح/خطأ عن [[t-alert|alert()]]: يطلّع رسالة في مربع حوار، وجوابه صح.
 
+### هرم الـ DOM · The DOM hierarchy {#mw-dom src="MCQ:p9-p10"}
+
+::: terms
+- {#t-domtree} **DOM hierarchy**: the objects of a page are organised like a tree.
+  ع: هرم الـ DOM: كائنات الصفحة مرتبة فوق بعض مثل الشجرة.
+- {#t-window} **window object**: the top of the DOM hierarchy; it contains all the others, including document.
+  ع: الـ window object: أعلى كائن في الهرم، وفيه كل الباقي ومنهم document.
+- {#t-navigator} **navigator object**: holds information about the browser in use.
+  ع: الـ navigator object: فيه معلومات المتصفح المستخدم.
+- {#t-byid} **getElementById()**: finds one element by its id. "Element" has no s, because an id belongs to one element.
+  ع: `getElementById()`: يلقى عنصر واحد عن طريق الـ id حقه. كلمة Element بدون s لأن الـ id لعنصر واحد.
+:::
+
+[[t-domtree|الترتيب هرمي]]، وفوقه [[t-window|window]] مو document. وهذا الفخ جا مرتين. و[[t-navigator|navigator]] يعرّفك بالمتصفح، و[[t-byid|getElementById()]] يوصلك لعنصر بالـ id. هالمعلومات من ملف الـ MCQ ومفتاح إجابته.
+
 ::: essay Review q58 @mw-strategies | If mobile web designers choose to do nothing about the screen size issue, what are the pros and cons?
 A: Pro: no extra work or cost for designers and developers. Con: mobile users must zoom and pan on the scaled-down site, so they may leave for a competitor with a better mobile experience.
 
@@ -1086,7 +1134,7 @@ block: Block 1 · Parts 1–4
 block1: true
 ---
 
-## المعايير المفتوحة · Open standards {#wb-standards old="s2-1" src="FQA-Answers:p2-p3"}
+## المعايير المفتوحة · Open standards {#wb-standards old="s2-1" src="FQA-Answers:p2-p3; MCQ:p1"}
 
 ::: terms
 - {#t-openstd} **Open standards**: public rules that let different applications on different platforms work together (interoperate). Web services depend on them.
@@ -1095,11 +1143,13 @@ block1: true
   ع: IETF: جهة معايير مفتوحة تنشر وثائق RFC لمعايير الإنترنت، وما فيها عضوية رسمية.
 - {#t-rfc} **RFC (Request for Comments)**: a document that describes an internet standard.
   ع: الـ RFC: وثيقة تشرح معيار من معايير الإنترنت.
+- {#t-httporigin} **HTTP as an open standard**: the result of cooperation between the W3C and the IETF. The W3C publishes Recommendations; the IETF publishes RFCs.
+  ع: HTTP كمعيار مفتوح: طلع من تعاون W3C و IETF. الـ W3C تنشر Recommendations، والـ IETF تنشر RFCs.
 :::
 
-خدمات الويب تعتمد على [[t-openstd|المعايير المفتوحة]] عشان تطبيقات مختلفة تتفاهم. والجهة اللي تنسأل عنها هي [[t-ietf|IETF]]: تنشر [[t-rfc|RFCs]] وبدون شروط عضوية رسمية.
+خدمات الويب تعتمد على [[t-openstd|المعايير المفتوحة]] عشان تطبيقات مختلفة تتفاهم. والجهة اللي تنسأل عنها هي [[t-ietf|IETF]]: تنشر [[t-rfc|RFCs]] وبدون شروط عضوية رسمية. ولو سألك عن شي طلع من تعاون W3C و IETF، فالجواب [[t-httporigin|HTTP]].
 
-## طرق HTTP والمنافذ · HTTP methods & ports {#wb-http old="s2-2,s2-2-1,s2-2-2" src="T/F:p2,p4,p5,p8,p10"}
+## طرق HTTP والمنافذ · HTTP methods & ports {#wb-http old="s2-2,s2-2-1,s2-2-2" src="T/F:p2,p4,p5,p8,p10; MCQ:p1-p3,p8"}
 
 ::: terms
 - {#t-get} **GET**: asks the server to send back a resource. The data goes in the URL.
@@ -1116,11 +1166,17 @@ block1: true
   ع: action و method في الفورم: الـ action هو الرابط اللي يستقبل البيانات المرسلة، والـ method يحدد GET أو POST.
 - {#t-transport} **Transport layer (OSI)**: the layer that carries data reliably between points on a network; TCP and UDP are its protocols.
   ع: طبقة النقل (OSI): الطبقة اللي توصّل البيانات بين أطراف الشبكة وتتأكد إنها وصلت، وبروتوكولاتها TCP و UDP.
+- {#t-status} **HTTP status codes**: 200 OK (success), 301 moved permanently, 400 bad request, 500 internal server error.
+  ع: رموز حالة HTTP: 200 نجاح، و301 الصفحة انتقلت، و400 طلب غلط، و500 خطأ داخل السيرفر.
+- {#t-httpbody} **HTTP message body**: the part of the message that carries the content, such as the HTML page.
+  ع: جسم رسالة HTTP: الجزء اللي يحمل المحتوى، مثل صفحة HTML.
 :::
 
 [[t-get|GET]] يحط البيانات في الرابط، و[[t-post|POST]] يحطها في جسم الطلب، فهو أأمن. و[[t-head|HEAD]] يجيب الهيدرز بس وما يعدّل شي.
 
-وفي فورم HTML، الـ [[t-formaction|action]] هو **وين تروح البيانات**، والـ method هو **كيف تروح** (GET أو POST). والـ TCP والـ UDP بروتوكولات من [[t-transport|طبقة النقل]] في نموذج OSI. هالمعلومة الأخيرة من مفتاح إجابة الاختبار بس، وما لقيتها في الكتب.
+وفي فورم HTML، الـ [[t-formaction|action]] هو **وين تروح البيانات**، والـ method هو **كيف تروح** (GET أو POST). والـ TCP والـ UDP بروتوكولات من [[t-transport|طبقة النقل]] في نموذج OSI. هالمعلومة الأخيرة من مفاتيح الإجابة بس، وما لقيتها في الكتب.
+
+والرد من السيرفر فيه [[t-status|رمز حالة]] (‏200 يعني نجح)، وصفحة الـ HTML تجي في [[t-httpbody|جسم الرسالة]].
 
 عنوان IP يحدد الجهاز، و[[t-tcpport|المنفذ]] يحدد التطبيق. المنفذ Port 53 للـ DNS مو للـ HTTP، والـ HTTP على [[t-port80|المنفذ 80]].
 
@@ -1130,6 +1186,38 @@ A: False. HEAD only requests the headers of a resource, without the body.
 
 جا مرتين. و[[t-head|HEAD]] ما يعدّل أي شي. وانتبه لفخ ثاني: «POST أقل أماناً من GET» خطأ، والعكس هو الصح.
 :::
+
+### طبقات الشبكة · Network layers {#wb-layers src="MCQ:p1-p2"}
+
+::: terms
+- {#t-netlayer} **Network layer (OSI)**: its protocols are IP and ICMP.
+  ع: طبقة الشبكة (OSI): بروتوكولاتها IP و ICMP.
+- {#t-tcpudp} **TCP vs UDP**: both are in the transport layer. TCP delivers data reliably and in order; UDP guarantees neither.
+  ع: TCP مقابل UDP: الاثنين في طبقة النقل. الـ TCP يضمن إن البيانات توصل وبالترتيب، والـ UDP ما يضمنهم.
+- {#t-pktloss} **Packet loss**: one or more packets do not arrive, because of network congestion or faulty hardware.
+  ع: ضياع الحزم: حزمة بيانات أو أكثر ما توصل، بسبب زحمة الشبكة أو عطل في الأجهزة.
+:::
+
+الاختبار يعطيك زوج بروتوكولات ويسألك عن الطبقة: [[t-netlayer|IP و ICMP]] لطبقة الشبكة، و[[t-tcpudp|TCP و UDP]] لطبقة النقل. ولو قال «reliably» و«in order» فالجواب TCP. ولو قال حزم ما وصلت فالجواب [[t-pktloss|Packet loss]].
+
+هذي المعلومات من ملف الـ MCQ ومفتاح إجابته، وما عندنا كتاب Block 1.
+
+### عناصر HTML · HTML elements {#wb-html src="MCQ:p8-p9"}
+
+::: terms
+- {#t-form} **HTML form**: collects the user's input and sends it to the server.
+  ع: الفورم: يجمع اللي يدخله المستخدم ويرسله للسيرفر.
+- {#t-select} **<select>**: makes a drop-down box (combo box); it contains one <option> for each choice.
+  ع: `<select>`: يسوي قائمة منسدلة، وداخله `<option>` لكل خيار.
+- {#t-fieldset} **<fieldset>**: groups related fields in a form, so it marks where the group starts and ends. <legend> gives the group a title.
+  ع: `<fieldset>`: يجمع حقول الفورم اللي لها علاقة ببعض، فيحدد بداية المجموعة ونهايتها. و `<legend>` يعطيها عنوان.
+- {#t-canvas} **<canvas>**: an HTML5 area where JavaScript draws 2D graphics, with no browser plug-ins.
+  ع: `<canvas>`: مساحة في HTML5 يرسم فيها JavaScript رسومات 2D بدون إضافات للمتصفح.
+- {#t-xhtml} **Strict XHTML**: every element must be closed, names are in lowercase, elements are properly nested, and <!DOCTYPE> is required.
+  ع: الـ XHTML الصارم: كل عنصر لازم يتقفل، والأسماء بحروف صغيرة، والعناصر متداخلة بشكل صحيح، والـ `<!DOCTYPE>` إلزامي.
+:::
+
+[[t-form|الفورم]] شغله يجمع مدخلات المستخدم. وانتبه لثلاث عناصر يلخبطون فيها: [[t-select|select]] للقائمة المنسدلة (مو list ولا ul)، و[[t-fieldset|fieldset]] لتجميع الحقول (والـ legend بس عنوان)، و[[t-canvas|canvas]] للرسم. وفي [[t-xhtml|XHTML]] القاعدة الأشهر: كل عنصر يتقفل.
 
 ## نمط MVC · Model–View–Controller {#wb-mvc old="s2-3" src="T/F:p1-p2; Review:q1,q47; part1-examples:p2"}
 
@@ -1161,7 +1249,33 @@ A: False by the book: the Model holds the data and the business logic. One answe
 مفتاح ورقة وحدة قال صح، بس الكتاب واضح: «Model: Data and business logic». منطق العمل في [[t-model|Model]]، والـ [[t-controller|Controller]] يستقبل المدخلات وينظّم التفاعل.
 :::
 
-## SOAP مقابل REST {#wb-soap old="s2-4" src="T/F:p1,p5,p7,p8,p10; Fall23 notes p.1; Final Mock (MCQ); Fall2025-26-KSA; 3in1:p2; part1-examples:p1-p2"}
+## معمارية SOA و WSDL · Service-oriented architecture {#wb-soa src="MCQ:p3-p4"}
+
+::: terms
+- {#t-soa} **SOA (Service-Oriented Architecture)**: three parts work together: the web service, the requester that wants to use it, and the directory.
+  ع: الـ SOA: ثلاث أطراف تشتغل مع بعض: خدمة الويب، والطالب اللي يبي يستخدمها، والدليل (directory).
+- {#t-directory} **Directory (registry)**: holds the details of the available web services, so a requester can find them.
+  ع: الدليل (Directory أو registry): فيه تفاصيل الخدمات المتوفرة، والطالب يبحث فيه ويلقاها.
+- {#t-wsdl} **WSDL (Web Services Description Language)**: the language that describes a web service, which is its contract. It is used in the service description layer.
+  ع: الـ WSDL: لغة توصف خدمة الويب، يعني عقدها (contract). وتستخدم في طبقة وصف الخدمة.
+- {#t-wstransport} **Network transport layer (web services)**: carries the messages with HTTP, SMTP or FTP. It is not the OSI transport layer.
+  ع: طبقة network transport في خدمات الويب: تنقل الرسائل بـ HTTP أو SMTP أو FTP. وهي غير طبقة النقل في OSI.
+- {#t-monolithic} **Monolithic single-tier**: everything is in one place, so it is not distributed. Client-server, peer-to-peer and microservices are distributed.
+  ع: الـ Monolithic: كل شي في مكان واحد، فهو مو موزّع. أما client-server و peer-to-peer و microservices فهي موزّعة.
+:::
+
+في [[t-soa|SOA]]، مقدم الخدمة ينشر تفاصيلها في [[t-directory|الدليل]]، والطالب يبحث فيه ويلقاها. ووصف الخدمة أو عقدها ينكتب بـ [[t-wsdl|WSDL]]. ولو سألك عن شي **مو** distributed، فالجواب [[t-monolithic|Monolithic]].
+
+هذي المعلومات من ملف الـ MCQ ومفتاح إجابته، وما عندنا كتاب Block 1.
+
+::: trick
+Q: Which protocols are related to the network transport layer of the web service architecture?
+A: HTTP and SMTP. TCP and UDP belong to the transport layer of the OSI model.
+
+الاسمين متشابهين. لو قال **OSI** فالجواب TCP و UDP. ولو قال **web service architecture** فالجواب [[t-wstransport|HTTP و SMTP]].
+:::
+
+## SOAP مقابل REST {#wb-soap old="s2-4" src="T/F:p1,p5,p7,p8,p10; Fall23 notes p.1; Final Mock (MCQ); Fall2025-26-KSA; 3in1:p2; part1-examples:p1-p2; MCQ:p4-p6"}
 
 ::: terms
 - {#t-soap} **SOAP**: a web service whose messages are XML documents (Envelope, Header, Body). Not JSON, and not sent in the URI.
@@ -1174,13 +1288,15 @@ A: False by the book: the Model holds the data and the business logic. One answe
   ع: SOAP node: أي برنامج يرسل ويستقبل رسائل SOAP.
 - {#t-restname} **REST**: stands for Representational State Transfer.
   ع: REST: اختصار Representational State Transfer.
+- {#t-webparam} **@WebParam**: marks a parameter that a SOAP operation receives from the client. @PathParam, @QueryParam and @FormParam are for REST.
+  ع: `@WebParam`: يحدد قيمة تستقبلها عملية SOAP من العميل. أما `@PathParam` و `@QueryParam` و `@FormParam` فهي لـ REST.
 :::
 
 الفرق بجملة: [[t-soap|SOAP]] رسائله XML، و[[t-rest|REST]] طلبه URI وبياناته غالباً JSON. واسمه الكامل [[t-restname|Representational State Transfer]].
 
 انتبه لجملة «REST ينتقل كـ JSON»: نفس الجملة جت في ورقتين بمفتاحين مختلفين. مفتاح 2022/2023 Fall قال صح، ومفتاح 2025/2026 Fall KSA قال **خطأ**. الأحدث هو الأدق: الطلب يروح كـ URI، و JSON مجرد شكل للبيانات. ونفس الشي في سؤال الاختيار (Html و XML و JSON و None): الجواب None، وجا مرتين.
 
-والـ REST يعتمد على [[t-reststd|معايير الويب العادية]]: HTTP و URL و XML و HTML. وأي برنامج يرسل ويستقبل رسائل SOAP اسمه [[t-soapnode|SOAP node]].
+والـ REST يعتمد على [[t-reststd|معايير الويب العادية]]: HTTP و URL و XML و HTML. وأي برنامج يرسل ويستقبل رسائل SOAP اسمه [[t-soapnode|SOAP node]]. وقيم العميل في SOAP تجي بـ [[t-webparam|@WebParam]].
 
 | | REST | SOAP |
 |---|---|---|
@@ -1199,14 +1315,57 @@ A: False. SOAP requests are XML messages; the URI belongs to REST.
 
 حل سؤال **إكمال رسالة SOAP** موجود في الملف العملي.
 
-## JSON الصحيح · Valid JSON {#wb-json old="s2-5" src="T/F:p5,p6"}
+### طرق REST و @Path · REST methods & @Path {#wb-rest src="MCQ:p5-p7; T/F:p1"}
+
+::: terms
+- {#t-restmethods} **REST and HTTP**: REST works over HTTP and uses its standard methods (GET, POST, PUT, DELETE) to work with resources.
+  ع: REST و HTTP: يشتغل على HTTP، ويستخدم طرقه العادية (GET و POST و PUT و DELETE) للتعامل مع الموارد.
+- {#t-stateless} **Stateless**: the server stores no information about the client, so each request carries everything it needs.
+  ع: بدون حالة (stateless): السيرفر ما يخزّن شي عن العميل، فكل طلب يحمل معلوماته كاملة.
+- {#t-restverbs} **POST, PUT, DELETE (by the answer key)**: POST modifies a resource with the data in the body; PUT creates it or sets its state; DELETE removes it.
+  ع: POST و PUT و DELETE (حسب مفتاح الإجابة): الـ POST يعدّل المورد بالبيانات اللي في الـ body، والـ PUT ينشئه أو يحدد حالته، والـ DELETE يحذفه.
+- {#t-pathvar} **{word} in @Path**: with braces, @Path("/upper/{word}"), word is a variable. Without braces, @Path("upper/word"), it is fixed text.
+  ع: `{word}` في `@Path`: مع الأقواس `@Path("/upper/{word}")` تصير word متغيّر. وبدون أقواس `@Path("upper/word")` تصير نص ثابت.
+- {#t-queryparam} **@QueryParam**: reads the values after the ? in a URL, like products?from=100&to=200. @FormParam reads form fields.
+  ع: `@QueryParam`: يقرا القيم اللي بعد علامة ? في الرابط، مثل products?from=100&to=200. أما `@FormParam` فيقرا حقول الفورم.
+:::
+
+الـ REST يعتمد على [[t-restmethods|طرق HTTP العادية]]، وهو [[t-stateless|stateless]]: السيرفر ما يحفظ شي عنك. وفي `@Path` دوّر على الأقواس: [[t-pathvar|موجودة يعني متغيّر، وغير موجودة يعني نص]]. ولو القيم بعد علامة ? فهي [[t-queryparam|@QueryParam]].
+
+::: trick
+Q: In a REST-based web service, which HTTP method is used to modify a resource using the data enclosed in the request body?
+A: POST, by the answer key.
+
+انتبه: [[t-restverbs|الجواب POST]] من مفتاح إجابة واحد بس. في مراجع كثيرة برا المادة، PUT هو المعروف للتعديل. ما عندنا كتاب يحسمها، فاسأل دكتورك لو تقدر.
+:::
+
+## قواعد XML · XML rules {#wb-xml src="MCQ:p7"}
+
+::: terms
+- {#t-namespace} **XML namespace**: keeps element and attribute names unique and unambiguous.
+  ع: الـ namespace: يخلي أسماء العناصر والخصائص فريدة وما تتعارض.
+- {#t-xmltag} **Valid tag name**: no spaces, and it does not start with a symbol like #. my_item is valid; "my item" and "#myitem" are not.
+  ع: اسم الوسم الصحيح: بدون مسافات، وما يبدأ برمز مثل #. فـ my_item صح، و "my item" و "#myitem" غلط.
+- {#t-entities} **XML entities**: &lt; means < (less than) and &gt; means > (greater than). They avoid parsing errors.
+  ع: رموز XML: الـ `&lt;` بدل علامة أصغر من (less than)، والـ `&gt;` بدل علامة أكبر من (greater than)، عشان ما يصير خطأ في القراءة.
+:::
+
+ثلاث أسئلة قصيرة: [[t-namespace|Namespace]] يمنع تعارض الأسماء، و[[t-xmltag|my_item]] هو الوسم الصحيح، و[[t-entities|&lt;]] بدل علامة أصغر من.
+
+## JSON الصحيح · Valid JSON {#wb-json old="s2-5" src="T/F:p5,p6; MCQ:p7-p8"}
 
 ::: terms
 - {#t-json} **Valid JSON name/value pair**: the name is in double quotes; the value is a string, number, true/false, null, an object or an array. Examples: {"key":"123"} and "Name":null.
   ع: زوج JSON صحيح: الاسم بين علامتي تنصيص، والقيمة نص أو رقم أو true/false أو null أو كائن أو مصفوفة. مثالين: {"key":"123"} و "Name":null.
+- {#t-jsontypes} **JSON data types**: string, number, true/false, null, object and array. There is no date type; a date is written as a string.
+  ع: أنواع JSON: نص ورقم و true/false و null وكائن ومصفوفة. ما فيه نوع date، والتاريخ ينكتب كنص.
+- {#t-brackets} **JSON brackets**: [ ] holds an array; { } holds an object.
+  ع: أقواس JSON: القوس [ ] للمصفوفة، والقوس { } للكائن.
+- {#t-jsonxml} **JSON over XML**: JSON is more compact and maps easily to JavaScript objects.
+  ع: ميزة JSON على XML: حجمه أصغر، ويتحول بسهولة إلى JavaScript object.
 :::
 
-القاعدة: الاسم دايماً بين علامتي تنصيص، والقيمة ممكن تكون null. فالمثالين في [[t-json|الـ terms]] صحيحين. وتحويل JSON إلى XML موجود في الملف العملي.
+القاعدة: الاسم دايماً بين علامتي تنصيص، والقيمة ممكن تكون null. فالمثالين في [[t-json|الـ terms]] صحيحين. و[[t-jsontypes|date مو من أنواعه]]، و[[t-brackets|المصفوفة بأقواس مربعة]]، و[[t-jsonxml|أصغر من XML]]. وتحويل JSON إلى XML موجود في الملف العملي.
 
 ::: essay Review q1, q47 fig=mvc @wb-mvc | Web design typically follows the model-view-controller (MVC) pattern. Explain it.
 A: Model: the application's data and logic. View: displays the data to the user. Controller: handles user input and updates the model or the view.
@@ -1875,7 +2034,7 @@ Task 3: form parameters (@FormParam) and POST.
 Task 4: زاوية الهاردوير، مع اقتراح GPS. مثال الملف: 200 مع خصم 10% = 180.
 ::::
 
-## تحويل JSON إلى XML · JSON → XML {#p-xml old="s7-6" keys="json-to-xml,to-json" src="FQA-Answers:p8; Mock24-25-Solved:p4; Mock25-26-Solved:p9; Fall2025-26-KSA; 3in1:p3-p4,p9,p17-p18; part2-examples:p1,p3,p5-p6"}
+## تحويل JSON إلى XML · JSON → XML {#p-xml old="s7-6" keys="json-to-xml,to-json" src="FQA-Answers:p8; Part6:p1; Mock24-25-Solved:p4; Mock25-26-Solved:p9; Fall2025-26-KSA; 3in1:p3-p4,p9,p17-p18; part2-examples:p1,p3,p5-p6"}
 
 ::: terms
 - {#t-root} **Root element**: one element that wraps everything, named after the array.
@@ -1949,6 +2108,37 @@ Task 4: زاوية الهاردوير، مع اقتراح GPS. مثال المل
     </employee>
 </employees>
 ```
+::::
+
+:::: reveal أظهر الحل: Calories (اسم فيه مسافة)
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<root>
+    <Calories>
+        <Food>
+            <Name>Apple</Name>
+            <ServingSize>1 (4 oz.)</ServingSize>
+            <Calories>59</Calories>
+        </Food>
+        <Food>
+            <Name>Broccoli</Name>
+            <ServingSize>2 cup</ServingSize>
+            <Calories>45</Calories>
+        </Food>
+        <Food>
+            <Name>Mango</Name>
+            <ServingSize>1 (4 oz.)</ServingSize>
+            <Calories>89</Calories>
+        </Food>
+        <Food>
+            <Name>Carrot</Name>
+            <ServingSize>2 (7 oz.)</ServingSize>
+            <Calories>79</Calories>
+        </Food>
+    </Calories>
+</root>
+```
+الفخ هنا "Serving Size": فيها مسافة، فتصير ServingSize. و "Food" صار اسم العنصر، فاسم الأكلة انحط في Name.
 ::::
 
 :::: reveal أظهر الحل: Laptop specs (كائنات لها أسماء)
@@ -2660,12 +2850,12 @@ exams: true
 
 هذا الملف للتدريب بعد ما تخلص المذاكرة. فيه جزئين:
 
-1. **كل أسئلة الخيارات** (صح/خطأ و MCQ) من الاختبارات السابقة، مقسمة حسب كل اختبار زي ما جات. اختر وضغط Submit وتشوف الجواب والسبب.
+1. **كل أسئلة الخيارات** (صح/خطأ و MCQ) من الاختبارات السابقة، مقسمة حسب كل اختبار زي ما جات. اختر وضغط Submit وتشوف الجواب والسبب. وفي آخرها ملف الـ MCQ كامل (69 سؤال).
 2. **أهم الأسئلة النظرية** بنفس صيغة الاختبار، وكل جواب نقاط إنجليزية قصيرة وسهلة تكتبها في ورقة الإجابة وتجيب الدرجة.
 
 كل سؤال فيه زر «انشرح في» يوديك للقسم اللي يشرحه لو نسيت الفكرة.
 
-## كل أسئلة الخيارات · All choice questions {#x-choices src="True & False compilation; Final Q/A; Mocks"}
+## كل أسئلة الخيارات · All choice questions {#x-choices src="True & False compilation; MCQ compilation; Final Q/A; Mocks"}
 
 ::: allchoices
 :::
@@ -2827,10 +3017,20 @@ exams: true
 :::
 
 ::: exam Mock 25-26 fig=dh @s-dh | Show the steps to encrypt Unicode messages with Caesar using a key made by Diffie–Hellman (secrets 3 and 5, shared value 2; 144697 Unicode characters).
-- Both sides use Diffie–Hellman to agree the same secret key K without sending it.
+- Diffie–Hellman with x = 2: sender sends 2^3 = 8, receiver sends 2^5 = 32.
+- Same key: sender 32^3 = 32768, receiver 8^5 = 32768. K is never sent.
 - Sender encrypts each character: c = (p + K) mod 144697.
 - Receiver decrypts: p = (c − K) mod 144697.
 - The modulus is 144697 (all Unicode characters), not 26.
+- Example, letter A (p = 65): c = 65 + 32768 = 32833, and back p = 32833 − 32768 = 65.
+:::
+
+::: exam Final Part 7 @s-dh | Apply Diffie–Hellman with sender secret a = 3, receiver secret b = 4 and value 7. Generate the common key and show it is the same on both sides.
+- Sender sends 7^3 = 343.
+- Receiver sends 7^4 = 2401.
+- Sender computes 2401^3 = 13,841,287,201.
+- Receiver computes 343^4 = 13,841,287,201.
+- Both sides have the same key.
 :::
 
 ### من المراجعة · From the theory review {#x-theory-review}

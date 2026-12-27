@@ -85,10 +85,10 @@ const caSeq = seq({
 const dhSeq = seq({
   actors: [{ id: "sender", x: 120, label: "Sender\nsecret = 3", m: ["sender"] }, { id: "receiver", x: 400, label: "Receiver\nsecret = 5", m: ["receiver"] }],
   rows: [
-    { t: "note", id: "shared", span: true, label: "Both agree on the shared value 2 (public)", m: ["shared value"] },
-    { t: "msg", id: "pubA", from: "sender", to: "receiver", label: "Sender's public value (from 3 and 2)" },
-    { t: "msg", id: "pubB", from: "receiver", to: "sender", label: "Receiver's public value (from 5 and 2)" },
-    { t: "note", id: "key", span: true, label: "Each side combines the other's value with its\nown secret → the same key K (K never travels)", h: 44, m: ["same key k", "diffie"] },
+    { t: "note", id: "shared", span: true, label: "Both agree on the shared value 2 (public)", m: ["shared value", "x = 2"] },
+    { t: "msg", id: "pubA", from: "sender", to: "receiver", label: "A = 2^3 = 8", m: ["A = 2^3"] },
+    { t: "msg", id: "pubB", from: "receiver", to: "sender", label: "B = 2^5 = 32", m: ["B = 2^5"] },
+    { t: "note", id: "key", span: true, label: "Sender: 32^3 = 32768 · Receiver: 8^5 = 32768\nthe same key K (K never travels)", h: 44, m: ["same key k", "diffie"] },
     { t: "note", id: "enc", at: "sender", label: "c = (p + K) mod 144697", m: ["c = (p"] },
     { t: "msg", id: "cipher", from: "sender", to: "receiver", label: "Ciphertext c" },
     { t: "note", id: "dec", at: "receiver", label: "p = (c − K) mod 144697", m: ["p = (c", "144697"] },
@@ -687,22 +687,22 @@ export const figures = [
   {
     id: "dh", at: "s-dh", keys: ["essay-caesar-dh"],
     caption: "Diffie–Hellman key agreement, then Caesar encryption with the key K",
-    alt: "Sequence between sender (secret 3) and receiver (secret 5): both agree on the shared public value 2; each sends only its public value; each combines the other's value with its own secret and gets the same key K, which never travels; the sender encrypts c = (p + K) mod 144697 and sends the ciphertext; the receiver decrypts p = (c − K) mod 144697.",
-    source: "No course figure in the local sources; drawn from the Mock 25/26 question and the site's corrected solution (no DH arithmetic, which no source gives)",
+    alt: "Sequence between sender (secret 3) and receiver (secret 5): both agree on the shared public value 2; the sender sends A = 2^3 = 8 and the receiver sends B = 2^5 = 32; the sender computes 32^3 and the receiver 8^5, and both get the same key K = 32768, which never travels; the sender encrypts c = (p + K) mod 144697 and sends the ciphertext; the receiver decrypts p = (c − K) mod 144697.",
+    source: "No course figure in the local sources; drawn from the Mock 25/26 question and the calculation in Final Part 10",
     W: 520, H: dhSeq.H, parts: dhSeq.parts,
     walk: [
       "[[@sender|المرسل]] سره 3 و[[@receiver|المستقبل]] سره 5، و[[@shared|القيمة المشتركة 2]] معروفة للكل.",
-      "كل واحد يرسل [[@pubA|قيمته العامة]] بس، والثاني [[@pubB|يرد بقيمته]]. وبعدين كل واحد يطلع [[@key|نفس المفتاح K]] بدون ما ينرسل.",
+      "المرسل يرسل [[@pubA|2³ = 8]]، والمستقبل يرد بـ [[@pubB|2⁵ = 32]]. وبعدين كل واحد يرفع اللي وصله لسرّه ويطلع [[@key|نفس المفتاح K = 32768]] بدون ما ينرسل.",
       "المرسل [[@enc|يشفّر]] بـ Caesar على 144697 حرف و[[@cipher|يرسل]]، والمستقبل [[@dec|يفك]] بطرح K.",
     ],
     steps: [
       [["sender", "receiver"], "مربعين: Sender (سره 3) و Receiver (سره 5)."],
       [["shared"], "فوق بينهم: القيمة المشتركة 2."],
-      [["pubA", "pubB"], "سهمين متعاكسين: كل واحد يرسل قيمته العامة."],
-      [["key"], "الاثنين يطلعون نفس K. اكتب: K never travels."],
+      [["pubA", "pubB"], "سهمين متعاكسين: A = 2^3 = 8 و B = 2^5 = 32."],
+      [["key"], "الاثنين يطلعون K = 32768 (‏32^3 و 8^5). اكتب: K never travels."],
       [["enc", "cipher", "dec"], "التشفير c = (p + K) mod 144697، وسهم الـ ciphertext، والفك p = (c − K) mod 144697."],
     ],
-    labels: ["Secrets 3 and 5, shared value 2", "Exchange public values only", "Same key K on both sides", "c = (p + K) mod 144697", "p = (c − K) mod 144697"],
+    labels: ["Secrets 3 and 5, shared value 2", "A = 2^3 = 8, B = 2^5 = 32", "K = 32^3 = 8^5 = 32768 on both sides", "c = (p + K) mod 144697", "p = (c − K) mod 144697"],
     min: [["sender", "receiver", "pubA", "pubB", "key", "enc", "dec"], "الحد الأدنى: تبادل القيم العامة، نفس K عند الاثنين، ومعادلتي Caesar على 144697 (مو 26)."],
   },
 ];
@@ -719,5 +719,5 @@ export const figNotes = [
   "Figures marked “no course figure in the local sources” (security sequences, MVC, SOAP) follow the steps of the answer keys; only Block 2 and Block 3 slides are in `sources/tm352/`.",
   "`fig-infra` adds the DMZ and intranet labels from the DMZ slide (p.6) to the traditional design (p.2), because the exam question asks for a DMZ.",
   "`fig-cordova` adds the plug-in layer described on Block 3 Part 2 p.11-p.13 to the web view figure on p.10.",
-  "`fig-dh` shows no Diffie–Hellman arithmetic: no source gives the formula, so the site does not compute K.",
+  "`fig-dh` uses the calculation published in Final Part 7 and Part 10 (no modulus in the exponentiation).",
 ];

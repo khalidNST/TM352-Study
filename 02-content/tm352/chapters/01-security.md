@@ -115,7 +115,7 @@ A: False. Username and password is "what you know".
 - السيرفر يتحقق منها: صحيحة يدخل، غلط يرد 401 مرة ثانية.
 :::
 
-## الشهادات الرقمية · Certificates & CA {#s-ca old="s1-8" keys="essay-ca-steps" src="Mock24-25-Solved:p5; Mock25-26-Solved:p3; Review:q71,q75,q79"}
+## الشهادات الرقمية · Certificates & CA {#s-ca old="s1-8" keys="essay-ca-steps" src="Mock24-25-Solved:p5; Mock25-26-Solved:p3; Review:q71,q75,q79; MCQ:p12"}
 
 ::: terms
 - {#t-cert} **Digital certificate**: a file, signed by a trusted authority, that proves a server's identity and holds its public key. HTTPS needs it.
@@ -128,7 +128,11 @@ A: False. Username and password is "what you know".
   ع: زوج المفاتيح: مفتاح خاص ومفتاح عام مطابق له، ينولّدون مع بعض.
 - {#t-certdef} **What a certificate is**: a digitally signed document that binds a public key to the identity of a person or organisation. The CA is the trusted third party that checks the identity (e.g. through credit agencies or company records) and signs it with its own private key.
   ع: وش هي الشهادة: وثيقة موقّعة رقمياً تربط المفتاح العام بهوية شخص أو شركة. والـ CA طرف ثالث موثوق، يتأكد من الهوية (مثلاً من وكالات الائتمان أو سجلات الشركة)، وبعدين يوقّعها بمفتاحه الخاص.
+- {#t-tls} **TLS (Transport Layer Security)**: encrypts the data between client and server and protects it from being changed (integrity).
+  ع: الـ TLS: يشفّر البيانات بين العميل والسيرفر، ويحميها من التعديل (integrity).
 :::
+
+وفي سؤال اختيار عن دور [[t-tls|TLS]]: التشفير وحماية البيانات من التعديل. ودور الـ CA في HTTPS: يوقّع شهادة السيرفر ويتحقق منها.
 
 عشان السيرفر يشتغل HTTPS لازم يكون عنده [[t-cert|شهادة]] موقّعة من [[t-ca|CA]] موثوقة. الخطوات بالترتيب: تولّد [[t-keypair|زوج مفاتيح]]، تسوي [[t-csr|CSR]]، ترسله للـ CA، تثبت هويتك وملكية الدومين، الـ CA يوقّع ويصدر الشهادة، وتركّبها على السيرفر.
 
@@ -182,16 +186,26 @@ A: False. Username and password is "what you know".
 - رتّبها في جدول بعمودين: طريقة الشغل، والعيب.
 :::
 
-## ديفي هيلمان · Diffie–Hellman {#s-dh old="s1-5,s1-5-1" keys="essay-caesar-dh" src="T/F:p1,p8; Mock25-26-Solved:p4"}
+## ديفي هيلمان · Diffie–Hellman {#s-dh old="s1-5,s1-5-1" keys="essay-caesar-dh,essay-dh-numbers" src="T/F:p1,p8; Mock25-26-Solved:p4; Part7:p1; Part10:p3; Review:q82"}
 
 ::: terms
 - {#t-dh} **Diffie–Hellman**: a method for two people to agree on the same secret key without sending the key over the network. It is key exchange, not encryption.
   ع: Diffie–Hellman: طريقة يتفق فيها شخصين على نفس المفتاح السري بدون ما يرسلون المفتاح على الشبكة. هي لتبادل المفاتيح، مو للتشفير نفسه.
+- {#t-dh-math} **Diffie–Hellman calculation**: with a public number x and secrets a and b: the sender sends x^a, the receiver sends x^b, and each raises the received value to its own secret. Both get K = x^(ab).
+  ع: حساب Diffie–Hellman: فيه رقم معروف x وسرّين a و b. المرسل يرسل x^a، والمستقبل يرسل x^b، وكل واحد يرفع اللي وصله لسرّه. الاثنين يطلعون K = x^(ab).
 - {#t-caesar-formula} **Caesar with a key K**: encrypt c = (p + K) mod N, decrypt p = (c − K) mod N, where N is the number of characters in the alphabet.
   ع: Caesar بمفتاح K: التشفير c = (p + K) mod N، والفك p = (c − K) mod N، و N هو عدد حروف الأبجدية.
 :::
 
 [[t-dh|Diffie–Hellman]] يخلي الطرفين يوصلون لنفس المفتاح السري بدون ما يرسلونه على الشبكة. هو **مو** طريقة تشفير. بعد ما يطلع المفتاح نشفّر فيه بأي طريقة، مثل [[t-caesar-formula|Caesar]].
+
+[[t-dh-math|الحساب]] سهل: كل واحد يرفع الرقم المشترك لسرّه ويرسل الناتج. وبعدين يرفع **اللي وصله** لسرّه، ويطلع نفس المفتاح.
+
+::: ex
+x = 2، وسر المرسل 3، وسر المستقبل 5.
+المرسل يرسل 2³ = 8، والمستقبل يرسل 2⁵ = 32.
+المرسل يحسب 32³ = 32768، والمستقبل يحسب 8⁵ = 32768. نفس المفتاح.
+:::
 
 ::: fix
 Q: Diffie–Hellman algorithm is used for asymmetric key encryption.
@@ -200,18 +214,33 @@ A: False. Diffie–Hellman is used for key exchange, not for encrypting the mess
 مفتاح إجابة «Other exams 1» حطها صح، ومفتاح 2021/2022 Spring حطها خطأ وكتب السبب: تبادل المفاتيح. اعتمدنا خطأ لأن [[t-dh|Diffie–Hellman]] وظيفته تبادل المفتاح بس.
 :::
 
+::: q essay-dh-numbers
+- الرقم المشترك x = 7، وسر المرسل a = 3، وسر المستقبل b = 4.
+- المرسل يرسل 7³ = 343، والمستقبل يرسل 7⁴ = 2401.
+- كل واحد يرفع اللي وصله لسرّه: 2401³ و 343⁴، والاثنين يطلعون 13,841,287,201.
+- السؤال يسمّي الرقم 7 «message to be exchanged»، بس في الحل هو الرقم المشترك x.
+- اكتب الحساب للطرفين، لأن السؤال يطلب تثبت إن المفتاح واحد.
+:::
+
 ::: q essay-caesar-dh
-- الطرفين يحسبون نفس المفتاح K بطريقة Diffie–Hellman: سر المرسل 3، وسر المستقبل 5، والقيمة المشتركة 2. كل واحد يرسل قيمته العامة بس، والمفتاح نفسه ما ينرسل.
+- أول شي المفتاح: سر المرسل 3، وسر المستقبل 5، والقيمة المشتركة 2. الاثنين يطلعون K = 32768، والمفتاح نفسه ما ينرسل.
 - المرسل يشفّر كل حرف: يجمع K على رقم الحرف وياخذ الباقي على 144697.
 - المستقبل يفك: يطرح K وياخذ الباقي على 144697.
+- مثال على حرف A (رقمه 65): ‏65 + 32768 = 32833، وعند الفك يرجع 65.
 - ليش 144697؟ لأن الأبجدية هنا كل حروف Unicode، مو 26 حرف إنجليزي.
 :::
 
 ::: fix
-Q: Published Mock 25-26 solution: c = (p + K) mod 26.
+Q: First published Mock 25-26 solution: c = (p + K) mod 26.
 A: Wrong modulus. With Unicode the modulus must be 144697: c = (p + K) mod 144697.
 
-الحل المنشور كتب mod 26، وهذا غلط لأن السؤال نفسه يقول عدد الحروف 144697. والحل ما حسب أي رقم. معادلة DH الحسابية مو موجودة في أي ملف من المصادر، فما حسبنا قيمة K عشان ما نخترع.
+أول نسخة من الحل كتبت mod 26 وما حسبت المفتاح. النسخة الأحدث (Part 10) صححتها: mod 144697 و K = 32768.
+:::
+
+::: essay Review q82 @s-dh | Explain the Diffie–Hellman key exchange process. What are the key steps, and why is it secure even if an attacker intercepts the public values?
+A: Both sides agree on a public number x and each chooses a secret (a and b). They exchange x^a and x^b, then each raises the received value to its own secret and gets the same key x^(ab). An attacker sees only x, x^a and x^b; the secrets and the key are never sent, and finding them from very large numbers is not practical.
+
+المهاجم يشوف القيم العامة بس. الأسرار والمفتاح ما ينرسلون، وصعب يطلّعهم لما تكون الأرقام كبيرة جداً.
 :::
 
 ## مثلث الأمن · CIA triad {#s-cia old="s1-1" keys="essay-cia" src="Review:q70,q74; part2-examples:p7"}
@@ -251,7 +280,7 @@ A: False. That is Integrity. Authenticity verifies the identity of the sender.
 - التوفر: الأنظمة تشتغل بسرعة، والخدمة ما تنمنع عن المستخدمين المصرّح لهم.
 :::
 
-## أصناف التهديدات · Threat classes {#s-threats old="s1-2" src="T/F:p1-p4"}
+## أصناف التهديدات · Threat classes {#s-threats old="s1-2" src="T/F:p1-p4; MCQ:p12"}
 
 ::: terms
 - {#t-interception} **Interception**: someone reads or listens to data without permission.
@@ -262,9 +291,11 @@ A: False. That is Integrity. Authenticity verifies the identity of the sender.
   ع: التلفيق: رسالة مزوّرة تبان إنها من شخص وهو ما أرسلها.
 - {#t-dos} **Denial-of-service (DoS)**: users cannot reach a service, for example because of a flood of fake requests.
   ع: حجب الخدمة (DoS): المستخدمين ما يقدرون يوصلون للخدمة، مثلاً بسبب سيل طلبات مزيّفة.
+- {#t-owasp} **OWASP Top 10 (2013)**: a list of the biggest security risks for web applications. Number one is Injection, for example SQL injection.
+  ع: قائمة OWASP Top 10 (2013): أكبر المخاطر الأمنية على تطبيقات الويب. الأول فيها Injection، مثل SQL injection.
 :::
 
-الاختبار يعطيك موقف ويسألك عن الصنف: [[t-interception|اعتراض]] يعني تجسس، و[[t-modification|تعديل]] يعني تغيير المحتوى، و[[t-fabrication|تلفيق]] يعني رسالة مزوّرة باسم شخص، و[[t-dos|DoS]] يعني منع الوصول للخدمة.
+الاختبار يعطيك موقف ويسألك عن الصنف: [[t-interception|اعتراض]] يعني تجسس، و[[t-modification|تعديل]] يعني تغيير المحتوى، و[[t-fabrication|تلفيق]] يعني رسالة مزوّرة باسم شخص، و[[t-dos|DoS]] يعني منع الوصول للخدمة. وفي سؤال اختيار عن [[t-owasp|OWASP]]: الخطر الأول هو Injection.
 
 ::: trick
 Q: Modification is the threat that happens when a client cannot access the online shop because of a huge number of fake shopping requests.

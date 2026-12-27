@@ -120,6 +120,21 @@ A: False. These widths are called breakpoints. Media queries are the CSS rules u
 
 والفرق بين [[t-pages-apps|الصفحة والتطبيق]]: الصفحة تعطيك معلومة، والتطبيق يخليك تنجز شي. وكل هذا يمشي لأن الـ JavaScript يعدّل الصفحة عن طريق [[t-dom|الـ DOM]]. وجا صح/خطأ عن [[t-alert|alert()]]: يطلّع رسالة في مربع حوار، وجوابه صح.
 
+### هرم الـ DOM · The DOM hierarchy {#mw-dom src="MCQ:p9-p10"}
+
+::: terms
+- {#t-domtree} **DOM hierarchy**: the objects of a page are organised like a tree.
+  ع: هرم الـ DOM: كائنات الصفحة مرتبة فوق بعض مثل الشجرة.
+- {#t-window} **window object**: the top of the DOM hierarchy; it contains all the others, including document.
+  ع: الـ window object: أعلى كائن في الهرم، وفيه كل الباقي ومنهم document.
+- {#t-navigator} **navigator object**: holds information about the browser in use.
+  ع: الـ navigator object: فيه معلومات المتصفح المستخدم.
+- {#t-byid} **getElementById()**: finds one element by its id. "Element" has no s, because an id belongs to one element.
+  ع: `getElementById()`: يلقى عنصر واحد عن طريق الـ id حقه. كلمة Element بدون s لأن الـ id لعنصر واحد.
+:::
+
+[[t-domtree|الترتيب هرمي]]، وفوقه [[t-window|window]] مو document. وهذا الفخ جا مرتين. و[[t-navigator|navigator]] يعرّفك بالمتصفح، و[[t-byid|getElementById()]] يوصلك لعنصر بالـ id. هالمعلومات من ملف الـ MCQ ومفتاح إجابته.
+
 ::: essay Review q58 @mw-strategies | If mobile web designers choose to do nothing about the screen size issue, what are the pros and cons?
 A: Pro: no extra work or cost for designers and developers. Con: mobile users must zoom and pan on the scaled-down site, so they may leave for a competitor with a better mobile experience.
 

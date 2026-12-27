@@ -65,7 +65,7 @@ function inline(s) {
 const ENT = { "&amp;": "\uE001", "&lt;": "\uE002", "&gt;": "\uE003", "&quot;": "\uE004" };
 const UNENT = Object.fromEntries(Object.entries(ENT).map(([a, b]) => [b, a]));
 const S = "A-Za-z0-9@\uE001-\uE004";
-const B = "A-Za-z0-9@._()\\[\\]{}\\-\\/'\":+#=*×→<>,%°²−!?\uE001-\uE004";
+const B = "A-Za-z0-9@._()\\[\\]{}\\-\\/'\":+#=*×→<>,%°^–¹²³⁴⁵⁶⁷⁸⁹⁰−!?\uE001-\uE004";
 const RUN = new RegExp(`[(\\[]?[${S}][${B}]*(?:\\s+(?:[\\/\\-+×=→−]+\\s+)?[(\\[]?[${S}][${B}]*)*`, "g");
 function trimRun(r) {
   let lead = "", tail = "";
