@@ -391,36 +391,49 @@ function container(type, rest, buf, ctx, id) {
         ${arHtml}${fg ? fg.walk : ""}${at}
         ${variants.length ? `<details class="variants"><summary>جا بصيغ ثانية (${variants.length})</summary><ul dir="ltr">${variants.map((v) => `<li>${esc(examName(v.exam))}: “${esc(v.q)}”</li>`).join("")}</ul></details>` : ""}</div>`;
     }
-    // Theory file: exam question word for word → short English answer → Arabic explanation.
-    // Q <EXAMS>: wording · N: text given with the question · T: item => answer · F: figure id · A: short answer · "- " Arabic points
+    // Theory file: exam question character for character → its Arabic → short English answer → its Arabic → Arabic explanation.
+    // Q <EXAMS>: wording · q: its Arabic (one per wording, or one for all) · T: item => answer, then t: its Arabic = Arabic answer
+    // A:/a: answer · o: Arabic of the options (a | b | c) · X: what the exam's picture shows · F: figure id · "- " Arabic points · " // " new line
     case "tq": case "tm": {
-      const qs = [], notes = [], rows = [], arPts = []; let a = "", fg = "", opts = "", at = rest.replace(/^@/, ""), extra = "";
+      const qs = [], qAr = [], rows = [], rAr = [], arPts = []; let a = "", aAr = "", oAr = [], ex = "", fg = "", at = rest.replace(/^@/, "");
+      const lines = (x, f = esc) => x.split(" // ").map(f).join("<br>");
       if (type === "tm") {
         const k = keyMap[rest];
         if (!k) { problems.push(`${ctx.sec}: ::: tm unknown key ${rest}`); return ""; }
         placedTheory.add(rest); at = k.explainedAt;
-        for (const v of k.variants.filter((v) => isChoice(k, v))) { const same = qs.find((x) => x.q === v.q); same ? same.ex.push(v.exam) : qs.push({ q: v.q, ex: [v.exam] }); }
-        a = String(k.variants[0].a ?? k.answer);
-        opts = `<ul class="t-opts" dir="ltr" lang="en">${k.variants[0].options.map((o) => `<li${o === a ? ' class="ok"' : ""}>${esc(o)}</li>`).join("")}</ul>`;
+        const same = (x) => JSON.stringify([x.q, x.options]).toLowerCase().replace(/[^a-z0-9,]+/g, "");
+        for (const v of k.variants.filter((v) => isChoice(k, v))) {
+          if (!v.exact) { problems.push(`${ctx.sec}: ${rest} has no exact text for ${v.exam}`); continue; }
+          const hit = qs.find((x) => same(x) === same(v.exact)); hit ? hit.ex.push(v.exam) : qs.push({ ...v.exact, ex: [v.exam] });
+        }
+        a = qs[0] ? qs[0].ok.map((i) => qs[0].options[i]).join(" // ") : "";
       }
       for (const l of buf) {
         let m;
         if ((m = l.match(/^Q ([A-Z0-9,]+): (.*)$/))) qs.push({ ex: m[1].split(","), q: m[2] });
-        else if ((m = l.match(/^N: (.*)$/))) notes.push(m[1]);
+        else if ((m = l.match(/^q: (.*)$/))) qAr.push(m[1]);
         else if ((m = l.match(/^T: (.*?) => (.*)$/))) rows.push([m[1], m[2]]);
+        else if ((m = l.match(/^t: (.*) = (.*)$/))) rAr.push([m[1], m[2]]);
         else if ((m = l.match(/^A: (.*)$/))) a = m[1];
+        else if ((m = l.match(/^a: (.*)$/))) aAr = m[1];
+        else if ((m = l.match(/^o: (.*)$/))) oAr = m[1].split(" | ");
+        else if ((m = l.match(/^X: (.*)$/))) ex = m[1];
         else if ((m = l.match(/^F: ([\w-]+)$/))) { const f = figById[m[1]]; f ? (fg = figHtml(f, ctx, "explain").html) : problems.push(`${ctx.sec}: unknown figure ${m[1]}`); }
         else if (l.startsWith("- ")) arPts.push(l.slice(2));
         else if (l.trim()) problems.push(`${ctx.sec}: ::: ${type} cannot read "${l}"`);
       }
-      if (!qs.length || !(a || rows.length) || !arPts.length) problems.push(`${ctx.sec}: ::: ${type} needs Q, an answer and Arabic points (${qs[0]?.q ?? rest})`);
+      const who = qs[0]?.q ?? rest;
+      if (!qs.length || !(a || rows.length) || !arPts.length) problems.push(`${ctx.sec}: ::: ${type} needs Q, an answer and Arabic points (${who})`);
+      if (!(qAr.length === 1 || qAr.length === qs.length) || (a && !aAr) || rAr.length !== rows.length || (oAr.length && oAr.length !== qs[0].options?.length)) problems.push(`${ctx.sec}: ::: ${type} Arabic translation missing or not matching (${who})`);
       for (const x of qs) for (const e of x.ex) if (!bank.exams[e]) problems.push(`${ctx.sec}: ::: ${type} unknown exam ${e}`);
       const n = ++theoryN, bid = `tq-${n}`;
-      ctx.blocks.push({ id: bid, type: "q", text: [...qs.map((x) => x.q), ...notes, ...rows.map((r) => r.join(" ")), a, ...arPts].map((x) => plain(inline(x))).join(" ") });
-      return `<article class="tq" id="${bid}">${qs.map((x, i) => `<p class="qtext" dir="ltr" lang="en"><b>${i ? "or" : `Q${n}.`}</b> ${esc(x.q)} ${[...new Set(x.ex)].map((e) => `<span class="tag">${esc(examName(e))}</span>`).join(" ")}</p>`).join("")}
-        ${notes.map((x) => `<p class="t-note" dir="ltr" lang="en">${esc(x)}</p>`).join("")}${opts}${fg}
-        ${rows.length ? `<dl class="t-rows" dir="ltr" lang="en">${rows.map(([d, x]) => `<div><dt>${esc(d)}</dt><dd>${esc(x)}</dd></div>`).join("")}</dl>` : ""}
-        ${a ? `<p class="na" dir="ltr" lang="en"><b>A.</b> ${esc(a)}</p>` : ""}
+      ctx.blocks.push({ id: bid, type: "q", text: [...qs.map((x) => x.q), ...qAr, ...rows.map((r) => r.join(" ")), ...rAr.map((r) => r.join(" ")), a, aAr, ...arPts].map((x) => plain(inline(x.replaceAll(" // ", " ")))).join(" ") });
+      const tr = (x, c = "") => `<p class="t-ar${c}" dir="rtl" lang="ar">${lines(x, ar)}</p>`;
+      const qHtml = qs.map((x, i) => `<p class="qtext" dir="ltr" lang="en"><b>${i ? "or" : `Q${n}.`}</b> ${lines(x.q)} ${[...new Set(x.ex)].map((e) => `<span class="tag">${esc(examName(e))}</span>`).join(" ")}</p>${qAr.length === qs.length || (x.options && !i && qAr[0]) ? tr(qAr[i]) : ""}${x.options ? `<ol class="t-opts" dir="ltr" lang="en">${x.options.map((o, j) => `<li${x.ok.includes(j) ? ' class="ok"' : ""}>${esc(o)}${!i && oAr[j] ? `<span class="t-oar" dir="rtl" lang="ar">${ar(oAr[j])}</span>` : ""}</li>`).join("")}</ol>` : ""}`).join("");
+      return `<article class="tq" id="${bid}">${qHtml}${type === "tq" && qAr.length !== qs.length && qAr[0] ? tr(qAr[0]) : ""}
+        ${ex ? `<p class="t-note" dir="rtl" lang="ar">الشكل اللي في ورقة الاختبار: <bdi dir="ltr" lang="en">${esc(ex)}</bdi></p>` : ""}${fg}
+        ${rows.length ? `<dl class="t-rows" dir="ltr">${rows.map(([d, x], i) => `<div><dt><span dir="ltr" lang="en">${esc(d)}</span>${rAr[i] ? `<span class="t-oar" dir="rtl" lang="ar">${ar(rAr[i][0])}</span>` : ""}</dt><dd><span dir="ltr" lang="en">${esc(x)}</span>${rAr[i] && rAr[i][1] !== x ? `<span class="t-oar" dir="rtl" lang="ar">${ar(rAr[i][1])}</span>` : ""}</dd></div>`).join("")}</dl>` : ""}
+        ${a ? `<p class="na" dir="ltr" lang="en"><b>A.</b> ${lines(a)}</p>${tr(aAr, " t-aar")}` : ""}
         <p class="t-h" dir="rtl">الشرح</p><ul class="ar-pts" dir="rtl" lang="ar">${arPts.map((x) => `<li>${ar(x)}</li>`).join("")}</ul>${chip(at, secInfo[ctx.sec].idx, `${type} ${bid}`)}</article>`;
     }
     case "essay": {

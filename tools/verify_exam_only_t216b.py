@@ -8,7 +8,7 @@ ALLOW = set("""against already basics choice cli come concept config-router copy
 first-come give get gets hidden index itself keyword know less lower lowers moving nat-pool1 nearest neither nor octet off options optional placement practice
 priorities priority process-id prompt reverse save say says see sequence several shortcut stops stores tell text true turn turned turns usually wait waiting waits word
 writes console administratively 0-7 1-99 100-199 2000-2699 facility-severity-mnemonic network-address link-5-changed sys-5-config mar s1 bps best-effort vendor-neutral
-affects chosen consume debugging disables quickly statically 10.1.1.5 192.168.16.0 209.165.201.1 slide 400 ack ram depends physically""".split())
+affects chosen consume debugging disables quickly statically 10.1.1.5 192.168.16.0 209.165.201.1 slide 400 ack ram depends physically hierarchical-topology""".split())
 words = lambda s: re.findall(r"[a-z][a-z0-9]+(?:-[a-z0-9]+)*|\d[\d.\-/]*\d", s.lower())
 stem = lambda x: re.sub(r"(ing|ed|es|s)$", "", x)
 read = lambda p: Path(p).read_text(encoding="utf-8")

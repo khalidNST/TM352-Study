@@ -2857,7 +2857,19 @@
       "Code delay",
       "Serialization delay"
      ],
-     "a": "Packet loss"
+     "a": "Packet loss",
+     "exact": {
+      "q": "What happens when congestion occurs?",
+      "options": [
+       "Packet loss.",
+       "Jitter.",
+       "Code delay",
+       "Serialization delay"
+      ],
+      "ok": [
+       0
+      ]
+     }
     },
     {
      "exam": "SEP2223",
@@ -2870,7 +2882,19 @@
       "Code delay",
       "Serialization"
      ],
-     "a": "Packet loss"
+     "a": "Packet loss",
+     "exact": {
+      "q": "What happens when congestion occurs?",
+      "options": [
+       "Packet loss",
+       "Jitter",
+       "Code delay",
+       "Serialization"
+      ],
+      "ok": [
+       0
+      ]
+     }
     }
    ]
   },
@@ -2894,7 +2918,19 @@
       "Spyware",
       "Worm"
      ],
-     "a": "Trojan Horse"
+     "a": "Trojan Horse",
+     "exact": {
+      "q": "Which malware is non-self-replicating type of malware? It often contains malicious code that is designed to look like something else, such as a legitimate application of file.",
+      "options": [
+       "Adware",
+       "Trojan Horse",
+       "Sypware",
+       "Worm"
+      ],
+      "ok": [
+       1
+      ]
+     }
     }
    ]
   },
@@ -2918,7 +2954,19 @@
       "Scalability",
       "Compatibility"
      ],
-     "a": "Security"
+     "a": "Security",
+     "exact": {
+      "q": "Which VPN benefit uses advanced encryption and authentication protocols to protect data from unauthorized access?",
+      "options": [
+       "Cost saving",
+       "Security",
+       "Scalability",
+       "Compatibility"
+      ],
+      "ok": [
+       1
+      ]
+     }
     }
    ]
   },
@@ -2942,7 +2990,19 @@
       "Partner API",
       "Secret API"
      ],
-     "a": "Internal or private API"
+     "a": "Internal or private API",
+     "exact": {
+      "q": "Which of the following APIs would be used exclusively between computing devices within Cisco?",
+      "options": [
+       "Open or public API",
+       "Internal or private API",
+       "Partner API",
+       "Secret API"
+      ],
+      "ok": [
+       1
+      ]
+     }
     }
    ]
   },
@@ -2966,7 +3026,19 @@
       "CBWFQ",
       "WFQ"
      ],
-     "a": "FIFO"
+     "a": "FIFO",
+     "exact": {
+      "q": "Which queuing algorithm has only a single queue and treats all packets equally?",
+      "options": [
+       "FIFO",
+       "LLQ",
+       "CBWFQ",
+       "WFQ"
+      ],
+      "ok": [
+       0
+      ]
+     }
     },
     {
      "exam": "SEP25",
@@ -2979,7 +3051,19 @@
       "FIFO",
       "CBWFQ"
      ],
-     "a": "FIFO"
+     "a": "FIFO",
+     "exact": {
+      "q": "Which queuing algorithm has only a single queue and treats all packets equally?",
+      "options": [
+       "LLQ",
+       "WFQ",
+       "FIFO",
+       "CBWFQ"
+      ],
+      "ok": [
+       2
+      ]
+     }
     },
     {
      "exam": "GE1920",
@@ -2992,7 +3076,19 @@
       "FIFO",
       "LLQ"
      ],
-     "a": "FIFO"
+     "a": "FIFO",
+     "exact": {
+      "q": "_________queuing, also known as first-come, first-served queuing, involves buffering and forwarding of packets in the order of arrival.",
+      "options": [
+       "WFQ",
+       "CBWFQ",
+       "FIFO",
+       "LLQ"
+      ],
+      "ok": [
+       2
+      ]
+     }
     }
    ]
   },
@@ -3016,7 +3112,19 @@
       "GRE",
       "IKE"
      ],
-     "a": "GRE"
+     "a": "GRE",
+     "exact": {
+      "q": "Which protocol creates a virtual point-to-point connection to tunnel unencrypted traffic between Cisco routers?",
+      "options": [
+       "OSPF",
+       "IPsec",
+       "GRE",
+       "IKE"
+      ],
+      "ok": [
+       2
+      ]
+     }
     }
    ]
   },
@@ -3040,7 +3148,19 @@
       "GRE encapsulation supports any OSI Layer 3 protocol.",
       "GRE header, together with the tunneling IP header, creates at least 24 bytes"
      ],
-     "a": "Generic Routing Encapsulation (GRE) is a secure, site-to-site VPN tunneling protocol."
+     "a": "Generic Routing Encapsulation (GRE) is a secure, site-to-site VPN tunneling protocol.",
+     "exact": {
+      "q": "Which statement is incorrect about GRE?",
+      "options": [
+       "Generic Routing Encapsulation (GRE) is a secure, site-to-site VPN tunneling protocol.",
+       "GRE is stateless.",
+       "GRE encapsulation supports any OSI Layer 3 protocol.",
+       "GRE header, together with the tunneling IP header, creates at least 24 bytes"
+      ],
+      "ok": [
+       0
+      ]
+     }
     }
    ]
   },
@@ -3064,7 +3184,19 @@
       "Dedicated services",
       "Cisco ACI"
      ],
-     "a": "Cloud services"
+     "a": "Cloud services",
+     "exact": {
+      "q": "A multinational company needs employees to access services from anywhere at any time. Which technology supports this?",
+      "options": [
+       "Virtualization",
+       "Cloud services",
+       "Dedicated services",
+       "Cisco ACI"
+      ],
+      "ok": [
+       1
+      ]
+     }
     }
    ]
   },
@@ -3088,7 +3220,19 @@
       "Type 2",
       "Bare metal"
      ],
-     "a": "Type 2"
+     "a": "Type 2",
+     "exact": {
+      "q": "Installing Windows as a virtual OS on a Mac laptop uses which hypervisor type?",
+      "options": [
+       "Type 1",
+       "Virtual Machine",
+       "Type 2",
+       "Bare metal"
+      ],
+      "ok": [
+       2
+      ]
+     }
     }
    ]
   },
@@ -3112,7 +3256,19 @@
       "Nexus",
       "Hadoop"
      ],
-     "a": "Type 1"
+     "a": "Type 1",
+     "exact": {
+      "q": "Which type of hypervisor would most likely be used in a data center?",
+      "options": [
+       "Type 1",
+       "Type 2",
+       "Nexus",
+       "Hadoop"
+      ],
+      "ok": [
+       0
+      ]
+     }
     }
    ]
   },
@@ -3136,7 +3292,19 @@
       "Multiple forwarding paths using VLANs",
       "Ability to build a routing table"
      ],
-     "a": "Ability to build a routing table"
+     "a": "Ability to build a routing table",
+     "exact": {
+      "q": "Which feature most influences choosing a multilayer switch over a Layer 2 switch?",
+      "options": [
+       "Port aggregation",
+       "Power delivery",
+       "Multiple forwarding paths using VLANs",
+       "Ability to build a routing table"
+      ],
+      "ok": [
+       3
+      ]
+     }
     }
    ]
   },
@@ -3160,7 +3328,19 @@
       "5 deny 172.23.16.0 0.0.15.255",
       "15 deny 172.23.16.0 0.0.15.255"
      ],
-     "a": "5 deny 172.23.16.0 0.0.15.255"
+     "a": "5 deny 172.23.16.0 0.0.15.255",
+     "exact": {
+      "q": "An ACL must deny traffic from subnet 172.23.16.0/20. Which ACE is correct?",
+      "options": [
+       "5 deny 172.23.16.0 0.0.255.255",
+       "30 deny 172.23.16.0 0.0.15.255",
+       "5 deny 172.23.16.0 0.0.15.255",
+       "15 deny 172.23.16.0 0.0.15.255"
+      ],
+      "ok": [
+       2
+      ]
+     }
     }
    ]
   },
@@ -3184,7 +3364,19 @@
       "Prevent bursts traffic",
       "Decrease buffer space"
      ],
-     "a": "Drop lower-priority packets"
+     "a": "Drop lower-priority packets",
+     "exact": {
+      "q": "Which approach prevents packet loss due to congestion on an interface?",
+      "options": [
+       "Disable queuing mechanisms",
+       "Drop lower-priority packets",
+       "Prevent bursts traffic",
+       "Decrease buffer space"
+      ],
+      "ok": [
+       1
+      ]
+     }
     }
    ]
   },
@@ -3208,7 +3400,19 @@
       "To change configurations on SNMP agents",
       "To send and retrieve network management information"
      ],
-     "a": "To store data about a device"
+     "a": "To store data about a device",
+     "exact": {
+      "q": "What is the function of the MIB element as part of a network management system?",
+      "options": [
+       "To store data about a device",
+       "To collect data from SNMP agents",
+       "To change configurations on SNMP agents",
+       "To send and retrieve network management information"
+      ],
+      "ok": [
+       0
+      ]
+     }
     }
    ]
   },
@@ -3232,7 +3436,19 @@
       "Social engineering",
       "spam"
      ],
-     "a": "Social engineering"
+     "a": "Social engineering",
+     "exact": {
+      "q": "A user receives a phone call from a person who claims to represent IT services and then asks that user for confirmation of username and password for auditing purposes. Which security threat does this phone call represent?",
+      "options": [
+       "DDoS",
+       "Anonymous keylogging",
+       "Social engineering",
+       "spam"
+      ],
+      "ok": [
+       2
+      ]
+     }
     }
    ]
   },
@@ -3256,7 +3472,19 @@
       "A query and response protocol that identifies information about a domain, including the addresses that are assigned to that domain.",
       "A software application that enables the capture of all network packets that are sent across a LAN."
      ],
-     "a": "A network scanning technique that indicates the live hosts in a range of IP addresses."
+     "a": "A network scanning technique that indicates the live hosts in a range of IP addresses.",
+     "exact": {
+      "q": "What is a ping sweep?",
+      "options": [
+       "A scanning technique that examines a range of TCP and UDP port numbers on a host to detect listening services.",
+       "A network scanning technique that indicates the live hosts in a range of IP addresses.",
+       "A query and response protocol that identifies information about a domain, including the addresses that are assigned to that domain.",
+       "A software application that enables the capture of all network packets that are sent across a LAN."
+      ],
+      "ok": [
+       1
+      ]
+     }
     }
    ]
   },
@@ -3280,7 +3508,19 @@
       "Legacy equipment is unable to transmit voice and video without QoS.",
       "Voice and video communications are more sensitive to latency."
      ],
-     "a": "Voice and video communications are more sensitive to latency."
+     "a": "Voice and video communications are more sensitive to latency.",
+     "exact": {
+      "q": "Why is QoS an important issue in a converged network that combines voice, video, and data communications?",
+      "options": [
+       "Data communication must be given the first priority.",
+       "Data communication is sensitive to jitter.",
+       "Legacy equipment is unable to transmit voice and video without QoS.",
+       "Voice and video communications are more sensitive to latency."
+      ],
+      "ok": [
+       3
+      ]
+     }
     }
    ]
   },
@@ -3304,7 +3544,19 @@
       "A hybrid cloud",
       "A community cloud"
      ],
-     "a": "A private cloud"
+     "a": "A private cloud",
+     "exact": {
+      "q": "Which cloud model provides services for a specific organization or entity?",
+      "options": [
+       "A private cloud",
+       "A public cloud",
+       "A hybrid cloud",
+       "A community cloud"
+      ],
+      "ok": [
+       0
+      ]
+     }
     },
     {
      "exam": "MAY23",
@@ -3317,7 +3569,19 @@
       "Private Cloud",
       "Community Clouds"
      ],
-     "a": "Private Cloud"
+     "a": "Private Cloud",
+     "exact": {
+      "q": "__________ are a cloud-based applications and services intended for a specific organization or entity, such as the government.",
+      "options": [
+       "Public Cloud",
+       "Hybrid Cloud",
+       "Private Cloud",
+       "Community Clouds"
+      ],
+      "ok": [
+       2
+      ]
+     }
     }
    ]
   },
@@ -3341,7 +3605,19 @@
       "Hybrid clouds",
       "Community clouds"
      ],
-     "a": "Public Cloud"
+     "a": "Public Cloud",
+     "exact": {
+      "q": "__________ are a cloud-based application and service made available to the general population.",
+      "options": [
+       "Private Cloud",
+       "Public Cloud",
+       "Hybrid clouds",
+       "Community clouds"
+      ],
+      "ok": [
+       1
+      ]
+     }
     }
    ]
   },
@@ -3365,7 +3641,19 @@
       "Hybrid cloud",
       "Community cloud"
      ],
-     "a": "Hybrid cloud"
+     "a": "Hybrid cloud",
+     "exact": {
+      "q": "Which cloud model represents two or more clouds where each part remains a distinctive object, but both are connected using a single architecture?",
+      "options": [
+       "public cloud",
+       "Private cloud",
+       "Hybrid cloud",
+       "Community cloud"
+      ],
+      "ok": [
+       2
+      ]
+     }
     },
     {
      "exam": "SEP2223",
@@ -3378,7 +3666,19 @@
       "Hybrid cloud",
       "Community cloud"
      ],
-     "a": "Hybrid cloud"
+     "a": "Hybrid cloud",
+     "exact": {
+      "q": "Which cloud model represents two or more clouds where each part remains a distinctive object, but both are connected using a single architecture?",
+      "options": [
+       "Public cloud",
+       "Private cloud",
+       "Hybrid cloud",
+       "Community cloud"
+      ],
+      "ok": [
+       2
+      ]
+     }
     }
    ]
   },
@@ -3402,7 +3702,19 @@
       "Building the routing table",
       "Sending information to the CPU for processing"
      ],
-     "a": "Forwarding traffic flows"
+     "a": "Forwarding traffic flows",
+     "exact": {
+      "q": "What is a function of the data plane of a network device?",
+      "options": [
+       "Forwarding traffic flows",
+       "Resolving MAC addresses",
+       "Building the routing table",
+       "Sending information to the CPU for processing"
+      ],
+      "ok": [
+       0
+      ]
+     }
     }
    ]
   },
@@ -3426,7 +3738,19 @@
       "Adjacency table",
       "Forwarding information base"
      ],
-     "a": "Control plane"
+     "a": "Control plane",
+     "exact": {
+      "q": "Which component in a traditional infrastructure device provides Layer 2 and Layer 3 functions to create data paths within a network?",
+      "options": [
+       "Data plane",
+       "Control plane",
+       "Adjacency table",
+       "Forwarding information base"
+      ],
+      "ok": [
+       1
+      ]
+     }
     }
    ]
   },
@@ -3450,7 +3774,19 @@
       "Access and core layers collapsed into one tier, and the distribution layer on a separate tier",
       "Distribution and core layers collapsed into one tier, and the access layer on a separate tier"
      ],
-     "a": "Distribution and core layers collapsed into one tier, and the access layer on a separate tier"
+     "a": "Distribution and core layers collapsed into one tier, and the access layer on a separate tier",
+     "exact": {
+      "q": "What is a definition of a two-tier LAN network design?",
+      "options": [
+       "Access and distribution layers collapsed into one tier, and the core layer on a separate tier",
+       "Access, distribution, and core layers collapsed into one tier, with a separate backbone layer",
+       "Access and core layers collapsed into one tier, and the distribution layer on a separate tier",
+       "Distribution and core layers collapsed into one tier, and the access layer on a separate tier"
+      ],
+      "ok": [
+       3
+      ]
+     }
     }
    ]
   },
@@ -3474,7 +3810,19 @@
       "Access",
       "None of the above"
      ],
-     "a": "Access"
+     "a": "Access",
+     "exact": {
+      "q": "Which network layer provides direct, switched network connectivity to the user?",
+      "options": [
+       "Core",
+       "Distribution",
+       "Access",
+       "None of the above"
+      ],
+      "ok": [
+       2
+      ]
+     }
     }
    ]
   },
@@ -3498,7 +3846,19 @@
       "Authentication",
       "Diffie-Hellman"
      ],
-     "a": "Confidentiality"
+     "a": "Confidentiality",
+     "exact": {
+      "q": "__________ uses encryption algorithms to prevent cybercriminals from reading the packet contents.",
+      "options": [
+       "Integrity",
+       "Confidentiality",
+       "Authentication",
+       "Diffie-Hellman"
+      ],
+      "ok": [
+       1
+      ]
+     }
     },
     {
      "exam": "MAY24",
@@ -3511,7 +3871,19 @@
       "Authentication",
       "Confidentiality"
      ],
-     "a": "Confidentiality"
+     "a": "Confidentiality",
+     "exact": {
+      "q": "Which objective of secure communications is achieved by encrypting data?",
+      "options": [
+       "Availability",
+       "Integrity",
+       "Authentication",
+       "Confidentiality"
+      ],
+      "ok": [
+       3
+      ]
+     }
     },
     {
      "exam": "JAN23",
@@ -3524,7 +3896,19 @@
       "Integrity",
       "Authentication"
      ],
-     "a": "Confidentiality"
+     "a": "Confidentiality",
+     "exact": {
+      "q": "Which objective of secure communications is achieved by encrypting data?",
+      "options": [
+       "Confidentiality",
+       "Availability",
+       "Integrity",
+       "Authentication"
+      ],
+      "ok": [
+       0
+      ]
+     }
     },
     {
      "exam": "AUG23",
@@ -3537,7 +3921,19 @@
       "Integrity",
       "Confidentiality"
      ],
-     "a": "Confidentiality"
+     "a": "Confidentiality",
+     "exact": {
+      "q": "Which objective of secure communications is achieved by encrypting data?",
+      "options": [
+       "Authentication",
+       "Encryption",
+       "Integrity",
+       "Confidentiality"
+      ],
+      "ok": [
+       3
+      ]
+     }
     }
    ]
   },
@@ -3561,7 +3957,19 @@
       "Authentication",
       "Confidentiality"
      ],
-     "a": "Integrity"
+     "a": "Integrity",
+     "exact": {
+      "q": "__________ uses hashing algorithms to ensure that packets have not been altered between source and destination.",
+      "options": [
+       "Integrity",
+       "Diffie-Hellman",
+       "Authentication",
+       "Confidentiality"
+      ],
+      "ok": [
+       0
+      ]
+     }
     }
    ]
   },
@@ -3585,7 +3993,19 @@
       "De-jitter Delay",
       "Propagation Delay"
      ],
-     "a": "Propagation Delay"
+     "a": "Propagation Delay",
+     "exact": {
+      "q": "__________ is the variable amount of time it takes for the frame to travel between the source and destination.",
+      "options": [
+       "Code Delay",
+       "Queuing Delay",
+       "De-jitter Delay",
+       "Propagation Delay"
+      ],
+      "ok": [
+       3
+      ]
+     }
     }
    ]
   },
@@ -3609,7 +4029,19 @@
       "Packetization delay",
       "Propagation delay"
      ],
-     "a": "Packetization delay"
+     "a": "Packetization delay",
+     "exact": {
+      "q": "__________ is the fixed time it takes to encapsulate a packet with all the necessary header information.",
+      "options": [
+       "Code delay",
+       "Queuing delay",
+       "Packetization delay",
+       "Propagation delay"
+      ],
+      "ok": [
+       2
+      ]
+     }
     }
    ]
   },
@@ -3633,7 +4065,19 @@
       "Layers 3 and 4",
       "Layers 1 to 7"
      ],
-     "a": "Layer 3"
+     "a": "Layer 3",
+     "exact": {
+      "q": "Standard ACLs filter at __________.",
+      "options": [
+       "Layer 3",
+       "Layer 4",
+       "Layers 3 and 4",
+       "Layers 1 to 7"
+      ],
+      "ok": [
+       0
+      ]
+     }
     }
    ]
   },
@@ -3657,7 +4101,19 @@
       "Layers 3 and 4",
       "Layers (1 to 7)"
      ],
-     "a": "Layers 3 and 4"
+     "a": "Layers 3 and 4",
+     "exact": {
+      "q": "Extended ACLs filter at __________.",
+      "options": [
+       "Layer 3",
+       "Layer 4",
+       "Layers 3 and 4",
+       "Layers (1 to 7)"
+      ],
+      "ok": [
+       2
+      ]
+     }
     }
    ]
   },
@@ -3681,7 +4137,19 @@
       "Standard ACL should be placed as close to the destination as possible.",
       "Standard ACLs specify the source and destination addresses"
      ],
-     "a": "Standard ACLs specify the source and destination addresses"
+     "a": "Standard ACLs specify the source and destination addresses",
+     "exact": {
+      "q": "Which of the following statements is incorrect about standard ACL?",
+      "options": [
+       "Standard ACL can be created using either a number or a name.",
+       "Standard ACL are identified by a number from 1 to 99",
+       "Standard ACL should be placed as close to the destination as possible.",
+       "Standard ACLs specify the source and destination addresses"
+      ],
+      "ok": [
+       3
+      ]
+     }
     }
    ]
   },
@@ -3705,7 +4173,19 @@
       "Jitter",
       "Bandwidth"
      ],
-     "a": "Latency"
+     "a": "Latency",
+     "exact": {
+      "q": "A network engineer performs a ping test and receives a value that shows the time it takes for a packet to travel from a source to a destination device and return. Which term describes the value?",
+      "options": [
+       "Priority",
+       "Latency",
+       "Jitter",
+       "Bandwidth"
+      ],
+      "ok": [
+       1
+      ]
+     }
     },
     {
      "exam": "AUG23",
@@ -3718,7 +4198,19 @@
       "Bandwidth",
       "Jitter"
      ],
-     "a": "Latency"
+     "a": "Latency",
+     "exact": {
+      "q": "A network engineer performs a ping test and receives a value that shows the time it takes for a packet to travel from a source to a destination device and return. Which term describes the value?",
+      "options": [
+       "Latency",
+       "Priority",
+       "Bandwidth",
+       "Jitter"
+      ],
+      "ok": [
+       0
+      ]
+     }
     }
    ]
   },
@@ -3742,7 +4234,19 @@
       "44Gb/s",
       "48Gb/s"
      ],
-     "a": "48Gb/s"
+     "a": "48Gb/s",
+     "exact": {
+      "q": "How much traffic is a 48-port gigabit switch capable of switching when operating at full wire speed?",
+      "options": [
+       "24Gb/s",
+       "1Gb/s",
+       "44Gb/s",
+       "48Gb/s"
+      ],
+      "ok": [
+       3
+      ]
+     }
     }
    ]
   },
@@ -3766,7 +4270,19 @@
       "It defines how hosts and network devices connect to the LAN.",
       "It shows the addressing scheme that is employed in the LAN."
      ],
-     "a": "It defines how hosts and network devices connect to the LAN."
+     "a": "It defines how hosts and network devices connect to the LAN.",
+     "exact": {
+      "q": "Which statement describes the physical topology for a LAN?",
+      "options": [
+       "It shows the order in which hosts access the network.",
+       "It describes whether the LAN is a broadcast or token-passing network.",
+       "It defines how hosts and network devices connect to the LAN.",
+       "It shows the addressing scheme that is employed in the LAN."
+      ],
+      "ok": [
+       2
+      ]
+     }
     }
    ]
   },
@@ -3790,7 +4306,19 @@
       "It is used to connect individual hosts securely to a company network over the Internet.",
       "It connects entire networks to each other."
      ],
-     "a": "It is used to connect individual hosts securely to a company network over the Internet."
+     "a": "It is used to connect individual hosts securely to a company network over the Internet.",
+     "exact": {
+      "q": "Which statement describes a remote access VPN?",
+      "options": [
+       "It requires static configuration of the VPN tunnel.",
+       "It requires the host to send TCP/IP traffic through a VPN gateway.",
+       "It is used to connect individual hosts securely to a company network over the Internet.",
+       "It connects entire networks to each other."
+      ],
+      "ok": [
+       2
+      ]
+     }
     }
    ]
   },
@@ -3814,7 +4342,22 @@
       "b and e",
       "c and f"
      ],
-     "a": "b and d"
+     "a": "b and d",
+     "exact": {
+      "q": "Which two statements accurately describe an advantage or a disadvantage when deploying NAT for IPv4 in a network? (Choose two.)",
+      "options": [
+       "NAT adds authentication capability to IPv4.",
+       "NAT introduces problems for some applications that require end-to-end connectivity.",
+       "NAT will impact negatively on switch performance.",
+       "NAT provides a solution to slow down the IPv4 address depletion.",
+       "NAT improves packet handling.",
+       "NAT causes routing tables to include more information."
+      ],
+      "ok": [
+       1,
+       3
+      ]
+     }
     }
    ]
   },
@@ -3838,7 +4381,19 @@
       "Voice traffic",
       "File transfers"
      ],
-     "a": "Voice traffic"
+     "a": "Voice traffic",
+     "exact": {
+      "q": "In QoS models, which type of traffic is commonly provided the most preferential treatment over all other application traffic?",
+      "options": [
+       "Web traffic",
+       "Email",
+       "Voice traffic",
+       "File transfers"
+      ],
+      "ok": [
+       2
+      ]
+     }
     },
     {
      "exam": "MAY26",
@@ -3851,7 +4406,19 @@
       "Voice",
       "Management"
      ],
-     "a": "Voice"
+     "a": "Voice",
+     "exact": {
+      "q": "Which type of traffic does Cisco recommend be placed in the strict priority queue (PQ) when low latency queuing (LLQ) is being used?",
+      "options": [
+       "Video",
+       "Data",
+       "Voice",
+       "Management"
+      ],
+      "ok": [
+       2
+      ]
+     }
     }
    ]
   },
@@ -3875,7 +4442,19 @@
       "Autonomous System Boundary Router",
       "Area border router"
      ],
-     "a": "Internal router"
+     "a": "Internal router",
+     "exact": {
+      "q": "Which of the following type of OSPF router matches the following definition? “This is a router that has all of its interfaces in the same area.”",
+      "options": [
+       "Internal router",
+       "Backbone router",
+       "Autonomous System Boundary Router",
+       "Area border router"
+      ],
+      "ok": [
+       0
+      ]
+     }
     }
    ]
   },
@@ -3899,7 +4478,19 @@
       "An outside local address is translated to a specified outside global address.",
       "An inside local address is translated to a specified inside global address."
      ],
-     "a": "An inside local address is translated to a specified inside global address."
+     "a": "An inside local address is translated to a specified inside global address.",
+     "exact": {
+      "q": "What address translation is performed by static NAT?",
+      "options": [
+       "An inside local address is translated to a specified outside global address.",
+       "An inside local address is translated to a specified outside local address.",
+       "An outside local address is translated to a specified outside global address.",
+       "An inside local address is translated to a specified inside global address."
+      ],
+      "ok": [
+       3
+      ]
+     }
     }
    ]
   },
@@ -3923,7 +4514,19 @@
       "MAN",
       "LAN"
      ],
-     "a": "WAN"
+     "a": "WAN",
+     "exact": {
+      "q": "A company is expanding its business to other countries. All branch offices must remain connected to corporate headquarters at all times. Which network technology is required to support this scenario?",
+      "options": [
+       "WLAN",
+       "WAN",
+       "MAN",
+       "LAN"
+      ],
+      "ok": [
+       1
+      ]
+     }
     }
    ]
   },
@@ -3947,7 +4550,19 @@
       "Rootkit",
       "Ransomware"
      ],
-     "a": "Ransomware"
+     "a": "Ransomware",
+     "exact": {
+      "q": "Which malware denies access to the infected computer system and demands payment before the restriction is removed?",
+      "options": [
+       "Virus",
+       "Spyware",
+       "Rootkit",
+       "Ransomware"
+      ],
+      "ok": [
+       3
+      ]
+     }
     }
    ]
   },
@@ -3971,7 +4586,19 @@
       "Differential services",
       "Exponential services"
      ],
-     "a": "best effort"
+     "a": "best effort",
+     "exact": {
+      "q": "Which QoS model requires no special QoS mechanisms?",
+      "options": [
+       "best effort",
+       "Integrated services",
+       "Differential services",
+       "Exponential services"
+      ],
+      "ok": [
+       0
+      ]
+     }
     }
    ]
   },
@@ -3995,7 +4622,19 @@
       "Dedicated servers",
       "Firmware"
      ],
-     "a": "Virtualization"
+     "a": "Virtualization",
+     "exact": {
+      "q": "What technology separates the OS from the hardware.",
+      "options": [
+       "Web application",
+       "Virtualization",
+       "Dedicated servers",
+       "Firmware"
+      ],
+      "ok": [
+       1
+      ]
+     }
     }
    ]
   },
@@ -4019,7 +4658,19 @@
       "Asymmetric",
       "Block Cipher"
      ],
-     "a": "Symmetric"
+     "a": "Symmetric",
+     "exact": {
+      "q": "Which encryption method uses the same key to encrypt and decrypt data?",
+      "options": [
+       "Triple DES",
+       "Symmetric",
+       "Asymmetric",
+       "Block Cipher"
+      ],
+      "ok": [
+       1
+      ]
+     }
     }
    ]
   },
@@ -4043,7 +4694,19 @@
       "ICMP mask reply",
       "ICMP router discovery"
      ],
-     "a": "ICMP echo request and echo reply"
+     "a": "ICMP echo request and echo reply",
+     "exact": {
+      "q": "________ is used to perform network reconnaissance and scanning attacks.",
+      "options": [
+       "ICMP echo request and echo reply",
+       "ICMP unreachable",
+       "ICMP mask reply",
+       "ICMP router discovery"
+      ],
+      "ok": [
+       0
+      ]
+     }
     }
    ]
   },
@@ -4067,7 +4730,19 @@
       "Municipality Wi-Fi",
       "VPN"
      ],
-     "a": "VPN"
+     "a": "VPN",
+     "exact": {
+      "q": "What is the recommended technology to use over a public WAN infrastructure when a branch office is connected to the corporate site?",
+      "options": [
+       "ISDN",
+       "ATM",
+       "Municipality Wi-Fi",
+       "VPN"
+      ],
+      "ok": [
+       3
+      ]
+     }
     }
    ]
   },
@@ -4091,7 +4766,19 @@
       "Syslog",
       "SNMP"
      ],
-     "a": "SNMP"
+     "a": "SNMP",
+     "exact": {
+      "q": "Which protocol or service can be configured to send unsolicited messages to alert the network administrator about a network event such as extremely high CPU utilization on a router?",
+      "options": [
+       "NTP",
+       "NetFlow",
+       "Syslog",
+       "SNMP"
+      ],
+      "ok": [
+       3
+      ]
+     }
     }
    ]
   },
@@ -4115,7 +4802,19 @@
       "The hostname of the neighbor",
       "The platform that is used by the neighbor"
      ],
-     "a": "The IP address of the neighbor"
+     "a": "The IP address of the neighbor",
+     "exact": {
+      "q": "What information can be gathered about a neighbor device from the show cdp neighbors detail command that cannot be found with the show cdp neighbors command?",
+      "options": [
+       "The capability of the router",
+       "The IP address of the neighbor",
+       "The hostname of the neighbor",
+       "The platform that is used by the neighbor"
+      ],
+      "ok": [
+       1
+      ]
+     }
     }
    ]
   }
