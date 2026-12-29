@@ -45,4 +45,17 @@ for k in bank["keys"]:
             short = [norm(p) for p in re.split(r" \.\.\. |: ", re.sub(r"\([^)]*\)", "", v["q"])) if len(norm(p)) > 25]
             inside = inside or (short and any(norm(p) in q for p in short for q in mine[v["exam"]]))
             if best < .6 and not inside: bad.append(f"MISSING? {v['exam']} {k['key']} ({best:.2f}): {v['q']}")
+# the 2024+ copy: exactly the (exam, wording) pairs of the full theory file that belong to those papers
+import html as H, json as J
+site = {c["slug"]: c["html"] for c in J.loads((R / "03-site/data/t216b/content.json").read_text(encoding="utf-8"))["chapters"]}
+NEW = {bank["exams"][e]["name"] for e in ("MAY24", "SEP24", "JAN25", "SUM25", "SEP25", "MAY26")}
+def pairs(h):
+    out = []
+    for p in re.findall(r'<p class="qtext"[^>]*><b>[^<]*</b> (.*?)</p>', h, re.S):
+        q = H.unescape(re.sub(r'<span class="tag">.*', "", p, flags=re.S)).strip()
+        out += [(H.unescape(e), q) for e in re.findall(r'<span class="tag">(.*?)</span>', p)]
+    return sorted(out)
+want = [x for x in pairs(site["theory"]) if x[0] in NEW]; got = pairs(site["theory-2024"]); n += len(want)
+# merged choice wordings may show another paper's capitals, so compare without case and punctuation
+if [(e, norm(q)) for e, q in want] != [(e, norm(q)) for e, q in got]: bad.append(f"2024+ theory copy differs: {set(want) ^ set(got)}")
 print("\n".join(bad)); print(f"{n} texts checked, {len(bad)} problems"); sys.exit(bool(bad))

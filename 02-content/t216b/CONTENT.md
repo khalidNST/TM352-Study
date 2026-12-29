@@ -6,7 +6,7 @@
 
 **Adopted skill:** the same `exam-ready` method used for TM352 (from [github/awesome-copilot](https://github.com/github/awesome-copilot/tree/main/skills/exam-ready)): an exam-ready definition per topic, key points, keywords, traps, cross-references and practice questions. Strict source rule: nothing outside the provided material.
 
-**Order:** chapters and sections are ordered by how often their **non-choice** questions appear in the 14 papers (Part 2 short questions and Part 3 tasks). **Multiple-choice questions are excluded from the counts** (see `FREQUENCY.md`). The practical chapter comes after all theory; then come the final bank (all MCQs by paper), a second bank with only the papers from 2024 onwards (`12-exams-2024.md`), and the theory file last.
+**Order:** chapters and sections are ordered by how often their **non-choice** questions appear in the 14 papers (Part 2 short questions and Part 3 tasks). **Multiple-choice questions are excluded from the counts** (see `FREQUENCY.md`). The practical chapter comes after all theory; then come the final bank (all MCQs by paper), a second bank with only the papers from 2024 onwards (`12-exams-2024.md`), and the two theory files last (`14-theory-2024.md` repeats, through `::: theoryfrom`, only the questions and wordings asked from 2024 onwards; edit `13-theory.md`, not the copy).
 
 **Format of every concept:** `::: terms` (simple English, anchored `{#t-…}`, each with an Arabic line `ع:`), then Arabic explanation with `[[t-id|label]]` references, then the repeated questions (`::: q <key>`: exam English → short English answer → Arabic points), traps (`::: trick`) and key corrections (`::: fix`, «⚠ تصحيح» / «⚠ راجع»).
 
@@ -4672,4 +4672,104 @@ A: Large networks are too complex to manage manually; automation scales operatio
 a: الشبكات الكبيرة معقدة وصعب تدار يدوي، والأتمتة توسّع التشغيل.
 - شبكة فيها آلاف الأجهزة ما يقدر شخص يديرها يدوي (manually).
 - الأتمتة تخلي نفس الفريق يدير أجهزة أكثر بكثير.
+:::
+
+
+---
+
+---
+num: 14
+old: 14
+slug: theory-2024
+topic: theory-2024
+label: THEORY 2024+
+en: Theory *2024+*
+ar: النظري من اختبارات 2024 وفوق: السؤال بنصه
+block: Part 1 + Part 2 · 6 papers
+theory: true
+---
+
+## كيف تستخدم هذا الملف · How to use {#ty-intro src="Exam papers from 2024 onwards in exams.pdf"}
+
+نفس ملف النظري، بس فيه الأسئلة اللي جت في اختبارات 2024 وفوق: May 2024 و Fall SEP 2024/2025 و January 2025 و Summer 2025 و Fall SEP 2025/2026 و May 2026. ابدأ فيه لو وقتك ضيق.
+
+- كل سؤال بالحرف زي ما جا في هذي الاختبارات، وتحته الترجمة والجواب والشرح. الصيغ القديمة تلقاها في الملف الكامل اللي قبله.
+- موضوع إدارة الشبكة فيه أسئلة خيارات بس، لأن ما جا منه سؤال كتابي في هذي الاختبارات. أما قراءة رسالة syslog فمكانها ملف العملي.
+- أسئلة المراجعة (Modules 11 إلى 14) مو هنا، لأنها مو من اختبار. تلقاها في الملف الكامل.
+
+## الـ ACL · Access Control Lists {#ty-acl src="Papers from 2024 onwards"}
+
+::: theoryfrom th-acl MAY26,SEP25,SUM25,JAN25,SEP24,MAY24
+:::
+
+### أسئلة الخيارات: ACL · ACL choice questions {#ty-acl-mcq src="Papers from 2024 onwards"}
+
+::: theoryfrom th-acl-mcq MAY26,SEP25,SUM25,JAN25,SEP24,MAY24
+:::
+
+## أمن الشبكات · Network security {#ty-security src="Papers from 2024 onwards"}
+
+::: theoryfrom th-security MAY26,SEP25,SUM25,JAN25,SEP24,MAY24
+:::
+
+### أسئلة الخيارات: الأمن · Security choice questions {#ty-security-mcq src="Papers from 2024 onwards"}
+
+::: theoryfrom th-security-mcq MAY26,SEP25,SUM25,JAN25,SEP24,MAY24
+:::
+
+## الـ NAT · Network Address Translation {#ty-nat src="Papers from 2024 onwards"}
+
+::: theoryfrom th-nat MAY26,SEP25,SUM25,JAN25,SEP24,MAY24
+:::
+
+## الـ VPN و IPsec · VPN and IPsec {#ty-vpn src="Papers from 2024 onwards"}
+
+::: theoryfrom th-vpn MAY26,SEP25,SUM25,JAN25,SEP24,MAY24
+:::
+
+### أسئلة الخيارات: VPN · VPN choice questions {#ty-vpn-mcq src="Papers from 2024 onwards"}
+
+::: theoryfrom th-vpn-mcq MAY26,SEP25,SUM25,JAN25,SEP24,MAY24
+:::
+
+## الـ OSPF · OSPF concepts {#ty-ospf src="Papers from 2024 onwards"}
+
+::: theoryfrom th-ospf MAY26,SEP25,SUM25,JAN25,SEP24,MAY24
+:::
+
+## إدارة الشبكة · Network management {#ty-netmgmt src="Papers from 2024 onwards"}
+
+### أسئلة الخيارات: إدارة الشبكة · Management choice questions {#ty-netmgmt-mcq src="Papers from 2024 onwards"}
+
+::: theoryfrom th-netmgmt-mcq MAY26,SEP25,SUM25,JAN25,SEP24,MAY24
+:::
+
+## الـ WAN · WAN concepts {#ty-wan src="Papers from 2024 onwards"}
+
+::: theoryfrom th-wan MAY26,SEP25,SUM25,JAN25,SEP24,MAY24
+:::
+
+## QoS والسحابة والسويتشات · QoS, cloud, switching and design {#ty-other src="Papers from 2024 onwards"}
+
+::: theoryfrom th-other MAY26,SEP25,SUM25,JAN25,SEP24,MAY24
+:::
+
+### أسئلة الخيارات: QoS · QoS choice questions {#ty-qos-mcq src="Papers from 2024 onwards"}
+
+::: theoryfrom th-qos-mcq MAY26,SEP25,SUM25,JAN25,SEP24,MAY24
+:::
+
+### أسئلة الخيارات: السحابة · Cloud choice questions {#ty-cloud-mcq src="Papers from 2024 onwards"}
+
+::: theoryfrom th-cloud-mcq MAY26,SEP25,SUM25,JAN25,SEP24,MAY24
+:::
+
+### أسئلة الخيارات: السويتشات والتصميم · Switching and design choice questions {#ty-design-mcq src="Papers from 2024 onwards"}
+
+::: theoryfrom th-design-mcq MAY26,SEP25,SUM25,JAN25,SEP24,MAY24
+:::
+
+## التوجيه الثابت · Static routing {#ty-static src="Papers from 2024 onwards"}
+
+::: theoryfrom th-static MAY26,SEP25,SUM25,JAN25,SEP24,MAY24
 :::
