@@ -25,7 +25,7 @@ with sync_playwright() as p:
         go(pg, "#/"); shot(pg, "01-course-picker", size)
         check(f"{size}: picker lists both courses", pg.locator(".folders.courses .folder").count() == 2)
         go(pg, "#/t216b"); shot(pg, "02-t216b-folders", size)
-        check(f"{size}: T216B index has 13 folders and the exam structure", pg.locator(".folders .folder").count() == 13 and "50 درجة" in pg.inner_text(".intro"))
+        check(f"{size}: T216B index has 14 folders and the exam structure", pg.locator(".folders .folder").count() == 14 and "50 درجة" in pg.inner_text(".intro"))
         go(pg, "#/t216b/f/acl/a-place"); at(pg, "#a-place a.ref")
         pg.locator("#a-place a.ref").first.click(); pg.wait_for_timeout(500); shot(pg, "03-theory-ref-highlight", size)
         check(f"{size}: [[ref]] pulses its English term", pg.locator(".term.pulse").count() >= 1)

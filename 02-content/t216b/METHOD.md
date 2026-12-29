@@ -6,7 +6,7 @@
 
 **Adopted skill:** the same `exam-ready` method used for TM352 (from [github/awesome-copilot](https://github.com/github/awesome-copilot/tree/main/skills/exam-ready)): an exam-ready definition per topic, key points, keywords, traps, cross-references and practice questions. Strict source rule: nothing outside the provided material.
 
-**Order:** chapters and sections are ordered by how often their **non-choice** questions appear in the 14 papers (Part 2 short questions and Part 3 tasks). **Multiple-choice questions are excluded from the counts** (see `FREQUENCY.md`). The practical chapter comes after all theory; then come the final bank (all MCQs by paper), a second bank with only the papers from 2024 onwards (`12-exams-2024.md`), and the theory file last.
+**Order:** chapters and sections are ordered by how often their **non-choice** questions appear in the 14 papers (Part 2 short questions and Part 3 tasks). **Multiple-choice questions are excluded from the counts** (see `FREQUENCY.md`). The practical chapter comes after all theory; then come the final bank (all MCQs by paper), a second bank with only the papers from 2024 onwards (`12-exams-2024.md`), and the two theory files last (`14-theory-2024.md` repeats, through `::: theoryfrom`, only the questions and wordings asked from 2024 onwards; edit `13-theory.md`, not the copy).
 
 **Format of every concept:** `::: terms` (simple English, anchored `{#t-…}`, each with an Arabic line `ع:`), then Arabic explanation with `[[t-id|label]]` references, then the repeated questions (`::: q <key>`: exam English → short English answer → Arabic points), traps (`::: trick`) and key corrections (`::: fix`, «⚠ تصحيح» / «⚠ راجع»).
 

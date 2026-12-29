@@ -155,7 +155,8 @@ for (const ch of chapters) for (const s of ch.sections) for (const l of s.lines)
 
 // ---------------------------------------------------------------- render
 const placedTheory = new Set(); // choice keys shown in the theory file
-let theoryN = 0;
+let theoryN = 0, theoryCopyN = 0;
+const rawSec = new Map(chapters.flatMap((c) => c.sections.map((s) => [s.id, s.lines]))); // section lines, for ::: theoryfrom
 const placedEssay = new Map(); // key -> count of ::: q
 const index = [];
 const freqOf = (keys) => {
@@ -394,13 +395,24 @@ function container(type, rest, buf, ctx, id) {
     // Theory file: exam question character for character → its Arabic → short English answer → its Arabic → Arabic explanation.
     // Q <EXAMS>: wording · q: its Arabic (one per wording, or one for all) · T: item => answer, then t: its Arabic = Arabic answer
     // A:/a: answer · o: Arabic of the options (a | b | c) · X: what the exam's picture shows · F: figure id · "- " Arabic points · " // " new line
+    // the questions of one theory section again, only those (and only the wordings) asked in the given papers
+    case "theoryfrom": {
+      const [src, list] = rest.split(/\s+/), only = (list ?? "").split(",").filter(Boolean);
+      if (!rawSec.has(src) || !only.length) { problems.push(`${ctx.sec}: ::: theoryfrom needs "<theory section> <EXAM,EXAM>"`); return ""; }
+      for (const e of only) if (!bank.exams[e]) problems.push(`${ctx.sec}: ::: theoryfrom unknown exam ${e}`);
+      ctx.only = only;
+      const html = renderBlocks(rawSec.get(src), ctx);
+      ctx.only = null;
+      if (!html.includes('class="tq"')) problems.push(`${ctx.sec}: ::: theoryfrom ${src} has no question in these papers`);
+      return html;
+    }
     case "tq": case "tm": {
-      const qs = [], qAr = [], rows = [], rAr = [], arPts = []; let a = "", aAr = "", oAr = [], ex = "", fg = "", at = rest.replace(/^@/, "");
+      let qs = [], qAr = []; const rows = [], rAr = [], arPts = []; let a = "", aAr = "", oAr = [], ex = "", fg = "", fig = null, at = rest.replace(/^@/, "");
       const lines = (x, f = esc) => x.split(" // ").map(f).join("<br>");
       if (type === "tm") {
         const k = keyMap[rest];
         if (!k) { problems.push(`${ctx.sec}: ::: tm unknown key ${rest}`); return ""; }
-        placedTheory.add(rest); at = k.explainedAt;
+        if (!ctx.only) placedTheory.add(rest); at = k.explainedAt;
         const same = (x) => JSON.stringify([x.q, x.options]).toLowerCase().replace(/[^a-z0-9,]+/g, "");
         for (const v of k.variants.filter((v) => isChoice(k, v))) {
           if (!v.exact) { problems.push(`${ctx.sec}: ${rest} has no exact text for ${v.exam}`); continue; }
@@ -418,7 +430,7 @@ function container(type, rest, buf, ctx, id) {
         else if ((m = l.match(/^a: (.*)$/))) aAr = m[1];
         else if ((m = l.match(/^o: (.*)$/))) oAr = m[1].split(" | ");
         else if ((m = l.match(/^X: (.*)$/))) ex = m[1];
-        else if ((m = l.match(/^F: ([\w-]+)$/))) { const f = figById[m[1]]; f ? (fg = figHtml(f, ctx, "explain").html) : problems.push(`${ctx.sec}: unknown figure ${m[1]}`); }
+        else if ((m = l.match(/^F: ([\w-]+)$/))) { const f = figById[m[1]]; f ? (fig = f) : problems.push(`${ctx.sec}: unknown figure ${m[1]}`); }
         else if (l.startsWith("- ")) arPts.push(l.slice(2));
         else if (l.trim()) problems.push(`${ctx.sec}: ::: ${type} cannot read "${l}"`);
       }
@@ -426,8 +438,18 @@ function container(type, rest, buf, ctx, id) {
       if (!qs.length || !(a || rows.length) || !arPts.length) problems.push(`${ctx.sec}: ::: ${type} needs Q, an answer and Arabic points (${who})`);
       if (!(qAr.length === 1 || qAr.length === qs.length) || (a && !aAr) || rAr.length !== rows.length || (oAr.length && oAr.length !== qs[0].options?.length)) problems.push(`${ctx.sec}: ::: ${type} Arabic translation missing or not matching (${who})`);
       for (const x of qs) for (const e of x.ex) if (!bank.exams[e]) problems.push(`${ctx.sec}: ::: ${type} unknown exam ${e}`);
-      const n = ++theoryN, bid = `tq-${n}`;
-      ctx.blocks.push({ id: bid, type: "q", text: [...qs.map((x) => x.q), ...qAr, ...rows.map((r) => r.join(" ")), ...rAr.map((r) => r.join(" ")), a, aAr, ...arPts].map((x) => plain(inline(x.replaceAll(" // ", " ")))).join(" ") });
+      if (ctx.only) {
+        const first = qs[0], paired = qAr.length === qs.length;
+        const kept = qs.map((x, i) => ({ x: { ...x, ex: x.ex.filter((e) => ctx.only.includes(e)) }, t: qAr[i] })).filter((o) => o.x.ex.length);
+        if (!kept.length) return "";
+        if (paired) qAr = kept.map((o) => o.t);
+        qs = kept.map((o) => o.x);
+        if (type === "tm") a = qs[0].ok.map((i) => qs[0].options[i]).join(" // ");
+        if (oAr.length && qs[0].options.join() !== first.options.join()) problems.push(`${ctx.sec}: ::: tm ${rest} option translations belong to another paper's option order`);
+      }
+      if (fig) fg = figHtml(fig, ctx, "explain").html;
+      const n = ctx.only ? ++theoryCopyN : ++theoryN, bid = `${ctx.only ? "ty" : "tq"}-${n}`;
+      if (!ctx.only) ctx.blocks.push({ id: bid, type: "q", text: [...qs.map((x) => x.q), ...qAr, ...rows.map((r) => r.join(" ")), ...rAr.map((r) => r.join(" ")), a, aAr, ...arPts].map((x) => plain(inline(x.replaceAll(" // ", " ")))).join(" ") });
       const tr = (x, c = "") => `<p class="t-ar${c}" dir="rtl" lang="ar">${lines(x, ar)}</p>`;
       const qHtml = qs.map((x, i) => `<p class="qtext" dir="ltr" lang="en"><b>${i ? "or" : `Q${n}.`}</b> ${lines(x.q)} ${[...new Set(x.ex)].map((e) => `<span class="tag">${esc(examName(e))}</span>`).join(" ")}</p>${qAr.length === qs.length || (x.options && !i && qAr[0]) ? tr(qAr[i]) : ""}${x.options ? `<ol class="t-opts" dir="ltr" lang="en">${x.options.map((o, j) => `<li${x.ok.includes(j) ? ' class="ok"' : ""}>${esc(o)}${!i && oAr[j] ? `<span class="t-oar" dir="rtl" lang="ar">${ar(oAr[j])}</span>` : ""}</li>`).join("")}</ol>` : ""}`).join("");
       return `<article class="tq" id="${bid}">${qHtml}${type === "tq" && qAr.length !== qs.length && qAr[0] ? tr(qAr[0]) : ""}
