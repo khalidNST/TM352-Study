@@ -115,7 +115,7 @@ for (const f of files) {
   const m = src.match(/^---\n([\s\S]*?)\n---\n/);
   const fm = {}; m[1].split("\n").forEach((l) => { const [k, ...v] = l.split(":"); fm[k.trim()] = v.join(":").trim(); });
   const ch = { num: +fm.num, old: +fm.old, slug: fm.slug, topic: fm.topic, label: fm.label, en: inline(fm.en), enText: fm.en.replace(/\*/g, ""),
-    ar: fm.ar, block: fm.block, block1: fm.block1 === "true", srcBadge: fm.badge || (fm.block1 === "true" ? "مصدر: مراجعة + اختبارات" : ""), practical: fm.practical === "true", exams: fm.exams === "true", sections: [], essays: [], file: f };
+    ar: fm.ar, block: fm.block, block1: fm.block1 === "true", srcBadge: fm.badge || (fm.block1 === "true" ? "مصدر: مراجعة + اختبارات" : ""), practical: fm.practical === "true", exams: fm.exams === "true", theory: fm.theory === "true", sections: [], essays: [], file: f };
   let cur = null;
   for (const l of src.slice(m[0].length).split("\n")) {
     const h = l.match(/^(#{2,3}) (.+?)\s*\{#([\w-]+)([^}]*)\}\s*$/);
@@ -154,6 +154,8 @@ for (const ch of chapters) for (const s of ch.sections) for (const l of s.lines)
 }
 
 // ---------------------------------------------------------------- render
+const placedTheory = new Set(); // choice keys shown in the theory file
+let theoryN = 0;
 const placedEssay = new Map(); // key -> count of ::: q
 const index = [];
 const freqOf = (keys) => {
@@ -388,6 +390,38 @@ function container(type, rest, buf, ctx, id) {
         ${pts.length > 1 ? `<ul class="short" dir="ltr" lang="en">${pts.map((p) => `<li${dp(p)}>${esc(p)}</li>`).join("")}</ul>` : `<p class="na" dir="ltr" lang="en"${dp(pts[0])}><b>A.</b> ${esc(pts[0])}</p>`}
         ${arHtml}${fg ? fg.walk : ""}${at}
         ${variants.length ? `<details class="variants"><summary>جا بصيغ ثانية (${variants.length})</summary><ul dir="ltr">${variants.map((v) => `<li>${esc(examName(v.exam))}: “${esc(v.q)}”</li>`).join("")}</ul></details>` : ""}</div>`;
+    }
+    // Theory file: exam question word for word → short English answer → Arabic explanation.
+    // Q <EXAMS>: wording · N: text given with the question · T: item => answer · F: figure id · A: short answer · "- " Arabic points
+    case "tq": case "tm": {
+      const qs = [], notes = [], rows = [], arPts = []; let a = "", fg = "", opts = "", at = rest.replace(/^@/, ""), extra = "";
+      if (type === "tm") {
+        const k = keyMap[rest];
+        if (!k) { problems.push(`${ctx.sec}: ::: tm unknown key ${rest}`); return ""; }
+        placedTheory.add(rest); at = k.explainedAt;
+        for (const v of k.variants.filter((v) => isChoice(k, v))) { const same = qs.find((x) => x.q === v.q); same ? same.ex.push(v.exam) : qs.push({ q: v.q, ex: [v.exam] }); }
+        a = String(k.variants[0].a ?? k.answer);
+        opts = `<ul class="t-opts" dir="ltr" lang="en">${k.variants[0].options.map((o) => `<li${o === a ? ' class="ok"' : ""}>${esc(o)}</li>`).join("")}</ul>`;
+      }
+      for (const l of buf) {
+        let m;
+        if ((m = l.match(/^Q ([A-Z0-9,]+): (.*)$/))) qs.push({ ex: m[1].split(","), q: m[2] });
+        else if ((m = l.match(/^N: (.*)$/))) notes.push(m[1]);
+        else if ((m = l.match(/^T: (.*?) => (.*)$/))) rows.push([m[1], m[2]]);
+        else if ((m = l.match(/^A: (.*)$/))) a = m[1];
+        else if ((m = l.match(/^F: ([\w-]+)$/))) { const f = figById[m[1]]; f ? (fg = figHtml(f, ctx, "explain").html) : problems.push(`${ctx.sec}: unknown figure ${m[1]}`); }
+        else if (l.startsWith("- ")) arPts.push(l.slice(2));
+        else if (l.trim()) problems.push(`${ctx.sec}: ::: ${type} cannot read "${l}"`);
+      }
+      if (!qs.length || !(a || rows.length) || !arPts.length) problems.push(`${ctx.sec}: ::: ${type} needs Q, an answer and Arabic points (${qs[0]?.q ?? rest})`);
+      for (const x of qs) for (const e of x.ex) if (!bank.exams[e]) problems.push(`${ctx.sec}: ::: ${type} unknown exam ${e}`);
+      const n = ++theoryN, bid = `tq-${n}`;
+      ctx.blocks.push({ id: bid, type: "q", text: [...qs.map((x) => x.q), ...notes, ...rows.map((r) => r.join(" ")), a, ...arPts].map((x) => plain(inline(x))).join(" ") });
+      return `<article class="tq" id="${bid}">${qs.map((x, i) => `<p class="qtext" dir="ltr" lang="en"><b>${i ? "or" : `Q${n}.`}</b> ${esc(x.q)} ${[...new Set(x.ex)].map((e) => `<span class="tag">${esc(examName(e))}</span>`).join(" ")}</p>`).join("")}
+        ${notes.map((x) => `<p class="t-note" dir="ltr" lang="en">${esc(x)}</p>`).join("")}${opts}${fg}
+        ${rows.length ? `<dl class="t-rows" dir="ltr" lang="en">${rows.map(([d, x]) => `<div><dt>${esc(d)}</dt><dd>${esc(x)}</dd></div>`).join("")}</dl>` : ""}
+        ${a ? `<p class="na" dir="ltr" lang="en"><b>A.</b> ${esc(a)}</p>` : ""}
+        <p class="t-h" dir="rtl">الشرح</p><ul class="ar-pts" dir="rtl" lang="ar">${arPts.map((x) => `<li>${ar(x)}</li>`).join("")}</ul>${chip(at, secInfo[ctx.sec].idx, `${type} ${bid}`)}</article>`;
     }
     case "essay": {
       const [ef, rest2] = takeFig(rest); rest = rest2;
@@ -659,9 +693,12 @@ for (const f of figures) {
   for (const k of f.keys) if (!pl.some((p) => p.kind === "q" && p.q === nonChoice(keyMap[k])[0]?.q)) problems.push(`FIG ${f.id}: not at the question of ${k}`);
 }
 for (const r of reviewDrawings) if (!figPlaces.some((p) => p.fig === r.fig && p.kind === "essay")) problems.push(`FIG ${r.fig}: review drawing question not placed (${r.q})`);
-const theory = chapters.filter((c) => !c.practical && !c.exams);
+const theory = chapters.filter((c) => !c.practical && !c.exams && !c.theory);
 for (let i = 1; i < theory.length; i++) if (theory[i].freq.n > theory[i - 1].freq.n) problems.push(`ORDER: ${theory[i].slug} (${theory[i].freq.n}) should come before ${theory[i - 1].slug} (${theory[i - 1].freq.n})`);
-if (!(chapters.at(-1).exams && chapters.at(-2).practical)) problems.push("ORDER: the practical file must be followed only by the final bank");
+const ordered = chapters.filter((c) => !c.theory); // the theory collection, when a course has one, is the last file
+if (ordered.length < chapters.length && !chapters.at(-1).theory) problems.push("ORDER: the theory collection must be the last file");
+if (ordered.length < chapters.length) for (const k of bank.keys) if (k.type === "mcq" && !placedTheory.has(k.key)) problems.push(`THEORY: choice key ${k.key} is missing from the theory file`);
+if (!(ordered.at(-1).exams && ordered.at(-2).practical)) problems.push("ORDER: the practical file must be followed only by the final bank");
 const all = JSON.stringify(chapters);
 for (const bad of BANNED) if (bad.test(all)) problems.push(`WATERMARK: ${bad}`);
 
