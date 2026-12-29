@@ -462,3 +462,18 @@ a.fref.on{background:var(--pulse)}
 .intro ul{margin:4px 0 10px;padding-right:1.2em}
 .intro-h{margin:6px 0 2px;font:600 15px var(--ar);color:var(--sage)}
 .intro-note{margin:4px 0 0;color:var(--muted);font-size:14.5px}
+
+/* Theory file: exam question word for word, short answer, Arabic explanation */
+.tq{margin:0 0 30px;padding:0 0 24px;border-bottom:1px solid var(--line)}
+.tq .qtext{color:#F3EEE6;margin:0 0 8px}
+.tq .qtext b{color:var(--sage);margin-right:4px}
+.tq .tag{display:inline-block;margin-left:4px;white-space:nowrap}
+.t-note{font:400 15px/1.6 var(--sans);color:var(--muted);margin:0 0 8px;overflow-wrap:anywhere}
+.t-opts{margin:4px 0 10px;padding-left:1.3em;font:400 15px/1.65 var(--sans);color:var(--muted)}
+.t-opts .ok{color:var(--ok);font-weight:600}
+.t-rows{margin:6px 0 12px;font:400 15px/1.6 var(--sans)}
+.t-rows > div{display:grid;grid-template-columns:minmax(0,1fr) minmax(134px,30%);gap:12px;padding:8px 0;border-top:1px solid var(--line)}
+.t-rows dt{color:#D9D1C4;overflow-wrap:anywhere}
+.t-rows dd{margin:0;color:var(--ok);font-weight:600;overflow-wrap:anywhere}
+.tq .na{border-left:2px solid var(--ok);padding-left:12px}
+.t-h{font:600 14px var(--ar);color:var(--sage);margin:10px 0 0}

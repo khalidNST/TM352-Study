@@ -38,7 +38,7 @@
   }
 
   const badge = (fq) => fq && fq.n ? `<button type="button" class="badge" aria-expanded="false" data-exams="${escH(JSON.stringify(fq.exams))}">تكرر ×${fq.n}</button>` : "";
-  const tabInner = (c, withBadge) => `<div class="tab-row"><span class="tab-label" dir="ltr">( ${String(c.num).padStart(2, "0")} · ${escH(c.label)} )</span>${withBadge ? badge(c.freq) : ""}${c.practical ? '<span class="practical-mark">العملي</span>' : ""}${c.exams ? '<span class="practical-mark">تدريب</span>' : ""}</div>
+  const tabInner = (c, withBadge) => `<div class="tab-row"><span class="tab-label" dir="ltr">( ${String(c.num).padStart(2, "0")} · ${escH(c.label)} )</span>${withBadge ? badge(c.freq) : ""}${c.practical ? '<span class="practical-mark">العملي</span>' : ""}${c.exams ? '<span class="practical-mark">تدريب</span>' : ""}${c.theory ? '<span class="practical-mark">النظري</span>' : ""}</div>
     <div class="tab-row"><span class="tab-ar">${escH(c.ar)}</span><span class="tab-en" dir="ltr">${c.en}</span></div>`;
 
   // ---------- COURSE PICKER (first screen) ----------

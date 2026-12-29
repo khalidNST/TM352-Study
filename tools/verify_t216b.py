@@ -25,7 +25,7 @@ with sync_playwright() as p:
         go(pg, "#/"); shot(pg, "01-course-picker", size)
         check(f"{size}: picker lists both courses", pg.locator(".folders.courses .folder").count() == 2)
         go(pg, "#/t216b"); shot(pg, "02-t216b-folders", size)
-        check(f"{size}: T216B index has 11 folders and the exam structure", pg.locator(".folders .folder").count() == 11 and "50 درجة" in pg.inner_text(".intro"))
+        check(f"{size}: T216B index has 12 folders and the exam structure", pg.locator(".folders .folder").count() == 12 and "50 درجة" in pg.inner_text(".intro"))
         go(pg, "#/t216b/f/acl/a-place"); at(pg, "#a-place a.ref")
         pg.locator("#a-place a.ref").first.click(); pg.wait_for_timeout(500); shot(pg, "03-theory-ref-highlight", size)
         check(f"{size}: [[ref]] pulses its English term", pg.locator(".term.pulse").count() >= 1)
@@ -38,6 +38,8 @@ with sync_playwright() as p:
         check(f"{size}: wildcard practice gives 0.0.0.31", "0.0.0.31" in pg.inner_text(".wp-out"))
         go(pg, "#/t216b/f/practical/p-syslog"); at(pg, "#p-syslog .syslog"); pg.locator("#p-syslog .sl-sev").first.click(); pg.wait_for_timeout(200); shot(pg, "07-syslog-anatomy", size)
         check(f"{size}: tapping a syslog part names the field", "Severity" in pg.inner_text("#p-syslog .sl-out >> nth=0"))
+        go(pg, "#/t216b/f/theory/th-acl"); at(pg, "#tq-1"); shot(pg, "11-theory-file", size)
+        check(f"{size}: theory file: question, short answer, Arabic explanation", pg.locator("article.tq").count() > 150 and pg.locator("article.tq:not(:has(.ar-pts li))").count() == 0 and pg.locator("article.tq:not(:has(.na, .t-rows))").count() == 0)
         go(pg, "#/t216b/f/acl/acl-choices"); card = pg.locator("#acl-choices .qcard").first
         card.locator(".opt").first.click(); card.locator(".submit").click(); pg.wait_for_timeout(200); at(pg, "#acl-choices .qcard"); shot(pg, "08-choice-submitted", size)
         check(f"{size}: choice feedback shows", card.locator(".feedback").is_visible())

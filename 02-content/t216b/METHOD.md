@@ -15,3 +15,5 @@
 **Scope (exam-only):** the course explains only what appears in the exam compilation (13 finals + 1 training mock). Anything found only in the slides was removed on request; `tools/verify_exam_only_t216b.py` checks this. The one exception is the ⚠ note about the May 2024 video question, which quotes the slide because the key and the slide disagree.
 
 **Sources:** the exam compilation with its answer keys. The slides (Modules 1, 2, 4, 5, 6, 9, 10) are used only to check wording. Contact details, company numbers and watermarks are never copied (the build fails if they appear).
+
+**Theory file (12):** `chapters/12-theory.md` collects every theory question of the compilation (Part 2, choice questions, mock and Modules 11-14 review) as `::: tq` / `::: tm`: the question word for word, a very short English answer, then the Arabic explanation. `tools/verify_theory_t216b.py` checks each question against the PDF text and that no written question is missing. These copies do not count in the frequency.
