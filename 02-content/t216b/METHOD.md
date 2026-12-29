@@ -6,7 +6,7 @@
 
 **Adopted skill:** the same `exam-ready` method used for TM352 (from [github/awesome-copilot](https://github.com/github/awesome-copilot/tree/main/skills/exam-ready)): an exam-ready definition per topic, key points, keywords, traps, cross-references and practice questions. Strict source rule: nothing outside the provided material.
 
-**Order:** chapters and sections are ordered by how often their **non-choice** questions appear in the 14 papers (Part 2 short questions and Part 3 tasks). **Multiple-choice questions are excluded from the counts** (see `FREQUENCY.md`). The practical chapter comes after all theory; the final bank (all MCQs by paper) is last.
+**Order:** chapters and sections are ordered by how often their **non-choice** questions appear in the 14 papers (Part 2 short questions and Part 3 tasks). **Multiple-choice questions are excluded from the counts** (see `FREQUENCY.md`). The practical chapter comes after all theory; then come the final bank (all MCQs by paper), a second bank with only the papers from 2024 onwards (`12-exams-2024.md`), and the theory file last.
 
 **Format of every concept:** `::: terms` (simple English, anchored `{#t-…}`, each with an Arabic line `ع:`), then Arabic explanation with `[[t-id|label]]` references, then the repeated questions (`::: q <key>`: exam English → short English answer → Arabic points), traps (`::: trick`) and key corrections (`::: fix`, «⚠ تصحيح» / «⚠ راجع»).
 
@@ -16,4 +16,4 @@
 
 **Sources:** the exam compilation with its answer keys. The slides (Modules 1, 2, 4, 5, 6, 9, 10) are used only to check wording. Contact details, company numbers and watermarks are never copied (the build fails if they appear).
 
-**Theory file (12):** `chapters/12-theory.md` collects every theory question of the compilation (Part 2, choice questions, mock and Modules 11-14 review) as `::: tq` / `::: tm`: the question character for character with its Arabic translation, a short full-mark English answer with its Arabic translation, then the Arabic explanation. Choice questions come from the `exact` field that `tools/exact_mcq_t216b.py` copies from the PDF into `exam-bank.json`. `tools/verify_theory_t216b.py` checks each question against the PDF text and that no written question is missing. These copies do not count in the frequency.
+**Theory file (13):** `chapters/13-theory.md` collects every theory question of the compilation (Part 2, choice questions, mock and Modules 11-14 review) as `::: tq` / `::: tm`: the question character for character with its Arabic translation, a short full-mark English answer with its Arabic translation, then the Arabic explanation. Choice questions come from the `exact` field that `tools/exact_mcq_t216b.py` copies from the PDF into `exam-bank.json`. `tools/verify_theory_t216b.py` checks each question against the PDF text and that no written question is missing. These copies do not count in the frequency.

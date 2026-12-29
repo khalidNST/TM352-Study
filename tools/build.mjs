@@ -464,7 +464,7 @@ function container(type, rest, buf, ctx, id) {
       return buf.filter((l) => l.trim()).map((l) => { const [ex, msg] = l.includes(" | ") ? l.split(" | ") : ["", l]; return syslogHtml(msg.trim(), ex.trim(), ctx); }).join("");
     }
     case "aclb": return aclbHtml(rest, buf, ctx, id);
-    case "allchoices": return allChoicesHtml(ctx);
+    case "allchoices": return allChoicesHtml(ctx, rest);
     case "cues": return cuesFor(ctx);
     case "cueindex": return cueIndexHtml(ctx);
     case "say": {
@@ -568,11 +568,14 @@ function choiceCard({ cid, num, q, options, answer, tags, k, fromIdx, others = [
     </div></article>`;
 }
 // Final bank: every choice question, grouped by exam paper (identical papers merged)
+// "::: allchoices A,B" shows only those papers (used by a second, shorter bank)
 const EXAM_ORDER = bank.examOrder;
-function allChoicesHtml(ctx) {
+function allChoicesHtml(ctx, only = "") {
+  const pick = only.split(",").map((s) => s.trim()).filter(Boolean), pre = pick.length ? `xb-${ctx.sec}` : "xb";
+  for (const e of pick) if (!EXAM_ORDER.includes(e)) problems.push(`${ctx.sec}: ::: allchoices unknown exam ${e}`);
   const fromIdx = secInfo[ctx.sec].idx;
   const groups = [];
-  for (const ex of EXAM_ORDER) {
+  for (const ex of EXAM_ORDER.filter((e) => !pick.length || pick.includes(e))) {
     const items = [];
     for (const k of bank.keys) for (const v of k.variants) if (v.exam === ex && isChoice(k, v)) items.push({ k, v });
     if (!items.length) continue;
@@ -588,12 +591,12 @@ function allChoicesHtml(ctx) {
       const correct = v.note ? (type === "mcq" ? k.answer : k.answer ? "True" : "False") : (type === "mcq" ? v.a : v.a ? "True" : "False");
       const keyWas = v.note ? (type === "mcq" ? v.a : v.a ? "True" : "False") : null;
       total++;
-      return choiceCard({ cid: `xb-${g.ex}-${i + 1}`, num: i + 1, q: v.q, options: type === "mcq" ? v.options : ["True", "False"], answer: correct,
+      return choiceCard({ cid: `${pre}-${g.ex}-${i + 1}`, num: i + 1, q: v.q, options: type === "mcq" ? v.options : ["True", "False"], answer: correct,
         tags: [examName(v.exam)], k, fromIdx, keyWas });
     }).join("");
     const also = g.also.length ? `<p dir="rtl" class="also">نفس الأسئلة بالضبط جت في: ${g.also.map((e) => `<bdi class="en" dir="ltr">${esc(examName(e))}</bdi>`).join(" و ")}</p>` : "";
-    ctx.blocks.push({ id: `xb-${g.ex}`, type: "h", text: examName(g.ex) });
-    return `<section class="exam-paper" id="xb-${g.ex}"><h3 class="sec-t" dir="ltr">${esc(examName(g.ex))} <span class="paper-n">· ${g.items.length} questions</span></h3>${also}${cards}</section>`;
+    ctx.blocks.push({ id: `${pre}-${g.ex}`, type: "h", text: examName(g.ex) });
+    return `<section class="exam-paper" id="${pre}-${g.ex}"><h3 class="sec-t" dir="ltr">${esc(examName(g.ex))} <span class="paper-n">· ${g.items.length} questions</span></h3>${also}${cards}</section>`;
   }).join("");
   ctx.choiceTotal = total;
   return `<p dir="rtl">${groups.length} اختبار، ${total} سؤال. الاختبارات المتطابقة تنعرض مرة وحدة.</p>${html}`;
@@ -711,7 +714,8 @@ for (let i = 1; i < theory.length; i++) if (theory[i].freq.n > theory[i - 1].fre
 const ordered = chapters.filter((c) => !c.theory); // the theory collection, when a course has one, is the last file
 if (ordered.length < chapters.length && !chapters.at(-1).theory) problems.push("ORDER: the theory collection must be the last file");
 if (ordered.length < chapters.length) for (const k of bank.keys) if (k.type === "mcq" && !placedTheory.has(k.key)) problems.push(`THEORY: choice key ${k.key} is missing from the theory file`);
-if (!(ordered.at(-1).exams && ordered.at(-2).practical)) problems.push("ORDER: the practical file must be followed only by the final bank");
+const lastPractical = ordered.findLastIndex((c) => c.practical), banks = ordered.slice(lastPractical + 1);
+if (lastPractical < 0 || !banks.length || !banks.every((c) => c.exams)) problems.push("ORDER: the practical file must be followed only by the final bank files");
 const all = JSON.stringify(chapters);
 for (const bad of BANNED) if (bad.test(all)) problems.push(`WATERMARK: ${bad}`);
 
