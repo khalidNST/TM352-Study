@@ -18,7 +18,7 @@ for e, x in bank["exams"].items():
 text["SUM25"] = text["SUM25"].replace("gain malware rootkit administrator", "gain administrator")
 raw["SUM25"] = raw["SUM25"].replace("gainMalwareRootkitadministrator", "gainadministrator")
 bad = []; n = 0; mine = {e: [] for e in text}
-for block in re.findall(r"^::: tq [^\n]*\n(.*?)^:::", (R / "02-content/t216b/chapters/12-theory.md").read_text(encoding="utf-8"), re.S | re.M):
+for block in re.findall(r"^::: tq [^\n]*\n(.*?)^:::", (R / "02-content/t216b/chapters/13-theory.md").read_text(encoding="utf-8"), re.S | re.M):
     exams = []
     for l in block.splitlines():
         if m := re.match(r"Q ([A-Z0-9,]+): (.*)", l):
